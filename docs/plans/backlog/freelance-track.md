@@ -1,7 +1,7 @@
 # Freelance — the track
 
 **Status:** next · flow · updated 2026-11-26 — the post-story track: one map system after the ending,
-hidden before it; code and tests only. The map arc is [its own plan](chapter-3-map-arc.md).
+hidden before it; code and tests only. The map arc is [its own plan](../in-progress/chapter-3-map-arc.md).
 
 **Related:** [plans board](../README.md) · [jobs](freelance-jobs.md) · [release](../../design/release.md) ·
 [chapters](../../design/chapters.md#freelance-contracts-store-release)

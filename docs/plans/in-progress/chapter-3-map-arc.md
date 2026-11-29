@@ -1,9 +1,9 @@
 # Map arc
 
-**Status:** next · presentation · updated 2026-11-29 — the chapter systems sit on an arc around the
+**Status:** now · presentation · updated 2026-11-29 — the chapter systems sit on an arc around the
 seat, so every job stays in reach as chapter 3 and freelance add systems. Before chapter 3.
 
-**Related:** [plans board](../README.md) · [chapter 3](chapter-3-jobs.md) · [freelance track](freelance-track.md) ·
+**Related:** [plans board](../README.md) · [chapter 3](../backlog/chapter-3-jobs.md) · [freelance track](../backlog/freelance-track.md) ·
 [cube](../../design/systems/cube.md) (the map uses the same cube)
 
 ## Goal
@@ -46,7 +46,7 @@ centres on an arc** around the seat instead; each system's spiral stays as it is
   `gap = -0.05f`, so pin them in those tests.
 - **One place.** The seat lives in `PuzzleMapLayout.Systems`, so the route line, snap, fade and pose
   follow it unchanged. The default seat means every build — the selection, the run ending
-  (`RunEndingState.cs:59-61`) and the post-story map ([freelance track](freelance-track.md)) — shares
+  (`RunEndingState.cs:59-61`) and the post-story map ([freelance track](../backlog/freelance-track.md)) — shares
   it with no call-site wiring.
 - **Map space, not world space.** The layout stays in map-root local space. `Seat` is the horizontal
   projection `(0, 0, -0.4286)` and the arc's front axis is map `+z`, so the seat overload assumes the

@@ -6,6 +6,7 @@ namespace DigitalLove.Game.PuzzleSelection
     public readonly struct PuzzleMapLayout
     {
         private const float GoldenAngle = 2.39996323f;
+        private const float ArcSpacing = 1f;
 
         private readonly Vector3[] positions;
         private readonly Vector3[] centres;
@@ -21,6 +22,8 @@ namespace DigitalLove.Game.PuzzleSelection
         public int Count => positions != null ? positions.Length : 0;
 
         public int SystemCount => centres != null ? centres.Length : 0;
+
+        public static Vector3 Seat => new(0f, 0f, -0.4286f);
 
         public Vector3 At(int index) =>
             positions != null && index >= 0 && index < positions.Length
@@ -44,12 +47,17 @@ namespace DigitalLove.Game.PuzzleSelection
             return new PuzzleMapLayout(result, new[] { Vector3.zero }, new[] { Mathf.Max(radius, 0.01f) });
         }
 
-        // One small spiral per chapter, side by side with a gap between them, centred on the map. Each
-        // spiral keeps the galaxy's density (its area grows with its job count), so the dioramas sit
-        // as far apart as they always did; one chapter is the plain galaxy. A spiral's rim is mostly
-        // empty, so a negative gap overlaps the circles while their jobs stay apart.
+        // One small spiral per chapter, placed on an arc around the seat with a gap between them; the
+        // arc's span is centred on the map's front axis. Each spiral keeps the galaxy's density (its
+        // area grows with its job count), so the dioramas sit as far apart as they always did; one
+        // chapter is the plain galaxy. A spiral's rim is mostly empty, so a negative gap overlaps the
+        // circles while their jobs stay apart.
         public static PuzzleMapLayout Systems(
-            IReadOnlyList<int> sizes, float radius = 0.24f, float gap = -0.05f)
+            IReadOnlyList<int> sizes, float radius = 0.24f, float gap = -0.05f) =>
+            Systems(sizes, Seat, radius, gap);
+
+        public static PuzzleMapLayout Systems(
+            IReadOnlyList<int> sizes, Vector3 seat, float radius = 0.24f, float gap = -0.05f)
         {
             int total = Total(sizes);
             if (sizes == null || sizes.Count <= 1 || total <= 0)
@@ -57,7 +65,8 @@ namespace DigitalLove.Game.PuzzleSelection
 
             Vector3[] centres = new Vector3[sizes.Count];
             float[] radii = new float[sizes.Count];
-            PlaceCentres(sizes, total, Mathf.Max(radius, 0.01f), gap, centres, radii);
+            FillRadii(sizes, total, Mathf.Max(radius, 0.01f), radii);
+            PlaceOnArc(sizes, seat, gap, centres, radii);
 
             Vector3[] result = new Vector3[total];
             int start = 0;
@@ -70,22 +79,38 @@ namespace DigitalLove.Game.PuzzleSelection
             return new PuzzleMapLayout(result, centres, radii);
         }
 
-        private static void PlaceCentres(
-            IReadOnlyList<int> sizes, int total, float radius, float gap, Vector3[] centres, float[] radii)
+        private static void FillRadii(
+            IReadOnlyList<int> sizes, int total, float radius, float[] radii)
         {
-            float x = 0f;
+            for (int i = 0; i < sizes.Count; i++)
+                radii[i] = radius * Mathf.Sqrt(Mathf.Max(sizes[i], 1) / (float)total);
+        }
+
+        private static void PlaceOnArc(
+            IReadOnlyList<int> sizes, Vector3 seat, float gap, Vector3[] centres, float[] radii)
+        {
+            float arcRadius = Mathf.Max(seat.magnitude, 0.01f);
+            float span = 0f;
+            for (int i = 1; i < sizes.Count; i++)
+                span += ArcAngle(Chord(radii, i, gap), arcRadius);
+
+            float angle = -span * 0.5f;
             for (int i = 0; i < sizes.Count; i++)
             {
-                radii[i] = radius * Mathf.Sqrt(Mathf.Max(sizes[i], 1) / (float)total);
                 if (i > 0)
-                    x += Mathf.Max(radii[i - 1] + gap + radii[i], 0f);
-                centres[i] = new Vector3(x, 0f, 0f);
+                    angle += ArcAngle(Chord(radii, i, gap), arcRadius);
+                centres[i] = seat + ArcPoint(angle, arcRadius);
             }
-
-            float middle = (centres[0].x - radii[0] + x + radii[sizes.Count - 1]) * 0.5f;
-            for (int i = 0; i < centres.Length; i++)
-                centres[i].x -= middle;
         }
+
+        private static Vector3 ArcPoint(float angle, float radius) =>
+            new(Mathf.Sin(angle) * radius, 0f, Mathf.Cos(angle) * radius);
+
+        private static float ArcAngle(float chord, float radius) =>
+            2f * Mathf.Asin(Mathf.Clamp(chord * ArcSpacing / (2f * radius), 0f, 1f));
+
+        private static float Chord(float[] radii, int index, float gap) =>
+            Mathf.Max(radii[index - 1] + gap + radii[index], 0f);
 
         private static void Spiral(
             Vector3[] result, int start, int count, Vector3 centre, float radius, float height)

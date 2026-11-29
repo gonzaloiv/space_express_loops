@@ -39,7 +39,7 @@ namespace DigitalLove.Game.PuzzleSelection
         }
 
         // Places the selected job on its node and the whole map centred in front of the player; the
-        // layout is centred on the map's origin.
+        // layout's span is centred on the map's origin, not every system.
         public void SetPose(Vector3 node)
         {
             PlaceSelected(node);

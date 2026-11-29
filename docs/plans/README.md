@@ -10,6 +10,8 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   the Interchange prefab wiring, the 02_01 clip and the test runs remain
 - **27 Nov:** [chapter 2 rebakes](in-progress/chapter-2-rebakes.md) — 02_09 as a bend, 02_06
   solvable; starting with the answer backfill and the 02_09 replay
+- **29 Nov:** [map arc](in-progress/chapter-3-map-arc.md) — chapter systems on an arc around the seat,
+  so every job stays in reach; `ArcSpacing = 1` keeps today's spacing
 - **29 Nov:** [anchors](in-progress/chapter-3-anchors.md) — single-ship anchored planets; pinch
   refusal runs in parallel
 - **29 Nov:** [pinch refusal](in-progress/chapter-3-pinch-refusal.md) — organic pinches; only a
@@ -19,9 +21,7 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 ## Next
 
 - **After the gate:** [fleet bodies](backlog/chapter-3-fleet-bodies.md) — the two-pass fleet bake for
-  a one-zone body fleet; the two-zone capstone is a follow-up; can slip without blocking the chapter
-- **Before 1 Dec:** [map arc](backlog/chapter-3-map-arc.md) — chapter systems on an arc around the seat, so every
-  job stays in reach once chapter 3 adds the third
+  the capstone; can slip without blocking the chapter
 - **1–3 Dec:** [chapter 3](backlog/chapter-3-jobs.md) (the jobs, lines and the ending)
 - **3 Dec:** [freelance track](backlog/freelance-track.md) — the post-story map system, hidden until the
   ending
