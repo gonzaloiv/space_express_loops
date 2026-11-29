@@ -40,7 +40,34 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
                 PuzzleJobValidator.Validate(
                     puzzle, PuzzleSolutionKind.Curve, Solution(), Contract(),
                     out List<string> failures));
-            Assert.That(failures, Does.Contain("start frame covers no scalable planet"));
+            Assert.That(failures, Does.Contain("start frame covers no scalable body"));
+        }
+
+        [Test]
+        public void CheckMovable_FrameOverOnlyTheSun_Passes()
+        {
+            PuzzleData puzzle = TwoShipPuzzle();
+            puzzle.sources[1].home = new Vector3(0.8f, 0.2f, 0f);
+            puzzle.frames = new[] { new PuzzleFrame { centre = Vector3.zero, size = 0.1f } };
+
+            List<string> failures = new();
+            PuzzleStartFrameCheck.CheckMovable(puzzle, Contract(), null, failures);
+
+            Assert.IsEmpty(failures);
+        }
+
+        [Test]
+        public void CheckMovable_NullSettings_SkipsThePlacementComparison()
+        {
+            PuzzleData puzzle = TwoShipPuzzle();
+            puzzle.sources[1].home = new Vector3(0.25f, 0.2f, 0f);
+            puzzle.zoneCentre = new Vector3(0.4f, 0.2f, 0f);
+            puzzle.frames = new[] { new PuzzleFrame { centre = new Vector3(0.25f, 0.2f, 0f), size = 0.1f } };
+
+            List<string> failures = new();
+            PuzzleStartFrameCheck.CheckMovable(puzzle, Contract(), null, failures);
+
+            Assert.IsEmpty(failures);
         }
 
         [Test]

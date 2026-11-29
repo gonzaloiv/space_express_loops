@@ -6,7 +6,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
     // A movable job's start cube. It sits at the brief's start spot, unless scaling the cube right
     // there already solves the job (moving it would be optional); then it takes the nearest candidate
     // spot where scaling alone fails and no endpoint is covered, so the player has to move it. The
-    // spot must also wrap a scalable planet: a metric-only first pinch is legal mid-run but not as the
+    // spot must also wrap a scalable body: a metric-only first pinch is legal mid-run but not as the
     // opening move, where the lesson is a body.
     public static class PuzzleStartFrame
     {

@@ -78,7 +78,7 @@ namespace DigitalLove.Game.Spatial
 
         // A pinch counts as touching a body only when a scalable source's centre is inside it: the
         // zone scales a source by the factor at that centre (ApplyTo), so a partial overlap of the
-        // body changes nothing.
+        // body changes nothing. A fixed source is locked; the centre-only sun is still a body.
         public bool CoversScalable(SourceSpec[] specs)
         {
             for (int i = 0; i < specs.Length; i++)

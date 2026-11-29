@@ -129,8 +129,17 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
                 MinScale = 1f,
                 MaxScale = 1f
             };
+            SourceSpec sunInside = new()
+            {
+                Home = Vector3.zero,
+                InitialScale = 1f,
+                MinScale = 1f,
+                MaxScale = 1f,
+                CentreOnly = true
+            };
 
             Assert.IsFalse(zone.CoversScalable(new[] { fixedInside }));
+            Assert.IsTrue(zone.CoversScalable(new[] { sunInside }));
             Assert.IsFalse(zone.CoversScalable(new[] { fixedInside, scalableOutside }));
             Assert.IsTrue(zone.CoversScalable(new[] { fixedInside, scalableOutside, scalableInside }));
         }

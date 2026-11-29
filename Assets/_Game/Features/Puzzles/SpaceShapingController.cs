@@ -15,6 +15,7 @@ namespace DigitalLove.Game.SpaceShaping
 
         private PuzzleRun run;
         private readonly PuzzlePreview preview = new();
+        private PuzzleCommitFlow commitFlow;
         private bool wasScaling;
         private bool frozen;
         private PuzzleData currentPuzzleData;
@@ -142,32 +143,14 @@ namespace DigitalLove.Game.SpaceShaping
 
         private void RenderPreview() => preview.Render(run, view);
 
+        private PuzzleCommitFlow CommitFlow => commitFlow ??= new(
+            view, preview, cuePlayer, launchCue,
+            new PuzzleCommitHooks(() => PushField(), PublishReadout));
+
         private void CommitScale()
         {
             wasScaling = false;
-            if (!run.TryCommitPreview(out ZoneRefusal refusal))
-            {
-                preview.Reset();
-                RestoreRun();
-                view.Refuse(refusal);
-                return;
-            }
-
-            PushField();
-            view.HideBaseline();
-            view.TravelShips(run.Session, run.LastResults, true);
-            cuePlayer.Play(launchCue);
-        }
-
-        // A refused pinch puts the committed run back on screen without launching it: the next
-        // completed pinch still flies.
-        private void RestoreRun()
-        {
-            view.StopShips();
-            run.SimulatePreview();
-            PuzzlePreview.Apply(run, view);
-            view.ShowTrajectories(run.Session, run.LastResults, false);
-            PublishReadout();
+            CommitFlow.Commit(run);
         }
 
         private void ResetView(ZoneConditions conditions)

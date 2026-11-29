@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace DigitalLove.Game.SpaceShaping.Creator
 {
-    // A movable job's shipped frame must be the one Place would pick, wrap a scalable planet, keep
+    // A movable job's shipped frame must be the one Place would pick, wrap a scalable body, keep
     // clear of every ship's endpoints, and still need moving: scaling it in place must not solve the
     // job.
     public static class PuzzleStartFrameCheck
@@ -17,21 +17,42 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 return;
 
             PuzzleFrame frame = puzzle.frames[0];
-            if (!CoversScalable(puzzle, frame, settings))
-            {
-                failures.Add("start frame covers no scalable planet");
+            if (!CheckCoverage(puzzle, frame, settings, failures))
                 return;
-            }
 
             if (!AtPlacedSpot(puzzle, contract, settings, frame, failures))
                 return;
 
-            if (CoversEndpoint(puzzle))
-            {
-                failures.Add("start frame covers an endpoint");
+            if (!CheckEndpoint(puzzle, failures))
                 return;
-            }
 
+            CheckSolvesInPlace(puzzle, frame, settings, failures);
+        }
+
+        private static bool CheckCoverage(
+            PuzzleData puzzle, PuzzleFrame frame, PuzzleSimSettings? settings,
+            List<string> failures)
+        {
+            if (CoversScalable(puzzle, frame, settings))
+                return true;
+
+            failures.Add("start frame covers no scalable body");
+            return false;
+        }
+
+        private static bool CheckEndpoint(PuzzleData puzzle, List<string> failures)
+        {
+            if (!CoversEndpoint(puzzle))
+                return true;
+
+            failures.Add("start frame covers an endpoint");
+            return false;
+        }
+
+        private static void CheckSolvesInPlace(
+            PuzzleData puzzle, PuzzleFrame frame, PuzzleSimSettings? settings,
+            List<string> failures)
+        {
             if (settings.HasValue
                 && PuzzleStartFrame.SolvesInPlace(puzzle, settings.Value, frame.centre, frame.size))
                 failures.Add("the start solves in place");
@@ -61,10 +82,14 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzleData puzzle, PuzzleJobContract contract, PuzzleSimSettings? settings,
             PuzzleFrame frame, List<string> failures)
         {
+            // Placement depends on solves-in-place, which needs sim settings; the shipped job check
+            // always passes them. Without them only the raw spot is knowable, so the comparison is
+            // skipped.
+            if (!settings.HasValue)
+                return true;
+
             Vector3 spot = PuzzleFieldBake.StartSpot(puzzle, contract.StartRule);
-            Vector3 expected = settings.HasValue
-                ? PuzzleStartFrame.Place(puzzle, settings.Value, spot, frame.size)
-                : spot;
+            Vector3 expected = PuzzleStartFrame.Place(puzzle, settings.Value, spot, frame.size);
             if ((frame.centre - expected).sqrMagnitude <= 0.000001f)
                 return true;
 
