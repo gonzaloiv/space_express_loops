@@ -10,14 +10,16 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   the Interchange prefab wiring, the 02_01 clip and the test runs remain
 - **27 Nov:** [chapter 2 rebakes](in-progress/chapter-2-rebakes.md) — 02_09 as a bend, 02_06
   solvable; starting with the answer backfill and the 02_09 replay
+- **29 Nov:** [anchors](in-progress/chapter-3-anchors.md) — single-ship anchored planets; pinch
+  refusal runs in parallel
+- **29 Nov:** [pinch refusal](in-progress/chapter-3-pinch-refusal.md) — organic pinches; only a
+  no-change pinch is refused, and movable jobs open on a scalable body
+- **29 Nov:** [repulsors](in-progress/chapter-3-repulsors.md) — single-ship repulsors end to end; the
+  1 Dec gate, and chapter 3 ships anchors only if it fails
 ## Next
 
-- **27–30 Nov:** [anchors](backlog/chapter-3-anchors.md) (single-ship) and
-  [pinch refusal](backlog/chapter-3-pinch-refusal.md), in parallel
-- **By 1 Dec (the gate):** [repulsors](backlog/chapter-3-repulsors.md), single-ship; if the gate
-  fails, chapter 3 ships anchors only
 - **After the gate:** [fleet bodies](backlog/chapter-3-fleet-bodies.md) — the two-pass fleet bake for
-  the capstone; can slip without blocking the chapter
+  a one-zone body fleet; the two-zone capstone is a follow-up; can slip without blocking the chapter
 - **Before 1 Dec:** [map arc](backlog/chapter-3-map-arc.md) — chapter systems on an arc around the seat, so every
   job stays in reach once chapter 3 adds the third
 - **1–3 Dec:** [chapter 3](backlog/chapter-3-jobs.md) (the jobs, lines and the ending)

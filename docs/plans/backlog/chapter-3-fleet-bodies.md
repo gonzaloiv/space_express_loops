@@ -1,54 +1,116 @@
 # Chapter 3 — fleet bodies
 
-**Status:** next · space shaping · updated 2026-11-27 — anchors and repulsors in a fleet, for the
-capstone only: a two-pass fleet bake whose second pass scores the first pass's ships. Last of the
-four broken-body plans, after [anchors](chapter-3-anchors.md) and [repulsors](chapter-3-repulsors.md);
-it can slip without blocking the chapter's single-ship jobs.
+**Status:** next · space shaping · updated 2026-11-29 — anchors and repulsors in a **one-zone** fleet:
+a two-pass fleet bake whose second pass scores the first pass's ships. The two-zone capstone is a
+separate variation ([scope](#scope-one-zone)). Last of the four broken-body plans, after
+[anchors](../in-progress/chapter-3-anchors.md) and [repulsors](../in-progress/chapter-3-repulsors.md); it can slip without blocking
+the chapter's single-ship jobs.
 
-**Bakes:** off the editor — the exit's Creator test and the capstone scan
+**Bakes:** off the editor — the exit's Creator test and the body-fleet scan
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
 
 **Related:** [plans board](../README.md) · [chapter 3](chapter-3-jobs.md) ·
-[pinch refusal](chapter-3-pinch-refusal.md)
+[pinch refusal](../in-progress/chapter-3-pinch-refusal.md)
+
+## Depends on
+
+- [Anchors](../in-progress/chapter-3-anchors.md): `PuzzleBrokenBodyChoice`, `PuzzleBrief.Anchors`,
+  `PuzzleSeed.anchors`, the `PuzzleSource` marking and the look flag. Remove the anchors plan's fleet
+  gate (`Anchors > 0` fails as unsupported) here.
+- [Repulsors](../in-progress/chapter-3-repulsors.md): `PuzzleSource.pushes`, `SourceSpec.Pushes` (including
+  `SourceSpec.Scaled`), `SpaceShapingSession.Pushes`, `RepulsorReach` and `RequiresPushes`. U2 is
+  gated on that plan landing.
+- The anchors/repulsors validator rules must be fleet-aware: they check **all stored ships**, not
+  `puzzle.origin`/`destination` only (`PuzzleJobValidator.CheckSources`). The one-zone body-fleet
+  test fails without that.
+
+## Scope: one zone
+
+The fleet path is single-zone end to end: `PuzzleMultiShipBake` sets `puzzle.zones = 1` and verifies
+one zone, `PuzzleMultiShipProbe` probes one zone per candidate, `PuzzleMultiShipResult` holds one
+`PuzzleZone`, and `PuzzleFleetSolution` re-solves one zone. The design's capstone 3-6 is **two zones**
+([jobs](../../design/jobs.md#the-run--the-mechanics)); a two-zone fleet is a worthwhile variation — it
+lets one zone serve the anchor's ships and another the repulsor's — but it is its own plan
+(`chapter-3-fleet-two-zone`: zone-pair beam, union of rescues, multi-zone result/answer and re-solve),
+not this one. Until that plan lands, 3-6 ships at one zone (update `jobs.md`/`chapters.md` in
+[chapter 3](chapter-3-jobs.md)) or waits. Do not bake a one-zone field against a two-zone contract:
+`PuzzleJobValidator.CheckBrief` fails `zones 1, expected 2`. Until the two-zone plan lands,
+`PuzzleMultiShipSearch.Prepare` rejects `brief.Zones > 1` as `UnsupportedBrief` instead of silently
+baking one zone.
 
 ## Why two passes
 
 A fleet's ships are chosen after the field is built, but anchors sit on the chosen runs and repulsors
 beside them. So the first pass probes the pristine field and picks the ships; the bodies are then
-marked for those runs, and the second pass checks that one zone still rescues **those** ships.
+marked for those runs, and the second pass checks that one zone still rescues **those** ships. The
+second pass is needed only for a body brief; a body-free fleet keeps today's single pass.
 
 ## Units
 
 ### U1 — the two-pass bake
 
-- `PuzzleMultiShipSearch.Run` probes without broken bodies, then selects the ships with a public
-  `PuzzleShipRescueExtensions.SelectShips(rescued, fleet, brief)` (lift the private
-  `PuzzleMultiShipBake.Select` to that extension so both callers share it).
-- Mark anchors on those runs and repulsors off them through `PuzzleBrokenBodyChoice` on a
-  `FleetField.WithBodies(...)` copy (copy `Pushes` in the `FleetField` clone; add it to the
-  `FleetFieldTests` equality).
-- **The second pass scores only the chosen ships.** Give `PuzzleMultiShipProbe` an optional ship list:
-  `PuzzleShipScan` simulates only those ships' origin→destination pairs, and a zone passes when it
-  rescues all of them (plateau rule unchanged). This keeps the first pass's choice and simulates a
-  handful of pairs instead of every ordered pair. If no zone rescues them, the seed fails.
-- Return the second pass's `FleetZoneResult` with the ships on it: add `Ships` to the result (the
-  plain probe leaves it empty), and **add** a branch to `PuzzleMultiShipBake.ConfirmZone` that uses
-  `found.Ships` when set and selects only when it is empty (today it always selects). `Confirm`
-  applies the bodies to the field and builds the variant with those ships. Keep both passes on the
-  bake worker; no extra main-thread search.
-- Exit: a Creator test bakes an anchored fleet through the two-pass path (small sample); a fast test
-  shows the second pass rejects a zone that rescues other pairs but not the chosen ships.
+- **Gate the pass.** `PuzzleMultiShipSearch.Run` is the only fleet entry (the batch, the scanner and
+  `PuzzleMultiShipBake.Bake` all use it). Take the two-pass path only when
+  `brief.Anchors + brief.Pushes > 0`; otherwise return today's probe unchanged. The fleet probe is
+  most of a scan's cost, so a body-free fleet must not pay a second pass.
+- **First pass and ships.** Probe the pristine field. Lift the private `PuzzleMultiShipBake.Select`
+  to a public `PuzzleShipRescueExtensions.SelectShips(rescued, fleet, brief)` and select there;
+  reject a ship set that does not match `brief.Ships` or `brief.Relation` (today's `Select`
+  guarantees the relation).
+- **Mark bodies on a copy.** `FleetField.WithBodies(...)` clones `Sources` (the array clone already
+  carries `fixedMass`/`pushes`; no field-by-field copy) and runs `PuzzleBrokenBodyChoice` on the
+  chosen runs. If the helper cannot place `brief.Anchors` + `brief.Pushes`, fail the seed; never ship
+  fewer bodies than the contract pins.
+- **Second pass scores only the chosen ships.** Give `PuzzleMultiShipProbe` an optional ship list and
+  make `PuzzleShipScan` filter **both** its start cache and its per-zone pair loop to those pairs
+  (map each `PuzzleShip` to its two source indices once). A zone passes when it rescues all of them;
+  the plateau rule is unchanged. Without the cache filter the pass still simulates every ordered pair,
+  and the "handful of pairs" claim is false.
+- **Carry the ships back.** Add `PuzzleShip[] Ships` to `FleetZoneResult` (the plain probe leaves it
+  empty). `PuzzleMultiShipBake.ConfirmZone` uses `found.Ships` when set and selects only when it is
+  empty. It applies the **same** body helper to `field` before `Variant` clones it, so the shipped
+  field is the one the second pass scored; a fast test compares `result.Puzzle.sources` with the
+  second-pass snapshot.
+- Keep both passes on the worker (`PuzzleSeedBatch`/`FleetSearchRun`); do not add a main-thread
+  search.
+- Exit:
+  - fast: a body-free brief takes one pass;
+  - fast: the second pass rejects a zone that rescues other pairs but not the chosen ships
+    (`PuzzleShipScan.Rescues` is the seam);
+  - fast: body marking is deterministic, and the shipped `PuzzleData` bodies match the second-pass
+    snapshot;
+  - fast: a `found.Ships` set that misses `brief.Ships` or `brief.Relation` is rejected;
+  - Creator `[Explicit]`: one seed with `Ships > 1` and `Anchors > 0` bakes through the two-pass path;
+    assert `Baked`, the ship count, the body counts, and `PuzzleShipScan.Rescues` for the stored ships.
 
 ### U2 — repulsors in the fleet search
 
-- Apply the [repulsors](chapter-3-repulsors.md) `RequiresPushes` tie to `PuzzleMultiShipProbe` and
-  `PuzzleFleetSolution`, so the fleet bake and the shipped fleet re-solve cannot bypass it (`Any`
-  stays the exception; the capstone asks `Any`).
-- Exit: the capstone contract scans in the bake checkout with both bodies and reports passing seeds;
-  `ShippedJobs_MeetTheContract` green.
+- **Where the tie goes.** The repulsor rule ("accept only an answer that covers a pushed body") is a
+  role rule; put it where the fleet decides role — `PuzzleMultiShipBake.Reject` and
+  `PuzzleFleetSolution.Search.TryZone` — sharing one predicate with the single-ship
+  `PuzzleSolutionSearch` (`RequiresPushes`). Do not put it in `PuzzleMultiShipProbe`: the probe is
+  role-agnostic by design and has no variant to classify.
+- **The capstone is exempt.** 3-6 asks `Any` ([jobs](../../design/jobs.md#the-run--the-mechanics),
+  [chapter 3](chapter-3-jobs.md)), and `Any` is the repulsor tie's exception, so no capstone scan or
+  `ShippedJobs_MeetTheContract` proves the tie. Cover it with a fast fixture instead: a hand-built
+  `Clear` fleet with a `pushes` source and an answer that misses the pushed body.
+- Exit: fast tests — the shared predicate rejects a zone that misses every `pushes` source, and
+  `PuzzleFleetSolution.TryFind` rejects the hand-built `Clear` fleet's only answer. `Reject` calls the
+  same predicate, so the bake path has no separate branch to test.
 
 ## Manual check (headset)
 
-1. The fleet capstone reads both bodies, and its two-pass field still solves.
-2. Every ship in the capstone is rescued by the shipped answer.
-3. Frame rate holds with both bodies and three ships.
+1. A one-zone body fleet (the Creator test field, or 3-6 if it ships at one zone) reads the anchor and
+   the repulsor before the first launch.
+2. The anchor sits on a chosen ship's line and is not an endpoint; the repulsor is off every chosen
+   line.
+3. The shipped field's bodies are the ones the second pass scored (no body appears only in `Confirm`).
+4. Every chosen ship — three in the capstone — is rescued by the shipped answer, and the ships are the
+   ones the second pass proved, not the first pass's unmarked runs.
+5. A body-free fleet still bakes and plays with no bodies (chapter 2 regression, one pass).
+6. A pooled planet that was an anchor or repulsor looks normal in the next job.
+7. Frame rate holds with both bodies and three ships.
+8. The two-zone capstone is checked only after `chapter-3-fleet-two-zone`; if that plan slips, 3-6
+   ships at one zone and `jobs.md`/`chapters.md` say so.
+9. Record the body counts and `PushReachFactor` the scan needed, and decide whether two zones earn
+   their search cost.
