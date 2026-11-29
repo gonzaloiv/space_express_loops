@@ -422,6 +422,12 @@ namespace DigitalLove.Game.SpaceShaping.Creator.EditorTools
             if (status == PuzzleBakeStatus.Unverified)
                 return "A solution was found but it did not verify inside the budget.";
 
+            if (status == PuzzleBakeStatus.NoAnchorCandidate)
+                return "Rejected: the run's chord has fewer non-endpoint planets than anchors. Use Find working seed.";
+
+            if (status == PuzzleBakeStatus.NoScalablePlanet)
+                return "Rejected: every body left is anchored or the sun; the job needs a scalable neighbour. Use Find working seed.";
+
             return "Set the seed + settings, then Generate (it rebuilds the shape and planets first).";
         }
 

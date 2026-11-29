@@ -17,24 +17,32 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzleBrief brief, PuzzleData puzzle, PuzzlePlanetListAsset planets,
             PuzzleSimSettings settings, out PuzzleRunReport runReport, PuzzleScanTimings timings = null)
         {
+            PuzzleFieldApplyResult result = ApplyField(brief, puzzle, planets, settings, timings);
+            runReport = result.Report;
+            return result.Success;
+        }
+
+        private static PuzzleFieldApplyResult ApplyField(
+            PuzzleBrief brief, PuzzleData puzzle, PuzzlePlanetListAsset planets,
+            PuzzleSimSettings settings, PuzzleScanTimings timings)
+        {
             PuzzleSource[] planetSources = PuzzleSourceBridge.ToSources(planets.planets);
             SetBriefFields(puzzle, brief);
             PuzzleRunPick pick = PickRun(brief, planets, settings, timings);
-            runReport = pick.Report;
             if (!pick.Picked)
-                return false;
+                return new(false, PuzzleBakeStatus.NoRun, pick.Report);
 
             if (!PuzzleSunSources.TryWithBrief(
                     brief, planets.planets, planetSources, out PuzzleSource[] sources))
-                return false;
+                return new(false, PuzzleBakeStatus.NoRun, pick.Report);
 
             puzzle.sources = sources;
             PlaceRun(puzzle, pick.Origin, pick.Destination);
-            if (!MarkBodies(brief, puzzle, pick.Origin, pick.Destination))
-                return false;
+            if (!MarkBodies(brief, puzzle, pick.Origin, pick.Destination, out PuzzleBakeStatus status))
+                return new(false, status, pick.Report);
 
-            ApplyCubeRange(puzzle, brief);
-            return true;
+            PuzzleCubeRange.Apply(puzzle, brief);
+            return new(true, PuzzleBakeStatus.Baked, pick.Report);
         }
 
         private static PuzzleRunPick PickRun(
@@ -75,16 +83,43 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         }
 
         private static bool MarkBodies(
-            PuzzleBrief brief, PuzzleData puzzle, Vector3 origin, Vector3 destination)
+            PuzzleBrief brief, PuzzleData puzzle, Vector3 origin, Vector3 destination,
+            out PuzzleBakeStatus status)
         {
+            status = PuzzleBakeStatus.Baked;
             if (brief.IsMulti)
                 return true;
 
             if (!PuzzleBrokenBodyChoice.Mark(puzzle.sources, origin, destination, brief.Anchors))
+            {
+                status = PuzzleBakeStatus.NoAnchorCandidate;
                 return false;
+            }
 
-            return PuzzleBrokenBodyChoice.MarkPushes(
-                puzzle.sources, origin, destination, brief.Pushes);
+            if (!PuzzleBrokenBodyChoice.MarkPushes(puzzle.sources, origin, destination, brief.Pushes))
+            {
+                status = PuzzleBakeStatus.NoRun;
+                return false;
+            }
+
+            if (!HasScalableSource(puzzle.sources))
+            {
+                status = PuzzleBakeStatus.NoScalablePlanet;
+                return false;
+            }
+
+            return true;
+        }
+
+        private static bool HasScalableSource(PuzzleSource[] sources)
+        {
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (!sources[i].fixedMass && !sources[i].centreOnly)
+                    return true;
+            }
+
+            return false;
         }
 
         private static PuzzleRunRequest BuildRunRequest(
@@ -101,57 +136,20 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             CandidateDestination = planets.candidateDestination
         };
 
-        // A job that puts the cube over the star must use a cube wide enough to cover it — never a
-        // smaller one, or the search can scale the star from its centre point with a cube the player
-        // would see sitting inside the star.
-        private static void ApplyCubeRange(PuzzleData puzzle, PuzzleBrief brief)
-        {
-            CubeRange(puzzle.sources, out float min, out float max);
-            if (brief.SunRule != PuzzleSunRule.CentredGrown)
-            {
-                puzzle.cubeSizeMin = min;
-                puzzle.cubeSizeMax = max;
-                return;
-            }
-
-            float enclosing = PuzzleSunRuleCheck.SunEnclosingSize(brief.SunRadius * 2f);
-            puzzle.cubeSizeMax = Mathf.Max(max, enclosing);
-            puzzle.cubeSizeMin = Mathf.Max(min, enclosing);
-        }
-
-        // The cube must enclose the planet it covers, so the range spans the scalable planets with the
-        // same margin the search requires: the smallest for the floor, the largest for the ceiling.
-        // Anchors and the sun stay out, so they never widen what the player can pinch.
-        public static void CubeRange(PuzzleSource[] sources, out float min, out float max)
-        {
-            float smallest = float.MaxValue;
-            float largest = 0f;
-            for (int i = 0; i < sources.Length; i++)
-            {
-                if (sources[i].fixedMass || sources[i].centreOnly)
-                    continue;
-
-                smallest = Mathf.Min(smallest, sources[i].scale);
-                largest = Mathf.Max(largest, sources[i].scale);
-            }
-
-            min = Mathf.Max(smallest, 0.02f) * PuzzleZoneCandidates.PlanetMargin;
-            max = Mathf.Max(largest, 0.02f) * PuzzleZoneCandidates.PlanetMargin;
-        }
-
         private static PuzzleBakeResult Run(
             PuzzlePlanetListAsset planets, PuzzleSimSettings settings, PuzzleBrief brief,
             PuzzleScanTimings timings)
         {
             PuzzleData field = ScriptableObject.CreateInstance<PuzzleData>();
-            if (!Apply(brief, field, planets, settings, out PuzzleRunReport runReport, timings))
+            PuzzleFieldApplyResult applied = ApplyField(brief, field, planets, settings, timings);
+            if (!applied.Success)
             {
                 Object.DestroyImmediate(field);
-                return Fail(PuzzleBakeStatus.NoRun, runReport);
+                return Fail(applied.Status, applied.Report);
             }
 
             PuzzleBakeResult result = BakeField(field, settings, brief, timings);
-            result.RunReport = runReport;
+            result.RunReport = applied.Report;
             Object.DestroyImmediate(field);
             return result;
         }

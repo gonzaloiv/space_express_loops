@@ -37,45 +37,6 @@ namespace DigitalLove.Game.SpaceShaping
 
         public Vector3 Destination => setup.Destination;
 
-        // The source sitting at a point, or -1 when none does.
-        public int IndexOf(Vector3 point)
-        {
-            for (int i = 0; i < positions.Length; i++)
-            {
-                if ((setup.Sources[i].Home - point).sqrMagnitude < 0.000001f)
-                    return i;
-            }
-
-            return -1;
-        }
-
-        // The first ship that starts or ends at a source, or -1 when it is no ship's endpoint.
-        public int ShipEndingAt(int sourceIndex)
-        {
-            for (int i = 0; i < ships.Length; i++)
-            {
-                if (IndexOf(ships[i].Origin) == sourceIndex || IndexOf(ships[i].Destination) == sourceIndex)
-                    return i;
-            }
-
-            return -1;
-        }
-
-        // The source sitting at a ship endpoint point, or -1 when the point is not an endpoint.
-        public int EndpointSource(Vector3 point)
-        {
-            int source = IndexOf(point);
-            return source >= 0 && ShipEndingAt(source) >= 0 ? source : -1;
-        }
-
-        // The planet radius at a point (0 if no planet sits there). A source's scale is its diameter:
-        // the sphere is scaled by the full source scale, matching the radius the field integrates with.
-        public float RadiusAt(Vector3 point)
-        {
-            int index = IndexOf(point);
-            return index >= 0 ? scales[index] * 0.5f : 0f;
-        }
-
         public IReadOnlyList<SpaceZone> Zones => log.Zones;
 
         public int CommandCount => log.Count;
@@ -153,23 +114,12 @@ namespace DigitalLove.Game.SpaceShaping
         // The bake keeps using CommitPreview (ApplyZone) so its verifier and replays are unaffected.
         public bool TryCommitPreview(out ZoneRefusal refusal)
         {
-            if (!log.HasPreview)
-            {
-                refusal = ZoneRefusal.None;
-                return true;
-            }
+            bool hadPreview = log.HasPreview;
+            refusal = log.TryCommit();
+            if (hadPreview)
+                Recompute();
 
-            if (log.PreviewHasEffect)
-            {
-                CommitPreview();
-                refusal = ZoneRefusal.None;
-                return true;
-            }
-
-            log.DiscardPreview();
-            Recompute();
-            refusal = ZoneRefusal.NoEffect;
-            return false;
+            return refusal == ZoneRefusal.None;
         }
 
         public bool Undo()

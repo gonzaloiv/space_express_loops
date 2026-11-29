@@ -60,6 +60,49 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void Mark_EveryChordPlanet_LeavesEndpointsScalable()
+        {
+            PuzzleSource origin = Endpoint(-1f);
+            PuzzleSource destination = Endpoint(1f);
+            PuzzleSource first = Planet(Vector3.zero);
+            PuzzleSource second = Planet(new Vector3(0.4f, 0f, 0f));
+            PuzzleSource[] sources = { origin, destination, first, second };
+
+            Assert.IsTrue(PuzzleBrokenBodyChoice.Mark(sources, Vector3.left, Vector3.right, 2));
+
+            Assert.IsTrue(sources[2].fixedMass);
+            Assert.IsTrue(sources[3].fixedMass);
+            Assert.IsFalse(sources[0].fixedMass);
+            Assert.IsFalse(sources[1].fixedMass);
+
+            PuzzleCubeRange.Range(sources, out float min, out float max);
+            Assert.IsFalse(float.IsNaN(min));
+            Assert.Greater(min, 0f);
+            Assert.IsFalse(float.IsNaN(max));
+            Assert.Greater(max, 0f);
+        }
+
+        [Test]
+        public void CubeRange_NoScalableSource_StaysFinite()
+        {
+            PuzzleSource[] sources =
+            {
+                Sun(),
+                new() { home = Vector3.zero, scale = 0.2f, fixedMass = true },
+                new() { home = new Vector3(1f, 0f, 0f), scale = 0.2f, fixedMass = true },
+            };
+
+            PuzzleCubeRange.Range(sources, out float min, out float max);
+
+            Assert.IsFalse(float.IsNaN(min));
+            Assert.IsFalse(float.IsInfinity(min));
+            Assert.Greater(min, 0f);
+            Assert.IsFalse(float.IsNaN(max));
+            Assert.IsFalse(float.IsInfinity(max));
+            Assert.Greater(max, 0f);
+        }
+
+        [Test]
         public void Mark_Zero_LeavesEverySourceAlone()
         {
             PuzzleSource[] sources = { Planet(Vector3.zero) };

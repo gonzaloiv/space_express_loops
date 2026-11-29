@@ -61,6 +61,21 @@ namespace DigitalLove.Game.SpaceShaping
             preview = null;
         }
 
+        public ZoneRefusal TryCommit()
+        {
+            if (preview == null)
+                return ZoneRefusal.None;
+
+            if (PreviewHasEffect)
+            {
+                Commit();
+                return ZoneRefusal.None;
+            }
+
+            DiscardPreview();
+            return ZoneRefusal.NoEffect;
+        }
+
         public bool Undo()
         {
             if (commands.Count == 0)

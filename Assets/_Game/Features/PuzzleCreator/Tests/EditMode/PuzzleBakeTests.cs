@@ -109,6 +109,17 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void Bake_TooManyAnchors_ReportsNoAnchorCandidate()
+        {
+            PuzzleBrief anchored = brief;
+            anchored.Anchors = 100;
+
+            PuzzleBakeResult result = PuzzleFieldBake.Bake(planets, sim, anchored);
+
+            Assert.AreEqual(PuzzleBakeStatus.NoAnchorCandidate, result.Status);
+        }
+
+        [Test]
         public void Bake_FixedAtTheBakedZone()
         {
             PuzzleData variant = Bake(out PuzzleZone[] solution);

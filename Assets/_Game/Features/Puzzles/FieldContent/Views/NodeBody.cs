@@ -45,6 +45,9 @@ namespace DigitalLove.Game.SpaceShaping
 
         public bool IsAnchored => anchored;
 
+        public bool IsAnchorMarkShown =>
+            anchored && anchorMarks.Count > 0 && anchorMarks[0].enabled;
+
         public bool IsPushed => pushed;
 
         public void Init(float radius, int variantSeed)
@@ -101,7 +104,7 @@ namespace DigitalLove.Game.SpaceShaping
                 marks[i].enabled = visible && marksShown;
 
             for (int i = 0; i < anchorMarks.Count; i++)
-                anchorMarks[i].enabled = visible && marksShown && anchored;
+                anchorMarks[i].enabled = visible && anchored;
 
             for (int i = 0; i < pushMarks.Count; i++)
                 pushMarks[i].enabled = visible && marksShown && pushed;

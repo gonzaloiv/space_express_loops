@@ -22,9 +22,11 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
 
                 planet.Spawn(Vector3.zero, 0.1f, 1, "anchor", new FieldPlanetLook(true));
                 Assert.IsTrue(planet.IsAnchored);
+                Assert.IsTrue(planet.IsAnchorMarkShown);
 
                 planet.Spawn(Vector3.zero, 0.1f, 1, "normal", default);
                 Assert.IsFalse(planet.IsAnchored);
+                Assert.IsFalse(planet.IsAnchorMarkShown);
             }
             finally
             {
@@ -76,6 +78,7 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 planet.Initialize();
                 planet.Spawn(Vector3.zero, 0.1f, 1, "body", default);
                 Assert.IsFalse(planet.IsAnchored);
+                Assert.IsFalse(planet.IsAnchorMarkShown);
                 Assert.IsFalse(planet.IsPushed);
             }
             finally
