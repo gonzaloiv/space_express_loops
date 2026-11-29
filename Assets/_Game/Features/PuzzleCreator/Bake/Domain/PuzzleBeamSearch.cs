@@ -144,6 +144,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         private static bool Matches(PuzzleSearchContext context, PuzzleChain chain) =>
             context.Solution.Matches(chain.Solution.Kind);
 
+        private static bool Eligible(PuzzleSearchContext context, PuzzleChain chain) =>
+            chain.Arrived && Matches(context, chain)
+            && context.Solution.AcceptsPushes(chain.Zones);
+
         private static bool Choose(
             PuzzleSearchContext context, List<PuzzleChain> beam, out PuzzleSolution solution)
         {
@@ -153,8 +157,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             for (int i = 0; i < beam.Count; i++)
             {
                 PuzzleChain chain = beam[i];
-                if (!chain.Arrived || !Matches(context, chain)
-                    || !context.Solution.AcceptsPushes(chain.Zones))
+                if (!Eligible(context, chain))
                     continue;
 
                 if (!found || Precedes(chain, best, false))

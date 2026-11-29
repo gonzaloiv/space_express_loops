@@ -164,6 +164,37 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         }
 
         [Test]
+        public void LatticeBaseline_ClearsThePushButKeepsTheDrawnWell()
+        {
+            SpaceShapingSession session = PusherSession();
+            using NativeArray<SpaceSource> sources = Native(new SpaceSource());
+            using NativeArray<SpaceSource> baseline = Native(new SpaceSource());
+            LatticeWells wells = new() { enabled = true };
+
+            wells.Fill(session, sources, baseline, true);
+
+            Assert.Less(sources[0].Strength, 0f);
+            Assert.AreEqual(0f, baseline[0].Strength);
+        }
+
+        private static SpaceShapingSession PusherSession()
+        {
+            PuzzleData puzzle = ScriptableObject.CreateInstance<PuzzleData>();
+            puzzle.origin = new Vector3(-1f, 0f, 0f);
+            puzzle.destination = new Vector3(1f, 0f, 0f);
+            puzzle.sources = new[]
+            {
+                new PuzzleSource { home = new Vector3(0f, 0f, 0.5f), scale = 0.8f, pushes = true }
+            };
+            SpaceShapingSettings settings = ScriptableObject.CreateInstance<SpaceShapingSettings>();
+            SpaceShapingSession session = new(
+                SpaceShapingSetup.Build(puzzle, PuzzleSimSettings.From(settings)));
+            Object.DestroyImmediate(settings);
+            Object.DestroyImmediate(puzzle);
+            return session;
+        }
+
+        [Test]
         public void WellsOff_GiveNoPull()
         {
             LatticeWells wells = new() { enabled = false };

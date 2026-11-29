@@ -22,6 +22,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         WrongRole,
         ContractFailed,
         NoAnchorCandidate,
+        NoPushCandidate,
+        PushesNeedOneZone,
         NoScalablePlanet
     }
 }

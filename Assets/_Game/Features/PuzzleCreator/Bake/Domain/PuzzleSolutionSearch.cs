@@ -15,7 +15,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzleData puzzle, PuzzleSimSettings settings, PuzzleBrief brief,
             bool requiresPushes, out PuzzleSolution solution)
         {
-            if (!brief.SupportsZones)
+            if (!brief.SupportsZones || (brief.Pushes > 0 && brief.Zones > 1))
             {
                 solution = default;
                 return false;
@@ -32,7 +32,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             out PuzzleSolution solution)
         {
             solution = default;
-            if (puzzle.frames == null || puzzle.frames.Length == 0)
+            if (puzzle.frames == null || puzzle.frames.Length == 0
+                || (brief.Pushes > 0 && brief.Zones > 1))
                 return false;
 
             PuzzleSolutionContext context =
@@ -70,6 +71,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzleData puzzle, PuzzleSimSettings settings, PuzzleBrief brief, float width,
             bool requiresPushes, out PuzzleSolution solution)
         {
+            solution = default;
+            if (brief.Pushes > 0 && brief.Zones > 1)
+                return false;
+
             PuzzleSolutionContext context =
                 PuzzleSolutionContext.Create(
                     puzzle, settings, PuzzleMechanism.Any, requiresPushes);

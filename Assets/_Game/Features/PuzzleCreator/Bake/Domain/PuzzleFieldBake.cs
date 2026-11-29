@@ -98,11 +98,12 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             if (!PuzzleBrokenBodyChoice.MarkPushes(puzzle.sources, origin, destination, brief.Pushes))
             {
-                status = PuzzleBakeStatus.NoRun;
+                status = PuzzleBakeStatus.NoPushCandidate;
                 return false;
             }
 
-            if (!HasScalableSource(puzzle.sources))
+            if (brief.Anchors > 0
+                && !HasScalableSource(puzzle.sources, origin, destination))
             {
                 status = PuzzleBakeStatus.NoScalablePlanet;
                 return false;
@@ -111,11 +112,13 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             return true;
         }
 
-        private static bool HasScalableSource(PuzzleSource[] sources)
+        private static bool HasScalableSource(
+            PuzzleSource[] sources, Vector3 origin, Vector3 destination)
         {
             for (int i = 0; i < sources.Length; i++)
             {
-                if (!sources[i].fixedMass && !sources[i].centreOnly)
+                if (!sources[i].fixedMass && !sources[i].centreOnly
+                    && !PuzzleRunGeometry.IsEndpoint(sources[i].home, origin, destination))
                     return true;
             }
 
@@ -140,6 +143,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzlePlanetListAsset planets, PuzzleSimSettings settings, PuzzleBrief brief,
             PuzzleScanTimings timings)
         {
+            if (brief.Pushes > 0 && brief.Zones > 1)
+                return Fail(PuzzleBakeStatus.PushesNeedOneZone);
+
             PuzzleData field = ScriptableObject.CreateInstance<PuzzleData>();
             PuzzleFieldApplyResult applied = ApplyField(brief, field, planets, settings, timings);
             if (!applied.Success)

@@ -10,6 +10,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         {
             solution = default;
             kind = PuzzleSolutionKind.Other;
+            if (brief.Pushes > 0 && brief.Zones > 1)
+                return PuzzleBakeStatus.PushesNeedOneZone;
+
             bool requiresPushes = brief.RequiresPushes;
             PuzzleBrief any = brief;
             any.Mechanism = PuzzleMechanism.Any;

@@ -425,6 +425,13 @@ namespace DigitalLove.Game.SpaceShaping.Creator.EditorTools
             if (status == PuzzleBakeStatus.NoAnchorCandidate)
                 return "Rejected: the run's chord has fewer non-endpoint planets than anchors. Use Find working seed.";
 
+            if (status == PuzzleBakeStatus.NoPushCandidate)
+                return "Rejected: the run has no off-chord planet within push reach for the requested "
+                    + "repulsors. Use Find working seed.";
+
+            if (status == PuzzleBakeStatus.PushesNeedOneZone)
+                return "Rejected: repulsors are single-zone in this plan; set Zones to 1. Use Find working seed.";
+
             if (status == PuzzleBakeStatus.NoScalablePlanet)
                 return "Rejected: every body left is anchored or the sun; the job needs a scalable neighbour. Use Find working seed.";
 

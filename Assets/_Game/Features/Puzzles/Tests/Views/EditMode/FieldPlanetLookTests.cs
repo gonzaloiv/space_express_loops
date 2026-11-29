@@ -59,6 +59,38 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
         }
 
         [Test]
+        public void Spawn_EnablesTheAuthoredPushMark()
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            Assert.IsNotNull(prefab, PrefabPath);
+            GameObject instance = Object.Instantiate(prefab);
+            try
+            {
+                FieldPlanetBehaviour planet = instance.GetComponent<FieldPlanetBehaviour>();
+                Assert.IsNotNull(planet);
+                planet.Initialize();
+
+                SerializedObject body = new(instance.GetComponentInChildren<NodeBody>());
+                SerializedProperty marks = body.FindProperty("pushMarks");
+                Assert.IsNotNull(marks);
+                Assert.Greater(marks.arraySize, 0, "FieldPlanet.prefab has no push mark");
+                Renderer mark = marks.GetArrayElementAtIndex(0).objectReferenceValue as Renderer;
+                Assert.IsNotNull(mark);
+                Assert.IsFalse(mark.enabled);
+
+                planet.Spawn(Vector3.zero, 0.1f, 1, "push", new FieldPlanetLook(false, true));
+                Assert.IsTrue(mark.enabled);
+
+                planet.Spawn(Vector3.zero, 0.1f, 1, "normal", default);
+                Assert.IsFalse(mark.enabled);
+            }
+            finally
+            {
+                Object.DestroyImmediate(instance);
+            }
+        }
+
+        [Test]
         public void EndpointsAndSun_NeverShowTheAnchorLook()
         {
             AssertNoBodies("Assets/_Game/Features/Puzzles/Models/Origin.prefab");

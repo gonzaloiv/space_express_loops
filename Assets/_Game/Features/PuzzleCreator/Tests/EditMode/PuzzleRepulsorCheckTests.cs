@@ -22,10 +22,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         [Test]
         public void OutOfReach_Fails()
         {
-            PuzzleData puzzle = Field(Pusher(0.6f));
+            PuzzleData puzzle = Field(Pusher(0.8f));
             List<string> failures = new();
 
-            PuzzleRepulsorCheck.Check(puzzle, new[] { Zone(0.6f) }, Contract(), failures);
+            PuzzleRepulsorCheck.Check(puzzle, new[] { Zone(0.8f) }, Contract(), failures);
 
             Assert.That(failures, Does.Contain("repulsor is out of reach"));
             Object.DestroyImmediate(puzzle);

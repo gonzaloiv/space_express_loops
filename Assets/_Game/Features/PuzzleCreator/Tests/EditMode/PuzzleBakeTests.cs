@@ -120,6 +120,94 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void Bake_TooManyPushes_ReportsNoPushCandidate()
+        {
+            PuzzleBrief pushed = brief;
+            pushed.Pushes = 100;
+
+            PuzzleBakeResult result = PuzzleFieldBake.Bake(planets, sim, pushed);
+
+            Assert.AreEqual(PuzzleBakeStatus.NoPushCandidate, result.Status);
+        }
+
+        [Test]
+        public void Bake_PushedMultiZone_ReportsOneZone()
+        {
+            PuzzleBrief pushed = brief;
+            pushed.Pushes = 1;
+            pushed.Zones = 2;
+
+            PuzzleBakeResult result = PuzzleFieldBake.Bake(planets, sim, pushed);
+
+            Assert.AreEqual(PuzzleBakeStatus.PushesNeedOneZone, result.Status);
+        }
+
+        [Test]
+        [Explicit("Gate harness: run against the bake checkout once the push seed is pinned")]
+        public void Bake_PushedField_IsClearAndEditsThePusher()
+        {
+            for (int seed = 1; seed <= 24; seed++)
+            {
+                if (!TryBake(seed, PuzzleMechanism.Clear, 1, out PuzzleBakeResult result))
+                    continue;
+
+                Assert.AreEqual(PuzzleSolutionKind.Clear, result.Kind);
+                AssertPusherChanged(result);
+                Object.DestroyImmediate(result.Puzzle);
+                return;
+            }
+
+            Assert.Fail("no clear push seed baked in 1..24");
+        }
+
+        [Test]
+        [Explicit("Gate harness: run against the bake checkout once the push seed is pinned")]
+        public void Bake_PushedCurve_NeverAcceptsANormalPlanetOnlyCurve()
+        {
+            for (int seed = 1; seed <= 24; seed++)
+            {
+                if (!TryBake(seed, PuzzleMechanism.Curve, 0, out PuzzleBakeResult baseline))
+                    continue;
+
+                Object.DestroyImmediate(baseline.Puzzle);
+                bool pushed = TryBake(
+                    seed, PuzzleMechanism.Curve, 1, out PuzzleBakeResult result);
+                if (pushed)
+                {
+                    AssertPusherChanged(result);
+                    Object.DestroyImmediate(result.Puzzle);
+                }
+
+                return;
+            }
+
+            Assert.Inconclusive("no curved seed baked in 1..24");
+        }
+
+        [Test]
+        public void Bake_AllNonEndpointChordPlanetsAnchored_ReportsNoScalablePlanet()
+        {
+            PuzzlePlanetListAsset field = ScriptableObject.CreateInstance<PuzzlePlanetListAsset>();
+            field.planets = new[]
+            {
+                new PuzzleFieldPlanet(new Vector3(-0.3f, 0f, 0f), 0.02f, "start"),
+                new PuzzleFieldPlanet(new Vector3(-0.05f, 0f, 0f), 0.02f, "left"),
+                new PuzzleFieldPlanet(new Vector3(0.05f, 0f, 0f), 0.02f, "right"),
+                new PuzzleFieldPlanet(new Vector3(0.3f, 0f, 0f), 0.02f, "end")
+            };
+            field.hasCandidate = true;
+            field.candidateOrigin = new Vector3(-0.3f, 0f, 0f);
+            field.candidateDestination = new Vector3(0.3f, 0f, 0f);
+            PuzzleBrief anchored = new() { Anchors = 2, Zones = 1 };
+            PuzzleSimSettings settings = new() { RunDistance = 0.6f };
+
+            PuzzleBakeResult result = PuzzleFieldBake.Bake(field, settings, anchored);
+
+            Assert.AreEqual(PuzzleBakeStatus.NoScalablePlanet, result.Status);
+            Object.DestroyImmediate(field);
+        }
+
+        [Test]
         public void Bake_FixedAtTheBakedZone()
         {
             PuzzleData variant = Bake(out PuzzleZone[] solution);
@@ -214,6 +302,46 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             Assert.Less(Vector3.Distance(frames[0].centre, field.zoneCentre), 1e-4f);
             Assert.AreEqual(0.2f, frames[0].size, 1e-4f);
             Object.DestroyImmediate(field);
+        }
+
+        private static bool TryBake(
+            int seed, PuzzleMechanism mechanism, int pushes, out PuzzleBakeResult result)
+        {
+            PuzzleSeed source = ScriptableObject.CreateInstance<PuzzleSeed>();
+            source.seed = seed;
+            PuzzleBrief b = PuzzleBrief.From(source, settings);
+            b.Mechanism = mechanism;
+            b.Pushes = pushes;
+            PuzzlePlanetListAsset list = PuzzleArtifactFactory.PlanetsFor(source, settings, seed);
+            result = PuzzleFieldBake.Bake(list, sim, b);
+            Object.DestroyImmediate(list);
+            Object.DestroyImmediate(source);
+            return result.Status == PuzzleBakeStatus.Baked;
+        }
+
+        private static void AssertPusherChanged(PuzzleBakeResult result)
+        {
+            PuzzleSource pusher = default;
+            bool found = false;
+            for (int i = 0; i < result.Puzzle.sources.Length; i++)
+            {
+                if (!result.Puzzle.sources[i].pushes)
+                    continue;
+
+                pusher = result.Puzzle.sources[i];
+                found = true;
+                break;
+            }
+
+            Assert.IsTrue(found, "the bake marked no pusher");
+            for (int i = 0; i < result.Solution.Length; i++)
+            {
+                float factor = result.Solution[i].ToSpaceZone().FactorAt(pusher.home);
+                if (Mathf.Abs(factor - 1f) > 1e-4f)
+                    return;
+            }
+
+            Assert.Fail("the answer does not edit the pusher");
         }
 
         private static PuzzleData Bake(out PuzzleZone[] solution) =>

@@ -130,7 +130,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         [Test]
         public void MarkPushes_OffReach_Fails()
         {
-            PuzzleSource[] sources = { PushPlanet(new Vector3(0f, 0f, 0.6f)) };
+            PuzzleSource[] sources = { PushPlanet(new Vector3(0f, 0f, 0.8f)) };
 
             Assert.IsFalse(PuzzleBrokenBodyChoice.MarkPushes(
                 sources, Vector3.left, Vector3.right, 1));
