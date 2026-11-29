@@ -20,6 +20,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         public int MinRoutes;
         public int Ships;
         public PuzzleShipRelation Relation;
+        public int Anchors;
         public bool Translatable;
         public PuzzleStartRule StartRule;
         public bool NoFail;
@@ -52,6 +53,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             seed.minRoutes = MinRoutes;
             seed.ships = Mathf.Max(1, Ships);
             seed.relation = Relation;
+            seed.anchors = Mathf.Max(0, Anchors);
             seed.translatable = Translatable;
             seed.startRule = StartRule;
             seed.noFail = NoFail;

@@ -24,6 +24,7 @@ namespace DigitalLove.Game.SpaceShaping
 
         public bool IsVisible => isVisible;
         public float Radius => radius;
+        public bool IsAnchored => nodeBody.IsAnchored;
 
         // The source this planet was spawned for; the endpoint pulse matches on it.
         public int SourceIndex { get; private set; }
@@ -163,17 +164,20 @@ namespace DigitalLove.Game.SpaceShaping
             stateDim = 0f;
             currentLabel = string.Empty;
             nodeBody.Init(radius, 0);
+            nodeBody.SetAnchored(false);
             isVisible = false;
             nodeBody.SetVisible(false);
             nameLabel.Hide();
         }
 
-        public void Spawn(Vector3 localPosition, float spawnRadius, int seed, string name)
+        public void Spawn(
+            Vector3 localPosition, float spawnRadius, int seed, string name, FieldPlanetLook look)
         {
             StopArrival();
             SourceIndex = seed;
             radius = spawnRadius;
             transform.localPosition = localPosition;
+            nodeBody.SetAnchored(look.Anchored);
 
             if (hasVariant && variantSeed == seed)
                 nodeBody.SetRadius(spawnRadius);

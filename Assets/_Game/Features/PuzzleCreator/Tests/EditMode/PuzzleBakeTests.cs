@@ -81,6 +81,34 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void Bake_AnchoredField_MarksTheChord()
+        {
+            PuzzleBrief anchored = brief;
+            anchored.Anchors = 1;
+
+            PuzzleBakeResult result = PuzzleFieldBake.Bake(planets, sim, anchored);
+
+            Assert.AreEqual(PuzzleBakeStatus.Baked, result.Status, $"seed {KnownSeed} no longer bakes with an anchor");
+            PuzzleData puzzle = result.Puzzle;
+            int anchors = 0;
+            for (int i = 0; i < puzzle.sources.Length; i++)
+            {
+                PuzzleSource source = puzzle.sources[i];
+                if (source.centreOnly || !source.fixedMass)
+                    continue;
+
+                anchors++;
+                Assert.IsTrue(
+                    PuzzleRunGeometry.IsOnChord(
+                        source.home, source.scale * 0.5f, puzzle.origin, puzzle.destination),
+                    "the anchor is off the chord");
+            }
+
+            Assert.AreEqual(1, anchors);
+            Object.DestroyImmediate(puzzle);
+        }
+
+        [Test]
         public void Bake_FixedAtTheBakedZone()
         {
             PuzzleData variant = Bake(out PuzzleZone[] solution);

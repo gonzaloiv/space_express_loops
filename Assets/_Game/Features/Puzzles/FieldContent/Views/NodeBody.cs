@@ -21,17 +21,24 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private List<Renderer> marks = new();
         [Tooltip("Base colour of the marks when no route colour is applied.")]
         [SerializeField] private ColorValue markColor;
+        [Tooltip("Anchored bodies' mark, drawn apart from the endpoint ring.")]
+        [SerializeField] private List<Renderer> anchorMarks = new();
+        [Tooltip("Colour of the anchor mark when the body is neither tinted nor faded.")]
+        [SerializeField] private ColorValue anchorColor;
 
         private Renderer activeRenderer;
         private MaterialPropertyBlock tintBlock;
         private bool visible = true;
         private bool marksShown = true;
+        private bool anchored;
         private float radius = 0.1f;
         private Color baseColor = Color.white;
         private Color routeColor = Color.white;
         private Color tintColor = Color.white;
         private bool hasRouteColor;
         private bool hasTint;
+
+        public bool IsAnchored => anchored;
 
         public void Init(float radius, int variantSeed)
         {
@@ -73,10 +80,20 @@ namespace DigitalLove.Game.SpaceShaping
             ApplyMarksEnabled();
         }
 
+        public void SetAnchored(bool value)
+        {
+            anchored = value;
+            ApplyMarksEnabled();
+            ApplyBaseColor();
+        }
+
         private void ApplyMarksEnabled()
         {
             for (int i = 0; i < marks.Count; i++)
                 marks[i].enabled = visible && marksShown;
+
+            for (int i = 0; i < anchorMarks.Count; i++)
+                anchorMarks[i].enabled = visible && marksShown && anchored;
         }
 
         private void SetActiveRendererBySeed(int seed)
@@ -158,6 +175,18 @@ namespace DigitalLove.Game.SpaceShaping
 
             for (int i = 0; i < marks.Count; i++)
                 Paint(marks[i], ColorFor(markColor.value));
+
+            PaintAnchorMarks();
+        }
+
+        private void PaintAnchorMarks()
+        {
+            if (!anchored)
+                return;
+
+            Color color = hasTint ? tintColor : anchorColor.value;
+            for (int i = 0; i < anchorMarks.Count; i++)
+                Paint(anchorMarks[i], color);
         }
 
         private Color ColorFor(Color own)

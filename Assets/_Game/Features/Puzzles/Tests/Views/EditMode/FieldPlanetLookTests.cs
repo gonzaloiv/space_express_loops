@@ -1,0 +1,62 @@
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
+{
+    public class FieldPlanetLookTests
+    {
+        private const string PrefabPath = "Assets/_Game/Features/Puzzles/Models/FieldPlanet.prefab";
+
+        [Test]
+        public void Spawn_ResetsTheAnchorLook()
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            Assert.IsNotNull(prefab, PrefabPath);
+            GameObject instance = Object.Instantiate(prefab);
+            try
+            {
+                FieldPlanetBehaviour planet = instance.GetComponent<FieldPlanetBehaviour>();
+                Assert.IsNotNull(planet);
+                planet.Initialize();
+
+                planet.Spawn(Vector3.zero, 0.1f, 1, "anchor", new FieldPlanetLook(true));
+                Assert.IsTrue(planet.IsAnchored);
+
+                planet.Spawn(Vector3.zero, 0.1f, 1, "normal", default);
+                Assert.IsFalse(planet.IsAnchored);
+            }
+            finally
+            {
+                Object.DestroyImmediate(instance);
+            }
+        }
+
+        [Test]
+        public void EndpointsAndSun_NeverShowTheAnchorLook()
+        {
+            AssertNoAnchor("Assets/_Game/Features/Puzzles/Models/Origin.prefab");
+            AssertNoAnchor("Assets/_Game/Features/Puzzles/Models/Destination.prefab");
+            AssertNoAnchor("Assets/_Game/Features/Puzzles/Models/Sun.prefab");
+        }
+
+        private static void AssertNoAnchor(string path)
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Assert.IsNotNull(prefab, path);
+            GameObject instance = Object.Instantiate(prefab);
+            try
+            {
+                FieldPlanetBehaviour planet = instance.GetComponent<FieldPlanetBehaviour>();
+                Assert.IsNotNull(planet);
+                planet.Initialize();
+                planet.Spawn(Vector3.zero, 0.1f, 1, "body", default);
+                Assert.IsFalse(planet.IsAnchored);
+            }
+            finally
+            {
+                Object.DestroyImmediate(instance);
+            }
+        }
+    }
+}

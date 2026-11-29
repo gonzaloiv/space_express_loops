@@ -222,6 +222,67 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             Assert.That(failures, Has.Some.Contains("start frame"));
         }
 
+        [Test]
+        public void Validate_AnchorOnChord_Passes()
+        {
+            PuzzleSource anchor = Planet(Blocker());
+            anchor.fixedMass = true;
+            PuzzleData puzzle = Puzzle(Sun(), anchor, Endpoint(-1f), Endpoint(1f));
+            puzzle.frames = new[] { new PuzzleFrame { centre = Blocker(), size = 0.1f } };
+            PuzzleJobContract contract = Contract(PuzzleMechanism.Curve);
+            contract.Anchors = 1;
+
+            Assert.IsTrue(
+                PuzzleJobValidator.Validate(
+                    puzzle, PuzzleSolutionKind.Curve, Solved(), contract, out List<string> failures),
+                string.Join("\n", failures));
+        }
+
+        [Test]
+        public void Validate_AnchorOffChord_Fails()
+        {
+            PuzzleSource anchor = Planet(new Vector3(0f, 0.6f, 0f));
+            anchor.fixedMass = true;
+            PuzzleData puzzle = Puzzle(Sun(), anchor, Endpoint(-1f), Endpoint(1f));
+            PuzzleJobContract contract = Contract(PuzzleMechanism.Curve);
+            contract.Anchors = 1;
+
+            Assert.IsFalse(
+                PuzzleJobValidator.Validate(
+                    puzzle, PuzzleSolutionKind.Curve, Solved(), contract, out List<string> failures));
+            Assert.That(failures, Does.Contain("anchor is off the chord"));
+        }
+
+        [Test]
+        public void Validate_AnchorOnEndpoint_Fails()
+        {
+            PuzzleSource anchor = Endpoint(1f);
+            anchor.fixedMass = true;
+            PuzzleData puzzle = Puzzle(Sun(), Planet(Blocker()), anchor, Endpoint(-1f));
+            PuzzleJobContract contract = Contract(PuzzleMechanism.Curve);
+            contract.Anchors = 1;
+
+            Assert.IsFalse(
+                PuzzleJobValidator.Validate(
+                    puzzle, PuzzleSolutionKind.Curve, Solved(), contract, out List<string> failures));
+            Assert.That(failures, Does.Contain("anchor is a ship endpoint"));
+        }
+
+        [Test]
+        public void Validate_AnchorCountMismatch_Fails()
+        {
+            PuzzleSource anchor = Planet(Blocker());
+            anchor.fixedMass = true;
+            PuzzleData puzzle = Puzzle(Sun(), anchor, Endpoint(-1f), Endpoint(1f));
+            PuzzleJobContract contract = Contract(PuzzleMechanism.Curve);
+            contract.Anchors = 2;
+
+            Assert.IsFalse(
+                PuzzleJobValidator.Validate(
+                    puzzle, PuzzleSolutionKind.Curve, Solved(), contract, out List<string> failures));
+            Assert.That(failures, Does.Contain("anchors 1, expected 2"));
+        }
+
         private PuzzleData Puzzle(params PuzzleSource[] sources)
         {
             PuzzleData puzzle = ScriptableObject.CreateInstance<PuzzleData>();

@@ -4,8 +4,17 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 {
     public static class PuzzleRunGeometry
     {
+        public const float PlanetBlockBandFactor = 2f;
+
         public static float DistanceToSegment(Vector3 point, Vector3 from, Vector3 to) =>
             SegmentGeometry.DistanceToSegment(point, from, to);
+
+        public static bool IsOnChord(Vector3 home, float radius, Vector3 from, Vector3 to) =>
+            DistanceToSegment(home, from, to) < radius * PlanetBlockBandFactor;
+
+        public static bool IsEndpoint(Vector3 home, Vector3 from, Vector3 to) =>
+            (home - from).sqrMagnitude < 0.000001f
+            || (home - to).sqrMagnitude < 0.000001f;
 
         public static float MaxChordDeviation(TrajectoryResult result, Vector3 from, Vector3 to)
         {

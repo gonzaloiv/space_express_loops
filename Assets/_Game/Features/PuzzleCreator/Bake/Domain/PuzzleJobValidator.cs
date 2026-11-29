@@ -21,7 +21,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             CheckBrief(puzzle, kind, contract, failures);
             CheckFixedAnswer(puzzle, solution, failures);
-            CheckSources(puzzle, solution, contract, failures);
+            PuzzleSourceCheck.Check(puzzle, solution, contract, failures);
             CheckFleet(puzzle, solution, contract, failures, settings);
             CheckStartFrame(puzzle, contract, failures, settings);
             CheckSunAnswer(puzzle, contract, failures, settings);
@@ -113,41 +113,6 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 failures.Add($"answer size {solution[0].Width}, expected the frame size {frame.size}");
         }
 
-        private static void CheckSources(
-            PuzzleData puzzle, PuzzleZone[] solution, PuzzleJobContract contract, List<string> failures)
-        {
-            PuzzleSource[] sources = puzzle.sources ?? System.Array.Empty<PuzzleSource>();
-            int sun = SunIndex(sources);
-            bool hasSun = sun >= 0;
-            if (hasSun != contract.HasSun)
-                failures.Add($"sun {hasSun}, expected {contract.HasSun}");
-
-            int planets = sources.Length - (hasSun ? 1 : 0);
-            if (planets != contract.PlanetCount)
-                failures.Add($"planets {planets}, expected {contract.PlanetCount}");
-
-            if (hasSun)
-            {
-                bool onChord = OnChord(sources[sun], puzzle);
-                if (onChord != contract.SunOnChord)
-                    failures.Add($"sun on chord {onChord}, expected {contract.SunOnChord}");
-                PuzzleSunPlacementCheck.Check(sources, sun, contract.SunPlacement, failures);
-            }
-
-            if (solution == null || solution.Length == 0)
-                failures.Add("no solution zones");
-            else if (!PuzzleSunRuleCheck.Matches(puzzle, solution, contract.SunRule))
-                failures.Add($"sun rule {contract.SunRule} failed");
-
-            // A Clear fleet's lesson is one blocker on two or more ships' runs. Single-ship jobs and
-            // Any fleets keep ship 0's count (their contracts pin MinBlockers against it).
-            int blockers = contract.Ships > 1 && contract.Mechanism == PuzzleMechanism.Clear
-                ? PuzzleRunBlockers.SharedCount(sources, sun, puzzle)
-                : PuzzleRunBlockers.Count(sources, sun, puzzle);
-            if (blockers < contract.MinBlockers)
-                failures.Add($"blockers {blockers}, expected at least {contract.MinBlockers}");
-        }
-
         private static void CheckFleet(
             PuzzleData puzzle, PuzzleZone[] solution, PuzzleJobContract contract,
             List<string> failures, PuzzleSimSettings? settings)
@@ -228,29 +193,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 PuzzleStartFrameCheck.CheckMovable(puzzle, contract, settings, failures);
         }
 
-        private static int SunIndex(PuzzleSource[] sources)
-        {
-            for (int i = 0; i < sources.Length; i++)
-                if (sources[i].centreOnly)
-                    return i;
-
-            return -1;
-        }
-
         // The rule a contract's SunOnChord is pinned from: whether the sun sits in the run's block band.
-        public static bool SunOnChord(PuzzleData puzzle)
-        {
-            PuzzleSource[] sources = puzzle.sources ?? System.Array.Empty<PuzzleSource>();
-            int sun = SunIndex(sources);
-            return sun >= 0 && OnChord(sources[sun], puzzle);
-        }
-
-        private static bool OnChord(PuzzleSource sun, PuzzleData puzzle)
-        {
-            float radius = sun.scale * 0.5f;
-            return PuzzleRunGeometry.DistanceToSegment(
-                sun.home, puzzle.origin, puzzle.destination)
-                < radius * PuzzleRunChoice.SunBlockBandFactor;
-        }
+        public static bool SunOnChord(PuzzleData puzzle) => PuzzleSourceCheck.SunOnChord(puzzle);
     }
 }

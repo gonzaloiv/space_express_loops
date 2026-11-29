@@ -116,7 +116,7 @@ namespace DigitalLove.Game.SpaceShaping
             view.SetMarksShown(marksShown);
             view.Spawn(
                 session.GetPosition(source), session.GetScale(source),
-                source, session.Name(source));
+                source, session.Name(source), default);
             return true;
         }
 

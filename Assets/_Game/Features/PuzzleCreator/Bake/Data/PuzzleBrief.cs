@@ -20,6 +20,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         public bool Resizable;
         public int Ships;
         public PuzzleShipRelation Relation;
+        public int Anchors;
         public bool NoFail;
         public bool NoGrade;
         public bool NoIntro;
@@ -54,6 +55,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             Resizable = seed.resizable,
             Ships = Mathf.Max(1, seed.ships),
             Relation = seed.relation,
+            Anchors = Mathf.Max(0, seed.anchors),
             NoFail = seed.noFail,
             NoGrade = seed.noGrade,
             NoIntro = seed.noIntro,

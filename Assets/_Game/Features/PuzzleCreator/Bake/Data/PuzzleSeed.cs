@@ -56,6 +56,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             + "Converge shares one destination with different origins; Separate shares no planet.")]
         public PuzzleShipRelation relation = PuzzleShipRelation.Separate;
 
+        [Tooltip("Planets fused in place on the run's chord. The Wrap cannot change them.")]
+        [Min(0)]
+        public int anchors;
+
         [Tooltip("The frame may be resized at runtime (1x to 2x).")]
         public bool resizable;
 

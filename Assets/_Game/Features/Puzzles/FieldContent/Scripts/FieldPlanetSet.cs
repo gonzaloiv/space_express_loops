@@ -114,14 +114,15 @@ namespace DigitalLove.Game.SpaceShaping
                 if (session.IsSun(i))
                 {
                     sunPlanet.Spawn(
-                        session.GetPosition(i), session.GetScale(i), i, session.Name(i));
+                        session.GetPosition(i), session.GetScale(i), i, session.Name(i), default);
                     sunSpawned = true;
                     continue;
                 }
 
                 FieldPlanetBehaviour planet = Source(slot++);
                 planet.Spawn(
-                    session.GetPosition(i), session.GetScale(i), i, session.Name(i));
+                    session.GetPosition(i), session.GetScale(i), i, session.Name(i),
+                    new FieldPlanetLook(session.IsFixed(i)));
                 planet.ClearRouteColor();
             }
 

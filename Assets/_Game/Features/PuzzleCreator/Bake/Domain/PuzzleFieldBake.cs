@@ -18,14 +18,27 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzleSimSettings settings, out PuzzleRunReport runReport, PuzzleScanTimings timings = null)
         {
             PuzzleSource[] planetSources = PuzzleSourceBridge.ToSources(planets.planets);
-            ApplyCubeRange(puzzle, planets, brief);
-            puzzle.translatable = brief.Translatable;
-            puzzle.zones = brief.Zones;
-            puzzle.resizable = brief.Resizable;
-            puzzle.noFail = brief.NoFail;
-            puzzle.noGrade = brief.NoGrade;
-            puzzle.noIntro = brief.NoIntro;
-            puzzle.growOnly = brief.GrowOnly;
+            SetBriefFields(puzzle, brief);
+            PuzzleRunPick pick = PickRun(brief, planets, settings, timings);
+            runReport = pick.Report;
+            if (!pick.Picked)
+                return false;
+
+            if (!AddSun(brief, puzzle, planetSources, planets.planets))
+                return false;
+
+            PlaceRun(puzzle, pick.Origin, pick.Destination);
+            if (!MarkBodies(brief, puzzle, pick.Origin, pick.Destination))
+                return false;
+
+            ApplyCubeRange(puzzle, brief);
+            return true;
+        }
+
+        private static PuzzleRunPick PickRun(
+            PuzzleBrief brief, PuzzlePlanetListAsset planets, PuzzleSimSettings settings,
+            PuzzleScanTimings timings)
+        {
             PuzzleRunRequest run = BuildRunRequest(brief, planets, settings);
             if (brief.SunPlacement == PuzzleSunPlacement.OffCorridor)
             {
@@ -35,19 +48,37 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             long started = timings != null ? timings.Start() : 0;
             bool picked = PuzzleRunChoice.TryPick(
-                run, out Vector3 origin, out Vector3 destination, out runReport);
+                run, out Vector3 origin, out Vector3 destination, out PuzzleRunReport report);
             timings?.Add(PuzzleScanTimings.Setup, started);
-            if (!picked)
-                return false;
+            return new PuzzleRunPick(picked, origin, destination, report);
+        }
 
-            if (!AddSun(brief, puzzle, planetSources, planets.planets))
-                return false;
+        private static void SetBriefFields(PuzzleData puzzle, PuzzleBrief brief)
+        {
+            puzzle.translatable = brief.Translatable;
+            puzzle.zones = brief.Zones;
+            puzzle.resizable = brief.Resizable;
+            puzzle.noFail = brief.NoFail;
+            puzzle.noGrade = brief.NoGrade;
+            puzzle.noIntro = brief.NoIntro;
+            puzzle.growOnly = brief.GrowOnly;
+        }
 
+        private static void PlaceRun(PuzzleData puzzle, Vector3 origin, Vector3 destination)
+        {
             puzzle.origin = origin;
             puzzle.destination = destination;
             puzzle.captureRadius = puzzle.CaptureRadiusAtDestination();
             puzzle.zoneCentre = (origin + destination) * 0.5f;
-            return true;
+        }
+
+        private static bool MarkBodies(
+            PuzzleBrief brief, PuzzleData puzzle, Vector3 origin, Vector3 destination)
+        {
+            if (brief.Anchors <= 0 || brief.IsMulti)
+                return true;
+
+            return PuzzleBrokenBodyChoice.Mark(puzzle.sources, origin, destination, brief.Anchors);
         }
 
         private static bool AddSun(
@@ -93,10 +124,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         // A job that puts the cube over the star must use a cube wide enough to cover it — never a
         // smaller one, or the search can scale the star from its centre point with a cube the player
         // would see sitting inside the star.
-        private static void ApplyCubeRange(
-            PuzzleData puzzle, PuzzlePlanetListAsset planets, PuzzleBrief brief)
+        private static void ApplyCubeRange(PuzzleData puzzle, PuzzleBrief brief)
         {
-            CubeRange(planets, out float min, out float max);
+            CubeRange(puzzle.sources, out float min, out float max);
             if (brief.SunRule != PuzzleSunRule.CentredGrown)
             {
                 puzzle.cubeSizeMin = min;
@@ -109,25 +139,25 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             puzzle.cubeSizeMin = Mathf.Max(min, enclosing);
         }
 
-        // The cube must enclose the planet it covers, so the range spans the field's planets with the
-        // same margin the search requires: the smallest planet for the floor, the largest for the
-        // ceiling.
-        public static void CubeRange(PuzzleFieldPlanet[] planets, out float min, out float max)
+        // The cube must enclose the planet it covers, so the range spans the scalable planets with the
+        // same margin the search requires: the smallest for the floor, the largest for the ceiling.
+        // Anchors and the sun stay out, so they never widen what the player can pinch.
+        public static void CubeRange(PuzzleSource[] sources, out float min, out float max)
         {
             float smallest = float.MaxValue;
             float largest = 0f;
-            for (int i = 0; i < planets.Length; i++)
+            for (int i = 0; i < sources.Length; i++)
             {
-                smallest = Mathf.Min(smallest, planets[i].radius);
-                largest = Mathf.Max(largest, planets[i].radius);
+                if (sources[i].fixedMass || sources[i].centreOnly)
+                    continue;
+
+                smallest = Mathf.Min(smallest, sources[i].scale);
+                largest = Mathf.Max(largest, sources[i].scale);
             }
 
-            min = Mathf.Max(smallest, 0.01f) * 2f * PuzzleZoneCandidates.PlanetMargin;
-            max = Mathf.Max(largest, 0.01f) * 2f * PuzzleZoneCandidates.PlanetMargin;
+            min = Mathf.Max(smallest, 0.02f) * PuzzleZoneCandidates.PlanetMargin;
+            max = Mathf.Max(largest, 0.02f) * PuzzleZoneCandidates.PlanetMargin;
         }
-
-        private static void CubeRange(PuzzlePlanetListAsset planets, out float min, out float max) =>
-            CubeRange(planets.planets, out min, out max);
 
         private static PuzzleBakeResult Run(
             PuzzlePlanetListAsset planets, PuzzleSimSettings settings, PuzzleBrief brief,

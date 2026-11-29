@@ -107,6 +107,8 @@ namespace DigitalLove.Game.SpaceShaping
 
         public bool IsSun(int index) => setup.Sources[index].CentreOnly;
 
+        public bool IsFixed(int index) => setup.Sources[index].FixedMass;
+
         public Vector3 GetPosition(int index) => positions[index];
 
         public float GetScale(int index) => scales[index];

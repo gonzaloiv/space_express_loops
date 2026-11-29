@@ -11,7 +11,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             int count = 0;
             for (int i = 0; i < sources.Length; i++)
             {
-                if (i == sun || IsEndpoint(sources[i].home, puzzle.origin, puzzle.destination))
+                if (i == sun || PuzzleRunGeometry.IsEndpoint(
+                        sources[i].home, puzzle.origin, puzzle.destination))
                     continue;
 
                 if (Blocks(sources[i], puzzle.origin, puzzle.destination))
@@ -41,7 +42,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             int blocked = 0;
             for (int i = 0; i < ships.Length; i++)
             {
-                if (IsEndpoint(source.home, ships[i].origin, ships[i].destination))
+                if (PuzzleRunGeometry.IsEndpoint(source.home, ships[i].origin, ships[i].destination))
                     continue;
 
                 if (Blocks(source, ships[i].origin, ships[i].destination))
@@ -51,15 +52,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             return blocked >= 2;
         }
 
-        private static bool Blocks(PuzzleSource source, Vector3 origin, Vector3 destination)
-        {
-            float radius = source.scale * 0.5f;
-            return PuzzleRunGeometry.DistanceToSegment(source.home, origin, destination)
-                < radius * PuzzleRunChoice.PlanetBlockBandFactor;
-        }
-
-        private static bool IsEndpoint(Vector3 home, Vector3 origin, Vector3 destination) =>
-            (home - origin).sqrMagnitude < 0.000001f
-            || (home - destination).sqrMagnitude < 0.000001f;
+        private static bool Blocks(PuzzleSource source, Vector3 origin, Vector3 destination) =>
+            PuzzleRunGeometry.IsOnChord(source.home, source.scale * 0.5f, origin, destination);
     }
 }

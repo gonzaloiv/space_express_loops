@@ -34,7 +34,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzlePlanetListAsset planets, PuzzleSimSettings settings, PuzzleBrief brief, int seed,
             PuzzleScanTimings timings = null)
         {
-            if (!brief.IsMulti)
+            if (!brief.IsMulti || brief.Anchors > 0)
                 return new PuzzleMultiShipSearch(
                     null, null, brief, seed, PuzzleBakeStatus.UnsupportedBrief, timings);
 

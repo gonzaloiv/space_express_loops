@@ -8,7 +8,6 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         private const float MinRunFraction = 0.5f;
         private const float MaxRunFactor = 1.5f;
         public const float SunBlockBandFactor = 2f;
-        internal const float PlanetBlockBandFactor = 2f;
 
         public static bool TryPick(
             PuzzleRunRequest request, out Vector3 origin, out Vector3 destination) =>
@@ -186,10 +185,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 if (k == a || k == b)
                     continue;
 
-                float radius = request.Planets[k].radius;
-                if (PuzzleRunGeometry.DistanceToSegment(
-                        request.Planets[k].position, from, to)
-                    < radius * PlanetBlockBandFactor)
+                if (PuzzleRunGeometry.IsOnChord(
+                        request.Planets[k].position, request.Planets[k].radius, from, to))
                     return true;
             }
 
