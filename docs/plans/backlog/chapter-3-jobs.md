@@ -3,7 +3,7 @@
 **Status:** next · space shaping · updated 2026-11-27 — chapter 3's ~6 jobs on broken bodies, its
 episode, lines and the release's ending. The mechanics are [anchors](../in-progress/chapter-3-anchors.md),
 [pinch refusal](../in-progress/chapter-3-pinch-refusal.md), [repulsors](../in-progress/chapter-3-repulsors.md) and
-[fleet bodies](chapter-3-fleet-bodies.md).
+[fleet bodies](../in-progress/chapter-3-fleet-bodies.md).
 
 **Bakes:** off the editor — U2 (the jobs) ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
 
@@ -20,7 +20,7 @@ episode opener, Jim's lines and the ending.
 
 - U1 needs nothing. U2's single-ship jobs need [anchors](../in-progress/chapter-3-anchors.md),
   [pinch refusal](../in-progress/chapter-3-pinch-refusal.md) and [repulsors](../in-progress/chapter-3-repulsors.md) (or anchors
-  only if the 1 Dec gate fails); the capstone needs [fleet bodies](chapter-3-fleet-bodies.md) and a
+  only if the 1 Dec gate fails); the capstone needs [fleet bodies](../in-progress/chapter-3-fleet-bodies.md) and a
   two-zone fleet plan, or ships at one zone. If fleet bodies slips, bake 3-1…3-5 first and the
   capstone last.
 - The [story arc](../../solutions/narrative/story-arc.md): what breaks, the episode and its clients, the
@@ -37,9 +37,10 @@ episode opener, Jim's lines and the ending.
   (`chapter_03_title`, `chapter_03_manual_release`) — author them as localization values only
   (*EPISODE 3 · THE DAMAGE* / *DAMAGE CONTROL*); the client and cargo rows come from
   [chapters](../../design/chapters.md) §Chapter 3.
-- Exit: `03.asset` loads and sits after chapter 2 in the selector. The third map system appears once
-  U2 lists the first `03_xx` puzzle in `03.asset`'s `levels`: `RunMap.Build` groups the levels it
-  reads through the selector, so the chapter entry alone adds no system.
+- Exit: `03.asset` loads and sits after chapter 2 in the selector, and a selector-order check asserts
+  it (`FleetJobsTests` checks only chapter 2 today). The third map system appears once U2 lists the
+  first `03_xx` puzzle in `03.asset`'s `levels`: `RunMap.Build` groups the levels it reads through the
+  selector, so the chapter entry alone adds no system.
 
 ### U2 — the jobs
 
@@ -53,12 +54,18 @@ episode opener, Jim's lines and the ending.
   `Ships`, `Relation`, `Translatable`, `MinRoutes`, `MinBlockers`, `HasSun`, `SunPlacement`,
   `SunOnChord`, `SunRule`, the `No*` flags and the scramble bounds (`MaxScaleDelta`, `MinScaleDelta`,
   `MinStartDistance`, which encode the design table's low/medium/high column). The six rows are in
-  [jobs](../../design/jobs.md#the-run--the-mechanics); tune planets, zones and role from the scans. A
-  repulsor contract's answer must cover the pushed body
-  ([repulsors](../in-progress/chapter-3-repulsors.md)), so a seed whose cheapest role is a normal planet is
-  rejected. A fleet cannot request `Mixed` (`PuzzleBrief.SupportsFleetRole`), so the capstone asks
-  `Any`.
-- **Scan, pin, then bake.** `-Mode bake` bakes from the contract's `Seed`, not from a `-Mode scan`
+  [jobs](../../design/jobs.md#the-run--the-mechanics); tune planets, zones and role from the scans.
+  **`MinRoutes = 0` is not neutral:** on a translatable single-zone job `PuzzleBrief.ResolveMinRoutes`
+  resolves it to 2, so pin the value you mean (1 unless a job teaches routes). A repulsor contract
+  whose `Mechanism` is not `Any` must have an answer that changes the pushed body
+  ([repulsors](../in-progress/chapter-3-repulsors.md)), so a seed whose cheapest route is a normal
+  planet is rejected; the capstone's `Any` is exempt. A fleet cannot request `Mixed`
+  (`PuzzleBrief.SupportsFleetRole`), so the capstone asks `Any` — and with `Any` no shipped check
+  proves the repulsor is used, so the [fleet bodies](chapter-3-fleet-bodies.md) fixture covers that
+  tie.
+- **Scan, pin, then bake.** Fix the ids to play order (`03_01`…`03_06`) before the first bake;
+  chapter 2's renumbering later touched ids, assets, contracts, lines and the chapter
+  ([lessons](../../lessons.md)). `-Mode bake` bakes from the contract's `Seed`, not from a `-Mode scan`
   (`PuzzleBatchBake`, `PuzzleTestSetBuilder.FindJob`); for a fleet, an `Attempts` window above one
   scans forward from that seed and stops on the first pass. Scan the seeds, pin a passing one with `Attempts = 1`
   (a window above one can bake `Seed + attempt`, not the seed you pinned), then bake. A bake writes
@@ -67,10 +74,21 @@ episode opener, Jim's lines and the ending.
   (`PuzzleJobChapterTests`: "Bakes no longer rewrite `Chapters/<nn>.asset`"). List the six puzzles in
   `03.asset`'s `levels` in ramp order yourself;
   `PuzzleJobChapterTests.EnabledContracts_AreListedInTheirChapter` fails until you do.
-- **Sun placement is picked per job at bake** (decided 2026-11-27): neither the centred look nor the
-  edge is fixed for the chapter; each contract pins `HasSun = true`, `SunPlacement`, `SunOnChord` and
-  `SunRule` from the seed it bakes. A centred sun cannot meet `NoSunAnswer` in a fleet, so the capstone's
-  scan decides.
+- **Sun placement is pinned in the contract, before the scan** (decided 2026-11-27): neither the
+  centred look nor the edge is fixed for the chapter, but the bake reads the contract — the scanner
+  takes the brief and `CreateSeed` copies the fields — so a seed cannot choose them. Pin
+  `HasSun = true`, `SunPlacement`, `SunOnChord` and `SunRule`; if a seed then fails `NoSunAnswer` or
+  the role, change the contract or scan another seed. A centred sun cannot meet `NoSunAnswer` in a
+  fleet, so pin `OffCorridor` on the capstone like chapter 2.
+- **Open before baking (confirm the shape).** 3-5's `Mixed` two-zone contract cannot bake: `Mixed`
+  needs two zones (`PuzzleFieldBake`), and any `Pushes > 0` job with more than one zone is rejected
+  (`PushesNeedOneZone`; chain retention is a repulsor follow-up). 3-6's two-zone fleet is also not
+  supported (`PuzzleMultiShipSearch.Prepare` rejects `Zones > 1`; fleet bodies is one zone). Ship both
+  at one zone — 3-5 `Clear` with the anchor in the field, 3-6 `Any` — or land the multi-zone work
+  first; do not scan either until the shape is chosen. 3-4's Curve repulsor is likewise unproven (no
+  curved seed in 1–24 as of 2026-11-29): pin a curved seed or use the anchor fallback. Do not bake or
+  clear the capstone before fleet bodies: `PuzzleFieldBake.MarkBodies` returns early for a fleet, so a
+  fleet + anchor contract bakes a body-free field and only `ShippedJobs` rejects it.
 - **Test cost.** `ShippedJobs_MeetTheContract` is not `[Explicit]`, but it replays each enabled job's
   stored answer and does not search (`PuzzleAnswerReplay`), so chapter 3 adds no bake time there. It
   does fail until every enabled contract has its asset and answer, which is what `Pending = true`

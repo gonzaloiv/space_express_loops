@@ -18,10 +18,10 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   no-change pinch is refused, and movable jobs open on a scalable body
 - **29 Nov:** [repulsors](in-progress/chapter-3-repulsors.md) — single-ship repulsors end to end; the
   1 Dec gate, and chapter 3 ships anchors only if it fails
+- **29 Nov:** [fleet bodies](in-progress/chapter-3-fleet-bodies.md) — anchors and repulsors in a
+  one-zone fleet; two-pass bake for the capstone
 ## Next
 
-- **After the gate:** [fleet bodies](backlog/chapter-3-fleet-bodies.md) — the two-pass fleet bake for
-  the capstone; can slip without blocking the chapter
 - **1–3 Dec:** [chapter 3](backlog/chapter-3-jobs.md) (the jobs, lines and the ending)
 - **3 Dec:** [freelance track](backlog/freelance-track.md) — the post-story map system, hidden until the
   ending

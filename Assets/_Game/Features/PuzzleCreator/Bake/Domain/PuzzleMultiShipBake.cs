@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace DigitalLove.Game.SpaceShaping.Creator
@@ -24,19 +23,37 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzleScanTimings timings = null)
         {
             long started = timings != null ? timings.Start() : 0;
-            PuzzleShip[] ships = Select(fleet, found.Rescued, brief);
+            PuzzleShip[] ships = ConfirmShips(fleet, found, brief);
             timings?.Add(PuzzleScanTimings.Select, started);
             if (ships == null)
                 return new PuzzleMultiShipResult { Status = PuzzleBakeStatus.NoSolution };
 
+            PuzzleBakeStatus bodies =
+                PuzzleBrokenBodyChoice.MarkBodies(field.sources, ships, brief.Anchors, brief.Pushes);
+            if (bodies != PuzzleBakeStatus.Baked)
+                return new PuzzleMultiShipResult { Status = bodies };
+
             // A movable fleet's frame is chosen by PuzzleStartFrame.Place, which already keeps it off
             // endpoints; a fixed fleet ships the zone itself, which PuzzleVerifier.Fits checks.
             started = timings != null ? timings.Start() : 0;
-            PuzzleMultiShipResult result = found.Scan.Rescues(found.Zone, ships)
+            PuzzleMultiShipResult result = found.Scan != null && found.Scan.Rescues(found.Zone, ships)
                 ? Confirm(field, fleet.Settings, brief, found.Zone, ships)
                 : new PuzzleMultiShipResult { Status = PuzzleBakeStatus.NoSolution };
             timings?.Add(PuzzleScanTimings.Confirm, started);
             return result;
+        }
+
+        private static PuzzleShip[] ConfirmShips(
+            FleetField fleet, FleetZoneResult found, PuzzleBrief brief)
+        {
+            if (found.Ships == null || found.Ships.Length == 0)
+                return found.Rescued.SelectShips(fleet, brief);
+
+            if (found.Ships.Length != brief.Ships
+                || !PuzzleShipRescueExtensions.RelationHolds(found.Ships, brief.Relation))
+                return null;
+
+            return found.Ships;
         }
 
         private static PuzzleMultiShipResult Confirm(
@@ -75,43 +92,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 && PuzzleSunRuleCheck.SunAnswers(variant, settings))
                 return PuzzleBakeStatus.SunAnswers;
 
+            if (brief.RequiresPushes
+                && !PuzzleRepulsorCheck.ChangesPushes(variant, check.Solution))
+                return PuzzleBakeStatus.WrongRole;
+
             return PuzzleBakeStatus.Baked;
-        }
-
-        // Take the first runs the brief's relation allows between every pair of ships.
-        private static PuzzleShip[] Select(
-            FleetField fleet, List<PuzzleShipRescue> rescued, PuzzleBrief brief)
-        {
-            PuzzleShip[] ships = new PuzzleShip[brief.Ships];
-            int taken = 0;
-            for (int i = 0; i < rescued.Count && taken < brief.Ships; i++)
-            {
-                if (Used(brief.Relation, ships, taken, rescued[i]))
-                    continue;
-
-                ships[taken] = new PuzzleShip
-                {
-                    origin = rescued[i].Origin,
-                    destination = rescued[i].Destination,
-                    captureRadius = fleet.CaptureRadiusAt(rescued[i].Destination)
-                };
-                taken++;
-            }
-
-            return taken == brief.Ships ? ships : null;
-        }
-
-        private static bool Used(
-            PuzzleShipRelation relation, PuzzleShip[] ships, int taken, PuzzleShipRescue rescue)
-        {
-            for (int i = 0; i < taken; i++)
-            {
-                if (!Allowed(
-                    relation, ships[i].origin, ships[i].destination, rescue.Origin, rescue.Destination))
-                    return true;
-            }
-
-            return false;
         }
 
         // How two ships may relate. Fan-out shares an origin, converge shares a destination, and a

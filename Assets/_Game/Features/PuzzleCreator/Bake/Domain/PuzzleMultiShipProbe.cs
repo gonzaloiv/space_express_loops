@@ -17,19 +17,34 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         private readonly int required;
         private readonly PuzzleShipRelation relation;
         private readonly PuzzleSunShortcut sunShortcut;
+        private readonly PuzzleShip[] ships;
 
         // The snapshot path: the whole probe runs on plain data, so it is safe off the editor thread.
         public PuzzleMultiShipProbe(
-            FleetField fleet, PuzzleBrief brief, PuzzleScanTimings timings = null)
+            FleetField fleet, PuzzleBrief brief, PuzzleScanTimings timings = null,
+            IReadOnlyList<PuzzleShip> ships = null)
         {
             this.fleet = fleet;
             settings = fleet.Settings;
-            required = brief.Ships;
+            this.ships = CopyShips(ships);
+            required = this.ships?.Length ?? brief.Ships;
             relation = brief.Relation;
-            scan = new PuzzleShipScan(fleet, 0f, timings);
+            scan = new PuzzleShipScan(fleet, 0f, timings, ships);
             scales = PuzzleZoneCandidates.LinearScales(settings, ScaleSamples);
             if (brief.SunRule == PuzzleSunRule.NoSunAnswer)
                 sunShortcut = new PuzzleSunShortcut(fleet, scan, scales);
+        }
+
+        private static PuzzleShip[] CopyShips(IReadOnlyList<PuzzleShip> ships)
+        {
+            if (ships == null)
+                return null;
+
+            PuzzleShip[] copy = new PuzzleShip[ships.Count];
+            for (int i = 0; i < ships.Count; i++)
+                copy[i] = ships[i];
+
+            return copy;
         }
 
         // Cancels between candidate zones, so a stopped search returns within one zone's work. onZone
@@ -48,7 +63,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                     Consider(centres[c], sizes[s], token, onZone, ref best);
             }
 
-            return new FleetZoneResult(best.Count >= required, best.Zone, best.Rescued, scan);
+            return new FleetZoneResult(
+                best.Count >= required, best.Zone, best.Rescued, scan, ships, PuzzleBakeStatus.Baked);
         }
 
         private void Consider(
@@ -59,7 +75,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             List<PuzzleShipRescue>[] row = Row(zones, size, token, onZone);
             for (int k = 0; k < row.Length; k++)
             {
-                if (!Plateau(row, k))
+                bool passes = ships != null
+                    ? row[k] != null && Distinct(row[k]) >= required
+                    : Plateau(row, k);
+                if (!passes)
                     continue;
 
                 int distinct = Distinct(row[k]);

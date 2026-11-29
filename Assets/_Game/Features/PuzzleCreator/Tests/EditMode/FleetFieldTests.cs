@@ -85,6 +85,32 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void WithBodies_MarksTheRunsAndLeavesTheSnapshotAlone()
+        {
+            PuzzleData asset = BodyField();
+            FleetField fleet = FleetField.From(asset, sim);
+            PuzzleBrief bodyBrief = brief;
+            bodyBrief.Anchors = 1;
+            bodyBrief.Pushes = 1;
+
+            FleetField marked = fleet.WithBodies(
+                asset.ships, bodyBrief.Anchors, bodyBrief.Pushes, out PuzzleBakeStatus status);
+            FleetField again = fleet.WithBodies(
+                asset.ships, bodyBrief.Anchors, bodyBrief.Pushes, out _);
+
+            Assert.AreEqual(PuzzleBakeStatus.Baked, status);
+            Assert.IsNotNull(marked);
+            Assert.IsNotNull(again);
+            AssertBodies(marked, 1, 1);
+            AssertBodies(again, 1, 1);
+            AssertBodies(fleet, 0, 0);
+            SourceSpec[] setup = marked.ToSetup().Sources;
+            Assert.AreEqual(1, Count(setup, true, false));
+            Assert.AreEqual(1, Count(setup, false, true));
+            Object.DestroyImmediate(asset);
+        }
+
+        [Test]
         public void Snapshot_DoesNotAliasTheAsset()
         {
             FleetField snapshot = FleetField.From(field, sim);
@@ -125,6 +151,46 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
                 Assert.AreEqual(direct[i].Destination, snapshot[i].Destination);
                 Assert.AreEqual(direct[i].CaptureRadius, snapshot[i].CaptureRadius, 1e-6f);
             }
+        }
+
+        private static PuzzleData BodyField()
+        {
+            PuzzleData puzzle = Field();
+            puzzle.sources = new[]
+            {
+                Planet(puzzle.origin, "a"),
+                Planet(puzzle.destination, "b"),
+                Planet(new Vector3(0f, A, 0f), "c"),
+                Planet(new Vector3(0f, 0f, 0f), "anchor"),
+                Planet(new Vector3(0.15f, 0f, 0.12f), "push")
+            };
+            return puzzle;
+        }
+
+        private static void AssertBodies(FleetField fleet, int fixedMass, int pushes)
+        {
+            int fixedCount = 0;
+            int pushCount = 0;
+            for (int i = 0; i < fleet.Sources.Length; i++)
+            {
+                if (fleet.Sources[i].fixedMass)
+                    fixedCount++;
+                if (fleet.Sources[i].pushes)
+                    pushCount++;
+            }
+
+            Assert.AreEqual(fixedMass, fixedCount);
+            Assert.AreEqual(pushes, pushCount);
+        }
+
+        private static int Count(SourceSpec[] sources, bool fixedMass, bool pushes)
+        {
+            int count = 0;
+            for (int i = 0; i < sources.Length; i++)
+                if (sources[i].FixedMass == fixedMass && sources[i].Pushes == pushes)
+                    count++;
+
+            return count;
         }
 
         private static PuzzleData Field()

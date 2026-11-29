@@ -123,6 +123,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                     && !PuzzleSolutionClassifier.Matches(mechanism, check.Kind))
                     return false;
 
+                if (mechanism != PuzzleMechanism.Any
+                    && !PuzzleRepulsorCheck.ChangesPushes(puzzle, new[] { candidate }))
+                    return false;
+
                 if (!accept(candidate, check))
                     return false;
 

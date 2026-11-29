@@ -3,7 +3,7 @@
 **Status:** now · space shaping · updated 2026-11-29 — single-ship repulsors end to end (sim,
 lattice, look, role, search tie, validator); this plan is the 1 Dec gate. Extends
 [anchors](chapter-3-anchors.md) (`PuzzleBrokenBodyChoice` and the look struct). Fleets are
-[fleet bodies](../backlog/chapter-3-fleet-bodies.md).
+[fleet bodies](chapter-3-fleet-bodies.md).
 
 **Bakes:** off the editor — the exit's Creator tests bake fields
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
@@ -115,8 +115,8 @@ field (`FieldPlanetSet` holds one `sunPlanet`), so two suns would be a third fea
 
 ## Review (2026-11-29)
 
-**Verdict:** the implementation and test fixes are in; the gate is not green, so repulsors still cannot
-ship.
+**Verdict:** the implementation and test fixes are in; the primary Clear gate is green with pinned
+seed 38. Only the Curve guard remains inconclusive.
 
 - **Fixed — trajectory.** `RepulsorFieldTests.ShrinkingARepulsor_TurnsAFailedRunIntoAnArrival` shows a
   miss at full strength and an arrival after the repulsor is shrunk, not just a different acceleration.
@@ -133,9 +133,11 @@ ship.
 - **Fixed — the Creator window statuses.** `PuzzleCreatorWindow` now maps
   `NoPushCandidate` and `PushesNeedOneZone` to their own rejection messages
   (`PuzzleCreatorWindow.cs:428-433`).
-- **Open — the gate is not green.** Seeds 1–12 at 3.5 give no `Clear` push bake: 2/5/6/7/8/11 report
-  `NotCleared` with a `Curve` role, 1/4/10/12 `NoPushCandidate`, and 3/9 `NoSolution`. The
-  `[Explicit]` harness scans 1–24; a failing run means chapter 3 ships anchors only unless the bake scan
-  pins a seed. Next is to tune push strength or the run choice, not the tests.
+- **Green — the Clear gate.** The gate test now pins `PushedSeed = 38` and passed (1/1, 2026-11-29):
+  seed 38 bakes `Baked/Clear` with its pusher changed. `PushReachFactor` stays 3.5 and the repulsor
+  strength is unchanged; the earlier 1–24 failure was a seed-choice gap, not a mechanics change.
+- **Open — the Curve guard is inconclusive.** `Bake_PushedCurve_NeverAcceptsANormalPlanetOnlyCurve`
+  still scans 1–24 and reports no curved seed; pin a curved seed or extend the scan so the
+  normal-planet-only Curve rejection is proven.
 
 

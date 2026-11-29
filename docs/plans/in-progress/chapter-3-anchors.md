@@ -3,7 +3,7 @@
 **Status:** now · space shaping · updated 2026-11-29 — anchored planets for single-ship jobs: the
 contract knob, the choice, the validator and the look. First of four broken-body plans: anchors →
 [pinch refusal](chapter-3-pinch-refusal.md) (in parallel) → [repulsors](chapter-3-repulsors.md) (the
-1 Dec gate) → [fleet bodies](../backlog/chapter-3-fleet-bodies.md). The jobs are [chapter 3](../backlog/chapter-3-jobs.md).
+1 Dec gate) → [fleet bodies](chapter-3-fleet-bodies.md). The jobs are [chapter 3](../backlog/chapter-3-jobs.md).
 
 **Bakes:** off the editor — the exit's Creator test bakes a field
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
@@ -16,7 +16,7 @@ contract knob, the choice, the validator and the look. First of four broken-body
 
 Two bodies the player meets with the verbs they already have; this plan lands the first.
 **Anchored:** fused in place; the Wrap cannot change it, so the line bends through its neighbours.
-Single-ship only; fleets get anchors in [fleet bodies](../backlog/chapter-3-fleet-bodies.md).
+Single-ship only; fleets get anchors in [fleet bodies](chapter-3-fleet-bodies.md).
 
 ## Units
 
@@ -43,7 +43,7 @@ Single-ship only; fleets get anchors in [fleet bodies](../backlog/chapter-3-flee
   extracting the run/sun/anchor setup. If fewer than `Anchors` candidates are on the chord, `Apply`
   fails before the solution search. Gate `brief.IsMulti && brief.Anchors > 0` in
   `PuzzleMultiShipSearch.Prepare` (`UnsupportedBrief`) until
-  [fleet bodies](../backlog/chapter-3-fleet-bodies.md) lands.
+  [fleet bodies](chapter-3-fleet-bodies.md) lands.
 - **Bake rule.** `IsOnChord` is geometric and shared with the validator, so it works for any anchor
   count; a contract asking for more anchors than the chord offers fails rather than shipping fewer.
   Do not use `PuzzleStartFrame.SolvesInPlace` for this:
@@ -92,7 +92,7 @@ Single-ship only; fleets get anchors in [fleet bodies](../backlog/chapter-3-flee
 ## Review (2026-11-29)
 
 **Verdict:** landed and coherent. The code findings from the first review are resolved; the remaining
-all-anchored bake test is in place.
+all-anchored bake test is in place and passes.
 
 - **Resolved — session size.** `SpaceShapingSession` is 228 lines; `TryCommitPreview`
   (`SpaceShapingSession.cs:115-121`) delegates to `ZoneCommandLog.TryCommit`
@@ -112,4 +112,5 @@ all-anchored bake test is in place.
 - **Resolved — all-anchored bake test.** `HasScalableSource` excludes endpoints and runs when the
   brief asks for anchors; `Bake_AllNonEndpointChordPlanetsAnchored_ReportsNoScalablePlanet` builds a
   four-body chord whose two non-endpoint planets are both marked and asserts `NoScalablePlanet`
-  (`PuzzleFieldBake.cs:105-123`; `PuzzleBakeTests.cs:141`).
+  (`PuzzleFieldBake.cs:105-123`; `PuzzleBakeTests.cs:141`). It passed in the Creator EditMode run on
+  2026-11-29.

@@ -90,6 +90,40 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void ChosenShips_RestrictTheRescueScan()
+        {
+            PuzzleData field = Field();
+            Assert.IsTrue(PuzzleSolutionSearch.TrySelect(field, sim, brief, out PuzzleSolution solution));
+            PuzzleZone zone = solution.Zones[0];
+            List<PuzzleShipRescue> all = new PuzzleShipScan(field, sim, 0f).Rescued(zone);
+            Assert.IsNotEmpty(all, "the solved zone rescued no pair");
+            PuzzleShip chosen = new()
+            {
+                origin = all[0].Origin,
+                destination = all[0].Destination,
+                captureRadius = field.CaptureRadiusAt(all[0].Destination)
+            };
+            PuzzleShip wrong = new()
+            {
+                origin = field.origin,
+                destination = field.sources[2].home,
+                captureRadius = field.CaptureRadiusAt(field.sources[2].home)
+            };
+            PuzzleShipScan scan = new(field, sim, 0f, null, new[] { chosen });
+            List<PuzzleShipRescue> restricted = scan.Rescued(zone);
+
+            Assert.IsTrue(scan.Rescues(zone, new[] { chosen }));
+            Assert.IsFalse(scan.Rescues(zone, new[] { wrong }));
+            for (int i = 0; i < restricted.Count; i++)
+            {
+                Assert.AreEqual(chosen.origin, restricted[i].Origin);
+                Assert.AreEqual(chosen.destination, restricted[i].Destination);
+            }
+
+            Object.DestroyImmediate(field);
+        }
+
+        [Test]
         public void Rescued_NeverStartsOrEndsAtTheSun()
         {
             PuzzleSeed seed = ScriptableObject.CreateInstance<PuzzleSeed>();

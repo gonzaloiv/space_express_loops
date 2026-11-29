@@ -6,6 +6,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
     public class PuzzleBakeTests
     {
         private const int KnownSeed = 2;
+        private const int PushedSeed = 38;
 
         private static SpaceShapingSettings settings;
         private static PuzzleSimSettings sim;
@@ -143,21 +144,15 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
-        [Explicit("Gate harness: run against the bake checkout once the push seed is pinned")]
+        [Explicit("Pinned push seed 38: run in the bake checkout")]
         public void Bake_PushedField_IsClearAndEditsThePusher()
         {
-            for (int seed = 1; seed <= 24; seed++)
-            {
-                if (!TryBake(seed, PuzzleMechanism.Clear, 1, out PuzzleBakeResult result))
-                    continue;
-
-                Assert.AreEqual(PuzzleSolutionKind.Clear, result.Kind);
-                AssertPusherChanged(result);
-                Object.DestroyImmediate(result.Puzzle);
-                return;
-            }
-
-            Assert.Fail("no clear push seed baked in 1..24");
+            Assert.IsTrue(
+                TryBake(PushedSeed, PuzzleMechanism.Clear, 1, out PuzzleBakeResult result),
+                $"seed {PushedSeed} no longer bakes a clear push field");
+            Assert.AreEqual(PuzzleSolutionKind.Clear, result.Kind);
+            AssertPusherChanged(result);
+            Object.DestroyImmediate(result.Puzzle);
         }
 
         [Test]

@@ -5,7 +5,7 @@ and fixed suns all spend and warp the metric, because a zone changes the field a
 a pinch that changes nothing (the region's scale is unchanged) is refused, and a movable job must start
 on a frame that can scale a body. Runs alongside [anchors](chapter-3-anchors.md): it needs only
 `fixedMass`, which exists. Group: [anchors](chapter-3-anchors.md) ·
-[repulsors](chapter-3-repulsors.md) · [fleet bodies](../backlog/chapter-3-fleet-bodies.md).
+[repulsors](chapter-3-repulsors.md) · [fleet bodies](chapter-3-fleet-bodies.md).
 
 **Bakes:** none — U3 re-places six shipped start frames; it does not re-bake a field.
 

@@ -97,6 +97,25 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 : distance <= reach;
         }
 
+        // The fleet search's role tie: a non-Any answer must edit at least one pushed body. No pushes
+        // is vacuously true, so the shared check can run for every non-Any fleet.
+        public static bool ChangesPushes(PuzzleData puzzle, PuzzleZone[] solution)
+        {
+            PuzzleSource[] sources = puzzle.sources ?? System.Array.Empty<PuzzleSource>();
+            bool any = false;
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (!sources[i].pushes || sources[i].fixedMass || sources[i].centreOnly)
+                    continue;
+
+                any = true;
+                if (AnswerChanges(sources[i], solution))
+                    return true;
+            }
+
+            return !any;
+        }
+
         private static bool AnswerChanges(PuzzleSource source, PuzzleZone[] solution)
         {
             if (solution == null)

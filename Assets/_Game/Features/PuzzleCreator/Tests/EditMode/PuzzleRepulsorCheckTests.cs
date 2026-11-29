@@ -83,6 +83,22 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             Object.DestroyImmediate(puzzle);
         }
 
+        [Test]
+        public void ChangesPushes_NeedsAZoneAtThePusher()
+        {
+            PuzzleData pushed = Field(Pusher(0.45f));
+            PuzzleData plain = Field();
+
+            Assert.IsTrue(PuzzleRepulsorCheck.ChangesPushes(pushed, new[] { Zone(0.45f) }));
+            Assert.IsFalse(PuzzleRepulsorCheck.ChangesPushes(pushed, new[] { Zone(0f) }));
+            Assert.IsTrue(
+                PuzzleRepulsorCheck.ChangesPushes(plain, new[] { Zone(0f) }),
+                "a field with no pushes is vacuously fine");
+
+            Object.DestroyImmediate(pushed);
+            Object.DestroyImmediate(plain);
+        }
+
         private static PuzzleData Field(params PuzzleSource[] sources)
         {
             PuzzleData puzzle = ScriptableObject.CreateInstance<PuzzleData>();

@@ -34,7 +34,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzlePlanetListAsset planets, PuzzleSimSettings settings, PuzzleBrief brief, int seed,
             PuzzleScanTimings timings = null)
         {
-            if (!brief.IsMulti || brief.Anchors > 0 || brief.Pushes > 0)
+            if (!brief.IsMulti || brief.Zones > 1)
                 return new PuzzleMultiShipSearch(
                     null, null, brief, seed, PuzzleBakeStatus.UnsupportedBrief, timings);
 
@@ -69,9 +69,36 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             return search;
         }
 
-        // The worker's whole job: plain data in, zone and rescued runs out.
-        public FleetZoneResult Run(CancellationToken token = default, System.Action onZone = null) =>
-            Prepared ? new PuzzleMultiShipProbe(fleet, brief, timings).Find(token, onZone) : default;
+        // The worker's whole job: plain data in, zone and rescued runs out. A body brief runs the
+        // pristine pass first, marks the chosen runs, then rescues only those ships.
+        public FleetZoneResult Run(CancellationToken token = default, System.Action onZone = null)
+        {
+            if (!Prepared)
+                return default;
+
+            FleetZoneResult pristine =
+                new PuzzleMultiShipProbe(fleet, brief, timings).Find(token, onZone);
+            if (brief.Anchors + brief.Pushes == 0 || !pristine.Found)
+                return pristine;
+
+            return RunBodies(pristine, token, onZone);
+        }
+
+        private FleetZoneResult RunBodies(
+            FleetZoneResult pristine, CancellationToken token, System.Action onZone)
+        {
+            PuzzleShip[] ships = pristine.Rescued.SelectShips(fleet, brief);
+            if (ships == null)
+                return new FleetZoneResult(
+                    false, default, null, pristine.Scan, null, PuzzleBakeStatus.NoSolution);
+
+            FleetField bodyField =
+                fleet.WithBodies(ships, brief.Anchors, brief.Pushes, out PuzzleBakeStatus status);
+            if (bodyField == null)
+                return new FleetZoneResult(false, default, null, pristine.Scan, ships, status);
+
+            return new PuzzleMultiShipProbe(bodyField, brief, timings, ships).Find(token, onZone);
+        }
 
         // Back on the main thread: select the ships, re-check the rescue, build the variant.
         public PuzzleMultiShipResult Confirm(FleetZoneResult found)
@@ -80,7 +107,12 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 return new PuzzleMultiShipResult { Status = Status };
 
             if (!found.Found)
-                return new PuzzleMultiShipResult { Status = PuzzleBakeStatus.NoSolution };
+                return new PuzzleMultiShipResult
+                {
+                    Status = found.Status == PuzzleBakeStatus.Baked
+                        ? PuzzleBakeStatus.NoSolution
+                        : found.Status
+                };
 
             return PuzzleMultiShipBake.ConfirmZone(field, fleet, found, brief, timings);
         }

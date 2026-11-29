@@ -157,5 +157,18 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             return nearest;
         }
+
+        // The shared body pass: anchors first, then repulsors, against the same chosen runs.
+        public static PuzzleBakeStatus MarkBodies(
+            PuzzleSource[] sources, PuzzleShip[] runs, int anchors, int pushes)
+        {
+            if (anchors > 0 && !Mark(sources, runs, anchors))
+                return PuzzleBakeStatus.NoAnchorCandidate;
+
+            if (pushes > 0 && !MarkPushes(sources, runs, pushes))
+                return PuzzleBakeStatus.NoPushCandidate;
+
+            return PuzzleBakeStatus.Baked;
+        }
     }
 }

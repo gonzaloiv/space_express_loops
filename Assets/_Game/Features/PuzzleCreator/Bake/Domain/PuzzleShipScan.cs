@@ -21,17 +21,22 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         private readonly TrajectoryIntegrator integrator = new();
         private readonly FieldView start;
         private readonly bool[] startArrives;
+        private int[] runI;
+        private int[] runJ;
+        private int runCount;
         private readonly int count;
         private readonly PuzzleScanTimings timings;
 
         public PuzzleShipScan(
             PuzzleData puzzle, PuzzleSimSettings settings, float clearance,
-            PuzzleScanTimings timings = null)
-            : this(FleetField.From(puzzle, settings), clearance, timings)
+            PuzzleScanTimings timings = null, IReadOnlyList<PuzzleShip> ships = null)
+            : this(FleetField.From(puzzle, settings), clearance, timings, ships)
         {
         }
 
-        public PuzzleShipScan(FleetField fleet, float clearance, PuzzleScanTimings timings = null)
+        public PuzzleShipScan(
+            FleetField fleet, float clearance, PuzzleScanTimings timings = null,
+            IReadOnlyList<PuzzleShip> ships = null)
         {
             this.fleet = fleet;
             this.clearance = clearance;
@@ -39,6 +44,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             settings = fleet.Settings;
             count = fleet.Sources.Length;
             startArrives = new bool[count * count];
+            BuildRuns(ships);
             if (count < 2)
                 return;
 
@@ -87,39 +93,92 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 == TrajectoryOutcome.Arrive;
         }
 
-        private void CacheStart()
+        private void BuildRuns(IReadOnlyList<PuzzleShip> ships)
+        {
+            List<int> from = new();
+            List<int> to = new();
+            if (ships == null || ships.Count == 0)
+                AllRuns(from, to);
+            else
+                ChosenRuns(ships, from, to);
+
+            runI = from.ToArray();
+            runJ = to.ToArray();
+            runCount = from.Count;
+        }
+
+        private void AllRuns(List<int> from, List<int> to)
         {
             for (int i = 0; i < count; i++)
             {
                 for (int j = 0; j < count; j++)
                 {
-                    if (!IsRun(i, j))
-                        continue;
-
-                    float capture = fleet.Sources[j].scale * 0.5f;
-                    if (capture <= 0f)
-                        continue;
-
-                    timings?.CountSimulation();
-                    startArrives[i * count + j] =
-                        Run(start, i, j, capture, false).Outcome == TrajectoryOutcome.Arrive;
+                    if (IsRun(i, j))
+                        AddRun(from, to, i, j);
                 }
+            }
+        }
+
+        private void ChosenRuns(IReadOnlyList<PuzzleShip> ships, List<int> from, List<int> to)
+        {
+            for (int k = 0; k < ships.Count; k++)
+            {
+                int i = HomeIndex(ships[k].origin);
+                int j = HomeIndex(ships[k].destination);
+                if (i >= 0 && j >= 0 && IsRun(i, j))
+                    AddRun(from, to, i, j);
+            }
+        }
+
+        private static void AddRun(List<int> from, List<int> to, int i, int j)
+        {
+            for (int k = 0; k < from.Count; k++)
+            {
+                if (from[k] == i && to[k] == j)
+                    return;
+            }
+
+            from.Add(i);
+            to.Add(j);
+        }
+
+        private int HomeIndex(Vector3 home)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if ((fleet.Sources[i].home - home).sqrMagnitude < 1e-6f)
+                    return i;
+            }
+
+            return -1;
+        }
+
+        private void CacheStart()
+        {
+            for (int r = 0; r < runCount; r++)
+            {
+                int i = runI[r];
+                int j = runJ[r];
+                float capture = fleet.Sources[j].scale * 0.5f;
+                if (capture <= 0f)
+                    continue;
+
+                timings?.CountSimulation();
+                startArrives[i * count + j] =
+                    Run(start, i, j, capture, false).Outcome == TrajectoryOutcome.Arrive;
             }
         }
 
         private List<PuzzleShipRescue> Run(PuzzleZone zone, bool timeDilation)
         {
             List<PuzzleShipRescue> rescued = new();
-            if (count < 2)
+            if (count < 2 || runCount == 0)
                 return rescued;
 
             long started = timings != null ? timings.Start() : 0;
             FieldView edited = FieldView.Build(setup, zone);
-            for (int i = 0; i < count; i++)
-            {
-                for (int j = 0; j < count; j++)
-                    Consider(edited, zone, i, j, timeDilation, rescued);
-            }
+            for (int r = 0; r < runCount; r++)
+                Consider(edited, zone, runI[r], runJ[r], timeDilation, rescued);
 
             timings?.Add(PuzzleScanTimings.Probe, started);
             return rescued;

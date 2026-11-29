@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -123,6 +124,46 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
                     return i;
 
             return -1;
+        }
+
+        [Test]
+        public void BodyBrief_IsPrepared()
+        {
+            PuzzleBrief body = brief;
+            body.Anchors = 1;
+            body.Pushes = 1;
+
+            PuzzleMultiShipSearch search = PuzzleMultiShipSearch.Prepare(planets, sim, body, Seed);
+
+            Assert.IsTrue(search.Prepared);
+            search.Dispose();
+        }
+
+        [Test]
+        public void MultiZoneBrief_IsUnsupported()
+        {
+            PuzzleBrief multi = brief;
+            multi.Zones = 2;
+
+            PuzzleMultiShipSearch search = PuzzleMultiShipSearch.Prepare(planets, sim, multi, Seed);
+
+            Assert.AreEqual(PuzzleBakeStatus.UnsupportedBrief, search.Status);
+            search.Dispose();
+        }
+
+        [Test]
+        public void Confirm_InvalidShips_IsRejected()
+        {
+            PuzzleData field = ScriptableObject.CreateInstance<PuzzleData>();
+            PuzzleFieldBake.Apply(brief, field, planets, sim);
+            FleetField fleet = FleetField.From(field, sim);
+            FleetZoneResult found = new(
+                true, default, new List<PuzzleShipRescue>(), null, new[] { new PuzzleShip() });
+
+            PuzzleMultiShipResult result = PuzzleMultiShipBake.ConfirmZone(field, fleet, found, brief);
+
+            Assert.AreEqual(PuzzleBakeStatus.NoSolution, result.Status);
+            Object.DestroyImmediate(field);
         }
 
         [Test]
