@@ -57,7 +57,7 @@ namespace DigitalLove.Game.PuzzleSelection
             Systems(sizes, Seat, radius, gap);
 
         public static PuzzleMapLayout Systems(
-            IReadOnlyList<int> sizes, Vector3 seat, float radius = 0.24f, float gap = -0.05f)
+            IReadOnlyList<int> sizes, Vector3 seat, float radius, float gap)
         {
             int total = Total(sizes);
             if (sizes == null || sizes.Count <= 1 || total <= 0)

@@ -67,6 +67,17 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
         }
 
         [Test]
+        public void Systems_ReadACustomSeat()
+        {
+            Vector3 seat = new(0f, 0f, -0.5f);
+            PuzzleMapLayout layout = PuzzleMapLayout.Systems(new[] { 7, 8 }, seat, 0.24f, -0.05f);
+
+            for (int i = 0; i < layout.SystemCount; i++)
+                Assert.AreEqual(
+                    seat.magnitude, Vector3.Distance(layout.Centre(i), seat), 0.0001f);
+        }
+
+        [Test]
         public void Systems_KeepTodaysChordBetweenNeighbours()
         {
             int[] sizes = { 7, 8, 6, 10 };
@@ -99,7 +110,7 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
             };
             for (int s = 0; s < sets.Length; s++)
             {
-                PuzzleMapLayout layout = PuzzleMapLayout.Systems(sets[s]);
+                PuzzleMapLayout layout = PuzzleMapLayout.Systems(sets[s], 0.24f, -0.05f);
                 for (int i = 0; i < layout.Count; i++)
                     Assert.LessOrEqual(
                         Vector3.Distance(layout.At(i), PuzzleMapLayout.Seat), 0.62f,

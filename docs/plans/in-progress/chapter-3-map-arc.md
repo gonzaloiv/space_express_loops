@@ -103,3 +103,25 @@ centres on an arc** around the seat instead; each system's spiral stays as it is
    and the freelance system and it still holds.
 7. `ArcSpacing` reads right at two and four systems; 1.0 is today's spacing and the floor for the
    default rim overlap, so raise it if the systems crowd on the curve, then re-run the EditMode bounds.
+
+## Review (2026-11-29)
+
+**Verdict:** landed and coherent. The arc is the circle through the map origin centred on the seat;
+every centre is `R` from the seat, adjacent centres keep today's chord, and the reach bound holds.
+`MapChapterTests` (9) and `PuzzleMapTests` (11) pass on 2026-11-29.
+
+- **Fixed — duplicated defaults.** Both `Systems` overloads declared `radius = 0.24f, gap = -0.05f`,
+  so a direct seat call could drift from `Systems(sizes)`; the seat overload now requires both
+  (`PuzzleMapLayout.cs:59-60`), leaving the 3-arg entry point as the single source of defaults.
+- **Fixed — the reach figures are pinned.** `Systems_KeepEveryJobWithinSeatedReach` now passes
+  `0.24f, -0.05f` explicitly (`MapChapterTests.cs:113`), so the 0.62 bound is tied to the figures the
+  plan quotes, not to whatever the defaults later become.
+- **Added — the seat overload is covered.** `Systems_ReadACustomSeat` puts a `(0, 0, -0.5)` seat in and
+  asserts every centre is `seat.magnitude` from it (`MapChapterTests.cs:69-78`); production only calls
+  the default path, so this is the test that proves the parameter is read.
+- **Accepted — the `Seat` constant can go stale.** It is the scene's `SeatSettings.distance` (0.45 m)
+  over `MapRoot`'s 1.05 scale; no EditMode test can read the prefab or scene, so only the headset pass
+  catches a moved seat or a rescaled root. Recorded in Decisions; no code guard fits today.
+- **Accepted — `Spiral` keeps six parameters.** It is unchanged by this plan
+  (`PuzzleMapLayout.cs:115-116`), so the five-parameter rule is met only on the new `PlaceOnArc`;
+  folding `height` into a settings value would touch the single-chapter path for no behaviour.
