@@ -76,6 +76,23 @@ namespace DigitalLove.Game.Spatial
             }
         }
 
+        // A pinch counts as touching a body only when a scalable source's centre is inside it: the
+        // zone scales a source by the factor at that centre (ApplyTo), so a partial overlap of the
+        // body changes nothing.
+        public bool CoversScalable(SourceSpec[] specs)
+        {
+            for (int i = 0; i < specs.Length; i++)
+            {
+                if (specs[i].FixedMass)
+                    continue;
+
+                if (InsideFactor(specs[i].Home) > 0f)
+                    return true;
+            }
+
+            return false;
+        }
+
         public float StepDivisor(Vector3 position) =>
             IsActive ? FactorAt(position) : 1f;
 

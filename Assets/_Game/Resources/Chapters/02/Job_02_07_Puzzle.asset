@@ -20,7 +20,7 @@ MonoBehaviour:
   cubeSizeMin: 0.033762567
   cubeSizeMax: 0.13040741
   frames:
-  - centre: {x: 0.03931679, y: 0.054283004, z: 0.013230786}
+  - centre: {x: -0.06768636, y: 0.044220466, z: 0.37217632}
     size: 0.13040741
   captureRadius: 0.058801867
   translatable: 1

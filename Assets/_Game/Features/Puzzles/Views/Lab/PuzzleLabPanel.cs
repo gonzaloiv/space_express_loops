@@ -184,6 +184,8 @@ namespace DigitalLove.Game.SpaceShaping
                     return "KEEP CLEAR OF THE PLANETS";
                 case ZoneRefusal.OutOfEntropy:
                     return "OUT OF ENTROPY - RESET";
+                case ZoneRefusal.NoEffect:
+                    return "NO CHANGE";
                 default:
                     return string.Empty;
             }

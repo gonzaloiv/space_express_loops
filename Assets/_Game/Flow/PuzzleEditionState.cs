@@ -122,7 +122,10 @@ namespace DigitalLove.Game.Flow
 
         private void OnRefused(ZoneRefusal reason)
         {
-            if (reason != ZoneRefusal.OutOfEntropy || Time.unscaledTime < nextRefusalCueAt)
+            if (reason != ZoneRefusal.OutOfEntropy && reason != ZoneRefusal.NoEffect)
+                return;
+
+            if (Time.unscaledTime < nextRefusalCueAt)
                 return;
 
             nextRefusalCueAt = Time.unscaledTime + refusalCueCooldownSecs;

@@ -1,10 +1,12 @@
 using System.Collections.Generic;
+using DigitalLove.Game.Spatial;
 using UnityEngine;
 
 namespace DigitalLove.Game.SpaceShaping.Creator
 {
-    // A movable job's shipped frame must be the one Place would pick, keep clear of every ship's
-    // endpoints, and still need moving: scaling it in place must not solve the job.
+    // A movable job's shipped frame must be the one Place would pick, wrap a scalable planet, keep
+    // clear of every ship's endpoints, and still need moving: scaling it in place must not solve the
+    // job.
     public static class PuzzleStartFrameCheck
     {
         public static void CheckMovable(
@@ -15,6 +17,12 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 return;
 
             PuzzleFrame frame = puzzle.frames[0];
+            if (!CoversScalable(puzzle, frame, settings))
+            {
+                failures.Add("start frame covers no scalable planet");
+                return;
+            }
+
             if (!AtPlacedSpot(puzzle, contract, settings, frame, failures))
                 return;
 
@@ -36,6 +44,17 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             failures.Add("no start frame");
             return false;
+        }
+
+        private static bool CoversScalable(
+            PuzzleData puzzle, PuzzleFrame frame, PuzzleSimSettings? settings)
+        {
+            if (puzzle.sources == null || puzzle.sources.Length == 0)
+                return false;
+
+            float falloff = settings.HasValue ? settings.Value.ZoneFalloff : 0f;
+            SpaceZone zone = new(frame.centre, frame.BoxSize * 0.5f, 1f, falloff);
+            return zone.CoversScalable(SourceSpecs.ForCoverage(puzzle.sources));
         }
 
         private static bool AtPlacedSpot(

@@ -147,6 +147,29 @@ namespace DigitalLove.Game.SpaceShaping
             Recompute();
         }
 
+        // The runtime commit: a pinch that changes nothing is refused instead of adding a command.
+        // The bake keeps using CommitPreview (ApplyZone) so its verifier and replays are unaffected.
+        public bool TryCommitPreview(out ZoneRefusal refusal)
+        {
+            if (!log.HasPreview)
+            {
+                refusal = ZoneRefusal.None;
+                return true;
+            }
+
+            if (log.PreviewHasEffect)
+            {
+                CommitPreview();
+                refusal = ZoneRefusal.None;
+                return true;
+            }
+
+            log.DiscardPreview();
+            Recompute();
+            refusal = ZoneRefusal.NoEffect;
+            return false;
+        }
+
         public bool Undo()
         {
             if (!log.Undo())

@@ -30,6 +30,20 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void Validate_MovableFrameWithNoScalableSource_Fails()
+        {
+            PuzzleData puzzle = TwoShipPuzzle();
+            puzzle.zoneCentre = new Vector3(0.25f, 0.2f, 0f);
+            puzzle.frames = new[] { new PuzzleFrame { centre = puzzle.zoneCentre, size = 0.1f } };
+
+            Assert.IsFalse(
+                PuzzleJobValidator.Validate(
+                    puzzle, PuzzleSolutionKind.Curve, Solution(), Contract(),
+                    out List<string> failures));
+            Assert.That(failures, Does.Contain("start frame covers no scalable planet"));
+        }
+
+        [Test]
         public void ContainsEndpoint_ZoneOverShipTwoOrigin_Counts()
         {
             PuzzleZone zone = new()
@@ -52,7 +66,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             puzzle.sources = new[]
             {
                 new PuzzleSource { home = Vector3.zero, scale = 0.1f, centreOnly = true },
-                new PuzzleSource { home = new Vector3(0f, 0.2f, 0f), scale = 0.1f },
+                new PuzzleSource { home = new Vector3(0.5f, 0.2f, 0f), scale = 0.1f },
                 new PuzzleSource { home = new Vector3(-1f, 0.2f, 0f), scale = 0.1f },
                 new PuzzleSource { home = new Vector3(1f, 0.2f, 0f), scale = 0.1f }
             };

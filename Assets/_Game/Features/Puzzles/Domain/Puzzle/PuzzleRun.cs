@@ -34,6 +34,9 @@ namespace DigitalLove.Game.SpaceShaping
 
         public void CommitPreview() => Session.CommitPreview();
 
+        public bool TryCommitPreview(out ZoneRefusal refusal) =>
+            Session.TryCommitPreview(out refusal);
+
         public TrajectoryResult[] Simulate()
         {
             LastResults = SimulatePreview();

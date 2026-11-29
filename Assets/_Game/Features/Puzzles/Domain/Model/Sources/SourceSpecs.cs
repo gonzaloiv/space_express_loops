@@ -25,5 +25,22 @@ namespace DigitalLove.Game.SpaceShaping
 
             return specs;
         }
+
+        // The fields a coverage test needs: whether a source is fixed and where it sits. The scale
+        // envelope is irrelevant, so callers without sim settings can still ask the question.
+        public static SourceSpec[] ForCoverage(PuzzleSource[] sources)
+        {
+            SourceSpec[] specs = new SourceSpec[sources.Length];
+            for (int i = 0; i < specs.Length; i++)
+            {
+                specs[i] = new SourceSpec
+                {
+                    Home = sources[i].home,
+                    FixedMass = sources[i].fixedMass
+                };
+            }
+
+            return specs;
+        }
     }
 }

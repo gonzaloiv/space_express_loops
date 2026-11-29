@@ -8,6 +8,8 @@ namespace DigitalLove.Game.SpaceShaping
     // the effective zone set and entropy they produce.
     public sealed class ZoneCommandLog
     {
+        private const float CostEpsilon = 0.0001f;
+
         private readonly List<SpaceScaleCommand> commands = new();
         private readonly List<SpaceZone> zones = new();
 
@@ -18,6 +20,14 @@ namespace DigitalLove.Game.SpaceShaping
         public int Count => commands.Count;
 
         public bool HasCommands => commands.Count > 0;
+
+        public bool HasPreview => preview != null;
+
+        // A pinch that leaves its region at the reference scale (or an inactive zone) changes nothing.
+        public bool PreviewHasEffect =>
+            preview != null && preview.Zone.IsActive && preview.EntropyCost > CostEpsilon;
+
+        public void DiscardPreview() => preview = null;
 
         public float LastCost => commands.Count > 0 ? commands[commands.Count - 1].EntropyCost : 0f;
 

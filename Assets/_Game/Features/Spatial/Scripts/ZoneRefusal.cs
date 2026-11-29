@@ -5,6 +5,7 @@ namespace DigitalLove.Game.Spatial
         None,
         Locked,
         OutOfBounds,
-        OutOfEntropy
+        OutOfEntropy,
+        NoEffect
     }
 }

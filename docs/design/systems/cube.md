@@ -104,6 +104,11 @@ count.
 - The cube keeps a **committed check lamp** after landing — it shows the last check's outcome until
   the next edit. A locked gesture or an over-budget scale **flashes the frame** instead of failing
   silently.
+- A pinch that leaves its region at the same scale **spends nothing, adds no command and does not
+  launch**: the frame flashes and the message reads "NO CHANGE". Empty space and a locked body are
+  still real edits — a zone warps the metric wherever it sits, so it spends and bends any ship that
+  crosses it. A planet only moves or scales when its centre is inside the cube, and a zone never pulls
+  planets.
 - The cube may not cover a ship's origin or destination, but the keep-out is only the cube's own box
   (the zone does nothing on or outside its faces), so the frame can sit closer than the old falloff
   band allowed. A refused move shows **one red copy of the frame** at the hand while it stays blocked;

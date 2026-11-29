@@ -1,10 +1,13 @@
+using DigitalLove.Game.Spatial;
 using UnityEngine;
 
 namespace DigitalLove.Game.SpaceShaping.Creator
 {
     // A movable job's start cube. It sits at the brief's start spot, unless scaling the cube right
     // there already solves the job (moving it would be optional); then it takes the nearest candidate
-    // spot where scaling alone fails and no endpoint is covered, so the player has to move it.
+    // spot where scaling alone fails and no endpoint is covered, so the player has to move it. The
+    // spot must also wrap a scalable planet: a metric-only first pinch is legal mid-run but not as the
+    // opening move, where the lesson is a body.
     public static class PuzzleStartFrame
     {
         private const int ScaleSamples = 25;
@@ -12,6 +15,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         public static Vector3 Place(
             PuzzleData puzzle, PuzzleSimSettings settings, Vector3 preferred, float size)
         {
+            if (puzzle.sources == null || puzzle.sources.Length == 0)
+                return preferred;
+
             if (Accepts(puzzle, settings, preferred, size))
                 return preferred;
 
@@ -56,8 +62,13 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         private static bool Accepts(
             PuzzleData puzzle, PuzzleSimSettings settings, Vector3 centre, float size)
         {
+            if (puzzle.sources == null || puzzle.sources.Length == 0)
+                return false;
+
             PuzzleZone resting = PuzzleZoneCandidates.Zone(centre, size, 1f, settings.ZoneFalloff);
-            return !PuzzleZoneCandidates.ContainsEndpoint(resting, puzzle)
+            SourceSpec[] specs = SourceSpecs.ForCoverage(puzzle.sources);
+            return resting.ToSpaceZone().CoversScalable(specs)
+                && !PuzzleZoneCandidates.ContainsEndpoint(resting, puzzle)
                 && !SolvesInPlace(puzzle, settings, centre, size);
         }
     }
