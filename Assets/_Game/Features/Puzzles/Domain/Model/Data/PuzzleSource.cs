@@ -10,5 +10,6 @@ namespace DigitalLove.Game.SpaceShaping
         public string name;
         public bool fixedMass;
         public bool centreOnly;
+        public bool pushes;
     }
 }

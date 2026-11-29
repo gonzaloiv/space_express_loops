@@ -60,6 +60,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         [Min(0)]
         public int anchors;
 
+        [Tooltip("Planets off the chord that push instead of pulling. Shrinking one opens the run; " +
+            "growing one shoves it aside.")]
+        [Min(0)]
+        public int pushes;
+
         [Tooltip("The frame may be resized at runtime (1x to 2x).")]
         public bool resizable;
 

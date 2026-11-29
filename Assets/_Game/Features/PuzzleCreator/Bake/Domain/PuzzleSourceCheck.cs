@@ -17,6 +17,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             CheckSolution(puzzle, solution, contract, failures);
             CheckBlockers(sources, sun, puzzle, contract, failures);
             PuzzleAnchorCheck.Check(puzzle, contract, failures);
+            PuzzleRepulsorCheck.Check(puzzle, solution, contract, failures);
         }
 
         private static void CheckSun(

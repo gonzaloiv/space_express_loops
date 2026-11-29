@@ -122,7 +122,7 @@ namespace DigitalLove.Game.SpaceShaping
                 FieldPlanetBehaviour planet = Source(slot++);
                 planet.Spawn(
                     session.GetPosition(i), session.GetScale(i), i, session.Name(i),
-                    new FieldPlanetLook(session.IsFixed(i)));
+                    new FieldPlanetLook(session.IsFixed(i), session.Pushes(i)));
                 planet.ClearRouteColor();
             }
 

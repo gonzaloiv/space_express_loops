@@ -19,7 +19,8 @@ namespace DigitalLove.Game.SpaceShaping
                     MaxScale = fixedMass ? scale : scale * settings.MaxScaleFactor,
                     Name = sources[i].name,
                     CentreOnly = sources[i].centreOnly,
-                    FixedMass = fixedMass
+                    FixedMass = fixedMass,
+                    Pushes = sources[i].pushes
                 };
             }
 

@@ -8,7 +8,12 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         private const int MinSamples = 2;
 
         public static bool TrySelect(
-            PuzzleData puzzle, PuzzleSimSettings settings, PuzzleBrief brief, out PuzzleSolution solution)
+            PuzzleData puzzle, PuzzleSimSettings settings, PuzzleBrief brief, out PuzzleSolution solution) =>
+            TrySelect(puzzle, settings, brief, brief.RequiresPushes, out solution);
+
+        public static bool TrySelect(
+            PuzzleData puzzle, PuzzleSimSettings settings, PuzzleBrief brief,
+            bool requiresPushes, out PuzzleSolution solution)
         {
             if (!brief.SupportsZones)
             {
@@ -17,7 +22,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             }
 
             PuzzleSolutionContext context =
-                PuzzleSolutionContext.Create(puzzle, settings, brief.Mechanism);
+                PuzzleSolutionContext.Create(puzzle, settings, brief.Mechanism, requiresPushes);
             return TrySelect(context, brief, out solution);
         }
 
@@ -31,7 +36,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 return false;
 
             PuzzleSolutionContext context =
-                PuzzleSolutionContext.Create(puzzle, settings, brief.Mechanism);
+                PuzzleSolutionContext.Create(
+                    puzzle, settings, brief.Mechanism, brief.RequiresPushes);
             float[] sizes = { puzzle.frames[0].size };
             float[] scales = PuzzleZoneCandidates.Scales(
                 context.Settings, PuzzleZoneCandidates.DefaultSamples);
@@ -62,10 +68,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
         public static bool TryFindAtWidth(
             PuzzleData puzzle, PuzzleSimSettings settings, PuzzleBrief brief, float width,
-            out PuzzleSolution solution)
+            bool requiresPushes, out PuzzleSolution solution)
         {
             PuzzleSolutionContext context =
-                PuzzleSolutionContext.Create(puzzle, settings, PuzzleMechanism.Any);
+                PuzzleSolutionContext.Create(
+                    puzzle, settings, PuzzleMechanism.Any, requiresPushes);
             if (brief.Zones <= 1)
                 return TryBestSingleAtWidth(context, width, out solution);
 
@@ -101,7 +108,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 centre, sizes, scales, context.Settings.ZoneFalloff);
             for (int i = 0; i < zones.Count; i++)
             {
-                if (!TryZone(context, zones[i], out PuzzleSolution candidate))
+                if (!TryZone(context, zones[i], out PuzzleSolution candidate)
+                    || !context.AcceptsPushes(candidate.Zones))
                     continue;
 
                 if (best.Zones == null || candidate.EntropySpent < best.EntropySpent)
@@ -160,7 +168,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 centre, sizes, scales, context.Settings.ZoneFalloff);
             for (int i = 0; i < zones.Count; i++)
             {
-                if (TryZone(context, zones[i], out PuzzleSolution solution))
+                if (TryZone(context, zones[i], out PuzzleSolution solution)
+                    && context.AcceptsPushes(solution.Zones))
                     found.Add(solution);
             }
 

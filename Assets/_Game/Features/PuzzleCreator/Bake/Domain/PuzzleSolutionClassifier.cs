@@ -107,7 +107,72 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             bool[] obstacles = new bool[setup.Sources.Length];
             MarkCrashSources(obstacles, startResults);
             MarkChords(obstacles, setup);
+            MarkRepulsors(obstacles, setup, startResults);
             return obstacles;
+        }
+
+        private static void MarkRepulsors(
+            bool[] obstacles, SpaceShapingSetup setup, IReadOnlyList<TrajectoryResult> startResults)
+        {
+            for (int i = 0; i < setup.Sources.Length; i++)
+            {
+                SourceSpec source = setup.Sources[i];
+                if (!source.Pushes || source.FixedMass || source.CentreOnly)
+                    continue;
+
+                float reach = RepulsorReach.Radius(source);
+                if (NearAnyChord(source.Home, reach, setup)
+                    || NearAnyStartPath(source.Home, reach, startResults))
+                    obstacles[i] = true;
+            }
+        }
+
+        private static bool NearAnyChord(Vector3 home, float reach, SpaceShapingSetup setup)
+        {
+            if (setup.Ships == null)
+                return false;
+
+            for (int i = 0; i < setup.Ships.Length; i++)
+            {
+                if (PuzzleRunGeometry.DistanceToSegment(
+                        home, setup.Ships[i].Origin, setup.Ships[i].Destination) <= reach)
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool NearAnyStartPath(
+            Vector3 home, float reach, IReadOnlyList<TrajectoryResult> startResults)
+        {
+            if (startResults == null)
+                return false;
+
+            for (int i = 0; i < startResults.Count; i++)
+            {
+                if (NearPath(home, reach, startResults[i]))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool NearPath(Vector3 home, float reach, TrajectoryResult result)
+        {
+            if (!result.HasPoints)
+                return false;
+
+            if (result.Points.Count == 1)
+                return (result.Points[0] - home).sqrMagnitude <= reach * reach;
+
+            for (int i = 1; i < result.Points.Count; i++)
+            {
+                if (PuzzleRunGeometry.DistanceToSegment(home, result.Points[i - 1], result.Points[i])
+                    <= reach)
+                    return true;
+            }
+
+            return false;
         }
 
         private static void MarkCrashSources(

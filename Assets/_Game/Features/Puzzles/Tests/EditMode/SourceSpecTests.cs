@@ -78,6 +78,27 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         }
 
         [Test]
+        public void From_CarriesPushes()
+        {
+            PuzzleSource[] sources =
+            {
+                new() { home = Vector3.zero, scale = 2f, pushes = true }
+            };
+
+            SourceSpec[] specs = SourceSpecs.From(sources, new PuzzleSimSettings());
+
+            Assert.IsTrue(specs[0].Pushes);
+        }
+
+        [Test]
+        public void Scaled_KeepsPushes()
+        {
+            SourceSpec spec = new() { Home = Vector3.one, InitialScale = 2f, Pushes = true };
+
+            Assert.IsTrue(spec.Scaled(Vector3.zero, 2f).Pushes);
+        }
+
+        [Test]
         public void ApplyTo_KeepsAFixedSourceInPlaceAndSize()
         {
             Vector3[] positions = { Vector3.right, -Vector3.right };

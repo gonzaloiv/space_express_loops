@@ -107,7 +107,7 @@ namespace DigitalLove.Game.SpaceShaping
 
         public bool IsSun(int index) => setup.Sources[index].CentreOnly;
 
-        public bool IsFixed(int index) => setup.Sources[index].FixedMass;
+        public SourceSpec Source(int index) => setup.Sources[index];
 
         public Vector3 GetPosition(int index) => positions[index];
 
@@ -188,7 +188,11 @@ namespace DigitalLove.Game.SpaceShaping
             {
                 float radius = scales[i] * 0.5f;
                 float mass = radius * radius * radius;
-                field.Add(new SpaceSource(positions[i], radius, mass * setup.Sim.SourceStrengthScale));
+                float strength = mass * setup.Sim.SourceStrengthScale;
+                if (setup.Sources[i].Pushes)
+                    strength = -strength;
+
+                field.Add(new SpaceSource(positions[i], radius, strength));
             }
 
             return field;

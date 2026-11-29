@@ -21,6 +21,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         public int Ships;
         public PuzzleShipRelation Relation;
         public int Anchors;
+        public int Pushes;
         public bool NoFail;
         public bool NoGrade;
         public bool NoIntro;
@@ -39,6 +40,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             Mechanism == PuzzleMechanism.Any || Mechanism == PuzzleMechanism.Clear
             || Mechanism == PuzzleMechanism.Curve;
 
+        public bool RequiresPushes =>
+            Pushes > 0 && Mechanism != PuzzleMechanism.Any;
+
         public static PuzzleBrief From(PuzzleSeed seed, SpaceShapingSettings settings) => new()
         {
             EndpointClearance = settings.endpointClearance,
@@ -56,6 +60,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             Ships = Mathf.Max(1, seed.ships),
             Relation = seed.relation,
             Anchors = Mathf.Max(0, seed.anchors),
+            Pushes = Mathf.Max(0, seed.pushes),
             NoFail = seed.noFail,
             NoGrade = seed.noGrade,
             NoIntro = seed.noIntro,

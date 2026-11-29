@@ -123,7 +123,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             context.Evaluations++;
             PuzzleChain candidate = Evaluate(context, Append(prefix.Zones, zone));
-            if (final && (!candidate.Arrived || !context.Solution.Matches(candidate.Solution.Kind)))
+            if (final && (!candidate.Arrived || !context.Solution.Matches(candidate.Solution.Kind)
+                || !context.Solution.AcceptsPushes(candidate.Zones)))
                 return;
 
             next.Add(candidate);
@@ -152,7 +153,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             for (int i = 0; i < beam.Count; i++)
             {
                 PuzzleChain chain = beam[i];
-                if (!chain.Arrived || !Matches(context, chain))
+                if (!chain.Arrived || !Matches(context, chain)
+                    || !context.Solution.AcceptsPushes(chain.Zones))
                     continue;
 
                 if (!found || Precedes(chain, best, false))

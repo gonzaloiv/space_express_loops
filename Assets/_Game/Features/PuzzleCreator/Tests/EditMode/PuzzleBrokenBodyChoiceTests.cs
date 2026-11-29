@@ -68,6 +68,61 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             Assert.IsFalse(sources[0].fixedMass);
         }
 
+        [Test]
+        public void MarkPushes_TakesTheNearestOffChordCandidate()
+        {
+            PuzzleSource onChord = Planet(Vector3.zero);
+            PuzzleSource near = PushPlanet(new Vector3(0f, 0f, 0.45f));
+            PuzzleSource far = PushPlanet(new Vector3(0f, 0f, 0.6f));
+            PuzzleSource[] sources = { onChord, far, near };
+
+            Assert.IsTrue(PuzzleBrokenBodyChoice.MarkPushes(
+                sources, Vector3.left, Vector3.right, 1));
+
+            Assert.IsTrue(sources[2].pushes);
+            Assert.IsFalse(sources[0].pushes);
+            Assert.IsFalse(sources[1].pushes);
+        }
+
+        [Test]
+        public void MarkPushes_OffReach_Fails()
+        {
+            PuzzleSource[] sources = { PushPlanet(new Vector3(0f, 0f, 0.6f)) };
+
+            Assert.IsFalse(PuzzleBrokenBodyChoice.MarkPushes(
+                sources, Vector3.left, Vector3.right, 1));
+            Assert.IsFalse(sources[0].pushes);
+        }
+
+        [Test]
+        public void MarkPushes_SkipsAnchors()
+        {
+            PuzzleSource anchor = Planet(new Vector3(0f, 0f, 0.45f));
+            anchor.fixedMass = true;
+            PuzzleSource push = PushPlanet(new Vector3(0f, 0f, 0.45f));
+            PuzzleSource[] sources = { anchor, push };
+
+            Assert.IsTrue(PuzzleBrokenBodyChoice.MarkPushes(
+                sources, Vector3.left, Vector3.right, 1));
+
+            Assert.IsFalse(sources[0].pushes);
+            Assert.IsTrue(sources[1].pushes);
+        }
+
+        [Test]
+        public void MarkPushes_IsDeterministic()
+        {
+            PuzzleSource first = PushPlanet(new Vector3(0f, 0f, 0.45f));
+            PuzzleSource second = PushPlanet(new Vector3(0f, 0f, 0.45f));
+            PuzzleSource[] sources = { first, second };
+
+            Assert.IsTrue(PuzzleBrokenBodyChoice.MarkPushes(
+                sources, Vector3.left, Vector3.right, 1));
+
+            Assert.IsTrue(sources[0].pushes);
+            Assert.IsFalse(sources[1].pushes);
+        }
+
         private static PuzzleSource Sun() =>
             new() { home = new Vector3(0f, 0.1f, 0f), scale = 0.2f, centreOnly = true };
 
@@ -76,5 +131,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
 
         private static PuzzleSource Endpoint(float x) =>
             new() { home = new Vector3(x, 0f, 0f), scale = 0.2f };
+
+        private static PuzzleSource PushPlanet(Vector3 home) =>
+            new() { home = home, scale = 0.4f };
     }
 }

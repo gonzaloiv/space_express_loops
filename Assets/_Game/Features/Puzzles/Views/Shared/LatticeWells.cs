@@ -49,7 +49,24 @@ namespace DigitalLove.Game.SpaceShaping
             }
 
             if (freshBaseline || AtRest(session))
+            {
                 sources.CopyTo(baseline);
+                ClearPushes(session, baseline);
+            }
+        }
+
+        private static void ClearPushes(
+            SpaceShapingSession session, NativeArray<SpaceSource> baseline)
+        {
+            for (int i = 0; i < baseline.Length; i++)
+            {
+                if (!session.Pushes(i))
+                    continue;
+
+                SpaceSource source = baseline[i];
+                source.Strength = 0f;
+                baseline[i] = source;
+            }
         }
 
         // The wells to draw: none when off, every well, or only the change from the baseline.

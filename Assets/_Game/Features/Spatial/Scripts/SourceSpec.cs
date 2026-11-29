@@ -11,6 +11,7 @@ namespace DigitalLove.Game.Spatial
         public string Name;
         public bool CentreOnly;
         public bool FixedMass;
+        public bool Pushes;
 
         public SourceSpec Scaled(Vector3 centre, float factor) => new()
         {
@@ -20,7 +21,8 @@ namespace DigitalLove.Game.Spatial
             MaxScale = MaxScale * factor,
             Name = Name,
             CentreOnly = CentreOnly,
-            FixedMass = FixedMass
+            FixedMass = FixedMass,
+            Pushes = Pushes
         };
     }
 }

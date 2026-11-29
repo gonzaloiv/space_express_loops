@@ -25,12 +25,17 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private List<Renderer> anchorMarks = new();
         [Tooltip("Colour of the anchor mark when the body is neither tinted nor faded.")]
         [SerializeField] private ColorValue anchorColor;
+        [Tooltip("Repulsor bodies' mark, drawn apart from the anchor ring.")]
+        [SerializeField] private List<Renderer> pushMarks = new();
+        [Tooltip("Colour of the push mark when the body is neither tinted nor faded.")]
+        [SerializeField] private ColorValue pushColor;
 
         private Renderer activeRenderer;
         private MaterialPropertyBlock tintBlock;
         private bool visible = true;
         private bool marksShown = true;
         private bool anchored;
+        private bool pushed;
         private float radius = 0.1f;
         private Color baseColor = Color.white;
         private Color routeColor = Color.white;
@@ -39,6 +44,8 @@ namespace DigitalLove.Game.SpaceShaping
         private bool hasTint;
 
         public bool IsAnchored => anchored;
+
+        public bool IsPushed => pushed;
 
         public void Init(float radius, int variantSeed)
         {
@@ -80,9 +87,10 @@ namespace DigitalLove.Game.SpaceShaping
             ApplyMarksEnabled();
         }
 
-        public void SetAnchored(bool value)
+        public void SetLook(bool anchored, bool pushed)
         {
-            anchored = value;
+            this.anchored = anchored;
+            this.pushed = pushed;
             ApplyMarksEnabled();
             ApplyBaseColor();
         }
@@ -94,6 +102,9 @@ namespace DigitalLove.Game.SpaceShaping
 
             for (int i = 0; i < anchorMarks.Count; i++)
                 anchorMarks[i].enabled = visible && marksShown && anchored;
+
+            for (int i = 0; i < pushMarks.Count; i++)
+                pushMarks[i].enabled = visible && marksShown && pushed;
         }
 
         private void SetActiveRendererBySeed(int seed)
@@ -177,6 +188,7 @@ namespace DigitalLove.Game.SpaceShaping
                 Paint(marks[i], ColorFor(markColor.value));
 
             PaintAnchorMarks();
+            PaintPushMarks();
         }
 
         private void PaintAnchorMarks()
@@ -187,6 +199,16 @@ namespace DigitalLove.Game.SpaceShaping
             Color color = hasTint ? tintColor : anchorColor.value;
             for (int i = 0; i < anchorMarks.Count; i++)
                 Paint(anchorMarks[i], color);
+        }
+
+        private void PaintPushMarks()
+        {
+            if (!pushed)
+                return;
+
+            Color color = hasTint ? tintColor : pushColor.value;
+            for (int i = 0; i < pushMarks.Count; i++)
+                Paint(pushMarks[i], color);
         }
 
         private Color ColorFor(Color own)

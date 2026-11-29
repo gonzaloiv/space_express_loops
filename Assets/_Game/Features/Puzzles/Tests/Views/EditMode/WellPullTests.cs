@@ -87,6 +87,32 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         }
 
         [Test]
+        public void ARepulsor_PushesAway()
+        {
+            Vector3 point = new(0.2f, 0f, 0f);
+
+            Vector3 pushed = PullOne(-0.0004f, point);
+
+            Assert.Greater(pushed.x, point.x);
+            Assert.AreEqual(0f, pushed.y, 1e-6f);
+            Assert.AreEqual(0f, pushed.z, 1e-6f);
+        }
+
+        // The pull's gap cap is near zero at the surface; a push must not inherit it, or the ring is
+        // flattest where it should be deepest.
+        [Test]
+        public void ANearRepulsor_PushesFurtherThanAFarOne()
+        {
+            Vector3 near = new(Radius + 0.01f, 0f, 0f);
+            Vector3 far = new(0.3f, 0f, 0f);
+
+            float nearMove = PullOne(-0.0004f, near).x - near.x;
+            float farMove = PullOne(-0.0004f, far).x - far.x;
+
+            Assert.Greater(nearMove, farMove);
+        }
+
+        [Test]
         public void APointInsideASource_StaysPut()
         {
             Vector3 point = new(Radius * 0.5f, 0f, 0f);

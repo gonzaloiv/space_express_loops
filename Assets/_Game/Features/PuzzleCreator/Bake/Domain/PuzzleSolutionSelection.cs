@@ -10,9 +10,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         {
             solution = default;
             kind = PuzzleSolutionKind.Other;
+            bool requiresPushes = brief.RequiresPushes;
             PuzzleBrief any = brief;
             any.Mechanism = PuzzleMechanism.Any;
-            if (!PuzzleSolutionSearch.TrySelect(field, settings, any, out PuzzleSolution cheapest))
+            if (!PuzzleSolutionSearch.TrySelect(
+                    field, settings, any, requiresPushes, out PuzzleSolution cheapest))
                 return PuzzleBakeStatus.NoSolution;
 
             if (PuzzleSolutionClassifier.Matches(brief.Mechanism, cheapest.Kind))
@@ -23,7 +25,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             }
 
             kind = cheapest.Kind;
-            if (PuzzleSolutionSearch.TrySelect(field, settings, brief, out PuzzleSolution role))
+            if (PuzzleSolutionSearch.TrySelect(
+                    field, settings, brief, requiresPushes, out PuzzleSolution role))
             {
                 Debug.Log(
                     $"[Puzzle role] cheapest {cheapest.Kind} {cheapest.EntropySpent:F3}, " +
@@ -42,13 +45,14 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             float width = found.Zones[0].Width;
             float budget = found.EntropySpent * PuzzleGrade.BudgetFactor;
+            bool requiresPushes = brief.RequiresPushes;
             PuzzleBrief shorter = brief;
             shorter.Mechanism = PuzzleMechanism.Any;
             for (int zones = 1; zones < brief.Zones; zones++)
             {
                 shorter.Zones = zones;
                 if (PuzzleSolutionSearch.TryFindAtWidth(
-                        field, settings, shorter, width, out PuzzleSolution candidate)
+                        field, settings, shorter, width, requiresPushes, out PuzzleSolution candidate)
                     && candidate.EntropySpent <= budget)
                     return true;
             }

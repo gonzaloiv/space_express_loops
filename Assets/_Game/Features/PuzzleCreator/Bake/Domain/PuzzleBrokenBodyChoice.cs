@@ -66,5 +66,96 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             return onChord;
         }
+
+        public static bool MarkPushes(
+            PuzzleSource[] sources, Vector3 from, Vector3 to, int count) =>
+            MarkPushes(sources, new[] { new PuzzleShip { origin = from, destination = to } }, count);
+
+        public static bool MarkPushes(PuzzleSource[] sources, PuzzleShip[] runs, int count)
+        {
+            if (count <= 0)
+                return true;
+            if (sources == null || runs == null || runs.Length == 0)
+                return false;
+
+            int available = CountPushEligible(sources, runs);
+            if (available < count)
+                return false;
+
+            return MarkNearestPushes(sources, runs, count);
+        }
+
+        private static int CountPushEligible(PuzzleSource[] sources, PuzzleShip[] runs)
+        {
+            int available = 0;
+            for (int i = 0; i < sources.Length; i++)
+                if (EligiblePush(sources[i], runs))
+                    available++;
+
+            return available;
+        }
+
+        private static bool MarkNearestPushes(
+            PuzzleSource[] sources, PuzzleShip[] runs, int count)
+        {
+            for (int marked = 0; marked < count; marked++)
+            {
+                int best = NearestPush(sources, runs);
+                if (best < 0)
+                    return false;
+
+                sources[best].pushes = true;
+            }
+
+            return true;
+        }
+
+        private static int NearestPush(PuzzleSource[] sources, PuzzleShip[] runs)
+        {
+            int best = -1;
+            float bestDistance = float.MaxValue;
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (!EligiblePush(sources[i], runs))
+                    continue;
+
+                float distance = NearestRunDistance(sources[i].home, runs);
+                if (distance >= bestDistance)
+                    continue;
+
+                best = i;
+                bestDistance = distance;
+            }
+
+            return best;
+        }
+
+        private static bool EligiblePush(PuzzleSource source, PuzzleShip[] runs)
+        {
+            if (source.fixedMass || source.centreOnly || source.pushes)
+                return false;
+
+            for (int i = 0; i < runs.Length; i++)
+            {
+                if (PuzzleRunGeometry.IsEndpoint(source.home, runs[i].origin, runs[i].destination))
+                    return false;
+
+                if (PuzzleRunGeometry.IsOnChord(
+                        source.home, source.scale * 0.5f, runs[i].origin, runs[i].destination))
+                    return false;
+            }
+
+            return NearestRunDistance(source.home, runs) <= RepulsorReach.Radius(source);
+        }
+
+        private static float NearestRunDistance(Vector3 home, PuzzleShip[] runs)
+        {
+            float nearest = float.MaxValue;
+            for (int i = 0; i < runs.Length; i++)
+                nearest = Mathf.Min(
+                    nearest, PuzzleRunGeometry.DistanceToSegment(home, runs[i].origin, runs[i].destination));
+
+            return nearest;
+        }
     }
 }

@@ -116,6 +116,19 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void Classify_ShrunkRepulsorOffChord_IsClear()
+        {
+            PuzzleData puzzle = Field(Pusher());
+            SpaceShapingSetup setup = Setup(puzzle);
+            SpaceShapingSession solved = Solve(setup, Zone(0.45f, 0.6f));
+            TrajectoryResult[] start = { Miss() };
+
+            Assert.AreEqual(
+                PuzzleSolutionKind.Clear, PuzzleSolutionClassifier.Classify(solved, setup, start));
+            Object.DestroyImmediate(puzzle);
+        }
+
+        [Test]
         public void Matches_RequestedRole_IsStrict()
         {
             Assert.IsFalse(PuzzleSolutionClassifier.Matches(
@@ -161,6 +174,13 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         {
             home = new Vector3(0f, 0f, 0.3f),
             scale = 0.1f
+        };
+
+        private static PuzzleSource Pusher() => new()
+        {
+            home = new Vector3(0f, 0f, 0.45f),
+            scale = 0.4f,
+            pushes = true
         };
 
         private static PuzzleZone Zone(float z, float scale) =>

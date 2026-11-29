@@ -24,9 +24,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             if (!pick.Picked)
                 return false;
 
-            if (!AddSun(brief, puzzle, planetSources, planets.planets))
+            if (!PuzzleSunSources.TryWithBrief(
+                    brief, planets.planets, planetSources, out PuzzleSource[] sources))
                 return false;
 
+            puzzle.sources = sources;
             PlaceRun(puzzle, pick.Origin, pick.Destination);
             if (!MarkBodies(brief, puzzle, pick.Origin, pick.Destination))
                 return false;
@@ -75,36 +77,14 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         private static bool MarkBodies(
             PuzzleBrief brief, PuzzleData puzzle, Vector3 origin, Vector3 destination)
         {
-            if (brief.Anchors <= 0 || brief.IsMulti)
+            if (brief.IsMulti)
                 return true;
 
-            return PuzzleBrokenBodyChoice.Mark(puzzle.sources, origin, destination, brief.Anchors);
-        }
-
-        private static bool AddSun(
-            PuzzleBrief brief, PuzzleData puzzle, PuzzleSource[] planetSources,
-            PuzzleFieldPlanet[] planets)
-        {
-            if (brief.SunRadius <= 0f)
-            {
-                puzzle.sources = planetSources;
-                return true;
-            }
-
-            if (brief.SunPlacement != PuzzleSunPlacement.OffCorridor)
-            {
-                puzzle.sources = PuzzleSunSources.WithSun(
-                    planetSources, brief.SunRadius, brief.SunScalable);
-                return true;
-            }
-
-            if (!PuzzleSunPlacementChoice.TryHome(
-                    planets, brief.SunRadius, brief.EndpointClearance, out Vector3 sunHome))
+            if (!PuzzleBrokenBodyChoice.Mark(puzzle.sources, origin, destination, brief.Anchors))
                 return false;
 
-            puzzle.sources = PuzzleSunSources.WithSun(
-                planetSources, brief.SunRadius, brief.SunScalable, sunHome);
-            return true;
+            return PuzzleBrokenBodyChoice.MarkPushes(
+                puzzle.sources, origin, destination, brief.Pushes);
         }
 
         private static PuzzleRunRequest BuildRunRequest(

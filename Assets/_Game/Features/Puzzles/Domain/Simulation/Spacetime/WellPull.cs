@@ -102,12 +102,15 @@ namespace DigitalLove.Game.SpaceShaping
             Vector3 offset = source.Position - point;
             float distance = offset.magnitude;
             float gap = distance - source.Radius;
-            if (gap <= 0f || source.Strength <= 0f)
+            if (gap <= 0f || source.Strength == 0f)
                 return Vector3.zero;
 
+            bool repels = source.Strength < 0f;
             float softened = Mathf.Sqrt(distance * distance + source.Radius * source.Radius);
-            float depth = gain * Mathf.Sqrt(source.Strength) / softened;
-            return offset * (Mathf.Min(depth, maxFraction * gap) / distance);
+            float depth = gain * Mathf.Sqrt(Mathf.Abs(source.Strength)) / softened;
+            float cap = repels ? maxFraction * distance : maxFraction * gap;
+            float move = Mathf.Min(depth, cap);
+            return offset * ((repels ? -move : move) / distance);
         }
     }
 }

@@ -33,14 +33,38 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
         }
 
         [Test]
-        public void EndpointsAndSun_NeverShowTheAnchorLook()
+        public void Spawn_ResetsThePushLook()
         {
-            AssertNoAnchor("Assets/_Game/Features/Puzzles/Models/Origin.prefab");
-            AssertNoAnchor("Assets/_Game/Features/Puzzles/Models/Destination.prefab");
-            AssertNoAnchor("Assets/_Game/Features/Puzzles/Models/Sun.prefab");
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            Assert.IsNotNull(prefab, PrefabPath);
+            GameObject instance = Object.Instantiate(prefab);
+            try
+            {
+                FieldPlanetBehaviour planet = instance.GetComponent<FieldPlanetBehaviour>();
+                Assert.IsNotNull(planet);
+                planet.Initialize();
+
+                planet.Spawn(Vector3.zero, 0.1f, 1, "push", new FieldPlanetLook(false, true));
+                Assert.IsTrue(planet.IsPushed);
+
+                planet.Spawn(Vector3.zero, 0.1f, 1, "normal", default);
+                Assert.IsFalse(planet.IsPushed);
+            }
+            finally
+            {
+                Object.DestroyImmediate(instance);
+            }
         }
 
-        private static void AssertNoAnchor(string path)
+        [Test]
+        public void EndpointsAndSun_NeverShowTheAnchorLook()
+        {
+            AssertNoBodies("Assets/_Game/Features/Puzzles/Models/Origin.prefab");
+            AssertNoBodies("Assets/_Game/Features/Puzzles/Models/Destination.prefab");
+            AssertNoBodies("Assets/_Game/Features/Puzzles/Models/Sun.prefab");
+        }
+
+        private static void AssertNoBodies(string path)
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             Assert.IsNotNull(prefab, path);
@@ -52,6 +76,7 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 planet.Initialize();
                 planet.Spawn(Vector3.zero, 0.1f, 1, "body", default);
                 Assert.IsFalse(planet.IsAnchored);
+                Assert.IsFalse(planet.IsPushed);
             }
             finally
             {
