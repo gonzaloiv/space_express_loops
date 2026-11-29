@@ -140,6 +140,24 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void BodyBrief_RunsASecondPass()
+        {
+            PuzzleMultiShipSearch free = PuzzleMultiShipSearch.Prepare(planets, sim, brief, Seed);
+            FleetZoneResult freeFound = free.Run();
+            free.Dispose();
+            Assert.IsNull(freeFound.Ships, "a body-free fleet must not run a body pass");
+
+            PuzzleBrief body = brief;
+            body.Anchors = 1;
+            PuzzleMultiShipSearch search = PuzzleMultiShipSearch.Prepare(planets, sim, body, Seed);
+            FleetZoneResult bodyFound = search.Run();
+            search.Dispose();
+
+            Assert.IsNotNull(bodyFound.Ships, "a body brief must pick the ships for the second pass");
+            Assert.Greater(bodyFound.Ships.Length, 0);
+        }
+
+        [Test]
         public void MultiZoneBrief_IsUnsupported()
         {
             PuzzleBrief multi = brief;
@@ -158,7 +176,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             PuzzleFieldBake.Apply(brief, field, planets, sim);
             FleetField fleet = FleetField.From(field, sim);
             FleetZoneResult found = new(
-                true, default, new List<PuzzleShipRescue>(), null, new[] { new PuzzleShip() });
+                true, default, new List<PuzzleShipRescue>(), null,
+                new FleetBodyPass(new[] { new PuzzleShip() }, PuzzleBakeStatus.Baked));
 
             PuzzleMultiShipResult result = PuzzleMultiShipBake.ConfirmZone(field, fleet, found, brief);
 

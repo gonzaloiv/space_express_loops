@@ -10,17 +10,33 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         public readonly PuzzleZone Zone;
         public readonly List<PuzzleShipRescue> Rescued;
         public readonly PuzzleShipScan Scan;
-        public readonly PuzzleShip[] Ships;
-        public readonly PuzzleBakeStatus Status;
+        public readonly FleetBodyPass Body;
 
         public FleetZoneResult(
             bool found, PuzzleZone zone, List<PuzzleShipRescue> rescued, PuzzleShipScan scan,
-            PuzzleShip[] ships = null, PuzzleBakeStatus status = PuzzleBakeStatus.Baked)
+            FleetBodyPass body = default)
         {
             Found = found;
             Zone = zone;
             Rescued = rescued;
             Scan = scan;
+            Body = body;
+        }
+
+        public PuzzleShip[] Ships => Body.Ships;
+
+        public PuzzleBakeStatus Status => Body.Status;
+    }
+
+    // The body pass's own outcome: the chosen ships and why a body pass failed. Grouped so a plain
+    // probe's result and a body pass share one constructor.
+    public readonly struct FleetBodyPass
+    {
+        public readonly PuzzleShip[] Ships;
+        public readonly PuzzleBakeStatus Status;
+
+        public FleetBodyPass(PuzzleShip[] ships, PuzzleBakeStatus status)
+        {
             Ships = ships;
             Status = status;
         }

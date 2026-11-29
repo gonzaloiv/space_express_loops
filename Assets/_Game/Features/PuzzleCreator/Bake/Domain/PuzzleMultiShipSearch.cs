@@ -90,12 +90,14 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzleShip[] ships = pristine.Rescued.SelectShips(fleet, brief);
             if (ships == null)
                 return new FleetZoneResult(
-                    false, default, null, pristine.Scan, null, PuzzleBakeStatus.NoSolution);
+                    false, default, null, pristine.Scan,
+                    new FleetBodyPass(ships, PuzzleBakeStatus.NoSolution));
 
             FleetField bodyField =
                 fleet.WithBodies(ships, brief.Anchors, brief.Pushes, out PuzzleBakeStatus status);
             if (bodyField == null)
-                return new FleetZoneResult(false, default, null, pristine.Scan, ships, status);
+                return new FleetZoneResult(
+                    false, default, null, pristine.Scan, new FleetBodyPass(ships, status));
 
             return new PuzzleMultiShipProbe(bodyField, brief, timings, ships).Find(token, onZone);
         }

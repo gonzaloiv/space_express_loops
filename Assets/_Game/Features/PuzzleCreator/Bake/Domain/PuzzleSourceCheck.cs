@@ -88,9 +88,21 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         private static bool OnChord(PuzzleSource sun, PuzzleData puzzle)
         {
             float radius = sun.scale * 0.5f;
+            float band = radius * PuzzleRunChoice.SunBlockBandFactor;
+            if (puzzle.ships != null && puzzle.ships.Length > 0)
+            {
+                for (int i = 0; i < puzzle.ships.Length; i++)
+                {
+                    if (PuzzleRunGeometry.DistanceToSegment(
+                            sun.home, puzzle.ships[i].origin, puzzle.ships[i].destination) < band)
+                        return true;
+                }
+
+                return false;
+            }
+
             return PuzzleRunGeometry.DistanceToSegment(
-                sun.home, puzzle.origin, puzzle.destination)
-                < radius * PuzzleRunChoice.SunBlockBandFactor;
+                sun.home, puzzle.origin, puzzle.destination) < band;
         }
     }
 }

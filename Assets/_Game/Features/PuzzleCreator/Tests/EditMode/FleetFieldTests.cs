@@ -111,6 +111,25 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void BodyMarking_ShippedFieldMatchesTheSnapshot()
+        {
+            PuzzleData asset = BodyField();
+            FleetField fleet = FleetField.From(asset, sim);
+            FleetField marked = fleet.WithBodies(asset.ships, 1, 1, out _);
+            PuzzleSource[] shipped = (PuzzleSource[])asset.sources.Clone();
+
+            Assert.AreEqual(
+                PuzzleBakeStatus.Baked, PuzzleBrokenBodyChoice.MarkBodies(shipped, asset.ships, 1, 1));
+            for (int i = 0; i < shipped.Length; i++)
+            {
+                Assert.AreEqual(marked.Sources[i].fixedMass, shipped[i].fixedMass, $"anchor {i}");
+                Assert.AreEqual(marked.Sources[i].pushes, shipped[i].pushes, $"push {i}");
+            }
+
+            Object.DestroyImmediate(asset);
+        }
+
+        [Test]
         public void Snapshot_DoesNotAliasTheAsset()
         {
             FleetField snapshot = FleetField.From(field, sim);

@@ -336,6 +336,28 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             },
         };
 
+        [Test]
+        public void SunOnChord_ChecksEveryShip()
+        {
+            PuzzleData puzzle = Puzzle(Sun());
+            puzzle.ships = new[]
+            {
+                new PuzzleShip
+                {
+                    origin = new Vector3(-1f, 0.5f, 0f),
+                    destination = new Vector3(1f, 0.5f, 0f)
+                },
+                new PuzzleShip
+                {
+                    origin = new Vector3(-1f, 0f, 0f),
+                    destination = new Vector3(1f, 0f, 0f)
+                }
+            };
+
+            Assert.IsTrue(PuzzleSourceCheck.SunOnChord(puzzle));
+            Object.DestroyImmediate(puzzle);
+        }
+
         private static PuzzleSource Sun() =>
             new() { home = Vector3.zero, scale = 0.1f, centreOnly = true };
 

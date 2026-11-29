@@ -125,7 +125,36 @@ second pass is needed only for a body brief; a body-free fleet keeps today's sin
 - Fast coverage passes: rescue selection, `WithBodies` determinism, chosen-ship filter, body-brief
   preparation, multi-zone rejection, invalid `found.Ships`, the repulsor push predicate, and the
   body-free fleet bake.
+- Added after the review: `PuzzleSourceCheck.OnChord` now checks every stored ship (not ship 0);
+  `BodyBrief_RunsASecondPass` covers the one-pass gate; `BodyMarking_ShippedFieldMatchesTheSnapshot`
+  locks the shared body helper; `SunOnChord_ChecksEveryShip` covers the fleet sun.
 - Open: no generic fleet seed bakes with an anchor. The first pass finds ships, but the first eligible
   anchor makes the chosen runs unrescuable (seed 13 anchors only returns `NoSolution`). A pinned or
   crafted body field, or a body-aware run/anchor choice, is still needed for the Creator exit test.
   Repulsor-only fleet bodies are likewise unproven on a seed. The plan stays open.
+
+## Review (2026-11-29)
+
+**Verdict:** the two-pass plumbing is sound and the fast paths pass; the plan is correctly open with
+no body fleet baked end to end and no end-to-end fleet repulsor fixture.
+
+- **Open — no body fleet bakes.** `RunBodies` is wired (`PuzzleMultiShipSearch.cs:87-101`), but the
+  Creator exit has no seed: seed 13 with anchors ends `NoSolution` (Implementation above); repulsor-only
+  is unproven too. Next is the plan's own option — a pinned or crafted body field, or a body-aware
+  run/anchor choice — not a tune of the second pass.
+- **Missing — the U2 fleet tie test.** `PuzzleFleetSolution.TryZone` (`PuzzleFleetSolution.cs:126-128`)
+  and `PuzzleMultiShipBake.Reject` (`PuzzleMultiShipBake.cs:95-97`) enforce `ChangesPushes`, but only
+  the predicate is tested (`PuzzleRepulsorCheckTests.cs:87`); no fast fixture drives
+  `PuzzleFleetSolution.TryFind` over a hand-built `Clear` fleet whose only answer misses the pusher, as
+  the exit asks.
+- **Partly fixed — shipped bodies vs the second pass.** `ConfirmZone` re-marks `field.sources`
+  (`PuzzleMultiShipBake.cs:31-34`); `BodyMarking_ShippedFieldMatchesTheSnapshot` now proves the shared
+  helper marks the shipped field identically to the snapshot. The end-to-end
+  `result.Puzzle.sources` check still waits on the Creator body bake.
+- **Fixed — the one-pass gate.** `Run` returns the pristine probe when `Anchors + Pushes == 0`
+  (`PuzzleMultiShipSearch.cs:79-84`); `BodyBrief_RunsASecondPass` now asserts a body-free brief has no
+  body ships and an anchored brief picks them.
+- **Fixed — the result constructor.** `Ships`/`Status` travel in `FleetBodyPass`
+  (`FleetZoneResult.cs:7-43`), keeping the constructor at five parameters.
+- **Fixed — the sun is judged on every ship.** `PuzzleSourceCheck.OnChord` (`PuzzleSourceCheck.cs:88-107`)
+  now iterates `puzzle.ships`; `SunOnChord_ChecksEveryShip` covers a chord through ship two.

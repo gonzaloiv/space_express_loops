@@ -64,7 +64,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             }
 
             return new FleetZoneResult(
-                best.Count >= required, best.Zone, best.Rescued, scan, ships, PuzzleBakeStatus.Baked);
+                best.Count >= required, best.Zone, best.Rescued, scan,
+                new FleetBodyPass(ships, PuzzleBakeStatus.Baked));
         }
 
         private void Consider(
