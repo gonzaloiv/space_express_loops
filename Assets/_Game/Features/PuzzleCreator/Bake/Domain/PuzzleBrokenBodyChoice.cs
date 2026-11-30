@@ -168,7 +168,35 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             if (pushes > 0 && !MarkPushes(sources, runs, pushes))
                 return PuzzleBakeStatus.NoPushCandidate;
 
+            if (anchors > 0 && !HasScalableSource(sources, runs))
+                return PuzzleBakeStatus.NoScalablePlanet;
+
             return PuzzleBakeStatus.Baked;
+        }
+
+        public static bool HasScalableSource(PuzzleSource[] sources, PuzzleShip[] runs)
+        {
+            if (sources == null)
+                return false;
+
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (sources[i].fixedMass || sources[i].centreOnly)
+                    continue;
+
+                bool endpoint = false;
+                for (int r = 0; r < runs.Length; r++)
+                {
+                    if (PuzzleRunGeometry.IsEndpoint(
+                            sources[i].home, runs[r].origin, runs[r].destination))
+                        endpoint = true;
+                }
+
+                if (!endpoint)
+                    return true;
+            }
+
+            return false;
         }
     }
 }

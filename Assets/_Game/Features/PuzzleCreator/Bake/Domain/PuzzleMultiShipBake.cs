@@ -33,6 +33,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             if (bodies != PuzzleBakeStatus.Baked)
                 return new PuzzleMultiShipResult { Status = bodies };
 
+            // Bodies are marked after Prepare's range; recompute it so a fixed anchor's scale cannot
+            // widen the cube (single-ship bakes mark before the range).
+            PuzzleCubeRange.Apply(field, brief);
+
             // A movable fleet's frame is chosen by PuzzleStartFrame.Place, which already keeps it off
             // endpoints; a fixed fleet ships the zone itself, which PuzzleVerifier.Fits checks.
             started = timings != null ? timings.Start() : 0;

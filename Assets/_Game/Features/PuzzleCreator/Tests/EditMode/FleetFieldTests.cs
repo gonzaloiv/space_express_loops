@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DigitalLove.Game.SpaceShaping;
 using DigitalLove.Game.Spatial;
 using NUnit.Framework;
@@ -130,6 +131,43 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void ConfirmZone_RecomputesTheCubeRangeAfterAnchors()
+        {
+            PuzzleData asset = BodyField();
+            asset.sources[3].scale = 0.2f;
+            asset.ships[1].origin = asset.origin;
+            asset.cubeSizeMin = 0.2f;
+            asset.cubeSizeMax = 0.2f;
+            FleetField fleet = FleetField.From(asset, sim);
+            PuzzleBrief body = brief;
+            body.Anchors = 1;
+            body.Pushes = 0;
+            body.Relation = PuzzleShipRelation.FanOut;
+            FleetZoneResult found = new(
+                true, default, new List<PuzzleShipRescue>(), null,
+                new FleetBodyPass(asset.ships, PuzzleBakeStatus.Baked));
+
+            PuzzleMultiShipBake.ConfirmZone(asset, fleet, found, body);
+
+            Assert.Less(asset.cubeSizeMax, 0.2f, "the anchor's scale widened the cube");
+            Object.DestroyImmediate(asset);
+        }
+
+        [Test]
+        public void WithBodies_NoScalablePlanet_IsRejected()
+        {
+            PuzzleData asset = ScalableField();
+            FleetField fleet = FleetField.From(asset, sim);
+
+            FleetField marked = fleet.WithBodies(
+                asset.ships, 2, 0, out PuzzleBakeStatus status);
+
+            Assert.IsNull(marked);
+            Assert.AreEqual(PuzzleBakeStatus.NoScalablePlanet, status);
+            Object.DestroyImmediate(asset);
+        }
+
+        [Test]
         public void Snapshot_DoesNotAliasTheAsset()
         {
             FleetField snapshot = FleetField.From(field, sim);
@@ -210,6 +248,19 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
                     count++;
 
             return count;
+        }
+
+        private static PuzzleData ScalableField()
+        {
+            PuzzleData puzzle = Field();
+            puzzle.sources = new[]
+            {
+                Planet(puzzle.origin, "a"),
+                Planet(puzzle.destination, "b"),
+                Planet(Vector3.zero, "anchor-a"),
+                Planet(new Vector3(0.05f, 0f, 0f), "anchor-b")
+            };
+            return puzzle;
         }
 
         private static PuzzleData Field()

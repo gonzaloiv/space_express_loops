@@ -90,39 +90,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             if (brief.IsMulti)
                 return true;
 
-            if (!PuzzleBrokenBodyChoice.Mark(puzzle.sources, origin, destination, brief.Anchors))
-            {
-                status = PuzzleBakeStatus.NoAnchorCandidate;
-                return false;
-            }
-
-            if (!PuzzleBrokenBodyChoice.MarkPushes(puzzle.sources, origin, destination, brief.Pushes))
-            {
-                status = PuzzleBakeStatus.NoPushCandidate;
-                return false;
-            }
-
-            if (brief.Anchors > 0
-                && !HasScalableSource(puzzle.sources, origin, destination))
-            {
-                status = PuzzleBakeStatus.NoScalablePlanet;
-                return false;
-            }
-
-            return true;
-        }
-
-        private static bool HasScalableSource(
-            PuzzleSource[] sources, Vector3 origin, Vector3 destination)
-        {
-            for (int i = 0; i < sources.Length; i++)
-            {
-                if (!sources[i].fixedMass && !sources[i].centreOnly
-                    && !PuzzleRunGeometry.IsEndpoint(sources[i].home, origin, destination))
-                    return true;
-            }
-
-            return false;
+            status = PuzzleBrokenBodyChoice.MarkBodies(
+                puzzle.sources,
+                new[] { new PuzzleShip { origin = origin, destination = destination } },
+                brief.Anchors, brief.Pushes);
+            return status == PuzzleBakeStatus.Baked;
         }
 
         private static PuzzleRunRequest BuildRunRequest(

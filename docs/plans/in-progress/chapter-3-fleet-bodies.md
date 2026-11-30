@@ -9,7 +9,7 @@ the chapter's single-ship jobs.
 **Bakes:** off the editor — the exit's Creator test and the body-fleet scan
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
 
-**Related:** [plans board](../README.md) · [chapter 3](../backlog/chapter-3-jobs.md) ·
+**Related:** [plans board](../README.md) · [chapter 3](chapter-3-jobs.md) ·
 [pinch refusal](chapter-3-pinch-refusal.md)
 
 ## Depends on
@@ -33,7 +33,7 @@ one zone, `PuzzleMultiShipProbe` probes one zone per candidate, `PuzzleMultiShip
 lets one zone serve the anchor's ships and another the repulsor's — but it is its own plan
 (`chapter-3-fleet-two-zone`: zone-pair beam, union of rescues, multi-zone result/answer and re-solve),
 not this one. Until that plan lands, 3-6 ships at one zone (update `jobs.md`/`chapters.md` in
-[chapter 3](../backlog/chapter-3-jobs.md)) or waits. Do not bake a one-zone field against a two-zone contract:
+[chapter 3](chapter-3-jobs.md)) or waits. Do not bake a one-zone field against a two-zone contract:
 `PuzzleJobValidator.CheckBrief` fails `zones 1, expected 2`. Until the two-zone plan lands,
 `PuzzleMultiShipSearch.Prepare` rejects `brief.Zones > 1` as `UnsupportedBrief` instead of silently
 baking one zone.
@@ -92,7 +92,7 @@ second pass is needed only for a body brief; a body-free fleet keeps today's sin
   `PuzzleSolutionSearch` (`RequiresPushes`). Do not put it in `PuzzleMultiShipProbe`: the probe is
   role-agnostic by design and has no variant to classify.
 - **The capstone is exempt.** 3-6 asks `Any` ([jobs](../../design/jobs.md#the-run--the-mechanics),
-  [chapter 3](../backlog/chapter-3-jobs.md)), and `Any` is the repulsor tie's exception, so no capstone scan or
+  [chapter 3](chapter-3-jobs.md)), and `Any` is the repulsor tie's exception, so no capstone scan or
   `ShippedJobs_MeetTheContract` proves the tie. Cover it with a fast fixture instead: a hand-built
   `Clear` fleet with a `pushes` source and an answer that misses the pushed body.
 - Exit: fast tests — the shared predicate rejects a zone that misses every `pushes` source, and
@@ -128,6 +128,9 @@ second pass is needed only for a body brief; a body-free fleet keeps today's sin
 - Added after the review: `PuzzleSourceCheck.OnChord` now checks every stored ship (not ship 0);
   `BodyBrief_RunsASecondPass` covers the one-pass gate; `BodyMarking_ShippedFieldMatchesTheSnapshot`
   locks the shared body helper; `SunOnChord_ChecksEveryShip` covers the fleet sun.
+- 30 Nov review fixes: `ConfirmZone` recomputes `PuzzleCubeRange` after marking bodies;
+  `PuzzleBrokenBodyChoice.MarkBodies` owns the shared scalable-source guard; the scan's run list moved
+  to `PuzzleShipRuns` so `PuzzleShipScan` is 198 lines.
 - Open: no generic fleet seed bakes with an anchor. The first pass finds ships, but the first eligible
   anchor makes the chosen runs unrescuable (seed 13 anchors only returns `NoSolution`). A pinned or
   crafted body field, or a body-aware run/anchor choice, is still needed for the Creator exit test.
@@ -158,3 +161,19 @@ no body fleet baked end to end and no end-to-end fleet repulsor fixture.
   (`FleetZoneResult.cs:7-43`), keeping the constructor at five parameters.
 - **Fixed — the sun is judged on every ship.** `PuzzleSourceCheck.OnChord` (`PuzzleSourceCheck.cs:88-107`)
   now iterates `puzzle.ships`; `SunOnChord_ChecksEveryShip` covers a chord through ship two.
+
+## Review (2026-11-30) — new findings
+
+Fixed in this pass; the older open items (a baked body fleet, the fleet repulsor fixture) remain.
+
+- **Fixed — the fleet cube range counts anchors.** `ConfirmZone` now calls
+  `PuzzleCubeRange.Apply(field, brief)` after `MarkBodies` (`PuzzleMultiShipBake.cs:36-38`);
+  `ConfirmZone_RecomputesTheCubeRangeAfterAnchors` asserts a 0.2-scale anchor cannot leave the cube
+  above 0.2.
+- **Fixed — the scalable-planet guard is shared.** `PuzzleBrokenBodyChoice.MarkBodies` checks
+  `HasScalableSource` against every chosen run (`PuzzleBrokenBodyChoice.cs:162-200`), and
+  `PuzzleFieldBake` now calls that helper; `WithBodies_NoScalablePlanet_IsRejected` covers the fleet
+  path.
+- **Fixed — `PuzzleShipScan` is under the type limit.** The run list moved to `PuzzleShipRuns`
+  (`PuzzleShipRuns.cs:1-82`); `PuzzleShipScan` is 198 lines, with the cache and pair loop reading the
+  shared run list.
