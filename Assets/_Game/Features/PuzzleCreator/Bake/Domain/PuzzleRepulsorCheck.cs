@@ -19,16 +19,18 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                     continue;
 
                 pushes++;
-                CheckOne(sources[i], puzzle, solution, contract, failures);
+                CheckOne(sources[i], puzzle, failures);
             }
 
             if (pushes != contract.Pushes)
                 failures.Add($"pushes {pushes}, expected {contract.Pushes}");
+
+            if (contract.Mechanism != PuzzleMechanism.Any && !ChangesPushes(puzzle, solution))
+                failures.Add("the answer misses the pushed body");
         }
 
         private static void CheckOne(
-            PuzzleSource source, PuzzleData puzzle, PuzzleZone[] solution,
-            PuzzleJobContract contract, List<string> failures)
+            PuzzleSource source, PuzzleData puzzle, List<string> failures)
         {
             if (source.fixedMass)
                 failures.Add("repulsor is an anchor");
@@ -40,8 +42,6 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 failures.Add("repulsor is on the chord");
             if (!WithinReach(source, puzzle))
                 failures.Add("repulsor is out of reach");
-            if (contract.Mechanism != PuzzleMechanism.Any && !AnswerChanges(source, solution))
-                failures.Add("the answer misses the pushed body");
         }
 
         private static bool IsEndpoint(PuzzleSource source, PuzzleData puzzle)

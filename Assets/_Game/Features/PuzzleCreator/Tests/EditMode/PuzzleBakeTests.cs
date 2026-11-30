@@ -7,9 +7,13 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
     {
         private const int KnownSeed = 2;
         private const int PushedSeed = 38;
+        private const string SettingsPath =
+            "Assets/_Game/Features/PuzzleCreator/Data/SpaceShapingSettings.asset";
 
         private static SpaceShapingSettings settings;
         private static PuzzleSimSettings sim;
+        private static SpaceShapingSettings contractSettings;
+        private static PuzzleSimSettings contractSim;
         private static PuzzleBrief brief;
         private static PuzzlePlanetListAsset planets;
 
@@ -18,6 +22,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         {
             settings = ScriptableObject.CreateInstance<SpaceShapingSettings>();
             sim = PuzzleSimSettings.From(settings);
+            contractSettings = UnityEditor.AssetDatabase.LoadAssetAtPath<SpaceShapingSettings>(
+                SettingsPath);
+            Assert.IsNotNull(contractSettings, SettingsPath);
+            contractSim = PuzzleSimSettings.From(contractSettings);
             PuzzleSeed source = ScriptableObject.CreateInstance<PuzzleSeed>();
             source.seed = KnownSeed;
             brief = PuzzleBrief.From(source, settings);
@@ -156,27 +164,42 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
-        [Explicit("Gate harness: run against the bake checkout once the push seed is pinned")]
+        [Explicit("Pinned curved contracts: run in the bake checkout")]
         public void Bake_PushedCurve_NeverAcceptsANormalPlanetOnlyCurve()
         {
-            for (int seed = 1; seed <= 24; seed++)
+            int baselines = 0;
+            for (int i = 0; i < PuzzleJobContracts.All.Count; i++)
             {
-                if (!TryBake(seed, PuzzleMechanism.Curve, 0, out PuzzleBakeResult baseline))
+                PuzzleJobContract contract = PuzzleJobContracts.All[i];
+                if (contract.Mechanism != PuzzleMechanism.Curve
+                    || contract.Ships > 1 || contract.Zones > 1)
                     continue;
 
+                if (!TryBakeContract(contract, 0, out PuzzleBakeResult baseline))
+                    continue;
+
+                baselines++;
                 Object.DestroyImmediate(baseline.Puzzle);
-                bool pushed = TryBake(
-                    seed, PuzzleMechanism.Curve, 1, out PuzzleBakeResult result);
-                if (pushed)
+                if (!TryBakeContract(contract, 1, out PuzzleBakeResult result))
                 {
-                    AssertPusherChanged(result);
-                    Object.DestroyImmediate(result.Puzzle);
+                    if (result.Status == PuzzleBakeStatus.NoPushCandidate)
+                        continue;
+
+                    Assert.That(
+                        result.Status,
+                        Is.EqualTo(PuzzleBakeStatus.WrongRoleRoute)
+                            .Or.EqualTo(PuzzleBakeStatus.NotCurved)
+                            .Or.EqualTo(PuzzleBakeStatus.NoSolution),
+                        $"{contract.Id}: a normal-only curve must be rejected by the push tie");
+                    return;
                 }
 
+                AssertPusherChanged(result);
+                Object.DestroyImmediate(result.Puzzle);
                 return;
             }
 
-            Assert.Inconclusive("no curved seed baked in 1..24");
+            Assert.Inconclusive($"{baselines} curved contract baselines, none with a pusher");
         }
 
         [Test]
@@ -309,6 +332,20 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             b.Pushes = pushes;
             PuzzlePlanetListAsset list = PuzzleArtifactFactory.PlanetsFor(source, settings, seed);
             result = PuzzleFieldBake.Bake(list, sim, b);
+            Object.DestroyImmediate(list);
+            Object.DestroyImmediate(source);
+            return result.Status == PuzzleBakeStatus.Baked;
+        }
+
+        private static bool TryBakeContract(
+            PuzzleJobContract contract, int pushes, out PuzzleBakeResult result)
+        {
+            PuzzleSeed source = contract.CreateSeed();
+            PuzzleBrief b = PuzzleBrief.From(source, contractSettings);
+            b.Pushes = pushes;
+            PuzzlePlanetListAsset list = PuzzleArtifactFactory.PlanetsFor(
+                source, contractSettings, source.seed);
+            result = PuzzleFieldBake.Bake(list, contractSim, b);
             Object.DestroyImmediate(list);
             Object.DestroyImmediate(source);
             return result.Status == PuzzleBakeStatus.Baked;

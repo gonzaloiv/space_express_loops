@@ -70,6 +70,30 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void TwoPushers_OneChanged_Passes()
+        {
+            PuzzleData puzzle = Field(Pusher(0.45f), Pusher(-0.45f));
+            List<string> failures = new();
+
+            PuzzleRepulsorCheck.Check(puzzle, new[] { Zone(0.45f) }, Contract(2), failures);
+
+            Assert.IsEmpty(failures, string.Join("\n", failures));
+            Object.DestroyImmediate(puzzle);
+        }
+
+        [Test]
+        public void TwoPushers_NeitherChanged_FailsOnce()
+        {
+            PuzzleData puzzle = Field(Pusher(0.45f), Pusher(-0.45f));
+            List<string> failures = new();
+
+            PuzzleRepulsorCheck.Check(puzzle, new[] { Zone(0f) }, Contract(2), failures);
+
+            Assert.AreEqual(1, Count(failures, "the answer misses the pushed body"));
+            Object.DestroyImmediate(puzzle);
+        }
+
+        [Test]
         public void CountMismatch_Fails()
         {
             PuzzleData puzzle = Field(Pusher(0.45f));
@@ -118,9 +142,19 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         private static PuzzleZone Zone(float z) =>
             PuzzleZoneCandidates.Zone(new Vector3(0f, 0f, z), 0.2f, 0.6f, 0f);
 
-        private static PuzzleJobContract Contract() => new()
+        private static int Count(List<string> failures, string message)
         {
-            Pushes = 1,
+            int count = 0;
+            for (int i = 0; i < failures.Count; i++)
+                if (failures[i] == message)
+                    count++;
+
+            return count;
+        }
+
+        private static PuzzleJobContract Contract(int pushes = 1) => new()
+        {
+            Pushes = pushes,
             Mechanism = PuzzleMechanism.Clear
         };
     }
