@@ -26,7 +26,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_03", Pending = true, Seed = 86, Attempts = 1, PlanetCount = 8,
+                Id = "90_03", Pending = false, Seed = 86, Attempts = 1, PlanetCount = 8,
                 FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
@@ -36,7 +36,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_04", Pending = true, Seed = 66, Attempts = 1, PlanetCount = 10,
+                Id = "90_04", Pending = false, Seed = 66, Attempts = 1, PlanetCount = 10,
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
@@ -46,7 +46,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_05", Pending = true, Seed = 140, Attempts = 1, PlanetCount = 10,
+                Id = "90_05", Pending = false, Seed = 140, Attempts = 1, PlanetCount = 10,
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
@@ -78,7 +78,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_08", Pending = true, Seed = 82, Attempts = 1, PlanetCount = 11,
+                Id = "90_08", Pending = false, Seed = 82, Attempts = 1, PlanetCount = 11,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
@@ -89,7 +89,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_09", Pending = true, Seed = 66, Attempts = 1, PlanetCount = 12,
+                Id = "90_09", Pending = false, Seed = 66, Attempts = 1, PlanetCount = 12,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
@@ -100,7 +100,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_10", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                Id = "90_10", Pending = false, Seed = 0, Attempts = 1, PlanetCount = 12,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
