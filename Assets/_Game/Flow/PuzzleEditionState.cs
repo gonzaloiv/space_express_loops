@@ -91,7 +91,7 @@ namespace DigitalLove.Game.Flow
                 prompts.ShowAlways(GestureKind.Goal);
             if (puzzle.translatable)
                 prompts.Show(GestureKind.Move);
-            if (!puzzle.noIntro && !restart)
+            if ((!puzzle.noIntro && !restart) || (puzzle.noIntro && !puzzle.noGrade))
                 prompts.Show(GestureKind.Exit);
             if (!puzzle.noGrade)
                 prompts.Show(GestureKind.Stars);

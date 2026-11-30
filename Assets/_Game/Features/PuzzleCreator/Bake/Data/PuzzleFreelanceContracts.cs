@@ -1,0 +1,223 @@
+namespace DigitalLove.Game.SpaceShaping.Creator
+{
+    public static class PuzzleFreelanceContracts
+    {
+        public static readonly PuzzleJobContract[] Jobs =
+        {
+            new PuzzleJobContract
+            {
+                Id = "90_01", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 8,
+                FieldShape = PuzzleFieldShape.Ring,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_02", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
+                FieldShape = PuzzleFieldShape.Ring,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_03", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
+                FieldShape = PuzzleFieldShape.Ring,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_04", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 11,
+                FieldShape = PuzzleFieldShape.Spiral,
+                HasSun = false, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_05", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
+                FieldShape = PuzzleFieldShape.Spiral,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 2,
+                Translatable = true, StartRule = PuzzleStartRule.FieldCentre,
+                NoFail = false, NoGrade = false, NoIntro = true, MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_06", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
+                FieldShape = PuzzleFieldShape.Ring,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1, Ships = 2,
+                Relation = PuzzleShipRelation.Separate,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_07", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1, Ships = 2,
+                Relation = PuzzleShipRelation.Separate,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_08", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 2,
+                Relation = PuzzleShipRelation.FanOut,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_09", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 13,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = false, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 2,
+                Relation = PuzzleShipRelation.Separate,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_10", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1, Ships = 2,
+                Relation = PuzzleShipRelation.Converge,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f,
+            },
+
+            new PuzzleJobContract
+            {
+                Id = "90_11", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 2,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_12", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                FieldShape = PuzzleFieldShape.Spiral,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 2,
+                Translatable = true, StartRule = PuzzleStartRule.FieldCentre,
+                NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_13", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                FieldShape = PuzzleFieldShape.Spiral,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 2,
+                Relation = PuzzleShipRelation.Separate,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_14", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1, Ships = 2,
+                Relation = PuzzleShipRelation.Separate,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_15", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
+                FieldShape = PuzzleFieldShape.Ring,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 3,
+                Relation = PuzzleShipRelation.FanOut,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_16", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1, Ships = 3,
+                Relation = PuzzleShipRelation.Separate,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_17", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 2,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_18", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
+                FieldShape = PuzzleFieldShape.Spiral,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 3,
+                Relation = PuzzleShipRelation.Separate,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_19", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
+                FieldShape = PuzzleFieldShape.Cluster,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 2, Ships = 3,
+                Relation = PuzzleShipRelation.Converge,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+            new PuzzleJobContract
+            {
+                Id = "90_20", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 16,
+                FieldShape = PuzzleFieldShape.Ring,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 3,
+                Relation = PuzzleShipRelation.FanOut,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+            },
+        };
+    }
+}

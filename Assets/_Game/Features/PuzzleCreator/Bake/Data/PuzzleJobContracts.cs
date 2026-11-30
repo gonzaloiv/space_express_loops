@@ -161,7 +161,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Relation = PuzzleShipRelation.Separate,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = false,
             },
-        }, PuzzleChapterThreeContracts.Jobs);
+        }, Join(PuzzleChapterThreeContracts.Jobs, PuzzleFreelanceContracts.Jobs));
 
         public static readonly IReadOnlyList<PuzzleJobContract> Enabled = EnabledJobs();
 

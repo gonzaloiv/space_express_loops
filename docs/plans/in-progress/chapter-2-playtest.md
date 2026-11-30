@@ -7,7 +7,7 @@ bakes moved to [chapter 2 rebakes](chapter-2-rebakes.md).
 
 **Related:** [plans board](../README.md) · [chapter 2 rebakes](chapter-2-rebakes.md) ·
 [lessons](../../lessons.md) · [story arc](../../solutions/narrative/story-arc.md) ·
-[freelance jobs](../backlog/freelance-jobs.md)
+[freelance jobs](freelance-jobs.md)
 
 Ids are today's play-order ids (after the 2026-11-26 renumber).
 

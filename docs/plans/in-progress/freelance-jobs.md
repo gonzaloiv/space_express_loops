@@ -1,8 +1,9 @@
 # Freelance — the jobs
 
-**Status:** next · space shaping · updated 2026-11-30 — 10 contracts at launch, the other 10 in the first
-update; baked and played on the headset. Follows the bake overhaul: one checkout on every core, a bake
-writes its job and answer, the chapter order is set by hand.
+**Status:** now · space shaping · updated 2026-11-30 — U1–U2 in: twenty rows, the empty `90` chapter,
+the graded-job exit and the launch card keys; U3's bakes next. The map wiring and headset play wait
+for the track. Follows the bake overhaul: one checkout on every core, a bake writes its job and
+answer, the chapter order is set by hand.
 
 **Bakes:** off the editor — U3 and U5 (a seed scan and a bake per slot, ~2 attempts each)
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
@@ -29,7 +30,7 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
   `NoSunAnswer` in a fleet. The two dark slots have no sun.
 - **Two dark slots** (decided 2026-11-30): two of the launch ten, one in each half of them and not in
   a row, are sold-star systems (`HasSun = false`, one extra planet, one single-ship and one fleet); the
-  story jobs' dark variant is [dark systems](dark-systems.md) U1–U2, and these two slots are its U3.
+  story jobs' dark variant is [dark systems](../backlog/dark-systems.md) U1–U2, and these two slots are its U3.
 - **The bakes do not wait for the track.** The rows, the empty `Chapters/90.asset` and the scans need
   no map code: commit U1, merge it into the bake checkout and start U3's scans; the
   [track](freelance-track.md) is built alongside. Wiring the chapter into `postStoryChapters` and
@@ -120,7 +121,7 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
   fleet slots are the slow ones, so start their scans first. The headset play and U1b's wiring wait
   for the track's selector.
 - Exit: ten contracts that play well, `Chapters/90.asset` in play order on `our-space`,
-  `ShippedJobs_MeetTheContract` and `PuzzleJobChapterTests` green there after step 3 (the bake
+  `ShippedJobs_MeetTheContract` and `PuzzleJobChapterTests` green there after step 4 (the bake
   checkout's copy still has the slot `Pending` and skips both checks).
 
 ### U4 — the launch headset pass
@@ -149,6 +150,5 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
 
 ## Open
 
-- **Map label.** The other titles read "EPISODE n · TITLE"; freelance is not an episode. Settle the
-  wording in U2 (e.g. "THE BOARD · OPEN CONTRACTS").
+- None. The map title is `THE BOARD · OPEN CONTRACTS` (U2).
 

@@ -9,7 +9,7 @@ test and the freelance jobs.**
 `docs/tools/bake.ps1`).
 
 **Related:** [plans board](../README.md) · [later chapters](../../ideas/later-chapters.md) (the idea) ·
-[chapter 3 jobs](../in-progress/chapter-3-jobs.md) · [freelance jobs](freelance-jobs.md)
+[chapter 3 jobs](../in-progress/chapter-3-jobs.md) · [freelance jobs](../in-progress/freelance-jobs.md)
 
 ## Goal
 
@@ -64,7 +64,7 @@ deals in stars). Spread through the release so it is a recurring surprise, not o
 
 - Two of `90_01`…`90_10`, one in the first half and one in the second (not in a row), each contracted
   `HasSun = false` with one extra planet; one single-ship and one fleet for variety; each client or
-  cargo line says the star was sold. [Freelance jobs](freelance-jobs.md) U1–U3 write and bake them.
+  cargo line says the star was sold. [Freelance jobs](../in-progress/freelance-jobs.md) U1–U3 write and bake them.
 - Exit here: the two dark slots read right next to the dark story jobs (manual check).
 
 ### U4 — the map reads it (optional)

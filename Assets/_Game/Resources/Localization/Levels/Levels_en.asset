@@ -888,6 +888,90 @@ MonoBehaviour:
     m_Localized: One copy is missing. Auditors notice missing copies.
     m_Metadata:
       m_Items: []
+  - m_Id: 6237766775078912
+    m_Localized: "THE BOARD \xB7 OPEN CONTRACTS"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410560
+    m_Localized: "Bl\xF6dmeyer & Sons (no sons)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410561
+    m_Localized: a pallet of refurbished 2019 copper valves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410562
+    m_Localized: The Lighthouse Keepers' Union
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410563
+    m_Localized: one bulb, the right colour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410564
+    m_Localized: Strait & Narrow Ltd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410565
+    m_Localized: a decommissioned school bus (still unoccupied)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410566
+    m_Localized: Slightly Used Stars Ltd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410567
+    m_Localized: two secondhand cores, star sold separately
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410568
+    m_Localized: The Bureau of Redundant Doors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410569
+    m_Localized: one door, two addresses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410570
+    m_Localized: Twin Moons Catering
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410571
+    m_Localized: two dinners, same kitchen, different doors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410572
+    m_Localized: The Rival Bakeries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410573
+    m_Localized: two cakes, one wall, no shared van
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410574
+    m_Localized: The Gravity Choir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410575
+    m_Localized: a hymn in three parts, two ships
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410576
+    m_Localized: Slightly Used Stars Ltd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410577
+    m_Localized: two ships, one system, star sold separately
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410578
+    m_Localized: The Last Two Customers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410579
+    m_Localized: one gift, whole this time
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
