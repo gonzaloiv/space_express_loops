@@ -26,8 +26,6 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   list and wire `90_01`–`90_10` (fleets first), then the headset pass
 - **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — clamps instead of a ring, in the
   planet body's own material
-- **30 Nov:** [entitlement check](in-progress/release-entitlement.md) — the reusable gate; U1 in, then
-  the prefab in `Game.unity` and the store-build check
 ## Next
 
 - **After freelance:** [dark systems](backlog/dark-systems.md) — sold-star variant: 02_04 and 03_02
@@ -57,6 +55,9 @@ One line each: what is left and where it lands.
 - **Endpoint rings** (one small ring under every endpoint): describe them in
   [the cube](../design/systems/cube.md) §Feedback; delete the unused `OpenRing.asset` (nothing
   references it).
+- **Entitlement on a store build** (plan closed 2026-11-30, [note](../../Assets/_Modules/Docs~/solutions/best-practices/meta-entitlement-gate.md)):
+  owning account boots as before; airplane mode still starts; a sideloaded build on a non-owning
+  account closes within 10 s; one entitlement line in logcat. Push `_Modules` before the parent.
 - **Job 1 on the headset:** rebaked 2026-11-06 (seed 141) and never read on the headset.
 - **Chapter 2 headset pass** (plans closed 2026-11-27 and 2026-11-30, [lessons](../lessons.md)):
   02_06 (seed 86) solves by a bend, time it; 02_09 (seed 183) reads as a bend, not a Clear; their

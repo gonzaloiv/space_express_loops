@@ -408,6 +408,18 @@ bullet; the code and tests are the record of what was built.
 - **Next time:** look for a lesson in what the cube can already do but has not been taught (a fixed
   cube with a fleet, resize) before inventing a combination.
 
+## 2026-11-30 — The entitlement check
+
+- **Worked:** building it in `_Modules` as one prefab (client + gate, wired inside). The game's part
+  is one scene instance and the app id, and the next game reuses it the same way.
+- **Surprised:** the platform was never initialised at all; `MetaPlatformClient` sat in no scene.
+  Store validation passed anyway, so "validation passed" says nothing about platform features.
+- **Surprised:** the first scene wiring was a loose object with the gate unwired. The gate skips
+  the check in the editor, so Play mode looked fine while the device would have failed open.
+- **Next time:** any check compiled out of the editor gets its wiring read in the scene YAML (or a
+  test that asserts the reference), since Play mode cannot catch it; and push a submodule before
+  the parent commit that points at it.
+
 ## 2026-11-30 — Chapter 2 playtest fixes and rebakes
 
 - **Worked:** splitting the playtest's findings by cost: code and lines in one plan, bakes in
