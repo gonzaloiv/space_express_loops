@@ -32,6 +32,9 @@ status histogram.
 - `02_03` two ships: 658 s at `-Workers 1`, 105 s at 31 workers; 93% probe, 120,627 simulations; ~43 s
   of CPU a seed.
 - `02_06` three ships: 199 s at 31 workers; 92% probe, 332,020 simulations; ~132 s of CPU a seed.
+- **Body fleets cost more.** The numbers above are the pristine pass. A brief with `Anchors` or
+  `Pushes` runs a second probe (`PuzzleMultiShipSearch.RunBodies`), so measure a body fleet before
+  sizing the capstone scan; do not reuse the plain three-ship figure.
 - The 6.3× two-ship speed-up is a floor: 20 seeds leave 11 of 31 workers idle, so the 20-seed wall is
   the slowest seed's run, not 20 × the cost. For longer scans, wall ≈ CPU total ÷ workers.
 - 200 three-ship seeds is ~15 min at 31 workers (~23 min if every round waits for the slowest seed).
@@ -56,6 +59,15 @@ contract; probe bookkeeping saves no simulation and a pair-skip bound changes re
   not enable timing globally, or the pinned bake and the Creator tests pay for it.
 - **Worker-safe.** The probe records from worker threads: use `Interlocked` for phase ticks and the
   simulation count, and read a seed's collector only after its search returns.
+
+## Reporting
+
+- **Name the effective workers.** A single-ship scan is sequential; `PuzzleBatchBake` prints
+  `workers=1` even when `-Workers` is above one.
+- **Report the seed that was baked.** `BakeJob` fails when the answer's seed is not the contract's
+  pinned seed, and reports the answer's seed; a window bake cannot silently ship `Seed + attempt`.
+- **Test runs have a path.** `bake.ps1 -RunTests -TestFilter <name>` runs the filtered EditMode
+  suite; it does not pass `-quit` ([lessons](../../lessons.md)).
 
 ## Related
 

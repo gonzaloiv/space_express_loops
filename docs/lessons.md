@@ -4,6 +4,15 @@ Short post-mortems, written when a plan closes (rule in [AGENTS.md](../AGENTS.md
 morning). Newest first. Each entry: what worked, what surprised us, the rule for next time. One idea per
 bullet; the code and tests are the record of what was built.
 
+## 2026-11-30 — Bake tooling tells the truth
+
+- **Worked:** naming the effective workers and the baked seed fixed two misleading reports without
+  touching the bake itself.
+- **Surprised:** the body-fleet cost is not a factor of the pristine pass; it needs the 3-6 contract
+  and its own scan, so it moved to chapter 3 jobs.
+- **Next time:** move a plan item that depends on another plan's artifact to that plan instead of
+  keeping the tooling plan open.
+
 ## 2026-11-27 — Bake scan speed
 
 - **Worked:** optional timings on the existing scan phases found the cost without a second scan path:

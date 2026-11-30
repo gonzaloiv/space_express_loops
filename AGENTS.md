@@ -129,6 +129,8 @@ the Unity MCP.
   658 s at `-Workers 1` and 105 s at the default (31 workers, 6.3× on 20 seeds; a longer scan gains
   more, since 20 seeds leave cores idle and the slowest seed sets the wall). CPU per seed: ~0.9 s one
   ship, ~43 s two ships, ~132 s three ships, so 200 three-ship seeds take ~15 min on 31 workers.
+  A body brief (anchors or pushes) adds a second probe, so measure a body fleet before sizing the
+  capstone scan; the 132 s figure is the pristine pass.
 - Commit the bake code first and merge it into `bake`; the checkout only sees committed code.
 - Baked assets come back through git: commit them on `bake`, then merge or cherry-pick. Never copy
   `.asset`/`.meta` files by hand.
@@ -144,7 +146,7 @@ the Unity MCP.
   4. Split by job. A job's commit is its puzzle asset, its `.meta`, its answer and its contract pin,
      never `Chapters/<nn>.asset`: the chapter order is set by hand once, after both branches merge.
 - The bake-heavy test suite and the shipped-asset checks for fleets run in the bake checkout too
-  (`-runTests -testFilter <name>`).
+  (`docs/tools/bake.ps1 -RunTests -TestFilter <name>`).
 - A plan that bakes says so under its title: `**Bakes:** off the editor — <which units>`.
 
 ## Tests — pick the suite, do not launch everything

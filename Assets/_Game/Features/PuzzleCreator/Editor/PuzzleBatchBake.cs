@@ -50,7 +50,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator.EditorTools
             wall.Stop();
 
             StringBuilder report = new();
-            report.AppendLine($"job={job.Id} seeds={seeds} workers={workers}");
+            report.AppendLine($"job={job.Id} seeds={seeds} workers={EffectiveWorkers(job, workers)}");
             for (int i = 0; i < entries.Count; i++)
                 AppendSeed(report, entries[i]);
 
@@ -90,6 +90,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator.EditorTools
             AppendHistogram(line, entries);
             return line.ToString();
         }
+
+        // The scan only parallelizes a multi-ship brief; a single-ship scan stays on the calling thread.
+        private static int EffectiveWorkers(PuzzleJobContract job, int workers) =>
+            job.Ships > 1 ? workers : 1;
 
         // Phase times add up across workers, so they are CPU milliseconds; wallMs is the run clock.
         private static double[] PhaseTotals(
@@ -179,8 +183,12 @@ namespace DigitalLove.Game.SpaceShaping.Creator.EditorTools
             PuzzleAnswerAsset answer = AssetDatabase.LoadAssetAtPath<PuzzleAnswerAsset>(answerPath);
             if (answer == null || answer.id != job.Id)
                 throw new InvalidOperationException($"{job.Id} has no answer at {answerPath}.");
+            if (answer.seed != job.Seed)
+                throw new InvalidOperationException(
+                    $"{job.Id} baked seed {answer.seed}, but the contract pins {job.Seed}; " +
+                    "pin the baked seed with Attempts = 1.");
 
-            BakeReport.Write(job.Id, $"job={job.Id} baked seed={job.Seed} path={path}");
+            BakeReport.Write(job.Id, $"job={job.Id} baked seed={answer.seed} path={path}");
         }
 
         private static int ParseSeeds()
