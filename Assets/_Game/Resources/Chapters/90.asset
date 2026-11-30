@@ -13,5 +13,6 @@ MonoBehaviour:
   m_Name: 90
   m_EditorClassIdentifier: DigitalLove.Casual.Levels::DigitalLove.Casual.Levels.ChapterData
   id: 90
-  levels: []
+  levels:
+  - {fileID: 11400000, guid: 36e6c2aadfce5424d9ddef80b2465798, type: 2}
   unlocksAsGroup: 0

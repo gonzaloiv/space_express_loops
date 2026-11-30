@@ -17,3 +17,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 17350139a2b946349756e88f05ed59f7, type: 2}
   - {fileID: 11400000, guid: 3b10f7633a84e474fa3504aa814a949e, type: 2}
   modeChapters: []
+  postStoryChapters:
+  - {fileID: 11400000, guid: 96da23316645fd5499ca80dcb912f59f, type: 2}
