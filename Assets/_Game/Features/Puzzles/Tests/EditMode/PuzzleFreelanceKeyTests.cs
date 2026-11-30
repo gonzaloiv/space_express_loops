@@ -22,6 +22,41 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
             }
         }
 
+        [Test]
+        public void LaunchCards_HaveNoStoryKeys()
+        {
+            StringTable table = UnityEditor.AssetDatabase.LoadAssetAtPath<StringTable>(TablePath);
+            Assert.IsNotNull(table, TablePath);
+
+            string[] suffixes = { "", "_win", "_laughing", "_angry", "_confused", "_annoyed", "_surprised" };
+            for (int i = 1; i <= 10; i++)
+            {
+                string id = $"90_{i:D2}";
+                Assert.IsNull(table.GetEntry($"level_{id}_init_manual_entry"), id + " manual");
+                for (int n = 1; n <= 6; n++)
+                {
+                    for (int s = 0; s < suffixes.Length; s++)
+                    {
+                        string suffix = suffixes[s];
+                        Assert.IsNull(
+                            table.GetEntry($"level_{id}_init_{n:D2}{suffix}"),
+                            $"{id} init {n:D2}{suffix}");
+                        Assert.IsNull(
+                            table.GetEntry($"level_{id}_complete_{n:D2}{suffix}"),
+                            $"{id} complete {n:D2}{suffix}");
+                    }
+                }
+
+                for (int s = 0; s < suffixes.Length; s++)
+                    Assert.IsNull(table.GetEntry($"level_{id}_fail{suffixes[s]}"), $"{id} fail");
+            }
+
+            for (int n = 1; n <= 6; n++)
+                Assert.IsNull(table.GetEntry($"chapter_90_init_{n:D2}"), $"chapter init {n:D2}");
+            Assert.IsNull(table.GetEntry("chapter_90_init"));
+            Assert.IsNull(table.GetEntry("chapter_90_bulletin"));
+        }
+
         private static string Entry(StringTable table, string key) => table.GetEntry(key)?.Value;
     }
 }

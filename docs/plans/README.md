@@ -24,9 +24,10 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   (3-6 at seed 9), the five-job build wired; then 03_06 listed, the clips and the ending
 - **30 Nov:** [freelance track](in-progress/freelance-track.md) — U1–U3 in: the post-story selector, the
   composed map and the focus seam; the three fast suites green; the headset checks wait for the jobs
-- **30 Nov:** [freelance jobs](in-progress/freelance-jobs.md) — U1–U2 in: 20 rows, empty chapter, exit
-  prompt, contract test and launch card keys; U3 bakes next; the map wiring and headset play wait
-  for the track
+- **30 Nov:** [freelance jobs](in-progress/freelance-jobs.md) — U1–U2 done: 20 rows, empty chapter, exit
+  prompt, contract test and launch card keys; the rest moved to the two plans below
+- **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U1 keys in the remote sheet; bake,
+  list and wire `90_01`–`90_10` (fleets first), then the headset pass
 - **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — clamps instead of a ring, in the
   planet body's own material
 ## Next
@@ -36,6 +37,9 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **5 Dec:** the entitlement check (`MetaPlatformClient` is init only), timing pass, build, upload
 
 ## Later
+
+- **After launch:** [freelance update](backlog/freelance-update.md) — `90_11`–`90_20`: cards, bakes,
+  appended to chapter `90`
 
 - Ideas (not plans): [docs/ideas](../ideas/README.md).
 
