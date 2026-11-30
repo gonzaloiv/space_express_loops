@@ -10,6 +10,7 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
     {
         private const string ChapterOnePath = "Assets/_Game/Resources/Chapters/01.asset";
         private const string ChapterTwoPath = "Assets/_Game/Resources/Chapters/02.asset";
+        private const string ChapterThreePath = "Assets/_Game/Resources/Chapters/03.asset";
         private const string SelectorPath = "Assets/_Game/Resources/Chapters/LevelSelector.asset";
 
         [Test]
@@ -39,6 +40,38 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
                 int previous = LevelData.AsIndex(two.levels[i - 1].id);
                 int current = LevelData.AsIndex(two.levels[i].id);
                 Assert.Less(previous, current, $"{two.levels[i - 1].id} then {two.levels[i].id}");
+            }
+        }
+
+        [Test]
+        public void ChapterThree_IsTheChapterAfterChapterTwo()
+        {
+            ChapterData one = LoadChapter(ChapterOnePath);
+            ChapterData two = LoadChapter(ChapterTwoPath);
+            ChapterData three = LoadChapter(ChapterThreePath);
+            Assert.AreEqual("03", three.id);
+
+            LevelSelector selector = AssetDatabase.LoadAssetAtPath<LevelSelector>(SelectorPath);
+            Assert.IsNotNull(selector, SelectorPath);
+
+            int start = one.levels.Length + two.levels.Length;
+            for (int i = 0; i < three.levels.Length; i++)
+            {
+                LevelData level = selector.GetLevelByGlobalIndex<LevelData>(start + i);
+                Assert.IsNotNull(level, three.levels[i].id);
+                Assert.AreEqual(three.levels[i].id, level.id);
+            }
+        }
+
+        [Test]
+        public void ChapterThree_LevelsAreInPlayOrder()
+        {
+            ChapterData three = LoadChapter(ChapterThreePath);
+            for (int i = 1; i < three.levels.Length; i++)
+            {
+                int previous = LevelData.AsIndex(three.levels[i - 1].id);
+                int current = LevelData.AsIndex(three.levels[i].id);
+                Assert.Less(previous, current, $"{three.levels[i - 1].id} then {three.levels[i].id}");
             }
         }
 
