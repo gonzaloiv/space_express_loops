@@ -25,7 +25,7 @@ the UI. Do not introduce a third word for the same idea.
 | **space face** | The scale read as **space** — the metric stretch that is a **shortcut** and bends the path. |
 | **the Wrap** | The in-fiction system that wraps spacetime (the tech team's product). |
 | **shaping** | The in-game verb for using the Wrap; the design verb is **the scale**. |
-| **entropy** | The bar: the Wrap's cost. Every committed edit burns it; the grade is what is left, awarded only on a solve, and spending the budget before a solve **fails the job**. The field carries the state: it strains as entropy drains and looks about to blow near empty. |
+| **entropy** | The bar: the Wrap's cost. Every committed edit burns it; the grade is what is left, awarded only on a solve, and spending the budget before a solve **fails the job**. The field carries the state: it strains as entropy drains and looks about to blow near empty. In the fiction, the budget is the tech team's per-job **safe limit** ([lore](world/lore.md) §The tech), so the lines say "limit"; design docs keep "budget" for the mechanic. |
 | **eco rating (stars)** | The grade from entropy left, shown as **1–3 stars** and awarded only on a solve. One concept: use **eco rating** in prose, **stars** for the display. |
 | **the arrival** | The solve: the ship reaching the destination. The goal of every job. |
 | **fuel** | The launch you are *given* (the brief) — not a player lever. **Global** — one speed, the same for every job. |

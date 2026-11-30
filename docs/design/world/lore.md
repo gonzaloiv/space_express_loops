@@ -61,6 +61,13 @@ would say, not narration.
 - **Why it exists.** The world put a **hard cap on fuel**, so the company could not burn more — and
   found a way to spend **entropy** directly instead. It is untested and, in principle, can
   **literally destroy the universe**.
+- **The safe limit** (decided 2026-11-30). Because the Wrap is untested, the tech team gives every job
+  a **safe limit**: edit bit by bit, stay under it, and nothing tears. That limit is the entropy bar's
+  budget, and spending it is the fail: the Wrap's safety cut-off, not an invoice. The limit is what
+  lets the company stop worrying. With a limit in place, it tells everyone editing is no problem. The
+  stars are the other half: under the limit, every unit not spent is margin (§The progression).
+- **The limit is per job.** Nobody adds the jobs up. That is the hole the whole arc falls through
+  (§Episodes).
 - **It is the company's new plan.** In a fixed pie, the Wrap is how the firm means to make more money —
   and **Jim needs someone to run it** — ready or not, that is you.
 
@@ -122,9 +129,20 @@ it. An episode never explains itself and never resolves the bleak reading.
 **The arc (decided 2026-11-18, settled 2026-11-25).** The episodes build to one realisation: if
 something breaks the universe, there may be no good option left. The Wrap spends entropy that does not
 come back, and that spend tears local spacetime (§The tech). The fine print plants it from the start
-(job 5: *"No liability for causality tears."*; job 6: *"The field is free. The Wrap is not."*).
+(job 5: *"Stay under the safe limit and nothing tears. No liability if it does."*; job 6: *"The field is free. The Wrap is not."*).
 Episode 1 shows the machine working and hints at its cost; episode 2 spends more of
 it, for greed; episode 3 is where the cost shows.
+
+**The safe limit carries the arc.**
+
+- **Episode 1:** the company's reassurance is the per-job safe limit (§The tech). Stay under it and
+  nothing tears.
+- **Episode 2:** the greed is a loophole. The limit is per job, not per ship, so more ships fit under
+  the same safe line, and it still counts as "within limits".
+- **Episode 3:** everyone stayed under the limit, and it broke anyway, because nobody added the jobs
+  up. Jim's denial takes that shape: *"I said we never went over the limit. Not once."* The game never
+  says the sum out loud; *"THE FIELD REMEMBERS EVERY WRAP"* and *"The auditor says the numbers add
+  up"* leave it to the player.
 
 **What breaks.** The tears show in the bodies, not the sky: a planet fused in place so the Wrap cannot
 change it (**anchored**), and a body that pushes instead of pulling (**repulsor**). The firm's fleet

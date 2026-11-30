@@ -95,11 +95,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 73233989640048644
-    m_Localized: OVER BUDGET
+    m_Localized: OVER LIMIT
     m_Metadata:
       m_Items: []
   - m_Id: 73233989640048645
-    m_Localized: '> ENTROPY BUDGET SPENT'
+    m_Localized: '> ENTROPY LIMIT REACHED'
     m_Metadata:
       m_Items: []
   - m_Id: 73233989640048646
@@ -143,7 +143,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272645
-    m_Localized: '> WIRE: SECTOR POPULATION DOWN 0.4% THIS QUARTER'
+    m_Localized: '> WIRE: WRAP MAKER: ''SAFE WITHIN LIMITS'''
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272646

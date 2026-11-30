@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889858
-    m_Localized: The star bends space like any planet. Stellar mass is included in your licence.
+    m_Localized: The star is not a planet. It bends the same way. Stellar mass is included in your licence.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889860
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889870
-    m_Localized: Multi-zone enabled. Wrap only what you need. No liability for causality tears.
+    m_Localized: Multi-zone enabled. Stay under the safe limit and nothing tears. No liability if it does.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889871
@@ -129,7 +129,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164250
-    m_Localized: Three ships. The budget did not grow.
+    m_Localized: Three ships. The limit did not grow.
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164249
@@ -177,7 +177,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164235
-    m_Localized: Two ships, one budget. Extra ships do not raise your allowance. This is a feature.
+    m_Localized: Two ships, one limit. The limit is per job, not per ship. Legal checked.
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164234
@@ -197,7 +197,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164227
-    m_Localized: The tech team says the Wrap can carry more than one ship. They want to try.
+    m_Localized: Today the space. Tomorrow the time.
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164226
@@ -285,7 +285,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610341969922
-    m_Localized: You bend space. Ships get through. The tech team already wants more.
+    m_Localized: You bend space. Ships get through.
     m_Metadata:
       m_Items: []
   - m_Id: 7610341969921
@@ -405,7 +405,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889909
-    m_Localized: Bad news. Our green initiative is just me selling two delivery slots on the same entropy budget.
+    m_Localized: Bad news. Our green initiative is just me selling two delivery slots under the same safe limit.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889910
@@ -485,7 +485,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889927
-    m_Localized: '> ONE BUDGET NOW CARRIES MORE SHIPS.'
+    m_Localized: '> ONE SAFE LIMIT NOW CARRIES MORE SHIPS.'
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889928
@@ -617,7 +617,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164291
-    m_Localized: Both runs cross the same blocker. Shrink it once; the budget stays one number.
+    m_Localized: Both runs cross the same blocker. Shrink it once; the limit stays one number.
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164292
@@ -729,7 +729,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524242
-    m_Localized: Only one body here is fused. The others are decoys; the budget is not.
+    m_Localized: Only one body here is fused. The others are decoys; the limit is not.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524243
@@ -841,7 +841,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524270
-    m_Localized: They asked if we caused the damage. I said we deliver. That is all we do.
+    m_Localized: They asked if we caused the damage. I said we never went over the limit. Not once.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524271
