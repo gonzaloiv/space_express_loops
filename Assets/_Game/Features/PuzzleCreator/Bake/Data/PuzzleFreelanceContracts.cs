@@ -16,7 +16,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_02", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
+                Id = "90_02", Pending = true, Seed = 24, Attempts = 1, PlanetCount = 10,
                 FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
@@ -26,32 +26,32 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_03", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
+                Id = "90_03", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 8,
                 FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
-                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MaxScaleDelta = 0.5f,
             },
             new PuzzleJobContract
             {
-                Id = "90_04", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 11,
+                Id = "90_04", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 9,
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = false, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
-                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MaxScaleDelta = 0.5f,
             },
             new PuzzleJobContract
             {
-                Id = "90_05", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
+                Id = "90_05", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 9,
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
-                Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 2,
-                Translatable = true, StartRule = PuzzleStartRule.FieldCentre,
+                Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 1,
+                Translatable = true,
                 NoFail = false, NoGrade = false, NoIntro = true, MaxScaleDelta = 0.5f,
             },
             new PuzzleJobContract
@@ -78,22 +78,22 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_08", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                Id = "90_08", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 11,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
-                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 2,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1, Ships = 2,
                 Relation = PuzzleShipRelation.FanOut,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MaxScaleDelta = 0.5f,
             },
             new PuzzleJobContract
             {
-                Id = "90_09", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 13,
+                Id = "90_09", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = false, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
-                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 2,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1, Ships = 2,
                 Relation = PuzzleShipRelation.Separate,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MaxScaleDelta = 0.5f,
