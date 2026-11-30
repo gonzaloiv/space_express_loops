@@ -127,9 +127,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator.EditorTools
 
             PuzzleData baked = result.Puzzle;
             baked.id = job.Id;
+            // The answer first: on a rebake, SaveVariant copies into the existing asset and destroys
+            // the baked puzzle, and the window would then measure a destroyed object as 0.
+            SaveAnswer(job, result, settings);
             PuzzleArtifactExporter.SaveVariant(baked, "Job_" + job.Id, FolderFor(job));
             PuzzleData saved = AssetDatabase.LoadAssetAtPath<PuzzleData>(JobPath(job));
-            SaveAnswer(job, result, settings);
             Debug.Log(
                 $"Test set: {job.Id} {result.Status} (seed {result.Seed}, {baked.zones} zone(s), " +
                 $"{result.Kind}) -> " + (saved != null ? $"saved at {JobPath(job)}" : "MISSING"));
