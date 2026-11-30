@@ -14,21 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: DigitalLove.Game.SpaceShaping.Model::DigitalLove.Game.SpaceShaping.PuzzleData
   id: 90_02
   prefab: {fileID: 0}
-  origin: {x: -0.17728765, y: -0.18388511, z: -0.2801907}
-  destination: {x: 0.34995845, y: -0.04321513, z: -0.13762459}
-  zoneCentre: {x: 0.0863354, y: -0.11355012, z: -0.20890765}
-  cubeSizeMin: 0.024002597
-  cubeSizeMax: 0.12976408
+  origin: {x: -0.0013988487, y: 0.036064975, z: -0.3791431}
+  destination: {x: 0.229476, y: -0.05645397, z: 0.29867345}
+  zoneCentre: {x: 0.11403858, y: -0.010194497, z: -0.04023482}
+  cubeSizeMin: 0.025509644
+  cubeSizeMax: 0.12747708
   frames:
-  - centre: {x: 0.0863354, y: -0.11355012, z: -0.20890765}
-    size: 0.07688334
-  captureRadius: 0.049030684
+  - centre: {x: 0.19631302, y: -0.010194497, z: -0.06825878}
+    size: 0.12747708
+  captureRadius: 0.02549726
   translatable: 1
   zones: 1
   routes: 2
   resizable: 0
   growOnly: 0
-  entropyBudget: 0.89032245
+  entropyBudget: 0.65806425
   noFail: 0
   noGrade: 0
   noIntro: 1
@@ -40,62 +40,62 @@ MonoBehaviour:
     fixedMass: 0
     centreOnly: 1
     pushes: 0
-  - home: {x: -0.17728765, y: -0.18388511, z: -0.2801907}
-    scale: 0.036878116
+  - home: {x: 0.19631302, y: -0.010194497, z: -0.06825878}
+    scale: 0.11588825
     name: solmuigawa
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: 0.09454149, y: -0.11355012, z: -0.23925588}
-    scale: 0.041917488
+  - home: {x: 0.23987864, y: 0.07933909, z: -0.070916206}
+    scale: 0.023190586
     name: xanzonides
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: 0.14331447, y: 0.0321829, z: -0.054449085}
-    scale: 0.021820541
+  - home: {x: 0.13449916, y: 0.14021194, z: 0.23659839}
+    scale: 0.033982646
     name: thennilia
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: -0.07971565, y: 0.025636137, z: 0.15106927}
-    scale: 0.117967345
+  - home: {x: -0.13716333, y: -0.14698781, z: 0.18955526}
+    scale: 0.06982919
     name: chelluna
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: -0.29675427, y: -0.08070042, z: 0.043135}
-    scale: 0.04821754
+  - home: {x: -0.25429425, y: 0.04481067, z: -0.07012708}
+    scale: 0.104476355
     name: teiter
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: -0.27394223, y: -0.0007675009, z: 0.2212614}
-    scale: 0.10718222
+  - home: {x: -0.0013988487, y: 0.036064975, z: -0.3791431}
+    scale: 0.09816597
     name: thuamia
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: 0.16802545, y: -0.11464487, z: -0.033605345}
-    scale: 0.024706956
+  - home: {x: 0.3546629, y: 0.08578142, z: -0.10912333}
+    scale: 0.09763013
     name: gniviter
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: 0.08815513, y: 0.2236002, z: -0.10133171}
-    scale: 0.035777975
+  - home: {x: 0.229476, y: -0.05645397, z: 0.29867345}
+    scale: 0.05099452
     name: phexogantu
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: 0.34995845, y: -0.04321513, z: -0.13762459}
-    scale: 0.09806137
+  - home: {x: -0.22058383, y: -0.056082096, z: 0.30536813}
+    scale: 0.02849379
     name: zippe 3VGR
     fixedMass: 0
     centreOnly: 0
     pushes: 0
-  - home: {x: 0.04069887, y: -0.015162446, z: -0.24492653}
-    scale: 0.071741596
+  - home: {x: -0.35947984, y: -0.035382155, z: -0.12072469}
+    scale: 0.08220345
     name: trolla JUE
     fixedMass: 0
     centreOnly: 0

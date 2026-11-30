@@ -20,6 +20,6 @@ MonoBehaviour:
     scale: 1.5
     falloff: 0.5
   seed: 183
-  window: 0
+  window: 0.24623115
   scaleDelta: 0.5
   startDistance: 0.3007014
