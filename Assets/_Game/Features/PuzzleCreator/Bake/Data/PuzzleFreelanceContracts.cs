@@ -94,7 +94,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 HasSun = false, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1, Ships = 2,
-                Relation = PuzzleShipRelation.Separate,
+                Relation = PuzzleShipRelation.FanOut,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MaxScaleDelta = 0.8f,
             },
