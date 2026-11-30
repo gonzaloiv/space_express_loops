@@ -27,7 +27,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // 3-6: the capstone, three ships from one origin at one zone. High scramble, like 02_09.
             new PuzzleJobContract
             {
-                Id = "03_06", Pending = true, Seed = 1, Attempts = 1, PlanetCount = 14,
+                Id = "03_06", Pending = true, Seed = 9, Attempts = 1, PlanetCount = 14,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer,
