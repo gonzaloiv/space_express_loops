@@ -70,12 +70,6 @@ namespace DigitalLove.Game.Flow
                 return;
             }
 
-            if (view.CurrentMap != null)
-            {
-                AdoptMap();
-                return;
-            }
-
             RunProgress progress = RunProgressCookies.Build(levelSelector, playerData);
             if (progress.IsFresh && !autoEntryUsed)
             {
@@ -117,25 +111,18 @@ namespace DigitalLove.Game.Flow
                 memoryDataClient.Put(pending);
         }
 
-        private void ShowMap(RunProgress progress)
+        private void ShowMap(RunProgress storyProgress)
         {
             view.EnterRequested += OnEnterRequested;
 
-            map = RunMap.Build(levelSelector, progress);
+            MapRun mapRun = RunProgressCookies.BuildMap(
+                levelSelector, memoryDataClient.Get<PlayerData>());
+            map = RunMap.Build(mapRun.Levels, mapRun.Progress, mapRun.FocusIndex);
             map.SelectPuzzle(memoryDataClient.Get<MapReturn>().Puzzle);
             memoryDataClient.Remove<MapReturn>();
             view.Show(map);
             chapterTitles.Show(map);
-            ShowSector(progress);
-            prompts.Show(GestureKind.Enter);
-        }
-
-        private void AdoptMap()
-        {
-            map = view.CurrentMap;
-            view.EnterRequested += OnEnterRequested;
-            chapterTitles.Show(map);
-            ShowSector(RunProgressCookies.Build(levelSelector, memoryDataClient.Get<PlayerData>()));
+            ShowSector(storyProgress);
             prompts.Show(GestureKind.Enter);
         }
 

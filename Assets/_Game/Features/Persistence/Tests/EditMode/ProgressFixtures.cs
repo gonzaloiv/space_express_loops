@@ -28,6 +28,23 @@ namespace DigitalLove.Game.Persistence.Tests
             return selector;
         }
 
+        public LevelSelector SelectorWithPostStory(
+            PuzzleData[] story, PuzzleData[] postStory, string postStoryChapterId = "90")
+        {
+            LevelSelector selector = Selector(story);
+            ChapterData chapter = ScriptableObject.CreateInstance<ChapterData>();
+            chapter.id = postStoryChapterId;
+            chapter.levels = postStory;
+            created.Add(chapter);
+
+            SerializedObject serialized = new(selector);
+            SerializedProperty chapters = serialized.FindProperty("postStoryChapters");
+            chapters.arraySize = 1;
+            chapters.GetArrayElementAtIndex(0).objectReferenceValue = chapter;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            return selector;
+        }
+
         public PuzzleData Puzzle(string id)
         {
             PuzzleData puzzle = ScriptableObject.CreateInstance<PuzzleData>();

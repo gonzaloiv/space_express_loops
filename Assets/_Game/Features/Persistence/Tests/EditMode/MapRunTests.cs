@@ -1,0 +1,142 @@
+using DigitalLove.Casual.Levels;
+using DigitalLove.DataAccess;
+using DigitalLove.Game.PuzzleSelection;
+using DigitalLove.Game.SpaceShaping;
+using NUnit.Framework;
+
+namespace DigitalLove.Game.Persistence.Tests
+{
+    public class MapRunTests
+    {
+        private readonly ProgressFixtures fixtures = new();
+
+        [TearDown]
+        public void TearDown() => fixtures.DestroyAll();
+
+        [Test]
+        public void BuildMap_BeforeTheEnding_HasNoPostStoryJobs()
+        {
+            LevelSelector selector = Selector();
+
+            MapRun run = RunProgressCookies.BuildMap(selector, StorySolved());
+
+            Assert.AreEqual(2, run.Levels.Count);
+            Assert.AreEqual(2, run.Progress.Count);
+            Assert.AreEqual(-1, run.FocusIndex);
+        }
+
+        [Test]
+        public void BuildMap_AfterTheEnding_OpensEveryPostStoryJob()
+        {
+            LevelSelector selector = Selector();
+
+            MapRun run = RunProgressCookies.BuildMap(selector, StoryComplete());
+
+            Assert.AreEqual(4, run.Levels.Count);
+            Assert.AreEqual(2, run.FocusIndex);
+            Assert.AreEqual(2, run.Progress.CurrentIndex);
+
+            JobEntry[] entries = RunJobs.FromLevels(run.Levels, run.Progress);
+            Assert.AreEqual(JobState.Solved, entries[0].State);
+            Assert.AreEqual(JobState.Solved, entries[1].State);
+            Assert.AreEqual(JobState.Current, entries[2].State);
+            Assert.AreEqual(JobState.Current, entries[3].State);
+        }
+
+        [Test]
+        public void BuildMap_ReloadsPostStoryStarsWithoutChangingStoryCoverage()
+        {
+            LevelSelector selector = Selector();
+            PlayerData playerData = StoryComplete();
+            RunProgressCookies.RecordSolve(playerData, "90_02", 3);
+
+            MapRun run = RunProgressCookies.BuildMap(selector, playerData);
+
+            Assert.AreEqual(3, run.Progress.Stars(3));
+            Assert.AreEqual(2, run.FocusIndex);
+            Assert.AreEqual(2, RunProgressCookies.Build(selector, playerData).SolvedCount);
+        }
+
+        [Test]
+        public void BuildMap_AllPostStorySolved_FocusesTheLastJob()
+        {
+            LevelSelector selector = Selector();
+            PlayerData playerData = StoryComplete();
+            RunProgressCookies.RecordSolve(playerData, "90_01", 1);
+            RunProgressCookies.RecordSolve(playerData, "90_02", 2);
+
+            MapRun run = RunProgressCookies.BuildMap(selector, playerData);
+
+            Assert.AreEqual(3, run.FocusIndex);
+            Assert.AreEqual(3, run.Progress.CurrentIndex);
+        }
+
+        [Test]
+        public void ShouldPlayEnding_WaitsForTheStoryAndPlaysOnce()
+        {
+            LevelSelector selector = Selector();
+            PlayerData playerData = StorySolved();
+            RunProgress story = RunProgressCookies.Build(selector, playerData);
+
+            Assert.IsTrue(RunProgressCookies.ShouldPlayEnding(story, playerData));
+
+            RunProgressCookies.MarkEndingSeen(playerData, story.Count);
+
+            Assert.IsFalse(RunProgressCookies.ShouldPlayEnding(story, playerData));
+        }
+
+        [Test]
+        public void ShouldPlayEnding_IsFalseBeforeTheStoryCompletes()
+        {
+            LevelSelector selector = Selector();
+            PlayerData playerData = new();
+            fixtures.AddComplete(playerData, "01_01", 1);
+            RunProgress story = RunProgressCookies.Build(selector, playerData);
+
+            Assert.IsFalse(RunProgressCookies.ShouldPlayEnding(story, playerData));
+        }
+
+        [Test]
+        public void PulseIndex_UsesTheComposedFocus()
+        {
+            LevelSelector selector = Selector();
+            MapRun run = RunProgressCookies.BuildMap(selector, StoryComplete());
+
+            PuzzleMap map = RunMap.Build(run.Levels, run.Progress, run.FocusIndex);
+
+            Assert.AreEqual(2, map.PulseIndex);
+        }
+
+        [Test]
+        public void PulseIndex_FallsBackToTheHighestCurrent()
+        {
+            PuzzleData[] levels = { fixtures.Puzzle("01_01"), fixtures.Puzzle("01_02") };
+            RunProgress progress = RunProgress.FromSolved(
+                2, 1, new[] { true, false }, new[] { 1, 0 }, highestOpened: 1);
+
+            PuzzleMap map = RunMap.Build(levels, progress);
+
+            Assert.AreEqual(1, map.PulseIndex);
+        }
+
+        private PlayerData StorySolved()
+        {
+            PlayerData playerData = new();
+            fixtures.AddComplete(playerData, "01_01", 1);
+            fixtures.AddComplete(playerData, "01_02", 1);
+            return playerData;
+        }
+
+        private PlayerData StoryComplete()
+        {
+            PlayerData playerData = StorySolved();
+            RunProgressCookies.MarkEndingSeen(playerData, 2);
+            return playerData;
+        }
+
+        private LevelSelector Selector() =>
+            fixtures.SelectorWithPostStory(
+                new[] { fixtures.Puzzle("01_01"), fixtures.Puzzle("01_02") },
+                new[] { fixtures.Puzzle("90_01"), fixtures.Puzzle("90_02") });
+    }
+}

@@ -75,13 +75,13 @@ namespace DigitalLove.Game.PuzzleSelection
             readout.Show(selected);
             selectedSlot.SetZoom(1f);
             if (selected.State == JobState.Current
-                && map.SelectedIndex == map.HighestCurrentIndex)
+                && map.SelectedIndex == map.PulseIndex)
                 CurrentSlot = selectedSlot;
         }
 
         private void RenderNeighbours(PuzzleMap map)
         {
-            int highest = map.HighestCurrentIndex;
+            int pulse = map.PulseIndex;
             int slot = 0;
             for (int i = 0; i < map.Count; i++)
             {
@@ -92,7 +92,7 @@ namespace DigitalLove.Game.PuzzleSelection
                 RunSlotView field = fields.EnsureSlot(slot++);
                 field.ShowMapField(entry, tint.For(entry.State), showFrames, false);
                 field.PlaceAt(map.Position(i));
-                if (entry.State == JobState.Current && i == highest)
+                if (entry.State == JobState.Current && i == pulse)
                     CurrentSlot = field;
             }
 

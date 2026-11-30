@@ -32,7 +32,7 @@ namespace DigitalLove.Game.Flow
 
             PlayerData playerData = memoryDataClient.Get<PlayerData>();
             RunProgress progress = RunProgressCookies.Build(levelSelector, playerData);
-            if (!progress.IsComplete || RunProgressCookies.HasSeenEnding(playerData, progress.Count))
+            if (!RunProgressCookies.ShouldPlayEnding(progress, playerData))
             {
                 ReturnToMap();
                 return;

@@ -22,15 +22,15 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   one-zone fleet; two-pass bake for the capstone
 - **30 Nov:** [chapter 3 jobs](in-progress/chapter-3-jobs.md) — **first: the headset test**; all six baked
   (3-6 at seed 9), the five-job build wired; then 03_06 listed, the clips and the ending
+- **30 Nov:** [freelance track](in-progress/freelance-track.md) — U1–U3 in: the post-story selector, the
+  composed map and the focus seam; the three fast suites green; the headset checks wait for the jobs
+- **30 Nov:** [freelance jobs](in-progress/freelance-jobs.md) — U1–U2 in: 20 rows, empty chapter, exit
+  prompt, contract test and launch card keys; U3 bakes next; the map wiring and headset play wait
+  for the track
 - **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — clamps instead of a ring, in the
   planet body's own material
 ## Next
 
-- **3 Dec:** [freelance track](backlog/freelance-track.md) — the post-story map system, hidden until the
-  ending
-- **27 Nov–5 Dec:** [freelance jobs](backlog/freelance-jobs.md) — 10 contracts at launch, 10 in the first
-  update; rows and scans start once chapter 2's bakes free a checkout, the map wiring and headset play
-  wait for the track
 - **After freelance:** [dark systems](backlog/dark-systems.md) — sold-star variant: 02_04 and 03_02
   rebaked dark; the map marker; rebakes, no code
 - **5 Dec:** the entitlement check (`MetaPlatformClient` is init only), timing pass, build, upload

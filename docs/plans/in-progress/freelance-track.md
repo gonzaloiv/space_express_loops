@@ -1,8 +1,8 @@
 # Freelance — the track
 
-**Status:** next · flow · updated 2026-11-30 — the post-story track: one map system after the ending,
-hidden before it; code and tests only. The map arc is [its own plan](../in-progress/chapter-3-map-arc.md);
-U2 builds on its layout, so the arc lands first.
+**Status:** now · flow · updated 2026-11-30 — U1–U3 in: the post-story selector, the composed map and
+the focus seam; the fast suites green. Hidden until the ending; the headset checks wait for the jobs.
+The map arc is [its own plan](chapter-3-map-arc.md); U2 builds on its layout.
 
 **Related:** [plans board](../README.md) · [jobs](freelance-jobs.md) · [release](../../design/release.md) ·
 [chapters](../../design/chapters.md#freelance-contracts-store-release)
@@ -94,3 +94,6 @@ coverage count and the wire stay the story's. Content and bakes live in [freelan
    appear and coverage reads the story's count.
 4. On the first map after the ending the freelance system appears, the pulse sits on `90_01`, and
    coverage still reads the story's count after a freelance solve.
+5. On the composed map, all ten post-story slots are `Current`, so `RunSlotView.breathe` acts on all
+   of them while the focus pulse is on `90_01`; confirm that reads as ten open contracts, not ten focus
+   markers.

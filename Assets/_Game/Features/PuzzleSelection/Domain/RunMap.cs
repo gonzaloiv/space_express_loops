@@ -20,7 +20,8 @@ namespace DigitalLove.Game.PuzzleSelection
             Build(ReadLevels(selector), progress);
 
         // Each chapter is its own system on the map, so an episode reads as a place.
-        public static PuzzleMap Build(IReadOnlyList<PuzzleData> levels, RunProgress progress)
+        public static PuzzleMap Build(
+            IReadOnlyList<PuzzleData> levels, RunProgress progress, int focusIndex = -1)
         {
             List<string> ids = new();
             List<int> sizes = new();
@@ -35,7 +36,7 @@ namespace DigitalLove.Game.PuzzleSelection
                 start += sizes[i];
             }
 
-            return PuzzleMap.FromLevels(levels, progress, layout, chapters);
+            return PuzzleMap.FromLevels(levels, progress, layout, chapters, focusIndex);
         }
 
         // Consecutive jobs with the same chapter id ("02" of "02_03") form one group.

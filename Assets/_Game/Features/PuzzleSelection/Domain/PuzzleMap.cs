@@ -9,14 +9,17 @@ namespace DigitalLove.Game.PuzzleSelection
         private readonly JobEntry[] entries;
         private readonly Vector3[] positions;
         private readonly MapChapter[] chapters;
+        private readonly int focusIndex;
         private int selectedIndex;
 
         private PuzzleMap(
-            JobEntry[] entries, Vector3[] positions, MapChapter[] chapters, int selectedIndex)
+            JobEntry[] entries, Vector3[] positions, MapChapter[] chapters, int selectedIndex,
+            int focusIndex)
         {
             this.entries = entries;
             this.positions = positions;
             this.chapters = chapters ?? System.Array.Empty<MapChapter>();
+            this.focusIndex = focusIndex >= 0 && focusIndex < entries.Length ? focusIndex : -1;
             this.selectedIndex = entries.Length > 0
                 ? Mathf.Clamp(selectedIndex, 0, entries.Length - 1)
                 : -1;
@@ -57,6 +60,8 @@ namespace DigitalLove.Game.PuzzleSelection
                 return highest >= 0 ? highest : lastSolved;
             }
         }
+
+        public int PulseIndex => focusIndex >= 0 ? focusIndex : HighestCurrentIndex;
 
         public int TotalStars => SumStars(0, entries.Length);
 
@@ -124,14 +129,14 @@ namespace DigitalLove.Game.PuzzleSelection
 
         public static PuzzleMap FromLevels(
             IReadOnlyList<PuzzleData> levels, RunProgress progress, PuzzleMapLayout layout,
-            MapChapter[] chapters = null)
+            MapChapter[] chapters = null, int focusIndex = -1)
         {
             JobEntry[] entries = RunJobs.FromLevels(levels, progress);
             Vector3[] positions = new Vector3[entries.Length];
             for (int i = 0; i < entries.Length; i++)
                 positions[i] = layout.At(i);
 
-            return new PuzzleMap(entries, positions, chapters, progress.CurrentIndex);
+            return new PuzzleMap(entries, positions, chapters, progress.CurrentIndex, focusIndex);
         }
 
         private bool IsInRange(int index) => index >= 0 && index < entries.Length;
