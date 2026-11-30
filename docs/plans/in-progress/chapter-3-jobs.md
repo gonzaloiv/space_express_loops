@@ -1,9 +1,9 @@
 # Chapter 3
 
-**Status:** next · space shaping · updated 2026-11-29 — chapter 3's ~6 jobs on broken bodies, its
-episode, lines and the release's ending. The mechanics are [anchors](../in-progress/chapter-3-anchors.md),
-[pinch refusal](../in-progress/chapter-3-pinch-refusal.md), [repulsors](../in-progress/chapter-3-repulsors.md) and
-[fleet bodies](../in-progress/chapter-3-fleet-bodies.md).
+**Status:** now · space shaping · updated 2026-11-30 — chapter 3's ~6 jobs on broken bodies, its
+episode, lines and the release's ending. The mechanics are [anchors](chapter-3-anchors.md),
+[pinch refusal](chapter-3-pinch-refusal.md), [repulsors](chapter-3-repulsors.md) and
+[fleet bodies](chapter-3-fleet-bodies.md).
 
 **Bakes:** off the editor — U2 (the jobs) ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
 
@@ -18,11 +18,19 @@ episode opener, Jim's lines and the ending.
 
 ## Depends on
 
-- U1 needs nothing. U2's single-ship jobs need [anchors](../in-progress/chapter-3-anchors.md),
-  [pinch refusal](../in-progress/chapter-3-pinch-refusal.md) and [repulsors](../in-progress/chapter-3-repulsors.md) (or anchors
-  only if the 1 Dec gate fails); the capstone needs [fleet bodies](../in-progress/chapter-3-fleet-bodies.md) and a
-  two-zone fleet plan, or ships at one zone. If fleet bodies slips, bake 3-1…3-5 first and the
-  capstone last.
+- U1 needs nothing. U2's single-ship jobs need [anchors](chapter-3-anchors.md),
+  [pinch refusal](chapter-3-pinch-refusal.md) and [repulsors](chapter-3-repulsors.md) (or anchors
+  only if the 1 Dec gate fails); the capstone needs [fleet bodies](chapter-3-fleet-bodies.md) at one
+  zone (per `jobs.md`), and its body-fleet seed is still open. If fleet bodies slips, bake 3-1…3-5
+  first and the capstone last. Fleet bodies' 2026-11-30 findings (cube range after body marking, the
+  scalable-planet guard) are fixed in code; a seed whose anchor fleet bakes, and its `Any` tie
+  fixture, are still open. The repulsor validator bug only matters if a job ends up with two
+  repulsors, which chapter 3's rows do not.
+- [Map arc](chapter-3-map-arc.md): the third system must stay in seated reach.
+- [Pinch refusal](chapter-3-pinch-refusal.md)'s start-frame rule: a movable job's
+  frame must cover a scalable body, and an anchor is not one. `PuzzleStartFrame.Place` falls back to
+  the preferred spot when no candidate accepts, and the validator then fails the frame, so an anchored
+  seed with no scalable body near the start is rejected; the scan catches it.
 - The [story arc](../../solutions/narrative/story-arc.md): what breaks, the episode and its clients, the
   ≤ 90-character manual rule, the card numbered by play order.
 
@@ -47,22 +55,25 @@ episode opener, Jim's lines and the ending.
 - Ramp: an anchor on the line → an anchor among decoys → a repulsor to shrink → a repulsor to grow → a
   repulsor and an anchor → a capstone (both, with a fleet). If the 1 Dec gate failed: 3-1 and 3-2 as
   written; 3-3 and 3-4 become anchor jobs; 3-5 and 3-6 use more anchors per job
-  ([chapters](../../design/chapters.md) §Chapter 3).
+  ([chapters](../../design/chapters.md) §Chapter 3). The gate is more than seed 38's bake: the
+  repulsor's bump must draw before the first pinch in the Play-mode preview and read as a shrink/grow
+  on the headset ([repulsors](chapter-3-repulsors.md) §Gate).
 - **Contracts.** Add all six to `PuzzleJobContracts.All` as `Pending = true`, then clear it once each
   is baked and wired. Each pins the knobs the bake and validator read: `Anchors` and `Pushes`
-  ([anchors](../in-progress/chapter-3-anchors.md), [repulsors](../in-progress/chapter-3-repulsors.md)), `PlanetCount`, `FieldShape`, `Mechanism`, `Zones`,
+  ([anchors](chapter-3-anchors.md), [repulsors](chapter-3-repulsors.md)), `PlanetCount`, `FieldShape`, `Mechanism`, `Zones`,
   `Ships`, `Relation`, `Translatable`, `MinRoutes`, `MinBlockers`, `HasSun`, `SunPlacement`,
   `SunOnChord`, `SunRule`, the `No*` flags and the scramble bounds (`MaxScaleDelta`, `MinScaleDelta`,
   `MinStartDistance`, which encode the design table's low/medium/high column). The six rows are in
-  [jobs](../../design/jobs.md#the-run--the-mechanics); tune planets, zones and role from the scans.
-  **`MinRoutes = 0` is not neutral:** on a translatable single-zone job `PuzzleBrief.ResolveMinRoutes`
-  resolves it to 2, so pin the value you mean (1 unless a job teaches routes). A repulsor contract
-  whose `Mechanism` is not `Any` must have an answer that changes the pushed body
-  ([repulsors](../in-progress/chapter-3-repulsors.md)), so a seed whose cheapest route is a normal
-  planet is rejected; the capstone's `Any` is exempt. A fleet cannot request `Mixed`
+  [jobs](../../design/jobs.md#the-run--the-mechanics); tune planets and the scramble bounds, and keep
+  the pinned one-zone shape and role. **`MinRoutes = 0` is not neutral:** on a translatable
+  single-zone job `PuzzleBrief.ResolveMinRoutes` resolves it to 2, so pin `MinRoutes = 1` (chapter 2's
+  movable jobs do); raise a job to 2 only if it is meant to teach routes. A repulsor contract whose
+  `Mechanism` is not `Any` must have an answer that changes the pushed body
+  ([repulsors](chapter-3-repulsors.md)), so a seed whose cheapest route is a normal planet is
+  rejected; the capstone's `Any` is exempt. A fleet cannot request `Mixed`
   (`PuzzleBrief.SupportsFleetRole`), so the capstone asks `Any` — and with `Any` no shipped check
-  proves the repulsor is used, so the [fleet bodies](../in-progress/chapter-3-fleet-bodies.md) fixture
-  covers that tie.
+  proves the repulsor is used, so the fleet bodies tie fixture must cover it; that fixture is still
+  missing (its 2026-11-29 review), so add it before clearing 3-6.
 - **Scan, pin, then bake.** Fix the ids to play order (`03_01`…`03_06`) before the first bake;
   chapter 2's renumbering later touched ids, assets, contracts, lines and the chapter
   ([lessons](../../lessons.md)). `-Mode bake` bakes from the contract's `Seed`, not from a `-Mode scan`
@@ -80,15 +91,21 @@ episode opener, Jim's lines and the ending.
   `HasSun = true`, `SunPlacement`, `SunOnChord` and `SunRule`; if a seed then fails `NoSunAnswer` or
   the role, change the contract or scan another seed. A centred sun cannot meet `NoSunAnswer` in a
   fleet, so pin `OffCorridor` on the capstone like chapter 2.
-- **Open before baking (confirm the shape).** 3-5's `Mixed` two-zone contract cannot bake: `Mixed`
-  needs two zones (`PuzzleFieldBake`), and any `Pushes > 0` job with more than one zone is rejected
-  (`PushesNeedOneZone`; chain retention is a repulsor follow-up). 3-6's two-zone fleet is also not
-  supported (`PuzzleMultiShipSearch.Prepare` rejects `Zones > 1`; fleet bodies is one zone). Ship both
-  at one zone — 3-5 `Clear` with the anchor in the field, 3-6 `Any` — or land the multi-zone work
-  first; do not scan either until the shape is chosen. 3-4's Curve repulsor is likewise unproven (no
-  curved seed in 1–24 as of 2026-11-29): pin a curved seed or use the anchor fallback. Do not bake or
-  clear the capstone before fleet bodies: `PuzzleFieldBake.MarkBodies` returns early for a fleet, so a
-  fleet + anchor contract bakes a body-free field and only `ShippedJobs` rejects it.
+- **3-5 and 3-6 ship at one zone (decided 2026-11-30).** A `Mixed` two-zone repulsor job is rejected
+  (`PushesNeedOneZone`) and a two-zone fleet is unsupported (`PuzzleMultiShipSearch.Prepare`), so 3-5
+  is `Clear` with one anchor and one repulsor, and 3-6 is `Any` with three fan-out ships at one zone.
+  [Jobs](../../design/jobs.md) rows 3-5/3-6 and 3-5's manual line ("one Wrap") follow.
+- **Unproven shapes (scan these first).** 3-1 and 3-2 are anchored `Curve` jobs, but the only
+  anchored bake test (`Bake_AnchoredField_MarksTheChord`, seed 2) uses the fixture's default
+  mechanism, not `Curve`: scan for an anchored `Curve` seed before writing the other contracts. 3-4's
+  `Curve` repulsor is likewise unproven (no curved seed in 1–24 as of 2026-11-29): pin a curved seed
+  or use the anchor fallback. 3-3's `Clear` repulsor is proven (seed 38).
+- **The capstone's blocker is the seed, not the marking.** Fleet bodies now marks anchors and
+  repulsors on the chosen ships (`PuzzleMultiShipBake.ConfirmZone`), but no fleet seed bakes with an
+  anchor yet (seed 13 ends `NoSolution`), and a repulsor-only fleet is unproven. Until
+  [fleet bodies](chapter-3-fleet-bodies.md) proves one, the capstone options are a crafted body field
+  or a body-aware anchor choice; a repulsor-only fleet would drop the anchor and needs the 3-6 design
+  changed first. Do not clear its `Pending` before a body fleet bakes.
 - **Test cost.** `ShippedJobs_MeetTheContract` is not `[Explicit]`, but it replays each enabled job's
   stored answer and does not search (`PuzzleAnswerReplay`), so chapter 3 adds no bake time there. It
   does fail until every enabled contract has its asset and answer, which is what `Pending = true`
@@ -114,9 +131,10 @@ episode opener, Jim's lines and the ending.
   time."* at its end). Regenerate all three mp3s after the rewrite; a key-stable text edit leaves the
   old clip.
 - **The exit cue and the lit-map cue** start almost together: keep the lit-map cue and drop the exit
-  cue on the run's last job. The exit cue plays in `PuzzleCompleteState.ReturnToSelection`; read the
-  solved puzzle there with `memoryDataClient.Get<PuzzleData>()` (it is a local in `Enter`, no field
-  needed) and skip the cue when `levelSelector.IsLast(puzzle)` and the ending will play
+  cue on the run's last job. The exit cue plays in `PuzzleCompleteState.ReturnToSelection`; the
+  selection state put the solved puzzle in the client (`PuzzleSelectionState.EnterJob`), so read it
+  there with `memoryDataClient.Get<PuzzleData>()` (no field is needed) and skip the cue when
+  `levelSelector.IsLast(puzzle)` and the ending will play
   (`!RunProgressCookies.HasSeenEnding(playerData, progress.Count)`), so a replay of the last job is
   not silent. Decide on the headset if the order reads wrong.
 - `SectorWire.LineCount` is already 22 and `sector_wire_16..21` are already authored as chapter 3's
@@ -129,7 +147,7 @@ episode opener, Jim's lines and the ending.
   ending, and the six wire lines. List every spoken key (opener, per-job, ending) and generate its
   clip; a key-stable text edit later needs the clip regenerated by hand.
 - Exit: the chapter plays end to end, ending included. Freelance is [its own
-  plan](freelance-jobs.md); the
+  plan](../backlog/freelance-jobs.md); the
   chapter does not gate on it.
 
 ## Manual check (headset)

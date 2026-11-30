@@ -10,7 +10,7 @@ lattice, look, role, search tie, validator); this plan is the 1 Dec gate. Extend
 
 **Related:** [plans board](../README.md) ·
 [chapters](../../design/chapters.md#chapter-3--broken-bodies-store-release) ·
-[chapter 3](../backlog/chapter-3-jobs.md) · [the cube](../../design/systems/cube.md)
+[chapter 3](chapter-3-jobs.md) · [the cube](../../design/systems/cube.md)
 
 ## Goal
 
@@ -113,31 +113,29 @@ field (`FieldPlanetSet` holds one `sunPlanet`), so two suns would be a third fea
    read; record the values.
 6. Frame rate holds with a repulsor and an anchor in the field.
 
-## Review (2026-11-29)
+## Review (2026-11-29; last pass 2026-11-30)
 
-**Verdict:** the implementation and test fixes are in; the primary Clear gate is green with pinned
-seed 38. Only the Curve guard remains inconclusive.
+**Verdict:** the implementation and test fixes are in; the Clear gate and the Curve guard are green.
 
 - **Fixed — trajectory.** `RepulsorFieldTests.ShrinkingARepulsor_TurnsAFailedRunIntoAnArrival` shows a
   miss at full strength and an arrival after the repulsor is shrunk, not just a different acceleration.
 - **Fixed — one-zone pushes.** A `Pushes` brief with `Zones > 1` is rejected as `PushesNeedOneZone`
-  (`PuzzleFieldBake.cs:147`; `Bake_PushedMultiZone_ReportsOneZone`), so the multi-zone beam cannot drop
-  the push chain; `PuzzleBeamSearch.Choose` is split through `Eligible` and is under 25 lines
-  (`PuzzleBeamSearch.cs:147-174`).
-- **Fixed — rest-of-look tests.** `FieldPlanetLookTests.Spawn_EnablesTheAuthoredPushMark` checks the
-  authored `PushMark` renderer, not just the flag; `WellPullTests.LatticeBaseline_ClearsThePushButKeepsTheDrawnWell`
-  checks the drawn strength is negative while the baseline stays zero.
+  (`PuzzleFieldBake.cs:147`; `Bake_PushedMultiZone_ReportsOneZone`); `PuzzleBeamSearch.Choose` is split
+  through `Eligible` and is under 25 lines.
+- **Fixed — rest-of-look tests.** The authored `PushMark` renderer is enabled/disabled by spawn, and
+  `WellPullTests` checks the drawn push stays negative while its baseline stays zero.
 - **Fixed — annulus reporting.** `MarkBodies` reports `NoPushCandidate` for an unfillable annulus
-  (`PuzzleFieldBake.cs:99-102`; `Bake_TooManyPushes_ReportsNoPushCandidate`), and `PushReachFactor` is
-  3.5 (`RepulsorReach.cs:7`).
-- **Fixed — the Creator window statuses.** `PuzzleCreatorWindow` now maps
-  `NoPushCandidate` and `PushesNeedOneZone` to their own rejection messages
-  (`PuzzleCreatorWindow.cs:428-433`).
-- **Green — the Clear gate.** The gate test now pins `PushedSeed = 38` and passed (1/1, 2026-11-29):
-  seed 38 bakes `Baked/Clear` with its pusher changed. `PushReachFactor` stays 3.5 and the repulsor
-  strength is unchanged; the earlier 1–24 failure was a seed-choice gap, not a mechanics change.
-- **Open — the Curve guard is inconclusive.** `Bake_PushedCurve_NeverAcceptsANormalPlanetOnlyCurve`
-  still scans 1–24 and reports no curved seed; pin a curved seed or extend the scan so the
-  normal-planet-only Curve rejection is proven.
+  (`PuzzleFieldBake.cs:99-102`); `PushReachFactor` is 3.5.
+- **Fixed — the Creator window statuses.** `PuzzleCreatorWindow` maps `NoPushCandidate` and
+  `PushesNeedOneZone` to their own rejection messages.
+- **Green — the Clear gate.** Pinned seed 38 bakes `Baked/Clear` with its pusher changed (1/1,
+  2026-11-30).
+- **Fixed — the Curve guard.** `Bake_PushedCurve_NeverAcceptsANormalPlanetOnlyCurve` now uses the
+  project `SpaceShapingSettings.asset` and the shipped single-zone curved contracts, and asserts a
+  role rejection (`WrongRoleRoute`/`NotCurved`/`NoSolution`) or a `Baked` answer that changes the
+  pusher. Passed 1/1 (2026-11-30).
+- **Fixed — validator parity.** `PuzzleRepulsorCheck` calls `ChangesPushes` once in `Check` (unless
+  `Mechanism == Any`), so a two-pusher job needs one changed body, not every body. The two-pusher
+  fast cases pass.
 
 

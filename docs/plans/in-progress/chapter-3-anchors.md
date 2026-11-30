@@ -3,7 +3,7 @@
 **Status:** now · space shaping · updated 2026-11-29 — anchored planets for single-ship jobs: the
 contract knob, the choice, the validator and the look. First of four broken-body plans: anchors →
 [pinch refusal](chapter-3-pinch-refusal.md) (in parallel) → [repulsors](chapter-3-repulsors.md) (the
-1 Dec gate) → [fleet bodies](chapter-3-fleet-bodies.md). The jobs are [chapter 3](../backlog/chapter-3-jobs.md).
+1 Dec gate) → [fleet bodies](chapter-3-fleet-bodies.md). The jobs are [chapter 3](chapter-3-jobs.md).
 
 **Bakes:** off the editor — the exit's Creator test bakes a field
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).

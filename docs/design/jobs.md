@@ -41,23 +41,25 @@ rows are at the table's end; its manual entries are below.
 | 3-2 | the decoy | Curve | yes · 1 zone · 1 ship | Ring | 10 + sun · single · medium · 1 anchor among decoys | low–medium | only one body is fused; the other planets still bill the budget |
 | 3-3 | the repulsor, shrunk | Clear | yes · 1 zone · 1 ship | Spiral | 10 + sun · single · medium · 1 repulsor | medium | shrinking it opens the gap the run needs |
 | 3-4 | the repulsor, grown | Curve | yes · 1 zone · 1 ship | Spiral | 12 + sun · single · medium · 1 repulsor | medium | growing it shoves the ship off its line |
-| 3-5 | both bodies | Mixed | yes · 2 zones · 1 ship | Cluster | 12 + sun · multi · deep · 1 anchor + 1 repulsor | medium | one body will not move; the other must be paid for |
-| 3-6 | broken-body capstone | Any | yes · 2 zones · 3 ships, one origin | Cluster | 14 + sun · multi · deep · 1 anchor + 1 repulsor | high | both damaged bodies in one fleet field; the answer may use either |
+| 3-5 | both bodies | Clear | yes · 1 zone · 1 ship | Cluster | 12 + sun · multi · deep · 1 anchor + 1 repulsor | medium | one body will not move; the other must be paid for |
+| 3-6 | broken-body capstone | Any | yes · 1 zone · 3 ships, one origin | Cluster | 14 + sun · multi · deep · 1 anchor + 1 repulsor | high | both damaged bodies in one fleet field; the answer may use either |
 
 Fleet jobs request **Curve** (2-6, 2-9), except the Clear fleets (2-7, 2-8), which ask for **Clear**; the
 rest are checked by playing them. 2-8 is parked (2026-11-27) because it repeats 2-7; its asset and lines
 stay for a freelance job.
 
 Chapter 3's rows are the starting brief for its scans (2026-11-27); the sun is chosen per job at bake,
-not fixed for the chapter. If repulsors do not ship (1 Dec gate), 3-3 and 3-4 become anchored jobs and
+not fixed for the chapter. 3-5 and 3-6 ship at **one zone** (decided 2026-11-30): a repulsor job with
+more than one zone and a two-zone fleet do not bake yet, so 3-5 asks `Clear` (the anchor sits on the
+line; the repulsor is the body to pay for) and 3-6 asks `Any`. If repulsors do not ship (1 Dec gate), 3-3 and 3-4 become anchored jobs and
 3-5/3-6 use more anchors per job ([chapters](chapters.md)).
 
 **Chapter 1 is seven jobs (2026-11-05); the run is twenty-one (2026-11-27): 1 scale, 2 centre,
 3 clear, 4 move, 5 multi-zone, 6 the field carries you, 7 capstone `Curve`, then chapter 2's eight
 fleet jobs and chapter 3's six broken-body jobs.**
 The fixed-cube several-zones rung is retired; "several zones" lands with the move at
-job 5. There is no job 8 (decided 2026-11-11): **Mixed** lands in chapter 3 (3-5), since chapter 2
-ships after job 7 ([chapters](chapters.md)).
+job 5. There is no job 8 (decided 2026-11-11), since chapter 2 ships after job 7; no shipped job asks
+for **Mixed** (3-5 moved to one-zone `Clear` on 2026-11-30) ([chapters](chapters.md)).
 
 **The ramp by job.** Scramble is how far the start sits from the solved arrangement: it rises within an
 act and drops when a new verb lands, so the new idea arrives readable and is then tested. `Reuses` names
@@ -298,7 +300,7 @@ bills the consequence to the employee. The final entry carries the eleven-years 
 | 3-2 | Two Brothers, One Address | a shared inheritance | "Only one body here is fused. The others are decoys; the budget is not." |
 | 3-3 | The Quiet Hours Union | a night shift | "A repulsor pushes, not pulls. Shrink it to open the gap. All pushes are billed." |
 | 3-4 | The Gravity Choir | a hymn in three parts | "Grow a repulsor to shove a ship off its line. The push is not free." |
-| 3-5 | The Last Two Customers | the other half of the gift | "Two damaged bodies, two edits. One will not move; the other must be paid for." |
+| 3-5 | The Last Two Customers | the other half of the gift | "Two damaged bodies, one Wrap. One will not move; the other must be paid for." |
 | 3-6 | The Sector Audit Office | the firm's entropy ledger | "Welcome, new employee. No new employee in eleven years. There is still no office." |
 
 ## The manual's arc

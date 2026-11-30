@@ -10,7 +10,7 @@ on a frame that can scale a body. Runs alongside [anchors](chapter-3-anchors.md)
 **Bakes:** none — U3 re-places six shipped start frames; it does not re-bake a field.
 
 **Related:** [plans board](../README.md) · [the cube](../../design/systems/cube.md) ·
-[chapter 3](../backlog/chapter-3-jobs.md)
+[chapter 3](chapter-3-jobs.md)
 
 ## Units
 

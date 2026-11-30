@@ -20,9 +20,10 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   1 Dec gate, and chapter 3 ships anchors only if it fails
 - **29 Nov:** [fleet bodies](in-progress/chapter-3-fleet-bodies.md) — anchors and repulsors in a
   one-zone fleet; two-pass bake for the capstone
+- **30 Nov:** [chapter 3 jobs](in-progress/chapter-3-jobs.md) — 3-5 `Clear` and 3-6 `Any` at one zone;
+  contracts, scans and bakes first, then the chapter asset and lines
 ## Next
 
-- **1–3 Dec:** [chapter 3](backlog/chapter-3-jobs.md) (the jobs, lines and the ending)
 - **3 Dec:** [freelance track](backlog/freelance-track.md) — the post-story map system, hidden until the
   ending
 - **27 Nov–5 Dec:** [freelance jobs](backlog/freelance-jobs.md) — 10 contracts at launch, 10 in the first

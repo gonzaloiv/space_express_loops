@@ -3,7 +3,7 @@
 **Status:** now · presentation · updated 2026-11-29 — the chapter systems sit on an arc around the
 seat, so every job stays in reach as chapter 3 and freelance add systems. Before chapter 3.
 
-**Related:** [plans board](../README.md) · [chapter 3](../backlog/chapter-3-jobs.md) · [freelance track](../backlog/freelance-track.md) ·
+**Related:** [plans board](../README.md) · [chapter 3](chapter-3-jobs.md) · [freelance track](../backlog/freelance-track.md) ·
 [cube](../../design/systems/cube.md) (the map uses the same cube)
 
 ## Goal
