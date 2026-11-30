@@ -76,8 +76,9 @@ coverage count and the wire stay the story's. Content and bakes live in [freelan
 ### U3 — the focus and the seam
 
 - `PuzzleMap`: add a focus index for the open post-story group (first unsolved, last solved when none)
-  and have the renderer pulse that index (`MapFieldRenderer.cs:77-80`, `:95-96`); ordinary story
-  signposts keep `HighestCurrentIndex` (`PuzzleMap.cs:43-59`).
+  and have the renderer pulse that index (`MapFieldRenderer.cs:77-80`, `:95-96`); the composed builder
+  (U2) passes it, so the map does not infer the `90` group, and the story build passes `-1` to keep
+  `HighestCurrentIndex` (`PuzzleMap.cs:43-59`).
 - Pull the ending decision out of `RunEndingState.Enter` into a pure predicate (`!IsComplete ||
   HasSeenEnding`) so it is testable (`RunEndingState.cs:35`).
 - Exit: EditMode tests — the ending predicate still fires with an unsolved post-story chapter; a solved

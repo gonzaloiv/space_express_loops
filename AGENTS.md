@@ -134,6 +134,11 @@ the Unity MCP.
 - Commit the bake code first and merge it into `bake`; the checkout only sees committed code.
 - Baked assets come back through git: commit them on `bake`, then merge or cherry-pick. Never copy
   `.asset`/`.meta` files by hand.
+- **A job takes three commits.** Pin the passing `Seed` in the contract on `our-space` (`Attempts = 1`,
+  still `Pending`) and merge it into `bake`; bake, then commit the job asset, its `.meta`, the answer and
+  its `.meta` on `bake` and merge back; finally one commit on `our-space` clears `Pending` and lists the
+  slot in `Chapters/<nn>.asset` in play order. Listing as each slot is enabled keeps
+  `PuzzleJobChapterTests` green; a bake never writes `Chapters/<nn>.asset`.
 - One Unity per checkout, one job at a time: a fleet scan already uses every core, so a second Unity
   only splits memory. Keep working in the main editor meanwhile.
 - **A second bake checkout** is the fallback for two very long jobs whose seeds you already know (at
@@ -143,8 +148,9 @@ the Unity MCP.
   2. Before its first open, copy `Library/` from `../our_space_bake`, so it skips most of the full
      import.
   3. Run with `docs/tools/bake.ps1 -ProjectPath ..\our_space_bake2 -Job <id> ...`.
-  4. Split by job. A job's commit is its puzzle asset, its `.meta`, its answer and its contract pin,
-     never `Chapters/<nn>.asset`: the chapter order is set by hand once, after both branches merge.
+  4. Split by job. Each job follows the three commits above: merge the pin into both checkouts before
+     its bake, and land the chapter listing on `our-space` after the branches merge, so no
+     `Chapters/<nn>.asset` rides a bake commit.
 - The bake-heavy test suite and the shipped-asset checks for fleets run in the bake checkout too
   (`docs/tools/bake.ps1 -RunTests -TestFilter <name>`).
 - A plan that bakes says so under its title: `**Bakes:** off the editor — <which units>`.

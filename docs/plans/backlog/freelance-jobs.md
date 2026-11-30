@@ -51,16 +51,18 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
   `PuzzleCompleteState` skips a cue with no entries and returns (`PuzzleCompleteState.cs:91-99`,
   `TtsPresenter.cs:104-115`).
 - **A graded job keeps its exit.** `noIntro` also hides the Exit gesture (`PuzzleEditionState.cs:94-95`),
-  so show Exit when `!noIntro || !noGrade` (still not on a restart): a freelance contract can be left,
-  job 1 still cannot (U1).
+  so show Exit on first entry as today, and on every entry of a graded `noIntro` job (a failed
+  freelance contract still offers it); job 1 keeps no exit (U1).
 - **A bake writes the job, not the chapter.** A bake saves `Chapters/90/Job_90_xx_Puzzle.asset` and
   its answer at `PuzzleCreator/Answers/90_xx.asset`; it never touches `Chapters/90.asset`, whose
-  order is set by hand. The human edit that lists a slot rides the same commit as its unpin (U3), so
-  `PuzzleJobChapterTests` never sees an enabled slot missing from the chapter.
-- **`Pending` until baked, flipped in the bake commit.** Every slot starts `Pending`, so the shipped
-  check and the chapter check skip it. Clear `Pending` in the working tree before `-Mode bake`, then
-  list the slot in `Chapters/90.asset` and commit the chapter edit and its `.meta`, the job asset and
-  its `.meta`, the answer and its `.meta`, and the pin together.
+  order is set by hand. The human edit that lists a slot rides the same commit as its unpin (U3
+  step 4), so `PuzzleJobChapterTests` never sees an enabled slot missing from the chapter.
+- **`Pending` until baked, flipped with the listing.** Every slot starts `Pending`, so the shipped
+  check and the chapter check skip it; `Pending` does not matter to the bake. Each slot takes the
+  three commits in [AGENTS](../../../AGENTS.md#bakes-run-off-the-editor) (U3): the pin on
+  `our-space`, the asset and answer on `bake`, then the unpin and the chapter listing on `our-space`.
+  The contract file is only ever edited on `our-space`, and a bake branch never commits the chapter
+  asset.
 - **Every slot uses the search.** One path: scan the slot's seeds, pin a passing seed, bake. There is
   no generator to choose between.
 
@@ -71,13 +73,15 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
 - Twenty `PuzzleJobContract` rows `90_01`…`90_20` in a sibling `PuzzleFreelanceContracts` file, joined
   into `PuzzleJobContracts.All`. The `PuzzleChapterThreeContracts` pattern keeps each type under the
   250-line limit. Every row starts `Pending` with `Seed = 0` until pinned; each row states its
-  mechanic, ships, zones, planet count, `MinRoutes`, `MinBlockers`, relation, `Translatable` and the
-  scramble bounds (`MaxScaleDelta`, `MinScaleDelta`, `MinStartDistance`).
-- `Chapters/90.asset`, empty (`levels` an empty array), plus `chapter_90_title` for the map (wording
-  with U2). Not wired yet: an empty chapter must not appear as a fourth system (U1b).
+  mechanic, ships, zones, planet count, `FieldShape`, `StartRule`, `MinRoutes`, `MinBlockers`,
+  relation, `Translatable`, `NoFail`, `GrowOnly` and the scramble bounds (`MaxScaleDelta`,
+  `MinScaleDelta`, `MinStartDistance`); `NoIntro` is set on every row, and `NoGrade` stays false for
+  the 1–3 stars.
+- `Chapters/90.asset` and its `.meta`, empty (`levels` an empty array), plus `chapter_90_title` for the
+  map (wording with U2). Not wired yet: an empty chapter must not appear as a fourth system (U1b).
 - `PuzzleEditionState.ShowPrompts`: show `GestureKind.Exit` when
-  `(!puzzle.noIntro || !puzzle.noGrade) && !restart`, so a graded freelance contract can be left while
-  job 1 keeps no exit.
+  `(!puzzle.noIntro && !restart) || (puzzle.noIntro && !puzzle.noGrade)`, so a graded freelance
+  contract can be left on first entry and after a restart, while job 1 keeps no exit.
 - Exit: the rows compile, a small contract-table test asserts the twenty ids are unique
   (`90_01`…`90_20`), and the fast and Creator suites stay green with all twenty pending. (Hidden
   before the ending, 0/10 after it, is checked once the [track](freelance-track.md) lands.)
@@ -100,17 +104,24 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
 
 ### U3 — bake and play the ten launch slots (off the editor)
 
-- Per slot: `bake.ps1 -Job 90_xx -Mode scan -Seeds 200` (the story rebake default; 200 three-ship
-  seeds take ~15 min on 31 workers), pin the passing seed, clear `Pending` in the working tree, then
-  `-Mode bake`. Before the commit, add the slot to `Chapters/90.asset` by hand (play order) and
-  commit the chapter edit and its `.meta`, the job asset and its `.meta`, the answer and its `.meta`,
-  and the contract pin together. Play it on the headset; if it is not fun or fair, change the seed or
-  field and bake the same slot again (~2 attempts a slot).
+- Per slot:
+  1. **Scan:** `bake.ps1 -Job 90_xx -Mode scan -Seeds 200` (the dark-systems rebake budget; 200
+     three-ship seeds take ~15 min on 31 workers).
+  2. **Pin (on `our-space`):** set the passing `Seed` (`Attempts = 1`, still `Pending`), commit the
+     contract and merge it into `bake`.
+  3. **Bake (on `bake`):** `bake.ps1 -Job 90_xx -Mode bake`; commit the job asset and its `.meta` and
+     the answer and its `.meta`, then merge `bake` back into `our-space`.
+  4. **Enable (on `our-space`):** in one commit, clear `Pending` and add the slot to
+     `Chapters/90.asset` by hand (play order), so `PuzzleJobChapterTests` never sees an enabled slot
+     missing from the chapter.
+- Play it on the headset; if it is not fun or fair, change the seed or field and bake the same slot
+  again (~2 attempts a slot).
 - The bake checkout needs U1's rows and empty chapter committed and merged first (AGENTS bake rule);
   fleet slots are the slow ones, so start their scans first. The headset play and U1b's wiring wait
   for the track's selector.
-- Exit: ten contracts that play well, `Chapters/90.asset` in play order, `ShippedJobs_MeetTheContract`
-  and `PuzzleJobChapterTests` green in the bake checkout.
+- Exit: ten contracts that play well, `Chapters/90.asset` in play order on `our-space`,
+  `ShippedJobs_MeetTheContract` and `PuzzleJobChapterTests` green there after step 3 (the bake
+  checkout's copy still has the slot `Pending` and skips both checks).
 
 ### U4 — the launch headset pass
 
@@ -131,7 +142,7 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
 4. No Jim line or card on entry; the map card shows `JOB 90-xx`, client and cargo, and no manual rule.
 5. Enter a contract and use the Exit gesture: it returns to the map without a star.
 6. Solving a contract returns to the map, stamps stars, and the tally survives a restart.
-7. A failed contract restarts in place; no clip delays the return.
+7. A failed contract restarts in place, still offers the Exit gesture, and no clip delays the return.
 8. Coverage and the wire stay story-only after a freelance solve.
 9. Time five contracts; ~1.5 min each (the design's 15 minutes for ten, `chapters.md:141-142`; the
    ~3 min there is the story jobs).

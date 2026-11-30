@@ -820,8 +820,45 @@ MonoBehaviour:
   downloader: {fileID: 674238885}
   tableName: Levels
   keys:
-  - level_02_01_init_01
-  - level_02_02_init_02
+  - chapter_03_init_01
+  - chapter_03_init_02_laughing
+  - chapter_03_init_03_confused
+  - chapter_03_init_04_annoyed
+  - level_03_01_init_01
+  - level_03_01_init_02_confused
+  - level_03_01_complete_01_win
+  - level_03_01_complete_02
+  - level_03_01_fail_annoyed
+  - level_03_02_init_01
+  - level_03_02_init_02_annoyed
+  - level_03_02_complete_01_win
+  - level_03_02_complete_02_confused
+  - level_03_02_fail_annoyed
+  - level_03_03_init_01
+  - level_03_03_init_02_confused
+  - level_03_03_complete_01_win
+  - level_03_03_complete_02
+  - level_03_03_fail_annoyed
+  - level_03_04_init_01_laughing
+  - level_03_04_init_02
+  - level_03_04_complete_01_win
+  - level_03_04_complete_02_confused
+  - level_03_04_fail_annoyed
+  - level_03_05_init_01
+  - level_03_05_init_02_annoyed
+  - level_03_05_complete_01_win
+  - level_03_05_complete_02
+  - level_03_05_fail_annoyed
+  - level_03_06_init_01_confused
+  - level_03_06_init_02
+  - level_03_06_init_03_annoyed
+  - level_03_06_complete_01_win
+  - level_03_06_complete_02_confused
+  - level_03_06_complete_03
+  - level_03_06_fail_annoyed
+  - run_ending_jim_01_laughing
+  - run_ending_jim_02
+  - run_ending_jim_03_win
   containsFilter:
   doesNotContainFilter:
   - manual
