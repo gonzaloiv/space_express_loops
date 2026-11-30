@@ -408,6 +408,20 @@ bullet; the code and tests are the record of what was built.
 - **Next time:** look for a lesson in what the cube can already do but has not been taught (a fixed
   cube with a fleet, resize) before inventing a combination.
 
+## 2026-11-30 — Chapter 2 playtest fixes and rebakes
+
+- **Worked:** splitting the playtest's findings by cost: code and lines in one plan, bakes in
+  another. The non-bake fixes landed the same day while the scans ran off the editor.
+- **Worked:** storing each job's answer and replaying it in `ShippedJobs_MeetTheContract`. The
+  backfill exposed the shipped 02_09 as unsolvable before a player did.
+- **Surprised:** a shipped field can stop being solvable when the physics changes under it. 02_06
+  and 02_09 both baked fine and failed on the headset weeks later.
+- **Surprised:** parking one job (02_08) shifted every later wire line; the countdown beat had to be
+  moved by hand to keep "3 → 2 → 1".
+- **Next time:** after any physics or bake change, run the answer backfill over every shipped job
+  before the headset pass; and when a job leaves a chapter, check the wire's story beats, not only
+  the key count.
+
 ## 2026-11-26 — Story arc and the job card
 
 - **Worked:** putting the arc on four seams (job 1's receipt, job 7's close, chapter 2's opener, 2-4's

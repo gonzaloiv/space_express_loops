@@ -6,10 +6,6 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Now
 
-- **27 Nov:** [chapter 2 playtest fixes](in-progress/chapter-2-playtest.md) — code, lines and docs in;
-  the Interchange prefab wiring, the 02_01 clip and the test runs remain
-- **27 Nov:** [chapter 2 rebakes](in-progress/chapter-2-rebakes.md) — 02_09 as a bend, 02_06
-  solvable; starting with the answer backfill and the 02_09 replay
 - **29 Nov:** [map arc](in-progress/chapter-3-map-arc.md) — chapter systems on an arc around the seat,
   so every job stays in reach; `ArcSpacing = 1` keeps today's spacing
 - **29 Nov:** [anchors](in-progress/chapter-3-anchors.md) — single-ship anchored planets; pinch
@@ -61,12 +57,12 @@ One line each: what is left and where it lands.
 - **Endpoint rings** (one small ring under every endpoint): describe them in
   [the cube](../design/systems/cube.md) §Feedback; delete the unused `OpenRing.asset` (nothing
   references it).
-- **Job 1 and 02_06 on the headset:** job 1 was rebaked 2026-11-06 (seed 141) and never read on the
-  headset. 02_06 (the three-ship job, formerly 02_04) is the only chapter 2 job with no contract, so no check covers it, and the shipped
-  re-solve found no zone that rescues all three ships under today's physics; the headset pass
-  (2026-11-27) confirmed it cannot be solved. Its rebake is
-  [chapter 2 rebakes](in-progress/chapter-2-rebakes.md) U3.
-- **Chapter 2 headset pass** (plans closed 2026-11-27, [lessons](../lessons.md)): every edge sun level
+- **Job 1 on the headset:** rebaked 2026-11-06 (seed 141) and never read on the headset.
+- **Chapter 2 headset pass** (plans closed 2026-11-27 and 2026-11-30, [lessons](../lessons.md)):
+  02_06 (seed 86) solves by a bend, time it; 02_09 (seed 183) reads as a bend, not a Clear; their
+  suns at the band's edge read beside the system (else prefer the middle band in
+  `PuzzleSunPlacementChoice.TryHome` and rebake); shared endpoints stack one ring per route
+  (02_01, 02_04, 02_05, 02_09) without clutter; 02_01's Jim names the edge sun; every edge sun level
   with its planets and none an answer; the map cube over each system's centre with no jump on entry;
   the intros' `MaxScaleDelta = 0.5` (tighten to ~0.3 and rescan if they play hard); time the capstone
   (~3–4 min). Optional: count blockers on any ship's run for `Any` fleets and put 02_04/02_05 back to
@@ -74,14 +70,13 @@ One line each: what is left and where it lands.
 - **Story arc and job card on the headset** (closed 2026-11-26,
   [note](../solutions/narrative/story-arc.md)): new cards settle under 3 s, versions follow play order,
   the regenerated clips play.
-- **Chapter 2 clips:** one is missing, `level_02_02_init_02`; regenerate it with the `Downloader - OS`
-  batch (the other 24 new clips are in, renamed with the ids on 2026-11-26).
 - **Chapter 2 manual entries:** 02_04's repeats 02_01's "bend near the start" (02_04 is the movable
   fan-out: teach finding the shared start), and 02_03's ("Two ships, one budget…") still introduces
   fleets, which 02_01 now does.
 - **The sheet mirror:** push every `Levels_en` and `Global_en` change since 2026-11-25 to the line
   spreadsheet before the next sync, or the sync overwrites them: the story-arc lines, the two fuel lines
-  and job 1's manual entry, chapter 2's cards and lines, and the wire (two lines dropped since 2026-11-25, 22 keys).
+  and job 1's manual entry, chapter 2's cards and lines, the wire (two lines dropped since 2026-11-25,
+  22 keys).
 - **Jim's repeats (optional):** cut intro lines that say what the card shows; each cut deletes a
   clip and its downloader key. Keep 2-6's `init_02` (which ship carries what).
 
