@@ -28,7 +28,7 @@ the map comes back with the freelance system and the pulse on `90_01`.
 - **No Jim, no clip.** Console text only, like the bulletins; the ending stays the story's.
 - **Lines** (Levels table, typed in key order), in the wire's voice and the safe-limit theme:
   - `freelance_board_bulletin_01` = "> NEW BOARD: OPEN CONTRACTS."
-  - `freelance_board_bulletin_02` = "> TEN JOBS. NO BRIEFING. SAME SAFE LIMIT."
+  - `freelance_board_bulletin_02` = "> NEW JOBS. NO BRIEFING. SAME SAFE LIMIT."
 
 ## Units
 
@@ -45,6 +45,9 @@ the map comes back with the freelance system and the pulse on `90_01`.
   contracts); a save that first sees the ending after it reads ten. Reword to "> NEW JOBS. NO
   BRIEFING. SAME SAFE LIMIT." now, or change the line in [freelance update](../backlog/freelance-update.md)
   U1.
+
+  Applied (2026-11-30): line 02 now reads "> NEW JOBS. NO BRIEFING. SAME SAFE LIMIT."; mirror the
+  change to the remote sheet with the other two keys.
 
 ### U2 — the keys (done 2026-11-30, pushed locally; mirror to the sheet before the next sync)
 
