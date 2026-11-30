@@ -11,13 +11,16 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             Job("03_01", 8, PuzzleFieldShape.Ring, PuzzleMechanism.Curve, anchors: 1, pushes: 0,
                 seed: 127, maxScaleDelta: 0.5f),
             // 3-2: one anchor among decoys.
-            Job("03_02", 10, PuzzleFieldShape.Ring, PuzzleMechanism.Curve, anchors: 1, pushes: 0),
-            // 3-3: a repulsor to shrink.
-            Job("03_03", 10, PuzzleFieldShape.Spiral, PuzzleMechanism.Clear, anchors: 0, pushes: 1),
+            Job("03_02", 10, PuzzleFieldShape.Ring, PuzzleMechanism.Curve, anchors: 1, pushes: 0,
+                seed: 190),
+            // 3-3: a repulsor to shrink. Cluster: the Spiral field found no push candidate in 200 seeds.
+            Job("03_03", 10, PuzzleFieldShape.Cluster, PuzzleMechanism.Clear, anchors: 0, pushes: 1),
             // 3-4: a repulsor to grow.
-            Job("03_04", 12, PuzzleFieldShape.Spiral, PuzzleMechanism.Curve, anchors: 0, pushes: 1),
+            Job("03_04", 12, PuzzleFieldShape.Spiral, PuzzleMechanism.Curve, anchors: 0, pushes: 1,
+                seed: 17),
             // 3-5: both bodies, one zone; the answer must edit the repulsor.
-            Job("03_05", 12, PuzzleFieldShape.Cluster, PuzzleMechanism.Clear, anchors: 1, pushes: 1),
+            Job("03_05", 12, PuzzleFieldShape.Cluster, PuzzleMechanism.Clear, anchors: 1, pushes: 1,
+                seed: 18),
             // 3-6: the capstone, three ships from one origin at one zone. High scramble, like 02_09.
             new PuzzleJobContract
             {
