@@ -115,7 +115,7 @@ namespace DigitalLove.Game.Flow
         {
             view.EnterRequested += OnEnterRequested;
 
-            MapRun mapRun = RunProgressCookies.BuildMap(
+            MapRun mapRun = MapRunCookies.BuildMap(
                 levelSelector, memoryDataClient.Get<PlayerData>());
             map = RunMap.Build(mapRun.Levels, mapRun.Progress, mapRun.FocusIndex);
             map.SelectPuzzle(memoryDataClient.Get<MapReturn>().Puzzle);

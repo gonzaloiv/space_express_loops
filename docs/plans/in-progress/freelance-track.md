@@ -85,6 +85,24 @@ coverage count and the wire stay the story's. Content and bakes live in [freelan
   post-story job records and reloads its stars; the story's coverage count is unchanged; the focus
   index test.
 
+## Review fixes (2026-11-30)
+
+U1–U3 match the plan (commits `55a927c5` and `_Modules` `c127494`), and the fast suites are green.
+To do:
+
+1. **Split the map composer out of `RunProgressCookies`.** The file is at 248 lines, against the 250
+   limit. `ReadSolved` repeats the cookie loop in `Build`. Move `BuildMap`, `CombineLevels`,
+   `ReadSolved` and `FocusIndex` into their own type (for example `MapRunCookies`, next to it in
+   `Persistence`), with one shared read of solves and stars that both builds use. No behaviour change;
+   `MapRunTests` stays green.
+2. **The live map is now always rebuilt.** `AdoptMap` was removed outright, not only for the first
+   return after the ending. The ending was the only path that left a map live, so this is fine. Add a
+   headset check (check 6 below): the map must not jump or flash when the ending hands back to the
+   selection.
+
+Applied (2026-11-30): `BuildMap`/`CombineLevels`/`FocusIndex` moved to `MapRunCookies`, and
+`RunProgressCookies.Build` shares `MapRunCookies.ReadSolves`; check 6 is below.
+
 ## Checks
 
 1. EditMode suite green with no content assets (fixtures only).
@@ -97,3 +115,5 @@ coverage count and the wire stay the story's. Content and bakes live in [freelan
 5. On the composed map, all ten post-story slots are `Current`, so `RunSlotView.breathe` acts on all
    of them while the focus pulse is on `90_01`; confirm that reads as ten open contracts, not ten focus
    markers.
+6. When the ending finishes and hands back to the selection, the map rebuilds in place without a jump
+   or flash.

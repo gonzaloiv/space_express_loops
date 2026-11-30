@@ -11,16 +11,5 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             for (int i = 0; i < PuzzleFreelanceContracts.Jobs.Length; i++)
                 Assert.AreEqual($"90_{i + 1:D2}", PuzzleFreelanceContracts.Jobs[i].Id);
         }
-
-        [Test]
-        public void FreelanceRows_AreUnique()
-        {
-            for (int i = 0; i < PuzzleFreelanceContracts.Jobs.Length; i++)
-            {
-                for (int j = i + 1; j < PuzzleFreelanceContracts.Jobs.Length; j++)
-                    Assert.AreNotEqual(
-                        PuzzleFreelanceContracts.Jobs[i].Id, PuzzleFreelanceContracts.Jobs[j].Id);
-            }
-        }
     }
 }

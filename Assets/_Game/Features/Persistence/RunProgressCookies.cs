@@ -22,80 +22,19 @@ namespace DigitalLove.Game.Persistence
             bool[] solved = new bool[count];
             int[] stars = new int[count];
             List<LevelCompleteCookie> cookies = playerData.GetLevelCompleteCookies();
-            for (int i = 0; i < count; i++)
-            {
-                LevelData level = selector.GetLevelByGlobalIndex<LevelData>(i);
-                if (level == null || string.IsNullOrEmpty(level.id))
-                    continue;
-
-                LevelCompleteCookie cookie = cookies.GetByLevelId(level.id);
-                if (cookie == null)
-                    continue;
-
-                solved[i] = true;
-                stars[i] = cookie.Score;
-            }
-
+            List<LevelData> levels = StoryLevels(selector, count);
+            MapRunCookies.ReadSolves(cookies, levels, solved, stars);
             return RunProgress.FromSolved(
                 count, CurrentIndex(selector, cookies), solved, stars,
                 HighestOpenedIndex(selector, playerData));
         }
 
-        public static MapRun BuildMap(LevelSelector selector, PlayerData playerData)
+        private static List<LevelData> StoryLevels(LevelSelector selector, int count)
         {
-            PuzzleData[] story = RunMap.ReadLevels(selector);
-            RunProgress storyProgress = Build(selector, playerData);
-            List<PuzzleData> postStory = selector.GetPostStoryLevels<PuzzleData>();
-            if (!HasSeenEnding(playerData, storyProgress.Count) || postStory.Count == 0)
-                return new MapRun(story, storyProgress, -1);
-
-            PuzzleData[] levels = CombineLevels(story, postStory);
-            bool[] solved = new bool[levels.Length];
-            int[] stars = new int[levels.Length];
-            ReadSolved(playerData, levels, solved, stars);
-            int focus = FocusIndex(story.Length, solved);
-            RunProgress progress = RunProgress.FromSolved(
-                levels.Length, focus, solved, stars, highestOpened: levels.Length - 1);
-            return new MapRun(levels, progress, focus);
-        }
-
-        private static PuzzleData[] CombineLevels(PuzzleData[] story, List<PuzzleData> postStory)
-        {
-            PuzzleData[] levels = new PuzzleData[story.Length + postStory.Count];
-            story.CopyTo(levels, 0);
-            for (int i = 0; i < postStory.Count; i++)
-                levels[story.Length + i] = postStory[i];
+            List<LevelData> levels = new List<LevelData>(count);
+            for (int i = 0; i < count; i++)
+                levels.Add(selector.GetLevelByGlobalIndex<LevelData>(i));
             return levels;
-        }
-
-        private static void ReadSolved(
-            PlayerData playerData, PuzzleData[] levels, bool[] solved, int[] stars)
-        {
-            List<LevelCompleteCookie> cookies = playerData.GetLevelCompleteCookies();
-            for (int i = 0; i < levels.Length; i++)
-            {
-                LevelData level = levels[i];
-                if (level == null || string.IsNullOrEmpty(level.id))
-                    continue;
-
-                LevelCompleteCookie cookie = cookies.GetByLevelId(level.id);
-                if (cookie == null)
-                    continue;
-
-                solved[i] = true;
-                stars[i] = cookie.Score;
-            }
-        }
-
-        private static int FocusIndex(int storyCount, bool[] solved)
-        {
-            for (int i = storyCount; i < solved.Length; i++)
-            {
-                if (!solved[i])
-                    return i;
-            }
-
-            return solved.Length - 1;
         }
 
         public static JobOpenResult OpenNext(

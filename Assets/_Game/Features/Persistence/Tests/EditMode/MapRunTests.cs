@@ -18,7 +18,7 @@ namespace DigitalLove.Game.Persistence.Tests
         {
             LevelSelector selector = Selector();
 
-            MapRun run = RunProgressCookies.BuildMap(selector, StorySolved());
+            MapRun run = MapRunCookies.BuildMap(selector, StorySolved());
 
             Assert.AreEqual(2, run.Levels.Count);
             Assert.AreEqual(2, run.Progress.Count);
@@ -30,7 +30,7 @@ namespace DigitalLove.Game.Persistence.Tests
         {
             LevelSelector selector = Selector();
 
-            MapRun run = RunProgressCookies.BuildMap(selector, StoryComplete());
+            MapRun run = MapRunCookies.BuildMap(selector, StoryComplete());
 
             Assert.AreEqual(4, run.Levels.Count);
             Assert.AreEqual(2, run.FocusIndex);
@@ -50,7 +50,7 @@ namespace DigitalLove.Game.Persistence.Tests
             PlayerData playerData = StoryComplete();
             RunProgressCookies.RecordSolve(playerData, "90_02", 3);
 
-            MapRun run = RunProgressCookies.BuildMap(selector, playerData);
+            MapRun run = MapRunCookies.BuildMap(selector, playerData);
 
             Assert.AreEqual(3, run.Progress.Stars(3));
             Assert.AreEqual(2, run.FocusIndex);
@@ -65,7 +65,7 @@ namespace DigitalLove.Game.Persistence.Tests
             RunProgressCookies.RecordSolve(playerData, "90_01", 1);
             RunProgressCookies.RecordSolve(playerData, "90_02", 2);
 
-            MapRun run = RunProgressCookies.BuildMap(selector, playerData);
+            MapRun run = MapRunCookies.BuildMap(selector, playerData);
 
             Assert.AreEqual(3, run.FocusIndex);
             Assert.AreEqual(3, run.Progress.CurrentIndex);
@@ -100,7 +100,7 @@ namespace DigitalLove.Game.Persistence.Tests
         public void PulseIndex_UsesTheComposedFocus()
         {
             LevelSelector selector = Selector();
-            MapRun run = RunProgressCookies.BuildMap(selector, StoryComplete());
+            MapRun run = MapRunCookies.BuildMap(selector, StoryComplete());
 
             PuzzleMap map = RunMap.Build(run.Levels, run.Progress, run.FocusIndex);
 

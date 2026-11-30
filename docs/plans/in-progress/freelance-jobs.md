@@ -135,6 +135,31 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
   write their ten cards. No code, no layout change: the same system grows to twenty.
 - Exit: the update ships twenty contracts total; a save that played the first ten keeps its stars.
 
+## Review fixes (2026-11-30)
+
+U1–U2 match the plan (commit `3adc2f61`):
+
+- The twenty rows start `Pending` with `NoIntro`.
+- The dark slots are `90_04` (one ship) and `90_09` (a fleet), one in each half and not in a row.
+- The Exit rule only changes graded `noIntro` jobs. 01_01 is `noIntro` but `noGrade`, so it keeps
+  no Exit.
+- `Chapters/90.asset` is empty and not yet in `postStoryChapters` (U1b).
+
+To do:
+
+1. **Put the 21 U2 keys on the remote line sheet before the next pull.** U2 wrote them straight into
+   `Levels Shared Data.asset` and `Levels_en.asset`: `chapter_90_title` and
+   `level_90_01`…`level_90_10` `_init_client` / `_init_cargo`. A pull from the sheet drops keys it
+   does not have, as it did to chapter 3. That breaks the cards and `PuzzleFreelanceKeyTests`. After
+   the pull, check that the keys survived.
+2. **Drop `FreelanceRows_AreUnique`.** `FreelanceRows_CoverTheTwentySlots` already asserts the ids
+   are `90_01`…`90_20` in order, so they are unique.
+3. **U3 can start.** The rows are committed on `our-space`. Merge them into `bake` and scan the fleet
+   slots first.
+
+Applied (2026-11-30): `FreelanceRows_AreUnique` dropped; `FreelanceRows_CoverTheTwentySlots` still
+covers the ids. The key-sheet push and U3's bakes remain.
+
 ## Manual check (headset)
 
 1. Before the ending, no fourth system, no freelance stars, coverage still reads the story's count.
