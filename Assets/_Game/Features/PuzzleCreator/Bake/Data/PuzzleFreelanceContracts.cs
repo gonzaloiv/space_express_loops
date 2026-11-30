@@ -12,17 +12,17 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
-                MinScaleDelta = 0.2f, MaxScaleDelta = 0.5f,
+                MinScaleDelta = 0.15f, MaxScaleDelta = 0.5f,
             },
             new PuzzleJobContract
             {
                 Id = "90_02", Pending = false, Seed = 124, Attempts = 1, PlanetCount = 10,
-                FieldShape = PuzzleFieldShape.Cluster,
+                FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
-                SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
-                MinScaleDelta = 0.2f, MaxScaleDelta = 0.5f,
+                MinScaleDelta = 0.15f, MaxScaleDelta = 0.5f,
             },
             new PuzzleJobContract
             {
