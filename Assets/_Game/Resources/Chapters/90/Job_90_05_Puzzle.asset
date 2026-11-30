@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10000000000000000000000000000016, type: 3}
+  m_Name: Job_90_05_Puzzle
+  m_EditorClassIdentifier: DigitalLove.Game.SpaceShaping.Model::DigitalLove.Game.SpaceShaping.PuzzleData
+  id: 90_05
+  prefab: {fileID: 0}
+  origin: {x: 0.33409503, y: -0.0233562, z: 0.0001067854}
+  destination: {x: -0.27205476, y: -0.08207237, z: -0.25395244}
+  zoneCentre: {x: 0.031020135, y: -0.052714285, z: -0.12692283}
+  cubeSizeMin: 0.042614747
+  cubeSizeMax: 0.12869564
+  frames:
+  - centre: {x: 0.062268365, y: -0.052714285, z: -0.20147675}
+    size: 0.12869564
+  captureRadius: 0.029974284
+  translatable: 1
+  zones: 2
+  routes: 1
+  resizable: 0
+  growOnly: 0
+  entropyBudget: 2.5714283
+  noFail: 0
+  noGrade: 0
+  noIntro: 1
+  goalLineKey: 
+  sources:
+  - home: {x: 0, y: 0, z: 0}
+    scale: 0.12
+    name: xumuter
+    fixedMass: 0
+    centreOnly: 1
+    pushes: 0
+  - home: {x: 0.062268365, y: -0.052714285, z: -0.20147675}
+    scale: 0.10778363
+    name: solmuigawa
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.1330337, y: -0.058101706, z: -0.12129863}
+    scale: 0.049113568
+    name: xanzonides
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.0026105281, y: 0.16317645, z: 0.20651577}
+    scale: 0.09281123
+    name: thennilia
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.003481452, y: -0.17984653, z: -0.2029859}
+    scale: 0.06949154
+    name: chelluna
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.19896634, y: 0.05433886, z: 0.19680871}
+    scale: 0.11291364
+    name: teiter
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.19570656, y: 0.008055006, z: -0.21002053}
+    scale: 0.11533848
+    name: thuamia
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.3309096, y: -0.037614767, z: 0.012803777}
+    scale: 0.053851567
+    name: gniviter
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.33409503, y: -0.0233562, z: 0.0001067854}
+    scale: 0.11699603
+    name: phexogantu
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.27205476, y: -0.08207237, z: -0.25395244}
+    scale: 0.059948567
+    name: zippe 3VGR
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.27440688, y: 0.037051998, z: 0.26348537}
+    scale: 0.03874068
+    name: trolla JUE
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  ships: []
