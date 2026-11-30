@@ -2,10 +2,10 @@
 
 **Status:** design · vision — the single source of truth for the game.
 **Name:** **Our Space** (your space + outer space — the universe lives in *your* room).
-**Target:** Meta VR Start Developer Competition 2026 · **seated mixed reality** ·
+**Target:** Meta Quest store release (2026-12-06) · **seated mixed reality** ·
 hand-tracking first-class.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-26.
+**Revised:** 2026-11-30.
 
 **Related:** [core loop](core-loop.md) · [the cube](systems/cube.md) ·
 [progression](systems/progression.md) · [jobs](jobs.md) ·
@@ -30,10 +30,9 @@ Build status lives on the [plans board](../plans/README.md); this doc does not t
 2. **The cube is the product.** The one tool, and the signature moment — "the cube
    deforms the universe". It gets the polish budget (feel, sound, haptics, the visible
    field-warp).
-3. **Scale the space and the content together.** One gesture does both; the centre arrives at job 2,
-   the shrink-to-clear direction at job 3, moving the cube (the region) at job 4, multi-zone at job 5,
-   the field-carries-you lesson at job 6, the capstone at job 7 ([jobs](jobs.md)). The field is
-   derived, never edited.
+3. **Scale the space and the content together.** One gesture does both; the centre, the
+   shrink-to-clear direction, moving the cube, several zones and the capstone arrive across chapter 1
+   ([jobs](jobs.md)). The field is derived, never edited.
 4. **One budget, one score.** Entropy is the budget: spend it all before you solve and the job
    **fails**. Entropy left is the **eco rating**; **arriving** is the goal — the launch is only a check.
    The field itself shows the spend — calm at full, strained as it drains, about to blow near empty —
@@ -88,9 +87,9 @@ The hybrid (live economy + sculpting) breaks for a specific reason:
 routes; keep the economy *between* jobs. Then the management layer is a wrapper
 (identity, progression, contracts) and the sculpting stays solvable.
 
-## 6. Scope: the competition slice
+## 6. Scope: the store release
 
-- **In:** the **full run** — the bubble, the cube, the **map** (level selector), the **22-job
+- **In:** the **full run** — the bubble, the cube, the **map** (level selector), the **21-job
   story** (chapter 1's seven, chapter 2's eight fleet jobs, chapter 3's six broken-body jobs), the
   freelance contracts, the grade and player progression ([core loop](core-loop.md),
   [progression](systems/progression.md), [jobs](jobs.md), [chapters](chapters.md)).
@@ -101,11 +100,14 @@ routes; keep the economy *between* jobs. Then the management layer is a wrapper
 - **The store release** — €4 on the Meta store, 6 Dec: chapters 1–3 and 10 freelance contracts, 10 more
   in the first update ([release](release.md)).
 - **Technical target:** Meta Quest 3S, **72 fps**.
-- **Validation first:** do not invest past the validation (§7) until it passes.
+- **Validation:** the outside go/no-go in §7 was not run as a gate before the store build; §9 tracks
+  the open risks.
 
 ## 7. The validation
 
-The go/no-go test. **Validation 1** is the lab (editor/play-mode) test; **Validation 2** is on device.
+**Not run as a gate.** This was the go/no-go plan; the store build proceeds on internal playtests,
+so the risks stay open in §9. **Validation 1** is the lab (editor/play-mode) test; **Validation 2** is
+on device.
 Validation 1 is re-run on the current **scale-the-path** loop; the old timing/window pass no longer
 applies, and arrival-only is the win condition.
 
@@ -114,13 +116,13 @@ applies, and arrival-only is the win condition.
 2. **Validation 2 — only if 1 passes:** fuse the lab puzzle into the bubble (one seated MR
    experience), add the cube, and author more jobs.
 
-**Validation:** if the tester solves the puzzles, can say *why*, and wants the next job —
-invest in integration, polish, and the identity. If they fiddle blindly, revisit the
-mechanic before writing another plan.
+**Why it mattered:** if an outside tester solved the puzzles, could say *why*, and wanted the next job,
+the plan was to invest in integration, polish and the identity; if they fiddled blindly, revisit the
+mechanic. The store release goes ahead without that test.
 
 ## 8. What not to do
 
-- No gameplay sectors or runtime level generation before the §7 validation.
+- No gameplay sectors or runtime level generation in the release.
 - No further investment in room-scale gameplay or the legacy idle economy; freeze and
   plan the cut.
 - No co-equal live-ticking economy under the puzzle.

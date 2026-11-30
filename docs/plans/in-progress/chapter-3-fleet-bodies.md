@@ -132,10 +132,12 @@ second pass is needed only for a body brief; a body-free fleet keeps today's sin
   `PuzzleBrokenBodyChoice.MarkBodies` owns the shared scalable-source guard; the scan's run list moved
   to `PuzzleShipRuns` so `PuzzleShipScan` is 198 lines. The body field now builds its own range from
   the marked sources, so the second pass and the shipped field agree.
-- Open: no generic fleet seed bakes with an anchor. The first pass finds ships, but the first eligible
-  anchor makes the chosen runs unrescuable (seed 13 anchors only returns `NoSolution`). A pinned or
-  crafted body field, or a body-aware run/anchor choice, is still needed for the Creator exit test.
-  Repulsor-only fleet bodies are likewise unproven on a seed. The plan stays open.
+- Fixed 2026-11-30: the body-aware anchor choice (`PuzzleMultiShipSearch.FindBody` plus the anchor
+  rank in `FleetBodyPass`) tries each eligible anchor and keeps the set whose runs still rescue; 03_06
+  seed 9 bakes the full 3-ship anchor + repulsor capstone. The Creator exit has a body fleet, and the
+  fleet `Any` tie fixture is
+  `PuzzleClearFleetTests.TryFind_ClearFleet_OnlyAnswerMissesThePusher_ReturnsFalse`. The plan stays open
+  for the release wiring, not the bake.
 
 ## Review (2026-11-29)
 
@@ -190,3 +192,10 @@ Both follow-ups are fixed.
   cannot leave the body field's `CubeSizeMax` above 0.2.
 - **Fixed — the scalable-source guard stops at the first endpoint.** `HasScalableSource` breaks as
   soon as a chosen run owns the candidate (`PuzzleBrokenBodyChoice.cs:177-200`).
+
+## Resolution (2026-11-30)
+
+- **Body fleet:** the body-aware anchor choice tries the eligible anchors; 03_06 seed 9 bakes (1/20,
+  window 0.196, scale 0.40, start 0.364). The Creator exit now has a body fleet.
+- **Fleet tie fixture:** `TryFind_ClearFleet_OnlyAnswerMissesThePusher_ReturnsFalse` passes, and
+  `FleetFieldTests.WithBodies_AnchorRankPicksTheNextEligibleAnchor` covers the rank plumbing.

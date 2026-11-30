@@ -2,7 +2,7 @@
 
 **Status:** design · content · jobs.
 **Date:** 2026-10-27.
-**Revised:** 2026-11-27.
+**Revised:** 2026-11-30.
 
 **Related:** [progression](systems/progression.md) · [lore](world/lore.md) ·
 [the cube](systems/cube.md) · [glossary](glossary.md)
@@ -11,10 +11,9 @@
 
 The **concrete run**: the jobs the player actually plays, one row each — their brief, field and entropy
 scale (the shape [progression](systems/progression.md) sets), plus their **lore skin**. Progression is
-the general system; this is the specific development of it. Chapter 1's seven jobs are baked; chapter 2's
-eight are being (re)baked with the sun at the edge ([plans board](../plans/README.md)). This table is
-the source for every job's field and budget; [chapters](chapters.md) keeps the lessons. Chapter 3's six
-rows are at the table's end; its manual entries are below.
+the general system; this is the specific development of it. Chapter 2 places the sun at the edge;
+chapter 3's six rows are at the table's end, and its manual entries are below. This table is the source
+for every job's field and budget; [chapters](chapters.md) keeps the lessons.
 
 ## The run — the mechanics
 
@@ -39,8 +38,8 @@ rows are at the table's end; its manual entries are below.
 | — (dropped) | two shared blockers | Clear | yes · 1 zone · 2 ships, separate | Spiral | 12 + sun · multi | medium | two shared blockers, two edits on one budget |
 | 3-1 | the fused body | Curve | yes · 1 zone · 1 ship | Ring | 8 + sun · single · medium · 1 anchor | low | the fused planet cannot shrink; growing a neighbour bends the line around it |
 | 3-2 | the decoy | Curve | yes · 1 zone · 1 ship | Ring | 10 + sun · single · medium · 1 anchor among decoys | low–medium | only one body is fused; the other planets still bill the budget |
-| 3-3 | the repulsor, shrunk | Clear | yes · 1 zone · 1 ship | Spiral | 10 + sun · single · medium · 1 repulsor | medium | shrinking it opens the gap the run needs |
-| 3-4 | the repulsor, grown | Curve | yes · 1 zone · 1 ship | Spiral | 12 + sun · single · medium · 1 repulsor | medium | growing it shoves the ship off its line |
+| 3-3 | the repulsor, shrunk | Clear | yes · 1 zone · 1 ship | Cluster | 12 + sun · single · medium · 1 repulsor | medium | shrinking it opens the gap the run needs |
+| 3-4 | the repulsor, grown | Curve | yes · 1 zone · 1 ship | Cluster | 12 + sun · single · medium · 1 repulsor | medium | growing it shoves the ship off its line |
 | 3-5 | both bodies | Clear | yes · 1 zone · 1 ship | Cluster | 12 + sun · multi · deep · 1 anchor + 1 repulsor | medium | one body will not move; the other must be paid for |
 | 3-6 | broken-body capstone | Any | yes · 1 zone · 3 ships, one origin | Cluster | 14 + sun · multi · deep · 1 anchor + 1 repulsor | high | both damaged bodies in one fleet field; the answer may use either |
 
@@ -87,7 +86,8 @@ because the taught role must be the best answer. More expensive alternate routes
 seven-job spine requests **Curve** except job 3 (**Clear**): the capstone is a `Curve` with the centre and the star.
 **Mixed** is deferred to a later chapter ([archetypes](#the-run--archetypes)). A `Curve`/`Mixed` seed is rejected when its start path stays under
 5% of the chord or 4° off it: the start must show the field. The bake reports the reference solution's
-`kind`; the player never sees the label. Multi-ship role requests are not supported yet.
+`kind`; the player never sees the label. A multi-ship job can ask **`Any`**, **`Curve`** or
+**`Clear`**; `Mixed` is not supported (`SupportsFleetRole`).
 
 **The field is a galaxy, not a handful of balls.** The planet column is the **source** count — the bodies
 that bend the path. The field also carries **decor** (dust, moons, distant planets) from
@@ -106,9 +106,8 @@ sits from the solved arrangement), **planet count**, and **depth**. Turn all thr
 tutorial is nearly solved, the act ends are scrambled. Do not tighten the budget to add difficulty; that
 only moves the star bar.
 
-**The sun.** The field can place a **sun** at its centre; it is scalable by its centre by default, is
-never a run endpoint, and is not counted in the planet column ([the cube](systems/cube.md)). A seed can
-omit it; the level can lock it; the settings size it.
+**The sun** is a source at the field centre, scalable by its centre and never a run endpoint; a seed can
+omit it and a level can lock it ([the cube](systems/cube.md)). It is not counted in the planet column.
 
 **The sun in the first jobs.** Job 1 has a sun in the field, but the cube stays off it, so the first
 lesson is still a planet. Job 2 makes the star the lesson: a fixed cube over the centre, so the star is
@@ -123,7 +122,7 @@ job 1 carries a sun that the cube does not cover.)
 | 1 | no (`noFail`, unlimited spend) | no (`noGrade`) | no (`noIntro`) |
 | 2 | yes | no (`noGrade`) | yes |
 | 3–7 | yes | yes | yes |
-| 2-1 – 2-6 | yes | yes | yes |
+| 2-1 – 2-9 (2-8 parked), 3-1 – 3-6 | yes | yes | yes |
 
 Job 1 bakes from a normal seed — six planets and a sun the cube does not cover, one fixed zone — and still records a reference
 solution, so the budget rule holds ([core loop](core-loop.md) §3). The lesson is the cube's scale, not a
@@ -145,8 +144,8 @@ includes an off-centre zone, so the player must move the cube.
 scales several zones with the star included, so the player must move out to the other zones. It combines
 every verb except both roles; both roles are deferred to a later chapter.
 
-**The slice.** Jobs 1–7 are chapter 1's seven-job run; chapter 2 adds eight fleet jobs; ~1–3 minutes
-each.
+**The first chapter.** Jobs 1–7 are chapter 1's seven-job run; chapter 2 adds eight fleet jobs; ~1–3
+minutes each.
 
 **Multi-ship.** Chapter 1's seven-job spine is single-ship; the rule is in
 [progression](systems/progression.md) §The puzzle map; multi-ship is chapter 2
@@ -177,7 +176,7 @@ creator bakes to them. Three groups.
 | Field | Means |
 |---|---|
 | **`routes`** | Distinct zone sets that arrive within budget. The bake enforces `minRoutes`: a movable single-zone level, job 3, and the capstone (job 7, and a later Mixed job) need at least two; the tutorial and job 2 may have one. |
-| **`entropyBudget`** | **3×** the entropy of the bake's solution; the star thresholds are 1/2 and 2/3 of it. |
+| **`entropyBudget`** | Derived from the bake's solution ([core loop](core-loop.md) §3). |
 | **`sources` / `frames`** | The baked field (planets, sun, positions) and the cube frames the level places. |
 
 **Invariant:** **`scalable`** is always true — the level always offers the scale. A source can be locked
@@ -205,10 +204,13 @@ add a layout.
 | **Multi-zone** | `zones ≥ 2`, `translatable` | place and blend several zones | 5 |
 | **Assist** | `zones ≥ 2`, `translatable`, a deep well near the line | edit where a small change moves the path most | 6 |
 | **Capstone** | `zones ≥ 2`, `translatable`, cube over the sun | combine the centre + several zones + the star | 7 |
-| **Mixed** | `zones ≥ 2`, one on the blocker, one on a run planet | clear with one zone, curve with another | 8 (future) |
-| **Fleet** | `ships ≥ 2`, `translatable`, `zones 1` | one cube, one budget, several runs | 2-3, 2-6 |
+| **Mixed** | `zones ≥ 2`, one on the blocker, one on a run planet | clear with one zone, curve with another | a later chapter |
+| **Fleet** | `ships ≥ 2`, `translatable`, `zones 1` | one cube, one budget, several runs | 2-3, 2-6, 2-7, 2-9 (2-8 parked) |
 | **Fan-out** | `ships 2`, one origin | edit near the shared origin to bend both | 2-1, 2-4 |
 | **Converge** | `ships 2`, one destination | fix the shared approach once | 2-5 |
+
+Chapter 2's fixed intro (2-1, 2-2) and the Clear fleet (2-7; 2-8 parked) reuse these; chapter 3 adds
+**Anchor** (a body the Wrap cannot change) and **Repulsor** (a body that pushes).
 
 **The obstacle is the second role.** A body on the straight line is an obstacle; reducing its scale
 reduces its collision radius, so the path can pass. It is **job 3**: it lands after the centre and before
@@ -342,12 +344,8 @@ escalates once per act and never explains itself:
   moves to chapter 3), and Jim's receipt closes *"The console stays where it is."* The roadmap slogan
   moves to the ending.
 
-**Keys.** `level_{job}_init_client` / `_init_cargo` / `_init_manual_entry` (on screen);
-`level_{job}_init_NN`, `_complete_NN` and `_fail` (spoken, played in key order). A spoken key may end in
-Jim's expression (`level_01_02_init_02_annoyed`; `win`, `laughing`, `angry`, `confused`, `annoyed`,
-`surprised`; none = idle). A chapter's opener is `chapter_NN_init_NN…`, the same pattern; it plays
-once, before the chapter's first job ([lore](world/lore.md) §Episodes). Chapter keys also carry the
-map title (`chapter_NN_title`) and the manual release (`chapter_NN_manual_release`).
+**Keys.** The card's reading order, manual rule and the key/clip rules are in
+[the story arc](../solutions/narrative/story-arc.md) §The job card; the key names live in `PuzzleData`.
 
 ## Seeds (later)
 

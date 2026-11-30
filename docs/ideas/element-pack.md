@@ -1,6 +1,6 @@
 # Field elements — making the field read like a galaxy
 
-**Status:** idea · space shaping · updated 2026-11-26 — what is left of the element pack after the
+**Status:** idea · space shaping · updated 2026-11-30 — what is left of the element pack after the
 store release. Not scheduled.
 
 **Related:** [the cube](../design/systems/cube.md) · [jobs](../design/jobs.md) ·
@@ -11,7 +11,9 @@ store release. Not scheduled.
 More and smaller planets (just `PuzzleSource` entries), the sun as a real source at the system's centre
 (`hasSun`, `fixedMass` as a per-level lock), and seeded dust drawn through the lattice warp
 (`DustLayout`, `FieldDust`). Anchored bodies and repulsors are chapter 3
-([broken bodies](../plans/in-progress/chapter-3-anchors.md)).
+([broken bodies](../plans/in-progress/chapter-3-anchors.md)). **Edge suns** are in: chapter 2 places
+the star at the edge, level with the planets (`SunPlacement.OffCorridor`;
+`PuzzleSunPlacementChoice.TryHome` already uses the planet height band), and 02_06 and 02_09 ship it.
 
 ## Still ideas
 
@@ -22,14 +24,9 @@ More and smaller planets (just `PuzzleSource` entries), the sun as a real source
 - **Later systems, for the field or the sector backdrop:** an asteroid belt, a nebula (billboards or
   particles, not volumetric), a station, a comet, a gate, a black hole. Each is a system, not a body, and
   needs a perf budget and a decor-or-gameplay call before art.
-- **Edge suns — a recurring field variant.** Not a chapter: once introduced, some systems in any
-  chapter have their star at the edge, level with the planets, instead of at the centre. The system
-  reads differently and the sun is rarely on the ships' path, which varies the field without new
-  physics. 02_09's first bake (the capstone) showed the look (2026-11-26): not ideal for a first read, much better than
-  a sun above the field. Needs `PuzzleSunPlacementChoice.TryHome` limited to the planets' height band (no
-  pole directions), one job and a line that introduce it, and a rule for how often it recurs. Also the
-  chapter 2 fallback if a job cannot bake with a centred sun
-  ([lessons](../lessons.md), fleet rebake).
+- **Edge suns as a recurring rule.** The placement is in; what remains is a rule for when a system
+  gets one and a line that introduces it beyond chapter 2. It is still the chapter 2 fallback if a job
+  cannot bake with a centred sun ([lessons](../lessons.md), fleet rebake).
 
 ## Rules any element must keep
 

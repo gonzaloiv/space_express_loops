@@ -2,7 +2,7 @@
 
 **Status:** design · content · chapters.
 **Date:** 2026-11-07.
-**Revised:** 2026-11-27.
+**Revised:** 2026-11-30.
 
 **Related:** [jobs](jobs.md) · [progression](systems/progression.md) · [the cube](systems/cube.md) ·
 [vision](vision.md) §6 · [plans board](../plans/README.md)
@@ -19,12 +19,12 @@ sooner; real players decide what comes next. Chapters beyond 3 are ideas ([later
   jobs, the rest use it; the in-between jobs are curated from several bakes per contract row.
 - **Numbers restart per chapter** (`01_01`…, `02_01`…). The map joins the chapters into one ordered
   run; a chapter opens when the previous one's last job is solved.
-- **Same budget rule everywhere.** 3× the bake's solution, stars at 1/2 and 2/3 ([core loop](core-loop.md)
-  §3). Difficulty comes from scramble, planet count and depth, never a tighter budget.
+- **Same budget rule everywhere** ([core loop](core-loop.md) §3). Difficulty comes from scramble, planet
+  count and depth, never a tighter budget.
 
 ## Chapter 1 — the Wrap (store release)
 
-The seven-job first chapter in [jobs](jobs.md) (scale → centre → clear → move → multi-zone → assist → capstone).
+The seven-job first chapter is in [jobs](jobs.md); its lessons and fields are that table's.
 **Chapter 1 stays seven jobs** (decided 2026-11-11): chapter 2 ships in v1, and a job added behind
 solved jobs would never become current, so there is no job 8. **Mixed** (shrink the blocker with one
 zone, grow a well with the other) is not a lesson (decided 2026-11-25): players already try it on jobs
@@ -38,16 +38,16 @@ No new verb. The ramp restarts: low scramble, Ring shape. Fields and budgets per
 with 2-8 parked (2026-11-27); the ids follow it (`02_01`…`02_09`, renumbered 2026-11-26), and the
 capstone 2-9 closes the chapter.
 
-| # | Lesson | Brief | Field | Why |
-|---|---|---|---|---|
-| 2-1 | **One pinch, two ships** | fixed · 2 ships · one origin | 9 + sun · Ring · low scramble | The fixed cube near the shared origin bends both paths at once. |
-| 2-2 | **One zone between** | fixed · 2 ships · separate | 9 + sun · Ring · low scramble | One zone placed between two runs rescues both. |
-| 2-3 | **Two ships** | movable · 2 ships · separate | 10 + sun · Ring · low scramble | One field, two runs; each ship has its own fix. |
-| 2-4 | **Fan-out** | movable · 2 ships · one origin | 12 + sun · Spiral | An edit near the shared origin bends both paths. |
-| 2-5 | **Converge** | movable · 2 ships · one destination | 12 + sun · Spiral | The planet by the shared destination fixes both approaches. |
-| 2-6 | **Three ships** | movable · 3 ships · separate | 14 + sun · Cluster | One Wrap carries three ships; the field carries more than one ship. |
-| 2-7, 2-8 | **Clear with a fleet** | movable · 2 ships | + sun · Clear answer | One obstacle in more than one ship's path: one blocker → among decoys. 2-8 is parked (2026-11-27) because it repeats 2-7; the old two-blocker variant never baked. |
-| 2-9 | **Fleet capstone** | movable · 3 ships · fan-out | 12 + sun · Cluster · high scramble | Placement, shared paths and the field across every ship. |
+| # | Lesson | Why |
+|---|---|---|
+| 2-1 | **One pinch, two ships** | The fixed cube near the shared origin bends both paths at once. |
+| 2-2 | **One zone between** | One zone placed between two runs rescues both. |
+| 2-3 | **Two ships** | One field, two runs; each ship has its own fix. |
+| 2-4 | **Fan-out** | An edit near the shared origin bends both paths. |
+| 2-5 | **Converge** | The planet by the shared destination fixes both approaches. |
+| 2-6 | **Three ships** | One Wrap carries three ships; the field carries more than one ship. |
+| 2-7, 2-8 | **Clear with a fleet** | One obstacle in more than one ship's path: one blocker → among decoys. 2-8 is parked (2026-11-27) because it repeats 2-7; the old two-blocker variant never baked. |
+| 2-9 | **Fleet capstone** | Placement, shared paths and the field across every ship. |
 
 **Every system keeps a star** (decided 2026-11-26): chapter 1 keeps the sun at the system's centre;
 chapter 2 puts it at the edge, level with the planets, never the answer (`SunPlacement`, `NoSunAnswer`;
@@ -58,12 +58,15 @@ systems on purpose are an idea ([later chapters](../ideas/later-chapters.md) §O
 
 The ids follow play order (renumbered 2026-11-26; the original four are now 2-3 to 2-6)
 ([lessons](../lessons.md), 2026-11-27). Multi-ship bakes need ≥ 9 planets, use
-one cube (fixed or movable), and can request Curve or Clear, so every fleet job is still checked by
-playing it. **Slightly Used Stars Ltd.** returns at 2-4.
+one cube (fixed or movable), and can request Curve or Clear; the bake checks the role, and the shipped
+answer is replayed by `ShippedJobs_MeetTheContract`. **Slightly Used Stars Ltd.** returns at 2-4.
 
 **The original four (now 2-3 to 2-6) moved into v1** (decided 2026-11-11, after the two-ship headset test: the fleet bakes play
 better than the single-ship jobs). They ship as episode 2 of the story ([lore](world/lore.md)
-§Episodes); **The Very Small Opera** takes 2-4 until a 2-5 capstone bakes. Headset pass done 2026-11-15.
+§Episodes); **The Very Small Opera** is 2-6 and the fleet capstone is 2-9. Headset pass done 2026-11-15.
+
+**On the map**, each chapter is its own system on the arc around the seat, with an episode title and a
+fainter route hop (`PuzzleMapLayout.Systems`; kept after the headset pass 2026-11-15).
 
 ## Chapter 3 — broken bodies (store release)
 
@@ -73,8 +76,8 @@ mechanics, [chapter 3](../plans/in-progress/chapter-3-jobs.md) for the jobs).
 
 | Lesson | Body | Teaches | Cost |
 |---|---|---|---|
-| **Anchored** | a planet fused in place; the Wrap does not change it | work around what you cannot touch: bend the line with its neighbours | low–medium — `fixedMass` exists in the sim; needs the field through contract → seed → bake → validator, a refused no-op pinch, a look and a bake rule |
-| **Repulsor** | a body that pushes instead of pulls; the lattice bulges up | the same verbs, read backwards: shrink it to open a gap, grow it to shove a ship aside | medium — a negative strength, the raised well (drawn from the start), a look, a role rule, bake support |
+| **Anchored** | a planet fused in place; the Wrap does not change it | work around what you cannot touch: bend the line with its neighbours | low–medium |
+| **Repulsor** | a body that pushes instead of pulls; the lattice bulges up | the same verbs, read backwards: shrink it to open a gap, grow it to shove a ship aside | medium |
 
 The ramp: an anchor on the line → among decoys → a repulsor to shrink → a repulsor to grow → both →
 a capstone (with a fleet). If repulsors are not ready, chapter 3 ships with anchored jobs (more
@@ -84,14 +87,16 @@ is assumed across the validator and the field.
 **Episode 3 — the damage** (named 2026-11-25; manual release *DAMAGE CONTROL*). The clients stay
 absurd; the damage stays in the bodies.
 
-| # | Lesson | Client | Cargo |
-|---|---|---|---|
-| 3-1 | anchor on the line | The Museum of Small Disasters | a cracked marble |
-| 3-2 | anchor among decoys | Two Brothers, One Address | a shared inheritance |
-| 3-3 | repulsor to shrink | The Quiet Hours Union | a night shift |
-| 3-4 | repulsor to grow | The Gravity Choir | a hymn in three parts |
-| 3-5 | repulsor and anchor | The Last Two Customers | the other half of the gift |
-| 3-6 | capstone: both, with a fleet | The Sector Audit Office | the firm's entropy ledger |
+| # | Lesson |
+|---|---|
+| 3-1 | anchor on the line |
+| 3-2 | anchor among decoys |
+| 3-3 | repulsor to shrink |
+| 3-4 | repulsor to grow |
+| 3-5 | repulsor and anchor |
+| 3-6 | capstone: both, with a fleet |
+
+Clients and cargo are in [jobs](jobs.md) §Chapter 3.
 
 The sector audit is the frame: Jim calls it routine; the player sees what it is. If repulsors do not
 ship, 3-3 and 3-4 become anchored jobs and 3-5/3-6 use more anchors.
@@ -139,9 +144,6 @@ absurd clients and cargo; no economy ([vision](vision.md) §5).
 
 ## Open questions
 
-- **Chapter break on the map.** Built (2026-11-13): each chapter is its own system (a small
-  spiral) side by side, with an episode title and a fainter route hop between them
-  (`PuzzleMapLayout.Systems`). Kept after the headset pass (2026-11-15).
 - **Cost and the cube's size.** Should an edit cost more when the zone covers more (planets, volume)?
   Decide before resize enters, since a bigger cube touches more per pinch.
 - **The daily leaderboard's tie-breaker.** Entropy left will tie often on easy contracts; what breaks a

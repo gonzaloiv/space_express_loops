@@ -20,14 +20,17 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   1 Dec gate, and chapter 3 ships anchors only if it fails
 - **29 Nov:** [fleet bodies](in-progress/chapter-3-fleet-bodies.md) — anchors and repulsors in a
   one-zone fleet; two-pass bake for the capstone
-- **30 Nov:** [chapter 3 jobs](in-progress/chapter-3-jobs.md) — 3-5 `Clear` and 3-6 `Any` at one zone;
-  contracts, scans and bakes first, then the chapter asset and lines
+- **30 Nov:** [chapter 3 jobs](in-progress/chapter-3-jobs.md) — **first: the headset test**; all six baked
+  (3-6 at seed 9), the five-job build wired; then 03_06 listed, the clips and the ending
 ## Next
 
 - **3 Dec:** [freelance track](backlog/freelance-track.md) — the post-story map system, hidden until the
   ending
 - **27 Nov–5 Dec:** [freelance jobs](backlog/freelance-jobs.md) — 10 contracts at launch, 10 in the first
-  update; rows and bakes start once chapter 2's bakes free a checkout
+  update; rows and scans start once chapter 2's bakes free a checkout, the map wiring and headset play
+  wait for the track
+- **After freelance:** [dark systems](backlog/dark-systems.md) — sold-star variant: 02_04 and 03_02
+  rebaked dark; the map marker; rebakes, no code
 - **5 Dec:** the entitlement check (`MetaPlatformClient` is init only), timing pass, build, upload
 
 ## Later

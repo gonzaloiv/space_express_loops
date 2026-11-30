@@ -1,25 +1,100 @@
 # Later chapters — after the instrument
 
-**Status:** idea · cross-area · updated 2026-11-26 — chapters 4–6 and other ways to grow the game after
-the store release; [chapters](../design/chapters.md) owns chapters 1–3 and the freelance contracts.
+**Status:** idea · cross-area · updated 2026-11-30 — the game in two parts (space 1–4, time 5–6) and
+other ways to grow it after the store release; [chapters](../design/chapters.md) owns chapters 1–3 and
+the freelance contracts.
 
-## Chapters 4–6 — delivery rules
+## The shape: two parts (decided 2026-11-30, for now)
 
-Each adds **one requirement on the delivery**, not new physics: the cube and gravity stay; what counts
-as a good arrival changes. A new rule costs one bake check and one field cue. Same shape as the
-designed chapters: ~2 teaching jobs + 6–8 jobs that use it.
+**Part one, Space: chapters 1–4.** Chapters 1–3 ship in the store release; chapter 4 is more broken
+space and closes the part. **Part two, Time: chapters 5–6.** Time is already promised in the game (the
+ending's slogan, *"Today the space. Tomorrow the time."*, and `sector_wire_20`, *TIME WRAP PROTOTYPE
+DELAYED*), so it is the second half, not one chapter. Fragile cargo and stops are no longer chapters:
+they can be modifiers inside the time chapters or freelance contracts.
+
+## Chapter 4 — more broken space
+
+What bakes, from the chapter 3 scans (2026-11-30): bodies placed **on the run's chord** bake well
+(anchors pass 6–23 of 200 seeds); bodies that must sit in a band **beside** it are field-sensitive
+(repulsors fail mostly on `NoPushCandidate`, 0–4 of 200). Fleet bodies have not baked yet. So prefer
+bodies the search already understands and the choice puts on the chord.
+
+**The chapter's lesson is the collapsed body** (decided 2026-11-30): the best spectacle for the cost.
+
+- **What it is:** a tiny sphere in a deep lattice funnel, mass decoupled from size; the closest the
+  game gets to a black hole.
+- **Teaches:** size is not mass; read the lattice, not the sphere.
+- **Why it bakes:** positive strength, so it stays attractive and the search treats it like a normal
+  planet; the choice puts it on or near the chord, like an anchor.
+- **Cost:** about 1 day. A strength multiplier through the same hops as `pushes` (contract, seed,
+  `PuzzleSource`, `SourceSpecs`, `SourceSpec.Scaled`), a look in `NodeBody`'s mark lists, the choice
+  and a validator count. Spike first (half a day): one collapsed body in a test field, read the funnel
+  and the slingshot on the headset, time one bake. Two risks: the lattice caps a well's depth
+  (`WellPull`'s `maxFraction * gap`), so the funnel may need its own depth rule; and a strong well
+  around a tiny radius may need smaller sim steps, which slows every bake that has one.
+
+A ramp could be: collapsed body on the line → collapsed body next to a big decoy (size lies) → two
+collapsed bodies → collapsed body with an anchor → collapsed body with a repulsor → capstone (single
+ship; a fleet only once fleet bodies bake). A dark system with a collapsed core at its centre (below)
+can carry one of the middle jobs.
+
+**Dark systems are a variant, not a lesson** (2026-11-30): a system whose star was sold; the paid
+release converts 02_04 and 03_02 and adds two freelance slots ([dark systems](../plans/backlog/dark-systems.md)). `HasSun =
+false` is already a contract knob, so any chapter can use one for variety, like the edge sun. Needs a
+remnant marker on the map and one line at the first dark job. Once the collapsed body exists, a dark
+system can keep the star's collapsed core at its centre.
+
+**Later options:**
+
+- **Debris:** a tight cluster of 3–5 fragments, each a kind (normal, anchor, husk, collapsed), so one
+  pinch reshapes it unevenly. About 2–3 days: a cluster generator, more sources (bake time), tiny-body
+  cues and lattice cost on the Quest; single-ship.
+- **The husk (dead body):** no gravity, still solid (strength 0, radius kept). The cheapest body (the
+  integrator crashes on `Radius` alone, `TrajectoryIntegrator.NearestCrashSource`; `WellPull` draws no
+  well at strength 0), but a flat hole is the least spectacular idea: a debris fragment, not a lesson.
+- **Inverted bodies** (cheap plumbing, hard to read at a glance) and **tears** as free volumes (a new
+  obstacle type in the integrator and the search).
+
+## Intermission — the rival (between space and time)
+
+A short interlude between chapter 4 and chapter 5 that **inverts the main mechanic**: until now every
+edit rescues a ship; here the edit delivers yours **and** knocks a rival's ship off its line, so it
+misses. The greed made playable: the firm stops just delivering and starts interfering. Jim books it
+as "competitive positioning"; the rival ships are unmanned cargo, so it stays satire, not harm. A rival
+firm (cheaper, greener, undercutting Our Space Corp) gives the absurd clients a counterpart.
+
+- **Why it bakes:** it reuses the fleet path (several ships, one field, one edit). A fleet rescue is a
+  ship that misses on the pristine field and arrives on the edited one (`PuzzleShipScan.Rescues`); a
+  rival is the inverse, a ship that arrives pristine and misses edited. The scan already computes both
+  outcomes.
+- **Cost:** about 2–3 days: a rival count in the contract, the inverted check in the fleet scan and
+  the validator, and a rival look (colour, route line).
+- **Size:** 2–3 jobs, then the time part opens.
+
+**The race (time part).** Both ships arrive, but yours must arrive first. It is an arrival-order rule,
+so it belongs to chapter 5, and it needs arrival times compared between ships (the integrator counts
+steps; nothing compares them yet). It could open the time part: arrival order taught with a reason to
+care.
+
+**Later — mid-air collisions.** A rival's new route hits your ship, or must be kept from hitting it.
+Ships do not interact today (each trajectory is simulated alone), so it needs a time-synced
+ship-to-ship check in the sim and the bake. Kept for the future.
+
+## Chapters 5–6 — time
+
+Each adds **one requirement on the delivery**, keeping the cube and gravity. The Wrap already dilates
+time in code: a zone's scale stretches the ship's step budget (`PuzzleStepBudget.ZoneFactor`).
 
 | Ch | Theme | New rule | Field cue | Lore hook |
 |---|---|---|---|---|
-| 4 | **Time** | arrival window (too fast or too slow fails) | window marker at the destination | the release ending's slogan: "Today the space. Tomorrow the time." |
-| 5 | **Fragile cargo** | a limit on how sharply the path bends or how fast it goes | stress glow on the ship | the cake, the live animal, the piano — the cargo finally matters |
-| 6 | **Stops** | pass near a waypoint planet; avoid no-fly zones | ring on the waypoint, tinted no-fly volume | deliveries with pickups; client callbacks |
+| 5 | **On time** | an arrival window: too early or too late fails; fleets can be asked to arrive together or in order | a window marker at the destination | the time prototype ships; the clients start billing by the minute |
+| 6 | **Whose clock** | the client's clock and the ship's clock disagree; the Wrap's dilation is the lever | the ship's clock beside the client's | "Revenue is relative" finally earns its place ([lore](../design/world/lore.md)) |
 
 Planets on orbits would fit Time, but a moving well breaks the static field the flight is integrated
-over ([field elements](element-pack.md) §Rules): that is new physics, not a delivery rule, so it is
-its own decision.
+over ([field elements](element-pack.md) §Rules): that is new physics, its own decision, and a candidate
+for a later time chapter.
 
-Six chapters of 8–10 jobs (~45–55 designed jobs) is the size for a ~€10–15 game.
+Six chapters of 6–8 jobs (~40–50 designed jobs) is the size for a ~€10–15 game.
 
 ## Broken physics — fixing the universe
 

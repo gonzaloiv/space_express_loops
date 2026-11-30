@@ -47,7 +47,7 @@ replay cheerful → bleak inside chapter 1. The "eleven years" note moves to cha
 entry; job 7 keeps the welcome and "There is still no office".
 
 **Episode 3 is *the damage*.** Its clients stay absurd; the sector audit is the frame. The six jobs
-and their clients/cargo live in [chapters](../../design/chapters.md) §Chapter 3.
+and their clients/cargo live in [jobs](../../design/jobs.md) §Chapter 3.
 
 **The wire is keyed to solved counts.** `SectorWire.Key(solved)` clamps to `LineCount - 1`; inserting
 a job shifts every later line. Keep `SectorWire.LineCount` in step and re-check the tail when the
@@ -86,8 +86,8 @@ card sets what later manual entries may not repeat; re-read them when the play o
 ## Evidence
 
 - Arc and turns: [lore](../../design/world/lore.md) §Episodes, §Canon.
-- Episode and clients: [chapters](../../design/chapters.md) §Chapter 3,
-  [release](../../design/release.md) §Story arc.
+- Episode and clients: [jobs](../../design/jobs.md) §Chapter 3,
+  [chapters](../../design/chapters.md) §Chapter 3.
 - Manual register and job 7 entry: [jobs](../../design/jobs.md) §The manual's arc.
 - Terms: [glossary](../../design/glossary.md) (anchor, repulsor, the damage).
 - Wire: `Assets/_Game/Features/PuzzleSelection/Domain/SectorWire.cs` (22 keys).

@@ -103,7 +103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164255
-    m_Localized: That is every contract we have.
+    m_Localized: That is every contract we have. The audit took the rest.
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164254
@@ -111,7 +111,9 @@ MonoBehaviour:
 
       > PENDING AUDIT: DOES THE WRAP COST NOTHING?
 
-      > REPLAY A JOB FOR 3 STARS'
+      > REPLAY A JOB FOR 3 STARS
+
+      > TODAY THE SPACE. TOMORROW THE TIME.'
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164253
@@ -295,11 +297,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164256
-    m_Localized: The tech team says more are coming.
+    m_Localized: The tech team says more are coming. They say a lot of things.
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164257
-    m_Localized: Get some sleep.
+    m_Localized: Get some sleep. The planets will still be stuck in the morning.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889881
@@ -648,6 +650,242 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7610346164299
     m_Localized: A blocker can hide among planets that only look involved. Read the runs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721167581184
+    m_Localized: "EPISODE 3 \xB7 THE DAMAGE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524224
+    m_Localized: DAMAGE CONTROL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524225
+    m_Localized: Small thing. The sector office is running an audit.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524226
+    m_Localized: Routine. Every firm gets one. Eventually.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524227
+    m_Localized: Some planets have stopped answering the Wrap. A few push back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524228
+    m_Localized: Nothing to do with our machine. Just route around them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524229
+    m_Localized: '> THE FIELD REMEMBERS EVERY WRAP.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524230
+    m_Localized: '> SOME BODIES NO LONGER MOVE. SOME PUSH BACK.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524231
+    m_Localized: '> NOBODY HAS SAID WHY. NOBODY HAS ASKED.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524232
+    m_Localized: The Museum of Small Disasters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524233
+    m_Localized: a cracked marble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524234
+    m_Localized: An anchored body ignores the Wrap. Route around it; the audit is not your concern.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524235
+    m_Localized: The Museum of Small Disasters wants a cracked marble. Carefully.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524236
+    m_Localized: There is a planet on the way that does not move anymore. It used to.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524237
+    m_Localized: The marble arrived. Still cracked. As catalogued.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524238
+    m_Localized: The museum asked if the stuck planet could be an exhibit. I said no comment.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524239
+    m_Localized: The marble is still out there. Let us not make it a disaster.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524240
+    m_Localized: Two Brothers, One Address
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524241
+    m_Localized: a shared inheritance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524242
+    m_Localized: Only one body here is fused. The others are decoys; the budget is not.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524243
+    m_Localized: Two brothers. One address. One inheritance neither of them wants to carry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524244
+    m_Localized: They have been arguing for an hour. We deliver to the door, not to a brother.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524245
+    m_Localized: Delivered. They are still arguing about who signs.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524246
+    m_Localized: The audit asked how many planets are stuck. I said one. It was one this morning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524247
+    m_Localized: The inheritance is in limbo. The brothers are thrilled.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524248
+    m_Localized: The Quiet Hours Union
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524249
+    m_Localized: a night shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524250
+    m_Localized: A repulsor pushes, not pulls. Shrink it to open the gap. All pushes are billed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524251
+    m_Localized: The Quiet Hours Union ordered a night shift. Delivered by morning, ideally.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524252
+    m_Localized: Something out there pushes ships away now. Physics is not my department.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524253
+    m_Localized: The night shift clocked in. Nobody heard a thing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524254
+    m_Localized: A planet that pushes. The audit form has no box for that. I ticked "other".
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524255
+    m_Localized: The night shift is lost. The union is filing a complaint. Quietly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524256
+    m_Localized: The Gravity Choir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524257
+    m_Localized: a hymn in three parts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524258
+    m_Localized: Grow a repulsor to shove a ship off its line. The push is not free.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524259
+    m_Localized: The Gravity Choir needs its hymn. All three parts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524260
+    m_Localized: Their rehearsal planet started pushing. They say it helps the acoustics.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524261
+    m_Localized: The hymn arrived. The choir says the push added harmony.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524262
+    m_Localized: We used a broken planet to make a delivery. That is either clever or evidence.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524263
+    m_Localized: The hymn missed its cue. The choir is singing the silence.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524264
+    m_Localized: The Last Two Customers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524265
+    m_Localized: the other half of the gift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524266
+    m_Localized: Two damaged bodies, one Wrap. One will not move; the other must be paid for.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524267
+    m_Localized: The last two customers again. They kept half the gift from last time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524268
+    m_Localized: Their street has both kinds of broken now. Lucky them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524269
+    m_Localized: The gift is whole. First whole thing I have seen all week.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524270
+    m_Localized: They asked if we caused the damage. I said we deliver. That is all we do.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524271
+    m_Localized: Still half a gift. Still our last two customers. For now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524272
+    m_Localized: The Sector Audit Office
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524273
+    m_Localized: the firm's entropy ledger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524274
+    m_Localized: Welcome, new employee. No new employee in eleven years. There is still no office.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524275
+    m_Localized: The audit office wants our entropy ledger. Three copies.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524276
+    m_Localized: Three ships, one origin. Every broken body in the sector between us and them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524277
+    m_Localized: Deliver it. Do not read it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524278
+    m_Localized: All three copies arrived. Signed, stamped, filed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524279
+    m_Localized: The auditor says the numbers add up. That is what worries me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524280
+    m_Localized: The bodies are still broken. The deliveries still land.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524281
+    m_Localized: One copy is missing. Auditors notice missing copies.
     m_Metadata:
       m_Items: []
   references:

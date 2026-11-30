@@ -2,7 +2,7 @@
 
 **Status:** design · world · lore.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-25.
+**Revised:** 2026-11-30.
 
 **Related:** [vision](../vision.md) · [core loop](../core-loop.md) ·
 [progression](../systems/progression.md) · [glossary](../glossary.md)
@@ -184,7 +184,7 @@ live in §Seeds (externalised costs, *tomorrow the time*).
   Otherwise help comes at the start (Jim's intro line, a gesture prompt the first time a gesture is
   needed) and at the end (the complete or fail message); nothing reacts to the player being stuck or
   offers a mid-solve tip.
-- **Their roadmap slogan:** *"Today the space, tomorrow the time."* The Wrap wraps **space** today;
+- **Their roadmap slogan:** *"Today the space. Tomorrow the time."* The Wrap wraps **space** today;
   wrapping **time** is the team's next promise — a future feature (or DLC), not this run.
 
 ## "Revenue is relative"
@@ -228,11 +228,11 @@ an object, not a line. Where each one lives:
 
 | Idea | What the player sees | State |
 |---|---|---|
-| It is a company console | The console boots at app start: *OUR SPACE CORP · DISPATCH CONSOLE · REMOTE SEAT 2* | planned (the first 30 seconds) |
+| It is a company console | The console boots at app start: *OUR SPACE CORP · DISPATCH CONSOLE · REMOTE SEAT 2* | live (the boot card; the one-line refactor is parked) |
 | You are on your own, at your hours | The job card header carries the console's clock, your real local time | live |
 | The manual is written to you, and keeps being rewritten | The manual line reads *MANUAL v1.0.3 (INITIAL DEPLOYMENT)*: a release per chapter, a patch per delivery, with corporate fine print | live |
 | Jim is remote too | His call panel: his kitchen behind him (night window, mug), a faint call timestamp | planned (art) |
-| The lit map is the firm's reach | A coverage count in the map's field (*SECTOR COVERAGE 07/11*), typed in after a new solve | live |
+| The lit map is the firm's reach | A coverage count in the map's field (*SECTOR COVERAGE 07/21*), typed in after a new solve | live |
 | The fixed pie, the fuel cap, the greed | The sector wire: one news line per solved job (`sector_wire_NN`), in story order, on the boot and the map; no speaker | live |
 | "Revenue is relative" | Nothing yet: background for writing the world. Add it only where a game line earns it (after the player has seen spending less pay more); never at boot, never spoken | background |
 

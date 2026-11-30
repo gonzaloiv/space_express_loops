@@ -2,7 +2,7 @@
 
 **Status:** design · core loop — what the player actually does.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-26.
+**Revised:** 2026-11-30.
 
 **Related:** [vision](vision.md) · [the cube](systems/cube.md) · [progression](systems/progression.md) ·
 [jobs](jobs.md) · [glossary](glossary.md)
@@ -20,25 +20,20 @@ Read the field → (move the cube) → scale a zone → the ship flies the resul
   flight: the ship launches on each modification and flies that same trajectory. There is **no separate
   commit action** — finishing the edit *is* the commit.
 
-**What the player reads.** Three cues, in order: the **straight line** from origin to destination (the
-flat-field baseline) and the **bodies on it** (a body on the line is an obstacle), the **lattice warp**
-(the zone the player shaped — the planets' own wells are not drawn), and **planet size** (a bigger planet
-is a stronger well, `mass ∝ radius³`; a smaller one is a smaller obstacle). The same two-hand pinch has two roles:
-**grow to bend, shrink to clear**. The live trajectory is the *result* of the read, not a cue: it tells
-the player what will happen, while the cues let them predict it. The ship stays at map size; the zone is
-what changes.
+**What the player reads.** The **straight line** and the bodies on it, the **lattice warp** and
+**planet size** — the full read and its feedback are in [the cube](systems/cube.md) §Feedback. The same
+two-hand pinch has two roles: **grow to bend, shrink to clear**. The live trajectory is the *result* of
+the read, not a cue. The ship stays at map size; the zone is what changes.
 
-With more than one ship, **each route is a colour**: its line, baseline and endpoint planets share it,
-and the map diorama uses the same colour. The colour identifies the route, not the physics — it is not a
-fourth cue — and the line's end carries the outcome (arrive, crash or miss), so the result reads at the
-end of the route rather than across the whole line.
+With more than one ship, **each route is a colour**; its line, baseline, endpoints and the map diorama
+share it ([the cube](systems/cube.md) §Feedback).
 
 Jobs 1–3 use a **fixed** cube: the only move is the grab-inside scale (job 3 adds the shrink-to-clear
 direction). Moving the cube enters at job 4, multi-zone at job 5, and the capstone closes at job 7.
-Resize is deferred from the slice
+Resize is deferred from the release
 ([progression](systems/progression.md) §The learning path).
 
-## 2. Session — one job (~1 minute)
+## 2. Session — one job (~2–3 minutes)
 
 **Start** (the failed check) → modify → the ship flies the current trajectory (a check) → keep shaping →
 arrive.
@@ -67,7 +62,8 @@ path on every job.
 
 **Help comes at the edges, not during the solve.** The contract card stays available during the run as
 a static reference; otherwise help reaches the player at the start (Jim's line, the gesture prompts)
-and the end (the complete/fail message). There is no reactive in-solve hint surface.
+and the end (the complete/fail message). There is no reactive in-solve hint surface
+([lore](world/lore.md) §The tech team).
 
 **Entropy is charged per modification, not per launch** — it persists across launches, so failing
 drains the bar.
@@ -80,7 +76,7 @@ Entropy is the Wrap's cost and the only resource the player manages: a **budget*
 - **Every completed modification burns it.** Each committed pinch costs **|new scale − the last
   committed scale for that zone|**, charged when the pinch finishes. Within one pinch the pending cost
   is free to undo: return the hands to the committed value before release and it costs nothing. After
-  release, moving the zone back costs again. **There is no undo in the slice** — a refund would make
+  release, moving the zone back costs again. **There is no undo in the release** — a refund would make
   probing free and the fail unreachable. **Reset/retry is free** and restarts the budget with the field.
   Only committed modifications cost. So probing inside a pinch is free: jobs 1–4 (one zone) can be swept
   until the line arrives. Entropy starts to bite at job 5, where the first zone is committed before the
@@ -121,8 +117,8 @@ optional and needs its own channel. It never shows a move count.
 Solve jobs in order; the map fills; stars accumulate ([progression](systems/progression.md)).
 
 - The map is a field of **numbered nodes**, one per job; solving lights them.
-- **The last solve closes the run:** the whole map lights, the total and title show, Jim closes the
-  episode, then the map is ready to replay.
+- **The last solve closes the run:** the ending plays, then the map is ready to replay
+  ([progression](systems/progression.md) §The map).
 - The company (identity, contracts) is a wrapper *between* jobs — never live-ticking under the
   puzzle ([vision](vision.md) §5).
 

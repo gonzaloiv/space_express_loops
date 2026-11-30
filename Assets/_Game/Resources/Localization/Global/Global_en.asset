@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272641
-    m_Localized: 'SECTOR COVERAGE {0}/{1}'
+    m_Localized: SECTOR COVERAGE {0}/{1}
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272642
@@ -199,15 +199,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272662
-    m_Localized: '> WIRE: ''ROUTINE,'' SAYS OUR SPACE CORP'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 74113009852272663
     m_Localized: '> WIRE: A PLANET IN THE SECTOR WILL NOT MOVE'
     m_Metadata:
       m_Items: []
+  - m_Id: 74113009852272663
+    m_Localized: '> WIRE: ''ROUTINE,'' SAYS OUR SPACE CORP'
+    m_Metadata:
+      m_Items: []
   - m_Id: 74113009852272664
-    m_Localized: '> WIRE: A BODY IN THE SECTOR WILL NOT MOVE'
+    m_Localized: '> WIRE: A BODY IN THE SECTOR PUSHES SHIPS AWAY'
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272665
@@ -219,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272654
-    m_Localized: 'JOBS {0}/{1} · STARS {2}/{3}'
+    m_Localized: "JOBS {0}/{1} \xB7 STARS {2}/{3}"
     m_Metadata:
       m_Items: []
   references:

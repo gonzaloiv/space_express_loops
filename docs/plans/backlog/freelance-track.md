@@ -1,7 +1,8 @@
 # Freelance — the track
 
-**Status:** next · flow · updated 2026-11-26 — the post-story track: one map system after the ending,
-hidden before it; code and tests only. The map arc is [its own plan](../in-progress/chapter-3-map-arc.md).
+**Status:** next · flow · updated 2026-11-30 — the post-story track: one map system after the ending,
+hidden before it; code and tests only. The map arc is [its own plan](../in-progress/chapter-3-map-arc.md);
+U2 builds on its layout, so the arc lands first.
 
 **Related:** [plans board](../README.md) · [jobs](freelance-jobs.md) · [release](../../design/release.md) ·
 [chapters](../../design/chapters.md#freelance-contracts-store-release)
@@ -21,13 +22,21 @@ coverage count and the wire stay the story's. Content and bakes live in [freelan
   re-earns it (`RunProgressCookies.cs:110-133`).
 - **The map composes it only after the ending.** The map is story levels plus post-story levels when
   `RunProgressCookies.HasSeenEnding` is true; before that there is no fourth system at all — no nodes,
-  ring, title or card (`RunMap.cs:22-39`, `MapFieldRenderer.cs:86-99`, `MapChapterTitles.cs:28-53`,
-  `MapSelectionReadout.cs:18-24`).
+  ring, title or card (`RunMap.cs:22-39`, `MapSystemOutlines.cs:45-58`, `MapChapterTitles.cs:28-53`,
+  `MapSelectionReadout.cs:18-24`). The ending's own map stays story-only; the first map after it must
+  **rebuild** the composed map, not adopt the ending's story-only one. The ending and the selection
+  share one `PuzzleMapView` (`Game.unity` `view` and `RunEndingView.mapView` both point at it), and
+  `PuzzleSelectionState.Enter` adopts a live map (`PuzzleSelectionState.cs:73-77`, `:133-140`), which
+  would hide the chapter on that first return.
 - **The whole chapter opens at once.** The map's post-story progress marks every job open; no
   `job_opened_*` cookies and no `unlocksAsGroup` (that flag only gates the levels panel,
-  `LevelSelector.cs:35-46`; the map reads `RunProgress.IsOpened`, `RunJobs.cs:26-34`).
+  `LevelSelector.cs:35-46`; the map reads `RunProgress.IsOpened`, `RunJobs.cs:26-34`). Open jobs all
+  carry `JobState.Current`, so they share the current tint; only the focus pulses
+  (`MapNodeTint.cs:23-41`).
 - **The focus marker is the chapter's first unsolved job**, not the highest current (`PuzzleMap.cs:43-59`),
-  so the pulse does not sit on the last contract.
+  so the pulse does not sit on the last contract. Because every post-story job is `Current` once open,
+  the map needs a focus index = first unsolved in the post-story group, not `HighestCurrentIndex`
+  (which would be the last job); all solved falls back to the last solved, as today.
 - **Story progress is untouched.** `RunEndingState`, `HasSeenEnding`, the sector readout and the wire
   keep the story build; only the map uses the composed one (`PuzzleSelectionState.cs:79-147`). Every
   completion still enters `RunEndingState`, which returns straight to the map after the ending.
@@ -36,31 +45,51 @@ coverage count and the wire stay the story's. Content and bakes live in [freelan
 
 ### U1 — the selector track
 
-- Add `postStoryChapters` to `LevelSelector`, resolved by id in `GetChapter`/`GetLevelData`, excluded
-  from `TotalLevelsCount`, the progression order and the levels panel. No new flag on `ChapterData`
-  (`ChapterData.cs:10-13`).
-- Tests: the total ignores a post-story chapter; `GetChapter` and `GetLevelOrdinal` resolve its ids.
+- Add `postStoryChapters` to `LevelSelector`, resolved by id in **both** `GetChapter` overloads and in
+  `GetLevelData`, excluded from `TotalLevelsCount`, the progression order and the levels panel. No new
+  flag on `ChapterData` (`ChapterData.cs:10-13`). `GetChapter(LevelData)` is the one
+  `PuzzleStartState.TryOpenChapter` dereferences (`chapter.IntroKey`, `PuzzleStartState.cs:59-63`), so a
+  miss there crashes on entry. Expose a public read path for the track's levels/chapter: `RunMap` lives
+  in `_Game`, the array does not.
+- Tests: the total ignores a post-story chapter; `GetChapter(LevelData)`, `GetChapter(string)` and
+  `GetLevelOrdinal` resolve its ids.
 
 ### U2 — the map composes it
 
 - Build the map's levels as story + post-story when the ending is seen, and a map-only `RunProgress`
   over them: solved and stars from the level cookies, every post-story job open, current = its first
-  unsolved. Leave `RunProgressCookies.Build` (the run) story-only.
+  unsolved. Keep `ReadLevels` / `RunMap.Build(levels, progress)` story-only for the ending's star total
+  (`RunEndingView.cs:82`); add a separate composed read. Leave `RunProgressCookies.Build` (the run)
+  story-only.
+- Make the composer a pure function (selector + player data → levels/progress) so the suite tests it
+  without a scene, in the fast `DigitalLove.Game.Persistence.Tests.EditMode` assembly (not the Creator
+  suite).
 - `PuzzleSelectionState` uses the composed progress for the map and the story progress for the bulletin,
-  coverage and freshness (`PuzzleSelectionState.cs:79-147`).
-- Exit: EditMode test — with a post-story fixture chapter, the map has no such jobs before
-  `HasSeenEnding` and all of them current after.
+  coverage and freshness (`PuzzleSelectionState.cs:79-147`): give `ShowMap` both (composed map, story
+  sector count), so `SeeCoverage` does not count a freelance solve.
+- On the first return after the ending, rebuild/`ShowMap` the composed map instead of `AdoptMap`; the
+  ending's live map is story-only (see Decisions).
+- Exit: EditMode tests — with a post-story fixture chapter, the composer yields no such jobs before
+  `HasSeenEnding` and all of them current after; the ending's map stays story-only; the post-ending
+  entry path yields the composed map.
 
 ### U3 — the focus and the seam
 
-- `PuzzleMap`: when the group is open, the pulse lands on its first unsolved job; ordinary story
-  signposts keep the current rule (`PuzzleMap.cs:43-59`).
-- Exit: EditMode tests — the ending still fires with an unsolved post-story chapter; a solved
-  post-story job records and reloads its stars; the story's coverage count is unchanged; the pulse
-  test.
+- `PuzzleMap`: add a focus index for the open post-story group (first unsolved, last solved when none)
+  and have the renderer pulse that index (`MapFieldRenderer.cs:77-80`, `:95-96`); ordinary story
+  signposts keep `HighestCurrentIndex` (`PuzzleMap.cs:43-59`).
+- Pull the ending decision out of `RunEndingState.Enter` into a pure predicate (`!IsComplete ||
+  HasSeenEnding`) so it is testable (`RunEndingState.cs:35`).
+- Exit: EditMode tests — the ending predicate still fires with an unsolved post-story chapter; a solved
+  post-story job records and reloads its stars; the story's coverage count is unchanged; the focus
+  index test.
 
 ## Checks
 
 1. EditMode suite green with no content assets (fixtures only).
-2. The ending plays once at the story's last job, post-story chapter present and unsolved.
-3. On a headset build with the real chapter, no freelance system, stars or titles appear before it.
+2. The ending plays once at the story's last job, post-story chapter present and unsolved; the ending's
+   star total is the story's.
+3. Before the ending, on a headset build with the real chapter, no freelance system, stars or titles
+   appear and coverage reads the story's count.
+4. On the first map after the ending the freelance system appears, the pulse sits on `90_01`, and
+   coverage still reads the story's count after a freelance solve.

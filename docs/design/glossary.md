@@ -2,7 +2,7 @@
 
 **Status:** design · glossary — the one place terms are defined.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-25.
+**Revised:** 2026-11-30.
 
 **Related:** [vision](vision.md) · [the cube](systems/cube.md) · [core loop](core-loop.md)
 
@@ -15,7 +15,7 @@ the UI. Do not introduce a third word for the same idea.
 | Term | Means |
 |---|---|
 | **Our Space** | The game's name (your space + outer space). |
-| **the cube (the lens)** | The one instrument: the cube frame plus the grab-inside scale, taken together. Use **cube** in design prose; **lens** is the concept alias, not a second object. |
+| **the cube** | The one instrument: the cube frame plus the grab-inside scale, taken together. Use **cube** in design prose. |
 | **zone** | The space inside the cube that a scale is applied to; the unit the scale acts on. **Cube** is what the player sees and touches; **zone** is the region of space it transforms — in code, the views are `Cube*`, the domain data is `*Zone*`. |
 | **zones** | The brief field: how many zones the solution scales (1–3). Not a move count. |
 | **moves** | The player moving the cube; the `translatable` permission, not a count. The brief field for the zone count is **zones**. |
@@ -30,7 +30,7 @@ the UI. Do not introduce a third word for the same idea.
 | **the arrival** | The solve: the ship reaching the destination. The goal of every job. |
 | **fuel** | The launch you are *given* (the brief) — not a player lever. **Global** — one speed, the same for every job. |
 | **the field** | The derived acceleration/potential the ship flies through. |
-| **the lattice (the grid)** | The visual spacetime mesh the player's zones warp; flat until a zone is applied. Use **lattice** in design prose; **grid** is the code name. |
+| **the lattice (the grid)** | The visual spacetime mesh the player's zones warp; flat until a zone is applied. Use **lattice** in design prose; the code sits under the `Grid` namespace and `Lattice*` views. |
 | **straight-line reference** | The origin→destination line a flat field would produce; the baseline the player compares the warped trajectory against. |
 | **well** | A planet's gravity well. A bigger planet makes a deeper well (`mass ∝ radius³`) and bends the path more. A smaller one is a smaller obstacle on the line. |
 | **obstacle** | A body on the origin→destination line. Shrinking it shrinks its collision radius, so the path can clear. |
@@ -42,7 +42,7 @@ the UI. Do not introduce a third word for the same idea.
 | **bubble** | The playfield: the miniature universe anchored in the room. |
 | **job (level, contract)** | One delivery — a node on the map; ~1–3 minutes each, in chapters 1–3. **Contract** is the fiction word. |
 | **chapter** | An ordered set of jobs that teaches one idea; numbers restart per chapter ([chapters](chapters.md)). |
-| **freelance contract** | An optional prebaked job outside the chapters, graded with the same 1–3 stars and no story. The **daily contract** is one per day, the same for everyone. |
+| **freelance contract** | An optional prebaked job outside the chapters, graded with the same 1–3 stars and no story. The **daily contract** is a later idea (one per day, the same for everyone); it is not in the store release. |
 | **multi-ship** | A job with more than one run; it is solved only when **every ship arrives**. The runs relate as fan-out, converge, or separate. |
 | **the seed** | The authoring recipe for a job — its field, brief conditions and dials; the **level** is the baked result. |
 | **the map (level selector)** | The field of numbered **nodes**, one per job; solving lights them. The cube picks a node. **Direct pick only**; a fail restarts the job, a solve returns to the map. |

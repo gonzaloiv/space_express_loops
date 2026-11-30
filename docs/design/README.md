@@ -1,7 +1,8 @@
 # Design
 
 The game's design, one concern per doc. **Build status lives on the [plans board](../plans/README.md)** —
-these docs describe the intended game, not what is shipped.
+these docs describe the intended game, not what is shipped. A lore or progression doc may mark whether
+a fiction surface is **live** or **planned** for the player; that is presentation state, not the build.
 
 ## Docs
 
@@ -12,7 +13,7 @@ these docs describe the intended game, not what is shipped.
 | [The cube](systems/cube.md) | The one instrument, end to end. |
 | [Progression](systems/progression.md) | How the game advances: the cube map, stars, the learning path. |
 | [Jobs](jobs.md) | The concrete run: brief fields, archetypes, one row per job, and lore skin. |
-| [Chapters](chapters.md) | The store release: chapters 1–3, the freelance contracts, the daily contract. |
+| [Chapters](chapters.md) | The store release: chapters 1–3 and the freelance contracts. |
 | [Release](release.md) | The first paid store version (2026-12-06): scope, content, schedule. |
 | [Lore](world/lore.md) | The fiction frame. |
 | [Glossary](glossary.md) | The fixed terms. |

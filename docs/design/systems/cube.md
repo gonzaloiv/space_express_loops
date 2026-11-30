@@ -2,7 +2,7 @@
 
 **Status:** design · system · cube.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-26.
+**Revised:** 2026-11-30.
 
 **Related:** [vision](../vision.md) §3 · [core loop](../core-loop.md) · [jobs](../jobs.md) §The run — the brief ·
 [glossary](../glossary.md)
@@ -59,7 +59,7 @@ the next job is preselected, so moving is optional until job 4 teaches it.
 
 **The brief selects the gestures.** A fixed level locks the move, a locked frame locks the resize, and
 the scale inside the cube is always available. In chapter 1's seven-job run, several zones arrive with the
-movable cube ([progression](progression.md) §The several-zones rung). The game never shows a move
+movable cube ([jobs](../jobs.md) §The run — the mechanics). The game never shows a move
 count.
 
 ## Rules
@@ -86,8 +86,7 @@ count.
   separate.
 - **The verb is continuous.** The cube is apply-anywhere; no discrete steps, no move counts.
   Discreteness lives only in authoring ([vision](../vision.md) §8).
-- **No undo in the slice.** A refund would make probing free and the entropy fail unreachable; reset is
-  the only way back ([core loop](../core-loop.md) §3).
+- **No undo in the release** ([core loop](../core-loop.md) §3): reset is the only way back.
 
 ## Feedback
 
@@ -152,7 +151,7 @@ solve ([core loop](../core-loop.md) §3), and the job-1 tutorial is exempt.
 ## Open questions
 
 - **Mesh-only future:** dropping planets entirely would be a purer tool, but it discards the
-  verified puzzles — **not the slice**.
+  verified puzzles — **not the release**.
 - Multi-zone solutions: the search and bake are a separate plan; the region/scale decoupling is
   settled — they stay separate.
 - **Resize explanation:** the mechanic works, but it needs a reason before it enters the run — a cost
