@@ -30,11 +30,13 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   list and wire `90_01`–`90_10` (fleets first), then the headset pass
 - **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — clamps instead of a ring, in the
   planet body's own material
+- **30 Nov:** [entitlement check](in-progress/release-entitlement.md) — the reusable gate; U1 in, then
+  the prefab in `Game.unity` and the store-build check
 ## Next
 
 - **After freelance:** [dark systems](backlog/dark-systems.md) — sold-star variant: 02_04 and 03_02
   rebaked dark; the map marker; rebakes, no code
-- **5 Dec:** the entitlement check (`MetaPlatformClient` is init only), timing pass, build, upload
+- **5 Dec:** timing pass, build, upload
 
 ## Later
 
