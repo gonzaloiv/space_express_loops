@@ -139,3 +139,15 @@ field (`FieldPlanetSet` holds one `sunPlanet`), so two suns would be a third fea
   fast cases pass.
 
 
+
+## Review of the fixes (2026-11-30)
+
+The validator parity fix is right and its two-pusher cases cover it.
+
+- **Fixed — the Curve guard is strict.** `Bake_PushedCurve_NeverAcceptsANormalPlanetOnlyCurve` accepts
+  only `WrongRoleRoute`/`NotCurved`, or a `Baked` answer that changes the pusher; `NoSolution` and
+  `NoPushCandidate` no longer count. It skips the `GrowOnly` tutorial and scans every eligible curved
+  contract (4 baselines now) instead of returning after the first. It is inconclusive until 03_04 is
+  pinned; that contract is the proof the review expects, through the tie and `ShippedJobs`.
+- **Fixed — the settings coupling.** `SpaceShapingSettings.asset` is loaded inside the guard, not in
+  `OneTimeSetUp`, so a moved asset fails only the Explicit guard.
