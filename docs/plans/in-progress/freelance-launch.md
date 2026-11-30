@@ -44,9 +44,11 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - **90_05 exception (2026-11-30).** The two-zone single mirrors 01_05 (`OutOfZone`, one blocker,
   10 planets, two zones) at seed 140, the taught field; its 0.020 window is the taught job's. A fresh
   field scanned at 0.010, so the taught field is the fairer one; it is a deliberate repeat.
-- **Lit cards for 90_04/90_09 (open).** The rows are lit, but the local cargo values are still the
-  dark ones. Write the new lit cargo lines on the remote sheet, then pull; the cards read "star sold
-  separately", and the dark cargo lines move to `90_13` / `90_17` in the update.
+- **Lit cards for 90_04/90_09 (local 2026-11-30, remote pending).** The English cargo values are now
+  "two secondhand cores, star included" (`90_04`) and "two ships, one system, star included" (`90_09`);
+  the clients stay Slightly Used Stars Ltd. Put the same two values on the remote sheet before the next
+  pull. The old dark lines move to the update: `90_09`'s "two ships, one system, star sold separately"
+  → `90_13`; `90_04`'s "two secondhand cores, star sold separately" → `90_17`.
 - **Retune scans are 100 seeds (2026-11-30).** The loosened rows are easier; scan 100 and take the
   widest pass; go back to 200 only if a slot finds none.
 - **Wire the chapter with its first slot.** An empty chapter `90` must never reach the map, so it joins
@@ -64,10 +66,10 @@ Ten freelance contracts that play well, open on the map after the story's ending
 
 - Per slot: `bake.ps1 -Job 90_xx -Mode scan -Seeds 200`, then the three commits above
   (`-Mode bake` on `bake`).
-- Progress (2026-11-30): 10/10 baked and listed — `90_01` 85, `90_02` 24, `90_03` 86, `90_04` 66,
+- Progress (2026-11-30): 10/10 baked and listed — `90_01` 121, `90_02` 268, `90_03` 86, `90_04` 66,
   `90_05` 140, `90_06` 167, `90_07` 171, `90_08` 82, `90_09` 66, `90_10` 0. `90.asset` lists all ten
   in play order; `90.asset` is in `postStoryChapters` (`7d416771`). `bake` = `our-space` at
-  `cfd79c06`.
+  `2923595c`.
 - Next, in order:
   1. ~~Settle the loosened rows.~~ Done: committed `de95bf36`; the exceptions and the 100-seed
      retune rule are recorded above.
@@ -85,6 +87,34 @@ Ten freelance contracts that play well, open on the map after the story's ending
   - `Chapters/LevelSelector.asset` has `Chapters/90.asset` in `postStoryChapters`.
   - `ShippedJobs_MeetTheContract` and `PuzzleJobChapterTests` are green after each enable commit.
   - The fast and Persistence suites stay green.
+
+- **Review (2026-11-30) — applied:** U2 meets its exit: ten baked, ten answers, `90.asset` in play
+  order (guids match the slots), pins and answers agree. The review items:
+  1. **`90_05` is 01_05 (kept).** Tried a Ring field (best window 0.000) and a fresh Spiral (0.010);
+     the 01_05 field at 0.020 is the fairest, so it is kept as a deliberate repeat. Decide on the
+     headset.
+  2. **`90_01`/`90_02` nudges fixed.** `90_01` reseeded to 121 (scale 0.30); `90_02` is back on its
+     Ring field at 268 (scale 0.22), both at `MinScaleDelta = 0.15`. See the check below.
+  3. **`90_10` seed 0** is a real scanned pass; the contract row carries a comment saying so.
+  4. **Lit cards:** the local cargo reads "star included" for `90_04`/`90_09`; the remote sheet still
+     needs the two values before the next pull.
+
+- **Check of the retune (2026-11-30) — resolved.** The `window: 0` on the retuned `90_01`/`90_02`
+  was a bake bug, not knife-edge fields: `PuzzleTestSetBuilder.BuildOne` saved the job asset before
+  the answer, and on a rebake `SaveVariant` copies into the existing asset and destroys the baked
+  puzzle, so the window measured a destroyed object as 0. Every rebake stored 0 (`02_06`, `02_09`,
+  `90_01`, `90_02`); first bakes were right. Fixed in `5bcd10db` (answer first).
+  - `90_01`: seed 121 kept; its real window is 0.44 (the best of 9 passes at `MinScaleDelta`
+    0.15), scale delta 0.30.
+  - `90_02`: back on its Ring/`NoSunAnswer` row with `MinScaleDelta` 0.15 (`0942efd9`); scanned
+    200, pinned 268 (window 0.49, scale delta 0.22; the only other pass was 0.025).
+  - `02_06` and `02_09` rebaked at their seeds: fields unchanged (they only gain the default
+    `pushes` field), windows now 0.397 and 0.246, as their scans said (`2923595c`).
+  - Rule for every rescan: read the scan's `window` before pinning; under 0.02 is not a pass for a
+    contract.
+- Process nit: `c59d0408` set `Seed = 0` on three enabled slots before the new pins, so between
+  that commit and `8a30d275` the shipped check saw pins that disagreed with the assets. Keep a
+  retune's pin and contract edit in one commit.
 
 ### U3 — play and tune on the headset
 
