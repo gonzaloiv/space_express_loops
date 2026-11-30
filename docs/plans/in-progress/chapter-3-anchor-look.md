@@ -44,4 +44,4 @@ route colours) and without extra geometry. A petrified planet does that (decided
 3. A stone anchor still reads apart from a faded or dimmed planet (map, state dim).
 4. A pooled planet that was an anchor looks normal in the next job.
 5. Tuning: if the stone is too dark or too flat from the seat, regenerate the PNGs with a different
-   contrast/brightness (the plan's numbers: contrast 1.15, brightness 0.85).
+   contrast/brightness (now contrast 1.2, brightness 0.55; darkened from 0.85 on 2026-11-30).
