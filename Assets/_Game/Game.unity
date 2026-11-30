@@ -1700,6 +1700,24 @@ MonoBehaviour:
       metadata: 
     - id: level_complete_01_07
       metadata: 
+    - id: level_complete_02_01
+      metadata: 
+    - id: level_complete_02_02
+      metadata: 
+    - id: level_complete_02_03
+      metadata: 
+    - id: level_complete_02_04
+      metadata: 
+    - id: level_complete_02_05
+      metadata: 
+    - id: level_complete_02_06
+      metadata: 
+    - id: level_complete_02_07
+      metadata: 
+    - id: level_complete_02_08
+      metadata: 
+    - id: level_complete_02_09
+      metadata: 
 --- !u!114 &284223193
 MonoBehaviour:
   m_ObjectHideFlags: 0
