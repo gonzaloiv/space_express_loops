@@ -6,23 +6,23 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         {
             new PuzzleJobContract
             {
-                Id = "90_01", Pending = false, Seed = 85, Attempts = 1, PlanetCount = 8,
+                Id = "90_01", Pending = false, Seed = 0, Attempts = 1, PlanetCount = 8,
                 FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
-                MaxScaleDelta = 0.5f,
+                MinScaleDelta = 0.2f, MaxScaleDelta = 0.5f,
             },
             new PuzzleJobContract
             {
-                Id = "90_02", Pending = false, Seed = 24, Attempts = 1, PlanetCount = 10,
+                Id = "90_02", Pending = false, Seed = 0, Attempts = 1, PlanetCount = 10,
                 FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
-                MaxScaleDelta = 0.5f,
+                MinScaleDelta = 0.2f, MaxScaleDelta = 0.5f,
             },
             new PuzzleJobContract
             {
@@ -46,8 +46,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_05", Pending = false, Seed = 140, Attempts = 1, PlanetCount = 10,
-                FieldShape = PuzzleFieldShape.Spiral,
+                Id = "90_05", Pending = false, Seed = 0, Attempts = 1, PlanetCount = 10,
+                FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 1,
@@ -98,6 +98,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MaxScaleDelta = 0.5f,
             },
+            // Seed 0 is a real scanned pass for 90_10, not the unpinned placeholder.
             new PuzzleJobContract
             {
                 Id = "90_10", Pending = false, Seed = 0, Attempts = 1, PlanetCount = 12,
