@@ -8,6 +8,8 @@ namespace DigitalLove.Game.Persistence
 {
     public static class MapRunCookies
     {
+        private const string BoardBulletinSeenCookieId = "board_bulletin_seen";
+
         public static MapRun BuildMap(LevelSelector selector, PlayerData playerData)
         {
             PuzzleData[] story = RunMap.ReadLevels(selector);
@@ -27,6 +29,23 @@ namespace DigitalLove.Game.Persistence
                 levels.Length, focus, solved, stars, highestOpened: levels.Length - 1);
             return new MapRun(levels, progress, focus);
         }
+
+        // The board bulletin plays once per save, on the first map after the ending, when the
+        // post-story chapter has at least one listed job.
+        public static bool IsBoardBulletinDue(LevelSelector selector, PlayerData playerData)
+        {
+            RunProgress story = RunProgressCookies.Build(selector, playerData);
+            if (!RunProgressCookies.HasSeenEnding(playerData, story.Count))
+                return false;
+
+            if (selector.GetPostStoryLevels<PuzzleData>().Count == 0)
+                return false;
+
+            return !playerData.HasCookie(BoardBulletinSeenCookieId);
+        }
+
+        public static void MarkBoardBulletinSeen(PlayerData playerData) =>
+            playerData.AddCookie(new Cookie(BoardBulletinSeenCookieId));
 
         internal static void ReadSolves(
             List<LevelCompleteCookie> cookies, IReadOnlyList<LevelData> levels,

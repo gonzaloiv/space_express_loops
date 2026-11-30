@@ -97,6 +97,42 @@ namespace DigitalLove.Game.Persistence.Tests
         }
 
         [Test]
+        public void BoardBulletin_IsNotDueBeforeTheEnding()
+        {
+            LevelSelector selector = Selector();
+
+            Assert.IsFalse(MapRunCookies.IsBoardBulletinDue(selector, StorySolved()));
+        }
+
+        [Test]
+        public void BoardBulletin_IsDueAfterTheEndingWithAPostStoryLevel()
+        {
+            LevelSelector selector = Selector();
+
+            Assert.IsTrue(MapRunCookies.IsBoardBulletinDue(selector, StoryComplete()));
+        }
+
+        [Test]
+        public void BoardBulletin_IsNotDueWithoutPostStoryLevels()
+        {
+            LevelSelector selector = fixtures.Selector(
+                fixtures.Puzzle("01_01"), fixtures.Puzzle("01_02"));
+
+            Assert.IsFalse(MapRunCookies.IsBoardBulletinDue(selector, StoryComplete()));
+        }
+
+        [Test]
+        public void BoardBulletin_PlaysOnce()
+        {
+            LevelSelector selector = Selector();
+            PlayerData playerData = StoryComplete();
+
+            Assert.IsTrue(MapRunCookies.IsBoardBulletinDue(selector, playerData));
+            MapRunCookies.MarkBoardBulletinSeen(playerData);
+            Assert.IsFalse(MapRunCookies.IsBoardBulletinDue(selector, playerData));
+        }
+
+        [Test]
         public void PulseIndex_UsesTheComposedFocus()
         {
             LevelSelector selector = Selector();

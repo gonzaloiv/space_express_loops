@@ -972,6 +972,14 @@ MonoBehaviour:
     m_Localized: one gift, whole this time
     m_Metadata:
       m_Items: []
+  - m_Id: 6237766825410580
+    m_Localized: "> NEW BOARD: OPEN CONTRACTS."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410581
+    m_Localized: "> TEN JOBS. NO BRIEFING. SAME SAFE LIMIT."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

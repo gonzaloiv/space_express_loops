@@ -23,6 +23,15 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         }
 
         [Test]
+        public void BoardBulletin_HasBothLines()
+        {
+            StringTable table = UnityEditor.AssetDatabase.LoadAssetAtPath<StringTable>(TablePath);
+            Assert.IsNotNull(table, TablePath);
+            Assert.IsFalse(string.IsNullOrEmpty(Entry(table, "freelance_board_bulletin_01")));
+            Assert.IsFalse(string.IsNullOrEmpty(Entry(table, "freelance_board_bulletin_02")));
+        }
+
+        [Test]
         public void LaunchCards_HaveNoStoryKeys()
         {
             StringTable table = UnityEditor.AssetDatabase.LoadAssetAtPath<StringTable>(TablePath);

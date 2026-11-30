@@ -30,7 +30,7 @@ namespace DigitalLove.Game.Flow
         [SerializeField] private JobCardPanel card;
         [SerializeField] private SectorReadout sector;
         [SerializeField] private MapChapterTitles chapterTitles;
-        [Tooltip("Types the episode bulletin before the map, once per chapter.")]
+        [Tooltip("Types the episode and board bulletins before the map.")]
         [SerializeField] private ConsoleScreen console;
         [SerializeField, Min(0f)] private float tickCooldownSecs = 0.06f;
 
@@ -42,6 +42,7 @@ namespace DigitalLove.Game.Flow
         [Inject] private PlayerDataProvider playerDataProvider;
 
         private const string LevelsTable = "Levels";
+        private const string BoardBulletinKey = "freelance_board_bulletin";
 
         private PuzzleMap map;
         private bool autoEntryUsed;
@@ -78,9 +79,12 @@ namespace DigitalLove.Game.Flow
                 return;
             }
 
-            if (!TryPlayBulletin(playerData, progress))
+            if (!TryPlayConsole(playerData, progress))
                 ShowMap(progress);
         }
+
+        private bool TryPlayConsole(PlayerData playerData, RunProgress progress) =>
+            TryPlayBulletin(playerData, progress) || TryPlayBoardBulletin(playerData, progress);
 
         // Once a chapter's first job is solved, the console types the episode's bulletin (the world the
         // player now works in) before the map comes back. Once per chapter; none authored, none played.
@@ -96,6 +100,26 @@ namespace DigitalLove.Game.Flow
                 return false;
 
             RunProgressCookies.MarkBulletinSeen(playerData, chapter);
+            console.PlayMessage(lines, () =>
+            {
+                if (active)
+                    ShowMap(progress);
+            });
+            return true;
+        }
+
+        // The board bulletin plays once per save on the first map after the ending, announcing the
+        // freelance contracts. None authored, none played.
+        private bool TryPlayBoardBulletin(PlayerData playerData, RunProgress progress)
+        {
+            if (!MapRunCookies.IsBoardBulletinDue(levelSelector, playerData))
+                return false;
+
+            List<string> lines = LocalizationUtil.GetValuesInKeyOrder(LevelsTable, BoardBulletinKey);
+            if (lines.Count == 0)
+                return false;
+
+            MapRunCookies.MarkBoardBulletinSeen(playerData);
             console.PlayMessage(lines, () =>
             {
                 if (active)
