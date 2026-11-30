@@ -5,7 +5,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
     public static class PuzzleJobContracts
     {
         // Shipped contracts. Pending entries are authored but not yet shipped.
-        public static readonly IReadOnlyList<PuzzleJobContract> All = new[]
+        public static readonly IReadOnlyList<PuzzleJobContract> All = Join(new[]
         {
             new PuzzleJobContract
             {
@@ -161,13 +161,21 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Relation = PuzzleShipRelation.Separate,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = false,
             },
-        };
+        }, PuzzleChapterThreeContracts.Jobs);
 
         public static readonly IReadOnlyList<PuzzleJobContract> Enabled = EnabledJobs();
 
         // Levels placed by hand rather than baked from a contract: the chapter list may include them,
         // and the chapter check does not require a contract or an answer for them.
         public static readonly IReadOnlyList<string> AuthoredByHand = System.Array.Empty<string>();
+
+        private static PuzzleJobContract[] Join(PuzzleJobContract[] first, PuzzleJobContract[] second)
+        {
+            PuzzleJobContract[] all = new PuzzleJobContract[first.Length + second.Length];
+            first.CopyTo(all, 0);
+            second.CopyTo(all, first.Length);
+            return all;
+        }
 
         private static IReadOnlyList<PuzzleJobContract> EnabledJobs()
         {
