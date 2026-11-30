@@ -9,7 +9,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         {
             // 3-1: one anchor on the line; growing a neighbour bends around it. Low scramble.
             Job("03_01", 8, PuzzleFieldShape.Ring, PuzzleMechanism.Curve, anchors: 1, pushes: 0,
-                maxScaleDelta: 0.5f),
+                seed: 127, maxScaleDelta: 0.5f),
             // 3-2: one anchor among decoys.
             Job("03_02", 10, PuzzleFieldShape.Ring, PuzzleMechanism.Curve, anchors: 1, pushes: 0),
             // 3-3: a repulsor to shrink.
@@ -34,9 +34,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
         private static PuzzleJobContract Job(
             string id, int planets, PuzzleFieldShape shape, PuzzleMechanism mechanism, int anchors,
-            int pushes, float maxScaleDelta = 0f) => new()
+            int pushes, int seed = 1, float maxScaleDelta = 0f) => new()
         {
-            Id = id, Pending = true, Seed = 1, Attempts = 1, PlanetCount = planets, FieldShape = shape,
+            Id = id, Pending = true, Seed = seed, Attempts = 1, PlanetCount = planets, FieldShape = shape,
             HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
             SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
             Mechanism = mechanism, Zones = 1, MinRoutes = 1, Anchors = anchors, Pushes = pushes,
