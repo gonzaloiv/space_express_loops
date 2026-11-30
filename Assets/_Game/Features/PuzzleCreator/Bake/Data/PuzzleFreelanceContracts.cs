@@ -89,11 +89,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_09", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                Id = "90_09", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 10,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = false, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
-                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
-                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1, Ships = 2,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1, Ships = 2,
                 Relation = PuzzleShipRelation.Separate,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MaxScaleDelta = 0.5f,
