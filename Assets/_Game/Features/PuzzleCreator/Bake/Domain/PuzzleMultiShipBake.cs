@@ -28,8 +28,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             if (ships == null)
                 return new PuzzleMultiShipResult { Status = PuzzleBakeStatus.NoSolution };
 
-            PuzzleBakeStatus bodies =
-                PuzzleBrokenBodyChoice.MarkBodies(field.sources, ships, brief.Anchors, brief.Pushes);
+            PuzzleBakeStatus bodies = PuzzleBrokenBodyChoice.MarkBodies(
+                field.sources, ships, brief.Anchors, brief.Pushes, found.Body.AnchorRank);
             if (bodies != PuzzleBakeStatus.Baked)
                 return new PuzzleMultiShipResult { Status = bodies };
 

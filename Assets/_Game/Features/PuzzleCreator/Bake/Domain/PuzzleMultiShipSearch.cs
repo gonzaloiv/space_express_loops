@@ -89,18 +89,57 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         {
             PuzzleShip[] ships = pristine.Rescued.SelectShips(fleet, brief);
             if (ships == null)
-                return new FleetZoneResult(
-                    false, default, null, pristine.Scan,
-                    new FleetBodyPass(ships, PuzzleBakeStatus.NoSolution));
+                return Failure(pristine, ships, PuzzleBakeStatus.NoSolution);
 
-            FleetField bodyField =
-                fleet.WithBodies(ships, brief, out PuzzleBakeStatus status);
-            if (bodyField == null)
-                return new FleetZoneResult(
-                    false, default, null, pristine.Scan, new FleetBodyPass(ships, status));
+            int candidates = brief.Anchors == 1
+                ? PuzzleBrokenBodyChoice.AnchorCandidates(fleet.Sources, ships)
+                : 1;
+            if (candidates == 0)
+                return Failure(pristine, ships, PuzzleBakeStatus.NoAnchorCandidate);
 
-            return new PuzzleMultiShipProbe(bodyField, brief, timings, ships).Find(token, onZone);
+            FleetZoneResult found =
+                FindBody(ships, candidates, token, onZone, out PuzzleBakeStatus last);
+            return found.Found ? found : Failure(pristine, ships, last);
         }
+
+        // Try each eligible anchor when the brief asks for one; the first anchor on the chord can
+        // make the chosen runs unrescuable, while a later one may not.
+        private FleetZoneResult FindBody(
+            PuzzleShip[] ships, int candidates, CancellationToken token, System.Action onZone,
+            out PuzzleBakeStatus last)
+        {
+            last = PuzzleBakeStatus.NoSolution;
+            for (int rank = 0; rank < candidates; rank++)
+            {
+                FleetField bodyField =
+                    fleet.WithBodies(ships, brief, rank, out PuzzleBakeStatus status);
+                if (bodyField == null)
+                {
+                    last = status;
+                    continue;
+                }
+
+                FleetZoneResult body =
+                    new PuzzleMultiShipProbe(bodyField, brief, timings, ships).Find(token, onZone);
+                if (body.Found)
+                    return WithRank(body, ships, rank);
+
+                last = body.Status;
+                if (token.IsCancellationRequested)
+                    break;
+            }
+
+            return default;
+        }
+
+        private static FleetZoneResult WithRank(
+            FleetZoneResult body, PuzzleShip[] ships, int rank) =>
+            new(true, body.Zone, body.Rescued, body.Scan,
+                new FleetBodyPass(ships, body.Status, rank));
+
+        private static FleetZoneResult Failure(
+            FleetZoneResult pristine, PuzzleShip[] ships, PuzzleBakeStatus status) =>
+            new(false, default, null, pristine.Scan, new FleetBodyPass(ships, status));
 
         // Back on the main thread: select the ships, re-check the rescue, build the variant.
         public PuzzleMultiShipResult Confirm(FleetZoneResult found)

@@ -190,6 +190,24 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         }
 
         [Test]
+        public void WithBodies_AnchorRankPicksTheNextEligibleAnchor()
+        {
+            PuzzleData asset = RankedField();
+            FleetField fleet = FleetField.From(asset, sim);
+            PuzzleBrief body = brief;
+            body.Anchors = 1;
+            body.Pushes = 0;
+
+            Assert.AreEqual(2, PuzzleBrokenBodyChoice.AnchorCandidates(fleet.Sources, asset.ships));
+            FleetField first = fleet.WithBodies(asset.ships, body, 0, out _);
+            FleetField second = fleet.WithBodies(asset.ships, body, 1, out _);
+
+            Assert.AreEqual(2, FixedIndex(first));
+            Assert.AreEqual(3, FixedIndex(second));
+            Object.DestroyImmediate(asset);
+        }
+
+        [Test]
         public void Snapshot_DoesNotAliasTheAsset()
         {
             FleetField snapshot = FleetField.From(field, sim);
@@ -283,6 +301,30 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
                 Planet(new Vector3(0.05f, 0f, 0f), "anchor-b")
             };
             return puzzle;
+        }
+
+        private static PuzzleData RankedField()
+        {
+            PuzzleData puzzle = Field();
+            puzzle.sources = new[]
+            {
+                Planet(puzzle.origin, "a"),
+                Planet(puzzle.destination, "b"),
+                Planet(new Vector3(-0.05f, 0f, 0f), "left"),
+                Planet(new Vector3(0.05f, 0f, 0f), "right"),
+                Planet(new Vector3(0f, A, 0f), "c"),
+                Planet(new Vector3(0f, -0.05f, 0f), "bottom")
+            };
+            return puzzle;
+        }
+
+        private static int FixedIndex(FleetField fleet)
+        {
+            for (int i = 0; i < fleet.Sources.Length; i++)
+                if (fleet.Sources[i].fixedMass)
+                    return i;
+
+            return -1;
         }
 
         private static PuzzleData Field()

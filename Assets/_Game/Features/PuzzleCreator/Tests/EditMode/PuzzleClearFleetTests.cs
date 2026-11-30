@@ -81,6 +81,28 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             Assert.That(failures, Does.Contain("the start solves in place"));
         }
 
+        [Test]
+        public void TryFind_ClearFleet_OnlyAnswerMissesThePusher_ReturnsFalse()
+        {
+            PuzzleData puzzle = ClearFleet(0.2f);
+            puzzle.frames = new[]
+            {
+                new PuzzleFrame { centre = new Vector3(0f, 0.2f, 0f), size = 0.1f }
+            };
+            puzzle.sources = new[]
+            {
+                new PuzzleSource { home = new Vector3(0f, 0.2f, 0f), scale = 0.5f },
+                new PuzzleSource
+                {
+                    home = new Vector3(0.6f, 0f, 0.6f), scale = 0.5f, pushes = true
+                }
+            };
+
+            Assert.IsFalse(
+                PuzzleFleetSolution.TryFind(puzzle, Sim(), PuzzleMechanism.Clear, out _),
+                "the only Clear answer misses the pusher");
+        }
+
         private PuzzleData ClearFleet(float blockerY)
         {
             PuzzleData puzzle = ScriptableObject.CreateInstance<PuzzleData>();

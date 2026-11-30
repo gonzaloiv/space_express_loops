@@ -29,16 +29,19 @@ namespace DigitalLove.Game.SpaceShaping.Creator
     }
 
     // The body pass's own outcome: the chosen ships and why a body pass failed. Grouped so a plain
-    // probe's result and a body pass share one constructor.
+    // probe's result and a body pass share one constructor. AnchorRank is the eligible anchor the
+    // body-aware pass chose, so the confirm re-marks the same one.
     public readonly struct FleetBodyPass
     {
         public readonly PuzzleShip[] Ships;
         public readonly PuzzleBakeStatus Status;
+        public readonly int AnchorRank;
 
-        public FleetBodyPass(PuzzleShip[] ships, PuzzleBakeStatus status)
+        public FleetBodyPass(PuzzleShip[] ships, PuzzleBakeStatus status, int anchorRank = 0)
         {
             Ships = ships;
             Status = status;
+            AnchorRank = anchorRank;
         }
     }
 }

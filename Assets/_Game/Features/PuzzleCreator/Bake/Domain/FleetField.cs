@@ -54,11 +54,15 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             new(puzzle, settings);
 
         public FleetField WithBodies(
-            PuzzleShip[] ships, PuzzleBrief brief, out PuzzleBakeStatus status)
+            PuzzleShip[] ships, PuzzleBrief brief, out PuzzleBakeStatus status) =>
+            WithBodies(ships, brief, 0, out status);
+
+        public FleetField WithBodies(
+            PuzzleShip[] ships, PuzzleBrief brief, int anchorRank, out PuzzleBakeStatus status)
         {
             PuzzleSource[] sources = Copy(Sources);
             status = PuzzleBrokenBodyChoice.MarkBodies(
-                sources, ships, brief.Anchors, brief.Pushes);
+                sources, ships, brief.Anchors, brief.Pushes, anchorRank);
             if (status != PuzzleBakeStatus.Baked)
                 return null;
 

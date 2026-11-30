@@ -8,16 +8,22 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             PuzzleSource[] sources, Vector3 from, Vector3 to, int count) =>
             Mark(sources, new[] { new PuzzleShip { origin = from, destination = to } }, count);
 
-        public static bool Mark(PuzzleSource[] sources, PuzzleShip[] runs, int count)
+        public static bool Mark(PuzzleSource[] sources, PuzzleShip[] runs, int count) =>
+            Mark(sources, runs, count, 0);
+
+        public static bool Mark(
+            PuzzleSource[] sources, PuzzleShip[] runs, int count, int anchorRank)
         {
             if (count <= 0)
                 return true;
             if (sources == null || runs == null || runs.Length == 0)
                 return false;
-            if (CountEligible(sources, runs) < count)
+            if (anchorRank < 0)
+                anchorRank = 0;
+            if (CountEligible(sources, runs) < anchorRank + count)
                 return false;
 
-            MarkFirst(sources, runs, count);
+            MarkFirst(sources, runs, count, anchorRank);
             return true;
         }
 
@@ -33,13 +39,21 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             return available;
         }
 
-        private static void MarkFirst(PuzzleSource[] sources, PuzzleShip[] runs, int count)
+        private static void MarkFirst(
+            PuzzleSource[] sources, PuzzleShip[] runs, int count, int skip)
         {
+            int skipped = 0;
             int marked = 0;
             for (int i = 0; i < sources.Length; i++)
             {
                 if (!Eligible(sources[i], runs))
                     continue;
+
+                if (skipped < skip)
+                {
+                    skipped++;
+                    continue;
+                }
 
                 sources[i].fixedMass = true;
                 marked++;
@@ -160,9 +174,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
         // The shared body pass: anchors first, then repulsors, against the same chosen runs.
         public static PuzzleBakeStatus MarkBodies(
-            PuzzleSource[] sources, PuzzleShip[] runs, int anchors, int pushes)
+            PuzzleSource[] sources, PuzzleShip[] runs, int anchors, int pushes, int anchorRank = 0)
         {
-            if (anchors > 0 && !Mark(sources, runs, anchors))
+            if (anchors > 0 && !Mark(sources, runs, anchors, anchorRank))
                 return PuzzleBakeStatus.NoAnchorCandidate;
 
             if (pushes > 0 && !MarkPushes(sources, runs, pushes))
@@ -173,6 +187,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
 
             return PuzzleBakeStatus.Baked;
         }
+
+        public static int AnchorCandidates(PuzzleSource[] sources, PuzzleShip[] runs) =>
+            CountEligible(sources, runs);
 
         public static bool HasScalableSource(PuzzleSource[] sources, PuzzleShip[] runs)
         {
