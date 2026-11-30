@@ -1,8 +1,7 @@
 namespace DigitalLove.Game.SpaceShaping.Creator
 {
     // Chapter 3, broken bodies: the six rows in docs/design/jobs.md. Every job is movable with an edge
-    // sun, like chapter 2. 3-5 and 3-6 ship at one zone (decided 2026-11-30). Pending until each is
-    // scanned, pinned, baked and listed in Chapters/03.asset.
+    // sun, like chapter 2. 3-5 and 3-6 ship at one zone (decided 2026-11-30). All six are enabled.
     public static class PuzzleChapterThreeContracts
     {
         public static readonly PuzzleJobContract[] Jobs =
@@ -27,7 +26,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // 3-6: the capstone, three ships from one origin at one zone. High scramble, like 02_09.
             new PuzzleJobContract
             {
-                Id = "03_06", Pending = true, Seed = 9, Attempts = 1, PlanetCount = 14,
+                Id = "03_06", Pending = false, Seed = 9, Attempts = 1, PlanetCount = 14,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer,
@@ -42,7 +41,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             string id, int planets, PuzzleFieldShape shape, PuzzleMechanism mechanism, int anchors,
             int pushes, int seed = 1, float maxScaleDelta = 0f) => new()
         {
-            Id = id, Pending = true, Seed = seed, Attempts = 1, PlanetCount = planets, FieldShape = shape,
+            Id = id, Pending = false, Seed = seed, Attempts = 1, PlanetCount = planets, FieldShape = shape,
             HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
             SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
             Mechanism = mechanism, Zones = 1, MinRoutes = 1, Anchors = anchors, Pushes = pushes,

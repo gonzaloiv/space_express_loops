@@ -8,10 +8,6 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
     {
         private const string ChaptersFolder = "Assets/_Game/Resources/Chapters";
 
-        // Chapter 3 has no asset yet: its six planned jobs (chapter-3-jobs U2) are the last term. When
-        // Chapters/03.asset lands, read it here and delete this constant.
-        private const int PlannedChapterThreeJobs = 6;
-
         [Test]
         public void Key_ChapterSeamsFollowThePlayOrder()
         {
@@ -27,7 +23,7 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
         [Test]
         public void LineCount_IsTheBootLinePlusEveryChapterJob()
         {
-            int expected = 1 + ChapterJobs("01") + ChapterJobs("02") + PlannedChapterThreeJobs;
+            int expected = 1 + ChapterJobs("01") + ChapterJobs("02") + ChapterJobs("03");
 
             Assert.AreEqual(
                 expected, SectorWire.LineCount,

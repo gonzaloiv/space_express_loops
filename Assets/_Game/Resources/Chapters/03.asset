@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ceab21697f635a40827f07692bcd3b2, type: 3}
+  m_Name: 03
+  m_EditorClassIdentifier: DigitalLove.Casual.Levels::DigitalLove.Casual.Levels.ChapterData
+  id: 03
+  levels:
+  - {fileID: 11400000, guid: 56ebb587f629a8e429cd3eadbaba866e, type: 2}
+  - {fileID: 11400000, guid: 4f84b87fbee8d794ba77a39b2bca80b1, type: 2}
+  - {fileID: 11400000, guid: 72e4058fba3027346aa9ee74b061506b, type: 2}
+  - {fileID: 11400000, guid: a5b18719d9ee57347b174eac57dfadc1, type: 2}
+  - {fileID: 11400000, guid: 4566f5afed69a3041825ff241a6f96f6, type: 2}
+  - {fileID: 11400000, guid: e2af9d236acf2fd4f9ce93980908208e, type: 2}
+  unlocksAsGroup: 0
