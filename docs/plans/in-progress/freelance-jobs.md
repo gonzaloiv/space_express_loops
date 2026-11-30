@@ -23,8 +23,9 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
   ([later chapters](../../ideas/later-chapters.md)) in players' saves.
 - **Sun placement:** single-ship contracts keep the centred sun with `NoSunAnswer`; fleet contracts use
   `OffCorridor` ([chapters](../../design/chapters.md)), since a centred sun cannot meet
-  `NoSunAnswer` in a fleet. **Exception:** `90_03` (the launch Clear
-  single) uses `OutOfZone` per the [launch plan](freelance-launch.md) (2026-11-30).
+  `NoSunAnswer` in a fleet. **Exception:** `90_03` (the launch Clear single) and `90_05` (the
+  two-zone single, mirroring 01_05) use `OutOfZone` per the [launch plan](freelance-launch.md)
+  (2026-11-30).
 - **No dark slots at launch** (changed 2026-11-30). The launch ten are all lit: nothing in the story
   introduces a sunless system before the update, so a dark contract would be the player's first one,
   with no Jim and no manual to frame it. The two dark slots move to the

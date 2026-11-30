@@ -1,9 +1,9 @@
 # Freelance — the launch ten
 
 **Status:** now · space shaping · updated 2026-11-30 — U1 in: the 21 keys are on the remote sheet and
-`PuzzleFreelanceKeyTests` is green. U2 is 4/10 (`90_01`, `90_02`, `90_06`, `90_07`). U2 bakes the ten
-and wires chapter `90`; U3 plays them on the headset. The rows, chapter, exit and card keys are in
-([jobs](freelance-jobs.md)), and so is the track ([track](freelance-track.md)).
+`PuzzleFreelanceKeyTests` is green. U2 is 10/10: all ten are baked, enabled and listed. U3 plays them
+on the headset. The rows, chapter, exit and card keys are in ([jobs](freelance-jobs.md)), and so is the
+track ([track](freelance-track.md)).
 
 **Bakes:** off the editor — U2 (a seed scan and a bake per slot, ~2 attempts each)
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
@@ -41,6 +41,12 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - **90_03 exception (2026-11-30).** The launch Clear single uses `SunRule.OutOfZone`, not
   `NoSunAnswer`: a centred sun plus Clear could not meet `NoSunAnswer` at a fair window (the 200-seed
   best was 0.055). It follows 01_03's Clear rule; the other singles keep the jobs plan's rule.
+- **90_05 exception (2026-11-30).** The two-zone single mirrors 01_05 (`OutOfZone`, one blocker,
+  10 planets, two zones) at seed 140, the taught field; its 0.020 window is the taught job's. A fresh
+  field scanned at 0.010, so the taught field is the fairer one; it is a deliberate repeat.
+- **Lit cards for 90_04/90_09 (open).** The rows are lit, but the local cargo values are still the
+  dark ones. Write the new lit cargo lines on the remote sheet, then pull; the cards read "star sold
+  separately", and the dark cargo lines move to `90_13` / `90_17` in the update.
 - **Retune scans are 100 seeds (2026-11-30).** The loosened rows are easier; scan 100 and take the
   widest pass; go back to 200 only if a slot finds none.
 - **Wire the chapter with its first slot.** An empty chapter `90` must never reach the map, so it joins
@@ -58,19 +64,19 @@ Ten freelance contracts that play well, open on the map after the story's ending
 
 - Per slot: `bake.ps1 -Job 90_xx -Mode scan -Seeds 200`, then the three commits above
   (`-Mode bake` on `bake`).
-- Progress (2026-11-30): 4/10 baked and listed — `90_01` (seed 85), `90_02` (seed 24), `90_06`
-  (seed 167), `90_07` (seed 171). `90.asset` holds `90_01, 90_02, 90_06, 90_07`; `90.asset` is in
-  `postStoryChapters` (`7d416771`). `bake` = `our-space` at `cb9c9636`.
+- Progress (2026-11-30): 10/10 baked and listed — `90_01` 85, `90_02` 24, `90_03` 86, `90_04` 66,
+  `90_05` 140, `90_06` 167, `90_07` 171, `90_08` 82, `90_09` 66, `90_10` 0. `90.asset` lists all ten
+  in play order; `90.asset` is in `postStoryChapters` (`7d416771`). `bake` = `our-space` at
+  `cfd79c06`.
 - Next, in order:
-  1. ~~Settle the loosened rows.~~ Done: committed `de95bf36`; the 90_03 exception and the 100-seed
+  1. ~~Settle the loosened rows.~~ Done: committed `de95bf36`; the exceptions and the 100-seed
      retune rule are recorded above.
   2. ~~Clean the bake checkout.~~ Done: the stray mp3 `.meta` and `ProjectSettings` changes are
      discarded.
-  3. **Fleets: `90_08`, `90_09` (now lit), `90_10`.** Scan 100, then the three commits. List each
-     after `90_07`.
-  4. **Singles: `90_03`, `90_04` (now lit), `90_05`.** Scan 100, then the three commits. Insert each
-     between `90_01` and `90_06`, never append, so `90.asset` stays in play order.
-  5. After each enable commit, run `ShippedJobs_MeetTheContract` and `PuzzleJobChapterTests`.
+  3. ~~Fleets: `90_08`, `90_09` (now lit), `90_10`.~~ Done: seeds 82, 66, 0.
+  4. ~~Singles: `90_03`, `90_04` (now lit), `90_05`.~~ Done: seeds 86, 66, 140.
+  5. ~~Run `ShippedJobs_MeetTheContract` and `PuzzleJobChapterTests` after each enable.~~ Done; the
+     final run is 6/6 (with `PuzzleFreelanceKeyTests`).
   6. Keep the progress line above current: slot and seed.
 - Keep pin commits to the contract file only (the `90_01` pin also carried docs, a test and
   `ProjectSettings`).

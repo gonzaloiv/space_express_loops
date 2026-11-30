@@ -22,10 +22,10 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   composed map and the focus seam; the three fast suites green; the headset checks wait for the jobs
 - **30 Nov:** [freelance jobs](in-progress/freelance-jobs.md) — U1–U2 done: 20 rows, empty chapter, exit
   prompt, contract test and launch card keys; the rest moved to the two plans below
-- **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 at 3/10 (`90_01`, `90_06`,
-  `90_07`); next: commit the loosened rows, then fleets `90_08`–`90_10`, then the singles
-- **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — clamps instead of a ring, in the
-  planet body's own material
+- **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 done: all ten baked, enabled and
+  listed; next the headset pass and the 90_04/90_09 lit cargo lines
+- **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — anchored planets turn to stone
+  (a grey version of their variant); the clamps are cut
 - **30 Nov:** [board opens](in-progress/freelance-unlock.md) — U1–U2 in; push the two keys to the remote
   sheet before the next sync: a once-per-save console bulletin after the ending
 ## Next
