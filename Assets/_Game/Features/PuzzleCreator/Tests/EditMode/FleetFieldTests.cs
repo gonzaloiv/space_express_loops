@@ -316,7 +316,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
                 Planet(new Vector3(-0.05f, 0f, 0f), "left"),
                 Planet(new Vector3(0.05f, 0f, 0f), "right"),
                 Planet(new Vector3(0f, A, 0f), "c"),
-                Planet(new Vector3(0f, -0.05f, 0f), "bottom")
+                Planet(new Vector3(0f, -0.2f, 0f), "bottom")
             };
             return puzzle;
         }
