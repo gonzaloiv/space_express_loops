@@ -13,8 +13,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // 3-2: one anchor among decoys.
             Job("03_02", 10, PuzzleFieldShape.Ring, PuzzleMechanism.Curve, anchors: 1, pushes: 0,
                 seed: 190),
-            // 3-3: a repulsor to shrink. Cluster: the Spiral field found no push candidate in 200 seeds.
-            Job("03_03", 10, PuzzleFieldShape.Cluster, PuzzleMechanism.Clear, anchors: 0, pushes: 1),
+            // 3-3: a repulsor to shrink. Spiral 12: the 10-planet Spiral found no push candidate in
+            // 200 seeds; the Cluster trial passed 2, so try the 3-4 field before settling the shape.
+            Job("03_03", 12, PuzzleFieldShape.Spiral, PuzzleMechanism.Clear, anchors: 0, pushes: 1),
             // 3-4: a repulsor to grow.
             Job("03_04", 12, PuzzleFieldShape.Spiral, PuzzleMechanism.Curve, anchors: 0, pushes: 1,
                 seed: 17),
