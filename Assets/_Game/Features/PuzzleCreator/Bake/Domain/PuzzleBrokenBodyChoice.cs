@@ -189,7 +189,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 {
                     if (PuzzleRunGeometry.IsEndpoint(
                             sources[i].home, runs[r].origin, runs[r].destination))
+                    {
                         endpoint = true;
+                        break;
+                    }
                 }
 
                 if (!endpoint)

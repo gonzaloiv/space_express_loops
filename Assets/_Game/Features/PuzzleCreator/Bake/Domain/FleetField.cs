@@ -34,7 +34,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             Settings = settings;
         }
 
-        private FleetField(FleetField source, PuzzleSource[] sources)
+        private FleetField(
+            FleetField source, PuzzleSource[] sources, float cubeMin, float cubeMax)
         {
             Sources = sources;
             Ships = Copy(source.Ships);
@@ -42,8 +43,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             Destination = source.Destination;
             CaptureRadius = source.CaptureRadius;
             EntropyBudget = source.EntropyBudget;
-            CubeSizeMin = source.CubeSizeMin;
-            CubeSizeMax = source.CubeSizeMax;
+            CubeSizeMin = cubeMin;
+            CubeSizeMax = cubeMax;
             NoFail = source.NoFail;
             NoGrade = source.NoGrade;
             Settings = source.Settings;
@@ -53,13 +54,16 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             new(puzzle, settings);
 
         public FleetField WithBodies(
-            PuzzleShip[] ships, int anchors, int pushes, out PuzzleBakeStatus status)
+            PuzzleShip[] ships, PuzzleBrief brief, out PuzzleBakeStatus status)
         {
             PuzzleSource[] sources = Copy(Sources);
-            status = PuzzleBrokenBodyChoice.MarkBodies(sources, ships, anchors, pushes);
-            return status == PuzzleBakeStatus.Baked
-                ? new FleetField(this, sources)
-                : null;
+            status = PuzzleBrokenBodyChoice.MarkBodies(
+                sources, ships, brief.Anchors, brief.Pushes);
+            if (status != PuzzleBakeStatus.Baked)
+                return null;
+
+            PuzzleCubeRange.Range(sources, brief, out float min, out float max);
+            return new FleetField(this, sources, min, max);
         }
 
         public SpaceShapingSetup ToSetup() =>

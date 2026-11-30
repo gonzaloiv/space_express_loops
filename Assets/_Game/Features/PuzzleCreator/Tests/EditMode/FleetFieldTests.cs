@@ -95,9 +95,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             bodyBrief.Pushes = 1;
 
             FleetField marked = fleet.WithBodies(
-                asset.ships, bodyBrief.Anchors, bodyBrief.Pushes, out PuzzleBakeStatus status);
-            FleetField again = fleet.WithBodies(
-                asset.ships, bodyBrief.Anchors, bodyBrief.Pushes, out _);
+                asset.ships, bodyBrief, out PuzzleBakeStatus status);
+            FleetField again = fleet.WithBodies(asset.ships, bodyBrief, out _);
 
             Assert.AreEqual(PuzzleBakeStatus.Baked, status);
             Assert.IsNotNull(marked);
@@ -116,7 +115,10 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         {
             PuzzleData asset = BodyField();
             FleetField fleet = FleetField.From(asset, sim);
-            FleetField marked = fleet.WithBodies(asset.ships, 1, 1, out _);
+            PuzzleBrief body = brief;
+            body.Anchors = 1;
+            body.Pushes = 1;
+            FleetField marked = fleet.WithBodies(asset.ships, body, out _);
             PuzzleSource[] shipped = (PuzzleSource[])asset.sources.Clone();
 
             Assert.AreEqual(
@@ -127,6 +129,24 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
                 Assert.AreEqual(marked.Sources[i].pushes, shipped[i].pushes, $"push {i}");
             }
 
+            Object.DestroyImmediate(asset);
+        }
+
+        [Test]
+        public void WithBodies_NarrowsTheCubeRangeBeforeTheProbe()
+        {
+            PuzzleData asset = BodyField();
+            asset.sources[3].scale = 0.2f;
+            asset.cubeSizeMax = 0.2f;
+            FleetField fleet = FleetField.From(asset, sim);
+            PuzzleBrief body = brief;
+            body.Anchors = 1;
+
+            FleetField marked = fleet.WithBodies(
+                asset.ships, body, out PuzzleBakeStatus status);
+
+            Assert.AreEqual(PuzzleBakeStatus.Baked, status);
+            Assert.Less(marked.CubeSizeMax, 0.2f, "the body field kept the anchor's range");
             Object.DestroyImmediate(asset);
         }
 
@@ -158,9 +178,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
         {
             PuzzleData asset = ScalableField();
             FleetField fleet = FleetField.From(asset, sim);
+            PuzzleBrief body = brief;
+            body.Anchors = 2;
 
             FleetField marked = fleet.WithBodies(
-                asset.ships, 2, 0, out PuzzleBakeStatus status);
+                asset.ships, body, out PuzzleBakeStatus status);
 
             Assert.IsNull(marked);
             Assert.AreEqual(PuzzleBakeStatus.NoScalablePlanet, status);

@@ -6,17 +6,21 @@ namespace DigitalLove.Game.SpaceShaping.Creator
     {
         public static void Apply(PuzzleData puzzle, PuzzleBrief brief)
         {
-            Range(puzzle.sources, out float min, out float max);
+            Range(puzzle.sources, brief, out float min, out float max);
+            puzzle.cubeSizeMin = min;
+            puzzle.cubeSizeMax = max;
+        }
+
+        public static void Range(
+            PuzzleSource[] sources, PuzzleBrief brief, out float min, out float max)
+        {
+            Range(sources, out min, out max);
             if (brief.SunRule != PuzzleSunRule.CentredGrown)
-            {
-                puzzle.cubeSizeMin = min;
-                puzzle.cubeSizeMax = max;
                 return;
-            }
 
             float enclosing = PuzzleSunRuleCheck.SunEnclosingSize(brief.SunRadius * 2f);
-            puzzle.cubeSizeMax = Mathf.Max(max, enclosing);
-            puzzle.cubeSizeMin = Mathf.Max(min, enclosing);
+            max = Mathf.Max(max, enclosing);
+            min = Mathf.Max(min, enclosing);
         }
 
         public static void Range(PuzzleSource[] sources, out float min, out float max)

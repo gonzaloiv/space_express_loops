@@ -130,7 +130,8 @@ second pass is needed only for a body brief; a body-free fleet keeps today's sin
   locks the shared body helper; `SunOnChord_ChecksEveryShip` covers the fleet sun.
 - 30 Nov review fixes: `ConfirmZone` recomputes `PuzzleCubeRange` after marking bodies;
   `PuzzleBrokenBodyChoice.MarkBodies` owns the shared scalable-source guard; the scan's run list moved
-  to `PuzzleShipRuns` so `PuzzleShipScan` is 198 lines.
+  to `PuzzleShipRuns` so `PuzzleShipScan` is 198 lines. The body field now builds its own range from
+  the marked sources, so the second pass and the shipped field agree.
 - Open: no generic fleet seed bakes with an anchor. The first pass finds ships, but the first eligible
   anchor makes the chosen runs unrescuable (seed 13 anchors only returns `NoSolution`). A pinned or
   crafted body field, or a body-aware run/anchor choice, is still needed for the Creator exit test.
@@ -177,3 +178,15 @@ Fixed in this pass; the older open items (a baked body fleet, the fleet repulsor
 - **Fixed — `PuzzleShipScan` is under the type limit.** The run list moved to `PuzzleShipRuns`
   (`PuzzleShipRuns.cs:1-82`); `PuzzleShipScan` is 198 lines, with the cache and pair loop reading the
   shared run list.
+
+## Review of the fixes (2026-11-30)
+
+Both follow-ups are fixed.
+
+- **Fixed — the second pass searches the body field's range.** `FleetField.WithBodies` now rebuilds
+  the range from the marked sources through `PuzzleCubeRange.Range(sources, brief, out min, out max)`
+  (`FleetField.cs:55-68`), including the `CentredGrown` floor. The second pass and `ConfirmZone`'s
+  reapply use one range; `WithBodies_NarrowsTheCubeRangeBeforeTheProbe` asserts a 0.2-scale anchor
+  cannot leave the body field's `CubeSizeMax` above 0.2.
+- **Fixed — the scalable-source guard stops at the first endpoint.** `HasScalableSource` breaks as
+  soon as a chosen run owns the candidate (`PuzzleBrokenBodyChoice.cs:177-200`).

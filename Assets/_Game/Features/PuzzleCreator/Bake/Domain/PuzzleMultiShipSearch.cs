@@ -94,7 +94,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                     new FleetBodyPass(ships, PuzzleBakeStatus.NoSolution));
 
             FleetField bodyField =
-                fleet.WithBodies(ships, brief.Anchors, brief.Pushes, out PuzzleBakeStatus status);
+                fleet.WithBodies(ships, brief, out PuzzleBakeStatus status);
             if (bodyField == null)
                 return new FleetZoneResult(
                     false, default, null, pristine.Scan, new FleetBodyPass(ships, status));
