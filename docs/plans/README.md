@@ -22,6 +22,8 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   one-zone fleet; two-pass bake for the capstone
 - **30 Nov:** [chapter 3 jobs](in-progress/chapter-3-jobs.md) — **first: the headset test**; all six baked
   (3-6 at seed 9), the five-job build wired; then 03_06 listed, the clips and the ending
+- **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — clamps instead of a ring, in the
+  planet body's own material
 ## Next
 
 - **3 Dec:** [freelance track](backlog/freelance-track.md) — the post-story map system, hidden until the

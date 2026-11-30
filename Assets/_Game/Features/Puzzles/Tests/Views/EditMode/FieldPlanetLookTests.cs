@@ -35,6 +35,29 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
         }
 
         [Test]
+        public void Spawn_DressesTheClampsInTheBodyMaterial()
+        {
+            GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
+            Assert.IsNotNull(prefab, PrefabPath);
+            GameObject instance = Object.Instantiate(prefab);
+            try
+            {
+                FieldPlanetBehaviour planet = instance.GetComponent<FieldPlanetBehaviour>();
+                planet.Initialize();
+
+                planet.Spawn(Vector3.zero, 0.1f, 1, "first", new FieldPlanetLook(true));
+                Assert.AreSame(planet.BodyMaterial, planet.AnchorMarkMaterial);
+
+                planet.Spawn(Vector3.zero, 0.1f, 2, "second", new FieldPlanetLook(true));
+                Assert.AreSame(planet.BodyMaterial, planet.AnchorMarkMaterial, "the clamps kept the old variant");
+            }
+            finally
+            {
+                Object.DestroyImmediate(instance);
+            }
+        }
+
+        [Test]
         public void Spawn_ResetsThePushLook()
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);

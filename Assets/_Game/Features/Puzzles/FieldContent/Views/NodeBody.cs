@@ -21,10 +21,8 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private List<Renderer> marks = new();
         [Tooltip("Base colour of the marks when no route colour is applied.")]
         [SerializeField] private ColorValue markColor;
-        [Tooltip("Anchored bodies' mark, drawn apart from the endpoint ring.")]
+        [Tooltip("Anchored bodies' clamps. They wear the active body's material and colour.")]
         [SerializeField] private List<Renderer> anchorMarks = new();
-        [Tooltip("Colour of the anchor mark when the body is neither tinted nor faded.")]
-        [SerializeField] private ColorValue anchorColor;
         [Tooltip("Repulsor bodies' mark, drawn apart from the anchor ring.")]
         [SerializeField] private List<Renderer> pushMarks = new();
         [Tooltip("Colour of the push mark when the body is neither tinted nor faded.")]
@@ -34,8 +32,7 @@ namespace DigitalLove.Game.SpaceShaping
         private MaterialPropertyBlock tintBlock;
         private bool visible = true;
         private bool marksShown = true;
-        private bool anchored;
-        private bool pushed;
+        private NodeBodyMarks bodyMarks;
         private float radius = 0.1f;
         private Color baseColor = Color.white;
         private Color routeColor = Color.white;
@@ -43,12 +40,18 @@ namespace DigitalLove.Game.SpaceShaping
         private bool hasRouteColor;
         private bool hasTint;
 
-        public bool IsAnchored => anchored;
+        private NodeBodyMarks BodyMarks => bodyMarks ??=
+            new NodeBodyMarks(anchorMarks, pushMarks, pushColor);
 
-        public bool IsAnchorMarkShown =>
-            anchored && anchorMarks.Count > 0 && anchorMarks[0].enabled;
+        public bool IsAnchored => BodyMarks.Look.Anchored;
 
-        public bool IsPushed => pushed;
+        public bool IsAnchorMarkShown => BodyMarks.IsAnchorShown;
+
+        public Material AnchorMarkMaterial => BodyMarks.AnchorMaterial;
+
+        public Material BodyMaterial => activeRenderer != null ? activeRenderer.sharedMaterial : null;
+
+        public bool IsPushed => BodyMarks.Look.Pushed;
 
         public void Init(float radius, int variantSeed)
         {
@@ -69,10 +72,9 @@ namespace DigitalLove.Game.SpaceShaping
             if (activeRenderer == null)
                 return;
 
-            tintBlock ??= new MaterialPropertyBlock();
-            activeRenderer.GetPropertyBlock(tintBlock);
-            tintBlock.SetFloat(RimIntensityId, pulse * pulseRim);
-            activeRenderer.SetPropertyBlock(tintBlock);
+            activeRenderer.GetPropertyBlock(TintBlock);
+            TintBlock.SetFloat(RimIntensityId, pulse * pulseRim);
+            activeRenderer.SetPropertyBlock(TintBlock);
         }
 
         public void SetVisible(bool value)
@@ -90,10 +92,9 @@ namespace DigitalLove.Game.SpaceShaping
             ApplyMarksEnabled();
         }
 
-        public void SetLook(bool anchored, bool pushed)
+        public void SetLook(FieldPlanetLook look)
         {
-            this.anchored = anchored;
-            this.pushed = pushed;
+            BodyMarks.SetLook(look);
             ApplyMarksEnabled();
             ApplyBaseColor();
         }
@@ -103,11 +104,7 @@ namespace DigitalLove.Game.SpaceShaping
             for (int i = 0; i < marks.Count; i++)
                 marks[i].enabled = visible && marksShown;
 
-            for (int i = 0; i < anchorMarks.Count; i++)
-                anchorMarks[i].enabled = visible && anchored;
-
-            for (int i = 0; i < pushMarks.Count; i++)
-                pushMarks[i].enabled = visible && marksShown && pushed;
+            BodyMarks.SetEnabled(visible, marksShown);
         }
 
         private void SetActiveRendererBySeed(int seed)
@@ -136,6 +133,7 @@ namespace DigitalLove.Game.SpaceShaping
             }
             activeRenderer = renderers[index];
             baseColor = BaseColorOf(activeRenderer);
+            BodyMarks.UseBodyMaterial(activeRenderer.sharedMaterial);
             activeRenderer.enabled = visible;
             ApplyBaseColor();
         }
@@ -190,28 +188,7 @@ namespace DigitalLove.Game.SpaceShaping
             for (int i = 0; i < marks.Count; i++)
                 Paint(marks[i], ColorFor(markColor.value));
 
-            PaintAnchorMarks();
-            PaintPushMarks();
-        }
-
-        private void PaintAnchorMarks()
-        {
-            if (!anchored)
-                return;
-
-            Color color = hasTint ? tintColor : anchorColor.value;
-            for (int i = 0; i < anchorMarks.Count; i++)
-                Paint(anchorMarks[i], color);
-        }
-
-        private void PaintPushMarks()
-        {
-            if (!pushed)
-                return;
-
-            Color color = hasTint ? tintColor : pushColor.value;
-            for (int i = 0; i < pushMarks.Count; i++)
-                Paint(pushMarks[i], color);
+            BodyMarks.Paint(ColorFor(baseColor), hasTint, tintColor, TintBlock);
         }
 
         private Color ColorFor(Color own)
@@ -222,14 +199,9 @@ namespace DigitalLove.Game.SpaceShaping
             return hasRouteColor ? routeColor : own;
         }
 
-        private void Paint(Renderer target, Color color)
-        {
-            tintBlock ??= new MaterialPropertyBlock();
-            target.GetPropertyBlock(tintBlock);
-            tintBlock.SetColor(BaseColorId, color);
-            tintBlock.SetColor(ColorId, color);
-            target.SetPropertyBlock(tintBlock);
-        }
+        private MaterialPropertyBlock TintBlock => tintBlock ??= new MaterialPropertyBlock();
+
+        private void Paint(Renderer target, Color color) => RendererColor.Paint(target, color, TintBlock);
 
         private static Color BaseColorOf(Renderer renderer)
         {

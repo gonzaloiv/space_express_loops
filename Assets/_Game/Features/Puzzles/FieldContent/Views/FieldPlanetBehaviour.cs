@@ -27,6 +27,10 @@ namespace DigitalLove.Game.SpaceShaping
         public bool IsAnchored => nodeBody.IsAnchored;
         public bool IsAnchorMarkShown => nodeBody.IsAnchorMarkShown;
 
+        public Material AnchorMarkMaterial => nodeBody.AnchorMarkMaterial;
+
+        public Material BodyMaterial => nodeBody.BodyMaterial;
+
         public bool IsPushed => nodeBody.IsPushed;
 
         // The source this planet was spawned for; the endpoint pulse matches on it.
@@ -167,7 +171,7 @@ namespace DigitalLove.Game.SpaceShaping
             stateDim = 0f;
             currentLabel = string.Empty;
             nodeBody.Init(radius, 0);
-            nodeBody.SetLook(false, false);
+            nodeBody.SetLook(default);
             isVisible = false;
             nodeBody.SetVisible(false);
             nameLabel.Hide();
@@ -180,7 +184,7 @@ namespace DigitalLove.Game.SpaceShaping
             SourceIndex = seed;
             radius = spawnRadius;
             transform.localPosition = localPosition;
-            nodeBody.SetLook(look.Anchored, look.Pushed);
+            nodeBody.SetLook(look);
 
             if (hasVariant && variantSeed == seed)
                 nodeBody.SetRadius(spawnRadius);
