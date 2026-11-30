@@ -1,9 +1,9 @@
 # Freelance — the launch ten
 
 **Status:** now · space shaping · updated 2026-11-30 — U1 in: the 21 keys are on the remote sheet and
-`PuzzleFreelanceKeyTests` is green. U2 bakes the ten and wires chapter `90`; U3 plays them on the
-headset. The rows, chapter, exit and card keys are in ([jobs](freelance-jobs.md)), and so is the track
-([track](freelance-track.md)).
+`PuzzleFreelanceKeyTests` is green. U2 is 4/10 (`90_01`, `90_02`, `90_06`, `90_07`). U2 bakes the ten
+and wires chapter `90`; U3 plays them on the headset. The rows, chapter, exit and card keys are in
+([jobs](freelance-jobs.md)), and so is the track ([track](freelance-track.md)).
 
 **Bakes:** off the editor — U2 (a seed scan and a bake per slot, ~2 attempts each)
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
@@ -25,8 +25,24 @@ Ten freelance contracts that play well, open on the map after the story's ending
      order.
 
   The contract file is edited only on `our-space`, and a bake commit never carries `Chapters/90.asset`.
-- **Fleets first.** `90_06`–`90_10` are two-ship slots and the slow scans; start them first. The two
-  dark slots (no sun) are `90_04` (one ship) and `90_09` (a fleet).
+- **Fleets first.** `90_06`–`90_10` are two-ship slots and the slow scans; start them first.
+- **All ten lit (changed 2026-11-30).** The story does not introduce a sunless system before launch,
+  so `90_04` and `90_09` are no longer dark; the dark pair moves to the
+  [update](../backlog/freelance-update.md) with [dark systems](../backlog/dark-systems.md).
+  Rewrite their rows like their lit neighbours:
+  - `90_04` (single, Curve): `HasSun = true`, `SunPlacement.Centre`, `SunRule.NoSunAnswer`, one planet
+    fewer (the dark extra goes).
+  - `90_09` (fleet): `HasSun = true`, `SunPlacement.OffCorridor`, `SunRule.NoSunAnswer`, one planet
+    fewer. Keep the fan-out relation and Curve from `cec6700c`.
+  - Their cards say "star sold separately": write new lit cargo lines for both (client
+    "Slightly Used Stars Ltd." may stay), on the **remote sheet first**, then pull. The dark cargo
+    lines move to `90_13` / `90_17` in the update.
+  - Drop any pinned dark seed: the lit rows need a fresh scan.
+- **90_03 exception (2026-11-30).** The launch Clear single uses `SunRule.OutOfZone`, not
+  `NoSunAnswer`: a centred sun plus Clear could not meet `NoSunAnswer` at a fair window (the 200-seed
+  best was 0.055). It follows 01_03's Clear rule; the other singles keep the jobs plan's rule.
+- **Retune scans are 100 seeds (2026-11-30).** The loosened rows are easier; scan 100 and take the
+  widest pass; go back to 200 only if a slot finds none.
 - **Wire the chapter with its first slot.** An empty chapter `90` must never reach the map, so it joins
   `postStoryChapters` (`Chapters/LevelSelector.asset`) in the same commit that lists the first baked
   slot.
@@ -42,6 +58,22 @@ Ten freelance contracts that play well, open on the map after the story's ending
 
 - Per slot: `bake.ps1 -Job 90_xx -Mode scan -Seeds 200`, then the three commits above
   (`-Mode bake` on `bake`).
+- Progress (2026-11-30): 4/10 baked and listed — `90_01` (seed 85), `90_02` (seed 24), `90_06`
+  (seed 167), `90_07` (seed 171). `90.asset` holds `90_01, 90_02, 90_06, 90_07`; `90.asset` is in
+  `postStoryChapters` (`7d416771`). `bake` = `our-space` at `cb9c9636`.
+- Next, in order:
+  1. ~~Settle the loosened rows.~~ Done: committed `de95bf36`; the 90_03 exception and the 100-seed
+     retune rule are recorded above.
+  2. ~~Clean the bake checkout.~~ Done: the stray mp3 `.meta` and `ProjectSettings` changes are
+     discarded.
+  3. **Fleets: `90_08`, `90_09` (now lit), `90_10`.** Scan 100, then the three commits. List each
+     after `90_07`.
+  4. **Singles: `90_03`, `90_04` (now lit), `90_05`.** Scan 100, then the three commits. Insert each
+     between `90_01` and `90_06`, never append, so `90.asset` stays in play order.
+  5. After each enable commit, run `ShippedJobs_MeetTheContract` and `PuzzleJobChapterTests`.
+  6. Keep the progress line above current: slot and seed.
+- Keep pin commits to the contract file only (the `90_01` pin also carried docs, a test and
+  `ProjectSettings`).
 - Exit:
   - `Chapters/90.asset` lists the ten in play order on `our-space`.
   - `Chapters/LevelSelector.asset` has `Chapters/90.asset` in `postStoryChapters`.

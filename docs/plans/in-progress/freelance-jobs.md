@@ -23,10 +23,13 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
   ([later chapters](../../ideas/later-chapters.md)) in players' saves.
 - **Sun placement:** single-ship contracts keep the centred sun with `NoSunAnswer`; fleet contracts use
   `OffCorridor` ([chapters](../../design/chapters.md)), since a centred sun cannot meet
-  `NoSunAnswer` in a fleet. The two dark slots have no sun.
-- **Two dark slots** (decided 2026-11-30): two of the launch ten, one in each half of them and not in
-  a row, are sold-star systems (`HasSun = false`, one extra planet, one single-ship and one fleet); the
-  story jobs' dark variant is [dark systems](../backlog/dark-systems.md) U1–U2, and these two slots are its U3.
+  `NoSunAnswer` in a fleet. **Exception:** `90_03` (the launch Clear
+  single) uses `OutOfZone` per the [launch plan](freelance-launch.md) (2026-11-30).
+- **No dark slots at launch** (changed 2026-11-30). The launch ten are all lit: nothing in the story
+  introduces a sunless system before the update, so a dark contract would be the player's first one,
+  with no Jim and no manual to frame it. The two dark slots move to the
+  [first update](../backlog/freelance-update.md) (`90_13` fleet, `90_17` single), shipped with the
+  story's dark jobs ([dark systems](../backlog/dark-systems.md)). `90_04` and `90_09` become lit.
 - **The bakes do not wait for the track.** The rows, the empty `Chapters/90.asset` and the scans need
   no map code: commit U1, merge it into the bake checkout and start U3's scans; the
   [track](freelance-track.md) is built alongside. Wiring the chapter into `postStoryChapters` and
@@ -102,7 +105,8 @@ client and cargo line, no Jim. The story's epilogue, in two batches.
 U1–U2 match the plan (commit `3adc2f61`):
 
 - The twenty rows start `Pending` with `NoIntro`.
-- The dark slots are `90_04` (one ship) and `90_09` (a fleet), one in each half and not in a row.
+- The dark slots were `90_04` (one ship) and `90_09` (a fleet); since 2026-11-30 they are lit and
+  the dark pair is `90_13` / `90_17` in the update.
 - The Exit rule only changes graded `noIntro` jobs. 01_01 is `noIntro` but `noGrade`, so it keeps
   no Exit.
 - `Chapters/90.asset` is empty and not yet in `postStoryChapters` (U1b).

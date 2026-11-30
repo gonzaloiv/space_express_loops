@@ -22,20 +22,22 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   composed map and the focus seam; the three fast suites green; the headset checks wait for the jobs
 - **30 Nov:** [freelance jobs](in-progress/freelance-jobs.md) — U1–U2 done: 20 rows, empty chapter, exit
   prompt, contract test and launch card keys; the rest moved to the two plans below
-- **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U1 keys in the remote sheet; bake,
-  list and wire `90_01`–`90_10` (fleets first), then the headset pass
+- **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 at 3/10 (`90_01`, `90_06`,
+  `90_07`); next: commit the loosened rows, then fleets `90_08`–`90_10`, then the singles
 - **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — clamps instead of a ring, in the
   planet body's own material
+- **30 Nov:** [board opens](in-progress/freelance-unlock.md) — U1–U2 in; push the two keys to the remote
+  sheet before the next sync: a once-per-save console bulletin after the ending
 ## Next
 
-- **After freelance:** [dark systems](backlog/dark-systems.md) — sold-star variant: 02_04 and 03_02
-  rebaked dark; the map marker; rebakes, no code
 - **5 Dec:** timing pass, build, upload
 
 ## Later
 
 - **After launch:** [freelance update](backlog/freelance-update.md) — `90_11`–`90_20`: cards, bakes,
-  appended to chapter `90`
+  appended to chapter `90`; the two dark contracts (`90_13`, `90_17`)
+- **After launch, with the update:** [dark systems](backlog/dark-systems.md) — sold-star variant:
+  02_04 and 03_02 rebaked dark; the map marker; rebakes, no code
 
 - Ideas (not plans): [docs/ideas](../ideas/README.md).
 
@@ -77,7 +79,7 @@ One line each: what is left and where it lands.
 - **The sheet mirror:** push every `Levels_en` and `Global_en` change since 2026-11-25 to the line
   spreadsheet before the next sync, or the sync overwrites them: the story-arc lines, the two fuel lines
   and job 1's manual entry, chapter 2's cards and lines, the wire (two lines dropped since 2026-11-25,
-  22 keys).
+  22 keys), and the two freelance board bulletin lines.
 - **Jim's repeats (optional):** cut intro lines that say what the card shows; each cut deletes a
   clip and its downloader key. Keep 2-6's `init_02` (which ship carries what).
 

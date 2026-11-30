@@ -1,9 +1,10 @@
 # Dark systems
 
-**Status:** next · space shaping · updated 2026-11-30 — sold-star systems (`HasSun = false`) as a
+**Status:** later · space shaping · updated 2026-11-30 — sold-star systems (`HasSun = false`) as a
 variant in the paid release: two story jobs rebaked dark (02_04, 03_02) and two freelance
-contracts. No code; rebakes and one manual line. **Order (2026-11-30): after the chapter 3 headset
-test and the freelance jobs.**
+contracts. No code; rebakes and one manual line. **Moved to the first update (2026-11-30):** it ships
+with the [freelance update](freelance-update.md), whose `90_13` / `90_17` are the dark contracts; the
+launch ten are all lit.
 
 **Bakes:** off the editor — U1 and U2 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor),
 `docs/tools/bake.ps1`).
@@ -30,8 +31,9 @@ deals in stars). Spread through the release so it is a recurring surprise, not o
     star. Its cargo is already "two secondhand fusion cores (slightly dimmed)".
   - **03_02, Two Brothers, One Address** (anchor among decoys): baked lit (seed 26), so going dark is
     a rebake. It scanned well lit (23 of 200).
-  - **Two freelance slots** in the launch ten, apart from each other (one early, one late). Their
-    rows are contracted dark from the start, so the freelance plan bakes them; nothing is rebaked here.
+  - **Two freelance slots** in the update ten, `90_13` (fleet) and `90_17` (single). Their rows are
+    contracted dark by the [freelance update](freelance-update.md), which bakes them; nothing is
+    rebaked here.
 - **A sunless field has one body less.** Give a dark job one more planet than its lit contract.
 - **The line lives on the card.** A spoken line would need a clip; the manual entry's fine print is on
   screen. 02_04: *"One origin, two promises: bend near the start. The star was sold separately."*
@@ -62,9 +64,9 @@ deals in stars). Spread through the release so it is a recurring surprise, not o
 
 ### U3 — the freelance slots (baked by the freelance plan)
 
-- Two of `90_01`…`90_10`, one in the first half and one in the second (not in a row), each contracted
-  `HasSun = false` with one extra planet; one single-ship and one fleet for variety; each client or
-  cargo line says the star was sold. [Freelance jobs](../in-progress/freelance-jobs.md) wrote their rows and cards; [freelance launch](../in-progress/freelance-launch.md) U2 bakes them.
+- `90_13` (fleet) and `90_17` (single), each contracted `HasSun = false` with one extra planet; each
+  cargo line says the star was sold. The [freelance update](freelance-update.md) writes their rows
+  and cards and bakes them (moved from the launch ten on 2026-11-30).
 - Exit here: the two dark slots read right next to the dark story jobs (manual check).
 
 ### U4 — the map reads it (optional)

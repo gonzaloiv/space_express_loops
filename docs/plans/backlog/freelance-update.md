@@ -14,6 +14,17 @@ their cards, and append them to chapter `90`. No code and no layout change.
 The same freelance system grows from ten to twenty contracts in the first update. A save that played
 the first ten keeps its stars.
 
+## Decisions
+
+- **The two dark slots ship here (moved from launch, 2026-11-30):** `90_13` (two-ship Curve fleet)
+  and `90_17` (single), apart and not in a row. Each gets `HasSun = false` and one extra planet; the
+  sun fields stay at their defaults with `SunRule.Any`, as the old dark `90_04` / `90_09` rows had.
+  They ship in the same update as the story's dark jobs ([dark systems](dark-systems.md) U1–U2), so
+  the sold star is one beat. Their cargo lines say the star was sold (reuse the dark lines written
+  for `90_04` / `90_09`).
+- A player who finished the story before the update will not replay 02_04 / 03_02, so the card line
+  carries the joke for them.
+
 ## Units
 
 ### U1 — the cards
