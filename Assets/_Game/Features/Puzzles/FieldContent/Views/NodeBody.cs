@@ -21,14 +21,16 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private List<Renderer> marks = new();
         [Tooltip("Base colour of the marks when no route colour is applied.")]
         [SerializeField] private ColorValue markColor;
-        [Tooltip("Anchored bodies' clamps. They wear the active body's material and colour.")]
-        [SerializeField] private List<Renderer> anchorMarks = new();
-        [Tooltip("Repulsor bodies' mark, drawn apart from the anchor ring.")]
+        [Tooltip("An anchored body's stone material, one per entry in Renderers, in the same order.")]
+        [SerializeField] private List<Material> stoneMaterials = new();
+        [Tooltip("Repulsor bodies' mark.")]
         [SerializeField] private List<Renderer> pushMarks = new();
         [Tooltip("Colour of the push mark when the body is neither tinted nor faded.")]
         [SerializeField] private ColorValue pushColor;
 
         private Renderer activeRenderer;
+        private int activeIndex;
+        private List<Material> bodyMaterials;
         private MaterialPropertyBlock tintBlock;
         private bool visible = true;
         private bool marksShown = true;
@@ -40,14 +42,12 @@ namespace DigitalLove.Game.SpaceShaping
         private bool hasRouteColor;
         private bool hasTint;
 
-        private NodeBodyMarks BodyMarks => bodyMarks ??=
-            new NodeBodyMarks(anchorMarks, pushMarks, pushColor);
+        private NodeBodyMarks BodyMarks => bodyMarks ??= new NodeBodyMarks(pushMarks, pushColor);
+
+        // Each variant's own material, read before any stone swap.
+        private List<Material> BodyMaterials => bodyMaterials ??= ReadBodyMaterials();
 
         public bool IsAnchored => BodyMarks.Look.Anchored;
-
-        public bool IsAnchorMarkShown => BodyMarks.IsAnchorShown;
-
-        public Material AnchorMarkMaterial => BodyMarks.AnchorMaterial;
 
         public Material BodyMaterial => activeRenderer != null ? activeRenderer.sharedMaterial : null;
 
@@ -95,8 +95,29 @@ namespace DigitalLove.Game.SpaceShaping
         public void SetLook(FieldPlanetLook look)
         {
             BodyMarks.SetLook(look);
+            ApplyBodyMaterial();
             ApplyMarksEnabled();
             ApplyBaseColor();
+        }
+
+        // An anchored body wears its variant's stone material; any other body its own.
+        private void ApplyBodyMaterial()
+        {
+            List<Material> own = BodyMaterials;
+            if (activeRenderer == null)
+                return;
+
+            activeRenderer.sharedMaterial = IsAnchored ? stoneMaterials[activeIndex] : own[activeIndex];
+            baseColor = BaseColorOf(activeRenderer);
+        }
+
+        private List<Material> ReadBodyMaterials()
+        {
+            List<Material> materials = new(renderers.Count);
+            for (int i = 0; i < renderers.Count; i++)
+                materials.Add(renderers[i] != null ? renderers[i].sharedMaterial : null);
+
+            return materials;
         }
 
         private void ApplyMarksEnabled()
@@ -132,8 +153,8 @@ namespace DigitalLove.Game.SpaceShaping
                     renderers[i].gameObject.SetActive(i == index);
             }
             activeRenderer = renderers[index];
-            baseColor = BaseColorOf(activeRenderer);
-            BodyMarks.UseBodyMaterial(activeRenderer.sharedMaterial);
+            activeIndex = index;
+            ApplyBodyMaterial();
             activeRenderer.enabled = visible;
             ApplyBaseColor();
         }
@@ -188,7 +209,7 @@ namespace DigitalLove.Game.SpaceShaping
             for (int i = 0; i < marks.Count; i++)
                 Paint(marks[i], ColorFor(markColor.value));
 
-            BodyMarks.Paint(ColorFor(baseColor), hasTint, tintColor, TintBlock);
+            BodyMarks.Paint(hasTint, tintColor, TintBlock);
         }
 
         private Color ColorFor(Color own)

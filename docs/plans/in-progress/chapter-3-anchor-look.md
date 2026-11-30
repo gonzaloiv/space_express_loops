@@ -1,55 +1,47 @@
 # Chapter 3 — the anchor look
 
-**Status:** now · presentation · updated 2026-11-30 — anchored planets get clamps instead of a ring,
-dressed in the body's own material. Group: [anchors](chapter-3-anchors.md) ·
-[chapter 3 jobs](chapter-3-jobs.md).
+**Status:** now · presentation · updated 2026-11-30 — anchored planets turn to stone: the body wears a
+grey stone version of its own variant. No extra geometry (the clamps were cut the same day). Group:
+[anchors](chapter-3-anchors.md) · [chapter 3 jobs](chapter-3-jobs.md).
 
 **Related:** [plans board](../README.md) · [the cube](../../design/systems/cube.md) §Feedback
 
 ## Goal
 
-The anchor's mark is a flat `FilledRing` in a fixed anchor colour: it reads as boring, and a ring is
-the endpoint's language. Make the anchor read as **bolted in place**: four clamps gripping the planet,
-in the same colour as the body (decided 2026-11-30).
+The anchor must read as **fixed, cannot change** without speaking the endpoints' language (rings,
+route colours) and without extra geometry. A petrified planet does that (decided 2026-11-30).
 
 ## Decisions
 
-- **Clamps, not a ring.** Endpoint planets wear route-coloured rings, so a ring on the anchor would read
-  as an endpoint. Four staples around the planet do not.
-- **The body's colour, not the route's.** An anchor bends every ship's path, not one route's. A route
-  colour would claim an owner and blur it with the endpoints. The clamps wear the active body variant's
-  material, so they share its texture, lighting, rim and tint, and the shape alone says "fixed".
-- **One baked mesh.** `Models/Meshes/AnchorClamps.asset` (with spherical UVs), baked once in the editor
-  and assigned to the existing `AnchorMark` renderer, so `NodeBody.anchorMarks` keeps its wiring.
-- **Tint still wins** (fades, state dim), as it does on the body.
+- **Stone, not a mark.** The first ring read as an endpoint; the clamps (a baked mesh) were more
+  geometry than the idea needs. A greyed body is the simplest "dead, can't change".
+- **Not a colour.** Endpoint bodies are painted their route colour, so a coloured anchor would read as
+  an endpoint. Grey carries no route.
+- **One stone material per variant.** `Planet 0N Stone.mat` copies `Planet 0N.mat` with a desaturated,
+  slightly contrasted albedo (`Planet 0N Stone.png`, generated once in the editor) and smoothness
+  ≤ 0.2. The planets keep their variety; only the colour goes.
+- **Swap the material, keep the renderer.** `NodeBody.stoneMaterials` lists the three in `renderers`
+  order. An anchored look swaps the active renderer's `sharedMaterial`; any other look restores the
+  variant's own (read once before any swap), so a pooled anchor comes back normal.
+- **Tint and route colour still apply on top** (fades, state dim, the refusal pulse).
+- **Risk:** the map's fade is a grey tint too. Check on the headset that a stone anchor still reads
+  apart from a dimmed planet.
 
 ## Units
 
-### U1 — the body colour (code)
+### U1 — the stone look (done 2026-11-30)
 
-- `NodeBodyMarks` holds the anchor and push marks so that `NodeBody` stays under 250 lines. When the
-  body picks its variant, the clamps take that renderer's material. They are painted the body's colour,
-  and a tint wins.
-- Exit: fast tests show that the clamps share the body variant's material after each spawn and that a
-  reused anchor resets.
-- State: done. It compiles clean, and the RouteEndpoints and FieldPlanetLook tests pass.
-
-### U2 — the clamps (asset)
-
-- Bake `AnchorClamps.asset`: four staples (a tangent bar and two short legs each), in body-local units,
-  sized from the planet sphere. Assign it to `AnchorMark` in `FieldPlanet.prefab`.
-- Exit: the editor shows clamps on an anchored planet in 03_01.
-- State: the code and asset are done.
-  - The mesh holds four staples plus a bolt head, at 45° steps in the view (XY) plane. The legs run
-    from r 0.40 to the bar at r 0.60, with a depth of ±0.07 and spherical UVs.
-  - `AnchorMark` is a child of the planet root at scale 1. `NodeBody.body` is that root, so the clamps
-    scale with the radius.
-  - The visual check on 03_01 is pending.
+- `NodeBody`: `stoneMaterials`, `ApplyBodyMaterial`; `NodeBodyMarks` keeps only the push mark.
+- `FieldPlanet.prefab`: the three stone materials wired; the `AnchorMark` child and
+  `Meshes/AnchorClamps.asset` deleted.
+- Test: `Spawn_TurnsAnAnchorToStoneAndBack`. `FieldPlanetLookTests` 5/5 and the fast
+  `SpaceShaping.Tests.EditMode` 118/118 pass.
 
 ## Manual check (headset)
 
-1. An anchored planet reads as clamped in place, not as an endpoint.
-2. The clamps match the body's look on each planet variant.
-3. The clamps grey out with the planet on a fade and on the map.
+1. An anchored planet in 03_01 reads as stone, not as an endpoint and not as missing.
+2. Each of the three planet variants has a stone version that reads as the same planet.
+3. A stone anchor still reads apart from a faded or dimmed planet (map, state dim).
 4. A pooled planet that was an anchor looks normal in the next job.
-5. Tuning: clamp size, thickness and contrast with the body read well from the seat.
+5. Tuning: if the stone is too dark or too flat from the seat, regenerate the PNGs with a different
+   contrast/brightness (the plan's numbers: contrast 1.15, brightness 0.85).

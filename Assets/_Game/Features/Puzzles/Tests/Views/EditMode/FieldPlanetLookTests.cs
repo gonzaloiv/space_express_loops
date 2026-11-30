@@ -22,11 +22,9 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
 
                 planet.Spawn(Vector3.zero, 0.1f, 1, "anchor", new FieldPlanetLook(true));
                 Assert.IsTrue(planet.IsAnchored);
-                Assert.IsTrue(planet.IsAnchorMarkShown);
 
                 planet.Spawn(Vector3.zero, 0.1f, 1, "normal", default);
                 Assert.IsFalse(planet.IsAnchored);
-                Assert.IsFalse(planet.IsAnchorMarkShown);
             }
             finally
             {
@@ -35,7 +33,7 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
         }
 
         [Test]
-        public void Spawn_DressesTheClampsInTheBodyMaterial()
+        public void Spawn_TurnsAnAnchorToStoneAndBack()
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             Assert.IsNotNull(prefab, PrefabPath);
@@ -45,11 +43,15 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 FieldPlanetBehaviour planet = instance.GetComponent<FieldPlanetBehaviour>();
                 planet.Initialize();
 
-                planet.Spawn(Vector3.zero, 0.1f, 1, "first", new FieldPlanetLook(true));
-                Assert.AreSame(planet.BodyMaterial, planet.AnchorMarkMaterial);
+                planet.Spawn(Vector3.zero, 0.1f, 1, "plain", default);
+                Material own = planet.BodyMaterial;
 
-                planet.Spawn(Vector3.zero, 0.1f, 2, "second", new FieldPlanetLook(true));
-                Assert.AreSame(planet.BodyMaterial, planet.AnchorMarkMaterial, "the clamps kept the old variant");
+                planet.Spawn(Vector3.zero, 0.1f, 1, "anchor", new FieldPlanetLook(true));
+                Assert.AreNotSame(own, planet.BodyMaterial, "the anchor kept its own material");
+                StringAssert.Contains("Stone", planet.BodyMaterial.name);
+
+                planet.Spawn(Vector3.zero, 0.1f, 1, "plain again", default);
+                Assert.AreSame(own, planet.BodyMaterial, "a reused anchor stayed stone");
             }
             finally
             {
@@ -133,7 +135,6 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 planet.Initialize();
                 planet.Spawn(Vector3.zero, 0.1f, 1, "body", default);
                 Assert.IsFalse(planet.IsAnchored);
-                Assert.IsFalse(planet.IsAnchorMarkShown);
                 Assert.IsFalse(planet.IsPushed);
             }
             finally

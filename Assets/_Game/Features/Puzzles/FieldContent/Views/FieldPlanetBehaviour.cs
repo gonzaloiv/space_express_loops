@@ -25,10 +25,6 @@ namespace DigitalLove.Game.SpaceShaping
         public bool IsVisible => isVisible;
         public float Radius => radius;
         public bool IsAnchored => nodeBody.IsAnchored;
-        public bool IsAnchorMarkShown => nodeBody.IsAnchorMarkShown;
-
-        public Material AnchorMarkMaterial => nodeBody.AnchorMarkMaterial;
-
         public Material BodyMaterial => nodeBody.BodyMaterial;
 
         public bool IsPushed => nodeBody.IsPushed;
