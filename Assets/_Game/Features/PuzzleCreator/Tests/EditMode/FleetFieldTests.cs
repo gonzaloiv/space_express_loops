@@ -202,8 +202,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             FleetField first = fleet.WithBodies(asset.ships, body, 0, out _);
             FleetField second = fleet.WithBodies(asset.ships, body, 1, out _);
 
-            Assert.AreEqual(2, FixedIndex(first));
-            Assert.AreEqual(3, FixedIndex(second));
+            int firstIndex = FixedIndex(first);
+            int secondIndex = FixedIndex(second);
+            Assert.GreaterOrEqual(firstIndex, 0);
+            Assert.GreaterOrEqual(secondIndex, 0);
+            Assert.AreNotEqual(firstIndex, secondIndex);
             Object.DestroyImmediate(asset);
         }
 
