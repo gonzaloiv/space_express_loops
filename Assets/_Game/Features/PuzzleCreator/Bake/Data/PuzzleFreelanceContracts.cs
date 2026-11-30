@@ -6,7 +6,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         {
             new PuzzleJobContract
             {
-                Id = "90_01", Pending = false, Seed = 0, Attempts = 1, PlanetCount = 8,
+                Id = "90_01", Pending = false, Seed = 121, Attempts = 1, PlanetCount = 8,
                 FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
@@ -16,7 +16,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_02", Pending = false, Seed = 0, Attempts = 1, PlanetCount = 10,
+                Id = "90_02", Pending = false, Seed = 124, Attempts = 1, PlanetCount = 10,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
@@ -46,8 +46,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_05", Pending = false, Seed = 0, Attempts = 1, PlanetCount = 10,
-                FieldShape = PuzzleFieldShape.Ring,
+                Id = "90_05", Pending = false, Seed = 140, Attempts = 1, PlanetCount = 10,
+                FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 1,
