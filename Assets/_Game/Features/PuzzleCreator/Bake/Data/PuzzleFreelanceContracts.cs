@@ -111,33 +111,38 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 MaxScaleDelta = 0.5f,
             },
 
+            // A repulsor as a Clear, like 03_03: edge sun (a centred sun with Clear cannot meet
+            // NoSunAnswer fairly), one zone (pushes bake only at one), one route. No scale-delta floor
+            // on the first scan; put 0.35 back only if seeds still pass widely.
             new PuzzleJobContract
             {
                 Id = "90_11", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
                 FieldShape = PuzzleFieldShape.Cluster,
-                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
-                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 2,
+                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1, Pushes = 1,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
-                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+                MinStartDistance = 0.15f,
             },
+            // The only body brief at two zones; if no seed passes, drop to one zone, keep the anchor.
             new PuzzleJobContract
             {
                 Id = "90_12", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
-                Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 2,
+                Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 2, Anchors = 1,
                 Translatable = true, StartRule = PuzzleStartRule.FieldCentre,
                 NoFail = false, NoGrade = false, NoIntro = true,
                 MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
             },
+            // Dark (the sold star): one planet more than its lit brief; placement and chord go unchecked.
             new PuzzleJobContract
             {
-                Id = "90_13", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                Id = "90_13", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 13,
                 FieldShape = PuzzleFieldShape.Spiral,
-                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
-                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                HasSun = false, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.Any, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Ships = 2,
                 Relation = PuzzleShipRelation.Separate,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
@@ -176,12 +181,13 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
             },
+            // Dark (the sold star): one planet more than its lit brief; placement and chord go unchecked.
             new PuzzleJobContract
             {
-                Id = "90_17", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
+                Id = "90_17", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 15,
                 FieldShape = PuzzleFieldShape.Cluster,
-                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
-                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
+                HasSun = false, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                SunRule = PuzzleSunRule.Any, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 2,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
