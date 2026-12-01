@@ -20,6 +20,8 @@ The detailed notes live beside this file; this is the index.
   warns.
 - **[Star reactions](star-reactions.md)** — Jim reacts the first time the player earns each star
   band; three shared lines. *Why not now:* decide after the script pass's headset run.
+- **[Jim's transmission](jim-transmission.md)** — a drifting cutoff, rare dropouts and a squelch click
+  per line, on top of the radio band set 2026-12-01. *Why not now:* hear the new band first.
 - **[Bend provenance](bend-provenance.md)** — outline the bodies an edit changed and flash the old
   path on release, instead of tinting zones. *Why not now:* the field read is validated; polish for
   after launch.

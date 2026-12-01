@@ -6,7 +6,9 @@ namespace DigitalLove.Game.PuzzleSelection
     public readonly struct PuzzleMapLayout
     {
         private const float GoldenAngle = 2.39996323f;
-        private const float ArcSpacing = 1f;
+        // Neighbouring systems sit this many chords apart on the arc. At 1 their rims overlap (the gap is
+        // negative); 1.3 sets them just apart.
+        public const float ArcSpacing = 1.3f;
 
         private readonly Vector3[] positions;
         private readonly Vector3[] centres;

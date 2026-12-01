@@ -78,7 +78,7 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
         }
 
         [Test]
-        public void Systems_KeepTodaysChordBetweenNeighbours()
+        public void Systems_SpaceNeighboursByTheArcSpacing()
         {
             int[] sizes = { 7, 8, 6, 10 };
             PuzzleMapLayout layout = PuzzleMapLayout.Systems(sizes);
@@ -86,7 +86,8 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
 
             for (int i = 1; i < sizes.Length; i++)
             {
-                float chord = Mathf.Max(radii[i - 1] - 0.05f + radii[i], 0f);
+                float chord =
+                    Mathf.Max(radii[i - 1] - 0.05f + radii[i], 0f) * PuzzleMapLayout.ArcSpacing;
                 Assert.AreEqual(
                     chord, Vector3.Distance(layout.Centre(i - 1), layout.Centre(i)), 0.0001f);
             }
