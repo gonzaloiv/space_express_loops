@@ -67,11 +67,13 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Relation = PuzzleShipRelation.Separate,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = false,
             },
+            // Dark (2026-12-01): the sold star, one extra planet. Seed 113 is the widest dark pass
+            // (window 0.533) of 161 over 200.
             new PuzzleJobContract
             {
-                Id = "02_05", Seed = 4, Attempts = 1, PlanetCount = 12, FieldShape = PuzzleFieldShape.Spiral,
-                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
-                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Id = "02_05", Seed = 113, Attempts = 1, PlanetCount = 13, FieldShape = PuzzleFieldShape.Spiral,
+                HasSun = false, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.Any, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Any, Zones = 1, MinRoutes = 1, Ships = 2,
                 Relation = PuzzleShipRelation.FanOut,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = false,

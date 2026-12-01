@@ -9,9 +9,17 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // 3-1: one anchor on the line; growing a neighbour bends around it. Low scramble.
             Job("03_01", 8, PuzzleFieldShape.Ring, PuzzleMechanism.Curve, anchors: 1, pushes: 0,
                 seed: 127, maxScaleDelta: 0.5f),
-            // 3-2: one anchor among decoys. Seed 26 over 190: 190's scale delta (0.14) reads as no edit.
-            Job("03_02", 10, PuzzleFieldShape.Ring, PuzzleMechanism.Curve, anchors: 1, pushes: 0,
-                seed: 26),
+            // 3-2: one anchor among decoys, dark since 2026-12-01 (the sold star, one extra planet).
+            // Seed 181 is the widest dark pass (window 0.503) of 29 over 200.
+            new PuzzleJobContract
+            {
+                Id = "03_02", Pending = false, Seed = 181, Attempts = 1, PlanetCount = 11,
+                FieldShape = PuzzleFieldShape.Ring,
+                HasSun = false, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
+                SunRule = PuzzleSunRule.Any, MinBlockers = 1,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1, Anchors = 1,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = false,
+            },
             // 3-3: a repulsor to shrink. Cluster 12: Spiral 10/12 found no usable pass; seed 200 is the
             // widest of three (0.15 window, 0.245 scale delta, 0.29 start).
             Job("03_03", 12, PuzzleFieldShape.Cluster, PuzzleMechanism.Clear, anchors: 0, pushes: 1,
