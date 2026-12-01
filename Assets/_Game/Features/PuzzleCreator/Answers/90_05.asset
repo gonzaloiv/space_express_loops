@@ -15,15 +15,15 @@ MonoBehaviour:
   id: 90_05
   kind: 1
   zones:
-  - centre: {x: 0.19570656, y: 0.008055006, z: -0.21002053}
-    halfExtents: {x: 0.06434782, y: 0.06434782, z: 0.06434782}
-    scale: 0.6
+  - centre: {x: 0.20155236, y: -0.027096286, z: -0.053542875}
+    halfExtents: {x: 0.058954548, y: 0.058954548, z: 0.058954548}
+    scale: 0.7714286
     falloff: 0.5
-  - centre: {x: 0.003481452, y: -0.17984653, z: -0.2029859}
-    halfExtents: {x: 0.06434782, y: 0.06434782, z: 0.06434782}
-    scale: 1.4571428
+  - centre: {x: 0.026172189, y: -0.18384713, z: -0.14803384}
+    halfExtents: {x: 0.058954548, y: 0.058954548, z: 0.058954548}
+    scale: 1.1142857
     falloff: 0.5
-  seed: 140
-  window: 0.020100502
-  scaleDelta: 0.39999998
-  startDistance: 0.14687292
+  seed: 104
+  window: 0.1758794
+  scaleDelta: 0.22857141
+  startDistance: 0.14184906

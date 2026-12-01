@@ -46,13 +46,13 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_05", Pending = false, Seed = 140, Attempts = 1, PlanetCount = 10,
+                Id = "90_05", Pending = false, Seed = 104, Attempts = 1, PlanetCount = 10,
                 FieldShape = PuzzleFieldShape.Spiral,
-                HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
+                HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 1,
-                Translatable = true,
-                NoFail = false, NoGrade = false, NoIntro = true, MaxScaleDelta = 0.5f,
+                Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
+                MaxScaleDelta = 0.5f, MinScaleDelta = 0.15f,
             },
             new PuzzleJobContract
             {
