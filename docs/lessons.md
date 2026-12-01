@@ -4,6 +4,32 @@ Short post-mortems, written when a plan closes (rule in [AGENTS.md](../AGENTS.md
 morning). Newest first. Each entry: what worked, what surprised us, the rule for next time. One idea per
 bullet; the code and tests are the record of what was built.
 
+## 2026-12-01 — Script pass, stake pass and the late tally
+
+- **Worked:** reading every quoted line against `Levels_en` before acting; the review's premises were
+  wrong in four places (a slogan "said three times" was said once, a "fix" broke a good joke).
+- **Surprised:** a job's lines play by key prefix sorted by key, so a new line's number decides where it
+  plays; seat two first landed after "Launch your next job". Keys now stay consecutive.
+- **Surprised:** the late tally copied the star sum's `NoGrade` filter and dropped job 2, the first job
+  that can fail. Copying a sibling sum copies its filter; check what the new count is about.
+- **Surprised:** seven pairs of chapter 2 clip `.meta` files shared a GUID since the 26 Nov renumber,
+  and Unity rewrote them without touching the timestamp, so git never showed it — only the bake
+  checkout's "noise" did. Recurring stray `.meta` changes are a symptom, not noise.
+- **Next time:** a caption that overflows its panel is a layout bug; fix the panel, not the line.
+
+## 2026-12-01 — Chapter 3: broken bodies
+
+- **Worked:** making anchors and repulsors flags on a source (fixed mass, negative strength); the
+  field and save needed nothing new ([broken bodies](solutions/bake/broken-bodies.md)).
+- **Worked:** the 1 Dec repulsor gate as a dated decision; chapter 3 had an anchors-only fallback, so
+  the risk never blocked the jobs.
+- **Surprised:** the capstone plan said "simplify the contract first, code last", and the code (an
+  anchor chosen by rank) was what baked the full capstone. An anchor on a chord breaks every rescue.
+- **Surprised:** seven plans for one chapter made the board long and the status hard to read; the
+  units were small, but every plan carried its own headset list.
+- **Next time:** one plan per chapter's jobs plus at most one per new mechanic, and one shared
+  headset checklist on the board.
+
 ## 2026-11-30 — Bake tooling tells the truth
 
 - **Worked:** naming the effective workers and the baked seed fixed two misleading reports without

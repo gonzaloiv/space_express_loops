@@ -2,7 +2,7 @@
 
 **Status:** now · flow · updated 2026-11-30 — U1–U3 in: the post-story selector, the composed map and
 the focus seam; the fast suites green. Hidden until the ending; the headset checks wait for the jobs.
-The map arc is [its own plan](chapter-3-map-arc.md); U2 builds on its layout.
+The map arc (chapter systems on an arc around the seat, [chapters](../../design/chapters.md)) is in; U2 builds on its layout.
 
 **Related:** [plans board](../README.md) · [jobs](freelance-jobs.md) · [release](../../design/release.md) ·
 [chapters](../../design/chapters.md#freelance-contracts-store-release)

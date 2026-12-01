@@ -79,7 +79,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 73233989640048640
-    m_Localized: '> TWO PINCHES TO EXIT OR RETRY'
+    m_Localized: '> TWO PINCHES TOGETHER TO EXIT. RE-ENTER TO RESET.'
     m_Metadata:
       m_Items: []
   - m_Id: 73233989640048641

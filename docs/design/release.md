@@ -76,8 +76,8 @@ freelance fills the gap.
 The arc and its three turns live in [lore](world/lore.md) §Episodes; each job's manual and lore skin
 is in [jobs](jobs.md) §The manual's arc. What this release needs from them: the damage is in the
 bodies (anchors and repulsors), Jim's frame is denial, and chapter 3's close is the release's ending;
-freelance plays as the epilogue. The ending's text is drafted in
-[chapter 3](../plans/in-progress/chapter-3-jobs.md) U3.
+freelance plays as the epilogue. The ending's lines live in `Levels_en`
+(see [story arc](../solutions/narrative/story-arc.md)).
 
 ## Scope
 

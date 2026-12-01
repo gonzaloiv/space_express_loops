@@ -10,7 +10,7 @@ launch ten are all lit.
 `docs/tools/bake.ps1`).
 
 **Related:** [plans board](../README.md) · [later chapters](../../ideas/later-chapters.md) (the idea) ·
-[chapter 3 jobs](../in-progress/chapter-3-jobs.md) · [freelance jobs](../in-progress/freelance-jobs.md)
+[chapter 3 jobs](../../design/jobs.md) · [freelance jobs](../in-progress/freelance-jobs.md)
 
 ## Goal
 

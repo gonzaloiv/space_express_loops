@@ -6,6 +6,7 @@ Each entry shows the situation the note applies to. Also see [shared solution no
 
 ## bake
 
+- [Broken bodies — anchors and repulsors as source flags, in the field and the bake](bake/broken-bodies.md) — Adding a body that behaves differently from a planet (fixed, pushing, decor)
 - [One bake path — measure the seed search before building an answer-first generator](bake/one-bake-path.md) — Deciding whether to add an answer-first generator beside the seed search
 - [Bake scan speed — profile the scan's phases before cutting the candidate grid](bake/seed-scan-timings.md) — Deciding whether a seed scan needs a speed cut
 

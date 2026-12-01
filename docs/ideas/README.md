@@ -18,6 +18,8 @@ The detailed notes live beside this file; this is the index.
 - **[When the Wrap runs out](entropy-out.md)** — make entropy hitting zero an event: the colour drains,
   the field blows or freezes. *Why not now:* the store's jobs come first; the strain build-up already
   warns.
+- **[Star reactions](star-reactions.md)** — Jim reacts the first time the player earns each star
+  band; three shared lines. *Why not now:* decide after the script pass's headset run.
 - **[Bend provenance](bend-provenance.md)** — outline the bodies an edit changed and flash the old
   path on release, instead of tinting zones. *Why not now:* the field read is validated; polish for
   after launch.

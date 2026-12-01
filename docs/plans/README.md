@@ -6,21 +6,6 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Now
 
-- **Before the timing pass:** [script pass](in-progress/script-pass.md) — U1–U4 in: on-screen and
-  spoken fixes, the thesis line cut, Jim's want (seat two), the Museum witness on 03_01; clips
-  generated, the sheet mirror and the headset run left, then the star reactions decided.
-- **29 Nov:** [map arc](in-progress/chapter-3-map-arc.md) — chapter systems on an arc around the seat,
-  so every job stays in reach; `ArcSpacing = 1` keeps today's spacing
-- **29 Nov:** [anchors](in-progress/chapter-3-anchors.md) — single-ship anchored planets; pinch
-  refusal runs in parallel
-- **29 Nov:** [pinch refusal](in-progress/chapter-3-pinch-refusal.md) — organic pinches; only a
-  no-change pinch is refused, and movable jobs open on a scalable body
-- **29 Nov:** [repulsors](in-progress/chapter-3-repulsors.md) — single-ship repulsors end to end; the
-  1 Dec gate, and chapter 3 ships anchors only if it fails
-- **29 Nov:** [fleet bodies](in-progress/chapter-3-fleet-bodies.md) — anchors and repulsors in a
-  one-zone fleet; two-pass bake for the capstone
-- **30 Nov:** [chapter 3 jobs](in-progress/chapter-3-jobs.md) — **first: the headset test**; all six baked
-  (3-6 at seed 9), the five-job build wired; then 03_06 listed, the clips and the ending
 - **30 Nov:** [freelance track](in-progress/freelance-track.md) — U1–U3 in: the post-story selector, the
   composed map and the focus seam; the three fast suites green; the headset checks wait for the jobs
 - **30 Nov:** [freelance jobs](in-progress/freelance-jobs.md) — U1–U2 done: 20 rows, empty chapter, exit
@@ -28,15 +13,11 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 done: all ten baked, enabled and
   listed; U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), baked and merged;
   90_04/90_09 lit cargo local (remote pending); next the headset pass
-- **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — anchored planets turn to stone
-  (a grey version of their variant); the clamps are cut
 - **30 Nov:** [board opens](in-progress/freelance-unlock.md) — U1–U2 in; push the two keys to the remote
   sheet before the next sync: a once-per-save console bulletin after the ending
-- **1 Dec:** [late tally](in-progress/stake-late-tally.md) — U1–U2 in: the save counts each late
-  delivery per job, the chapter line reads `· LATE n`, the three suites green; the sheet mirror and the
-  headset check remain
-- **1 Dec:** [stake pass](in-progress/stake-pass.md) — U2's exit-prompt label and U3's stars manual and
-  line in; job 4's retune waits for the bake checkout
+- **1 Dec:** [stake pass](in-progress/stake-pass.md) — kept open for job 4 only: pin seed 158 (window
+  0.166) and bake, then play 01_04 and 01_05; the exit label and the job 3 stars are in
+
 ## Next
 
 - **5 Dec:** timing pass, build, upload
@@ -79,6 +60,21 @@ One line each: what is left and where it lands.
   the intros' `MaxScaleDelta = 0.5` (tighten to ~0.3 and rescan if they play hard); time the capstone
   (~3–4 min). Optional: count blockers on any ship's run for `Any` fleets and put 02_05/02_06 back to
   `MinBlockers = 1` if the shipped fields pass.
+- **Chapter 3 headset pass** (seven plans closed 2026-12-01, [broken bodies](../solutions/bake/broken-bodies.md),
+  [lessons](../lessons.md)): chapter 3 opens after 2-9 with its opener and the third map system on the
+  arc, every node in seated reach and no jump on entry; anchors read as stone through the map's fade
+  and are solved through their neighbours; the three repulsor jobs show their bump before the first
+  pinch and read as different fields (3-3 shrinks, 3-4 grows, 3-5 shrinks beside the anchor), then
+  tune `PushReachFactor` and the repulsor strength; a no-change pinch is refused, every other pinch
+  spends; 03_04's narrow window (0.060) plays fair; the capstone's three ships land and the frame
+  rate holds; the ending plays once after chapter 3; time each job (~3 min).
+- **Script, stake and late tally on the headset** (plans closed 2026-12-01, [lessons](../lessons.md)):
+  play 01_01 → 03_06: seat two's three lines land before each closing line, nothing repeats, job 1's
+  six receipt lines do not drag (else cut `level_01_01_complete_03`); job 3's manual marks the stars;
+  the exit prompt wraps to two lines inside its frame with the leader from its bottom edge; a budget
+  fail before a first solve shows `LATE n` on the chapter line, a failed replay does not. Then decide
+  [star reactions](../ideas/star-reactions.md). Mirror `map_chapter_tally` and `gesture_prompt_exit`
+  to the line sheet if not done; generate `level_02_03_complete_02`.
 - **Story arc and job card on the headset** (closed 2026-11-26,
   [note](../solutions/narrative/story-arc.md)): new cards settle under 3 s, versions follow play order,
   the regenerated clips play.

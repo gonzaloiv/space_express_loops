@@ -821,7 +821,7 @@ MonoBehaviour:
   tableName: Levels
   keys:
   - level_02_03_complete_02
-  containsFilter:
+  containsFilter: 
   doesNotContainFilter:
   - manual
   - cargo
@@ -1125,7 +1125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: DigitalLove.TTS::DigitalLove.TTS.TTSVoice
   id: {fileID: 11400000, guid: 2aa5ba1746c4e274d931838a67d5c884, type: 2}
-  speaker: {fileID: 7655345844260452071}
+  speaker: {fileID: 0}
   localizationTableName: Levels
   minEntrySecs: 2
   baseSecs: 1

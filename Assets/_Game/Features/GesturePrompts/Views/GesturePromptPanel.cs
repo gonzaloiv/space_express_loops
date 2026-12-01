@@ -31,6 +31,8 @@ namespace DigitalLove.Game.GesturePrompts
         private Vector3? fullScale;
         private Vector3? frameHomePosition;
         private Vector2? frameHomeSize;
+        private Vector3? captionHomePosition;
+        private float captionOverflow;
         private Vector3? subject;
         private GesturePromptContent content;
         private float closeAt;
@@ -95,9 +97,13 @@ namespace DigitalLove.Game.GesturePrompts
 
         private Vector2 FrameHomeSize => frameHomeSize ??= terminalFrame.size;
 
+        private Vector3 CaptionHomePosition =>
+            captionHomePosition ??= caption.rectTransform.localPosition;
+
         private bool HasArt => content != null && content.FrameCount > 0;
 
-        private Vector3 LineStart => HasArt ? lineStart : captionOnlyLineStart;
+        private Vector3 LineStart =>
+            (HasArt ? lineStart : captionOnlyLineStart) + Vector3.down * captionOverflow;
 
         private void OnEnable()
         {
@@ -162,20 +168,40 @@ namespace DigitalLove.Game.GesturePrompts
 
         private void ShowArt()
         {
-            FitFrame();
-            AdvanceFrame();
-
             string text = LocalizationUtil.GetValue(content.CaptionKey);
             caption.text = text;
             caption.gameObject.SetActive(!string.IsNullOrEmpty(text));
+            captionOverflow = CaptionOverflow(text);
+
+            FitFrame();
+            AdvanceFrame();
         }
 
-        // A prompt with no art drops the art's room, so the frame fits the caption alone.
+        // How far a caption that wraps past its box runs below it, in the panel's local units.
+        private float CaptionOverflow(string text)
+        {
+            if (string.IsNullOrEmpty(text))
+                return 0f;
+
+            Rect box = caption.rectTransform.rect;
+            float height = caption.GetPreferredValues(text, box.width, 0f).y;
+            return Mathf.Max(0f, height - box.height);
+        }
+
+        // A prompt with no art drops the art's room, so the frame fits the caption alone. A caption
+        // that wraps grows downward: its first line stays put, and the frame's bottom edge (and the
+        // leader leaving it) moves down by the extra lines.
         private void FitFrame()
         {
             bool hasArt = HasArt;
-            terminalFrame.transform.localPosition = hasArt ? FrameHomePosition : captionOnlyFramePosition;
-            terminalFrame.size = hasArt ? FrameHomeSize : captionOnlyFrameSize;
+            Vector3 drop = Vector3.down * (captionOverflow * 0.5f);
+            caption.rectTransform.localPosition = CaptionHomePosition + drop;
+
+            Transform frameTransform = terminalFrame.transform;
+            frameTransform.localPosition = (hasArt ? FrameHomePosition : captionOnlyFramePosition) + drop;
+            Vector2 size = hasArt ? FrameHomeSize : captionOnlyFrameSize;
+            size.y += captionOverflow / frameTransform.localScale.y;
+            terminalFrame.size = size;
         }
 
         private void AdvanceFrame()

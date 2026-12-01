@@ -11,7 +11,7 @@ store release: decor moons and the later systems. Not scheduled.
 More and smaller planets (just `PuzzleSource` entries), the sun as a real source at the system's centre
 (`hasSun`, `fixedMass` as a per-level lock), and seeded dust drawn through the lattice warp
 (`DustLayout`, `FieldDust`). Anchored bodies and repulsors are chapter 3
-([broken bodies](../plans/in-progress/chapter-3-anchors.md)). **Edge suns** are in and recurring: the
+([broken bodies](../solutions/bake/broken-bodies.md)). **Edge suns** are in and recurring: the
 star sits at the edge, level with the planets (`PuzzleSunPlacement.OffCorridor`;
 `PuzzleSunPlacementChoice.TryHome` uses the planet height band). Every chapter 2 contract asks for it,
 chapter 3 and the freelance contracts mix edge and centre, and Jim names it in 02_01. Sunless systems
