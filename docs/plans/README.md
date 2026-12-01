@@ -20,6 +20,9 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **1 Dec:** [broken bodies look](in-progress/broken-bodies-look.md) — anchors become dark broken rock
   (a LowPolySpace mesh), repulsors a pale rimmed planet with no ring, some plain planets grey; U1–U4
   in and reviewed; next the headset read (U5)
+- **1 Dec:** [Part One finale](in-progress/part-one-finale.md) — U1 in and wired: the ending beat, the
+  future slot on the post-story layout, the dim ring/nodes and the `END OF PART ONE` card; next the
+  headset read
 - **1 Dec:** [freelance voice](in-progress/freelance-voice.md) — U1–U2 code in: the card shows on
   graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; the six lines and clips
   wait on the sheet mirror
@@ -30,10 +33,12 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Later
 
-- **After launch:** [freelance update](backlog/freelance-update.md) — `90_11`–`90_20`: cards, bakes,
-  appended to chapter `90`; the two dark contracts (`90_13`, `90_17`)
-- **After launch, with the update:** [dark systems](backlog/dark-systems.md) — sold-star variant:
+- **1.1, after launch:** [freelance update](backlog/freelance-update.md) — `90_11`–`90_20`: cards, bakes,
+  appended to chapter `90`; the two dark contracts (`90_13`, `90_17`); two or three body contracts
+- **1.1, with the update:** [dark systems](backlog/dark-systems.md) — sold-star variant:
   02_05 and 03_02 rebaked dark; the map marker; rebakes, no code
+- **1.2, free:** chapter 4, the collapsed body, closes Part One — an idea until 1.1 ships
+  ([later chapters](../ideas/later-chapters.md), [release](../design/release.md) §Store framing)
 
 - Ideas (not plans): [docs/ideas](../ideas/README.md).
 

@@ -57,7 +57,8 @@ namespace DigitalLove.Game.Flow
                 return;
 
             PuzzleData[] levels = RunMap.ReadLevels(levelSelector);
-            PuzzleMap map = RunMap.Build(levels, progress);
+            int futureSize = levelSelector.GetPostStoryLevels<PuzzleData>().Count;
+            PuzzleMap map = RunMap.BuildEnding(levels, progress, futureSize);
             endingView.Play(map, ReturnToMap);
         }
 

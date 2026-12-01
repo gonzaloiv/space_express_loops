@@ -21,13 +21,28 @@ namespace DigitalLove.Game.PuzzleSelection
 
         // Each chapter is its own system on the map, so an episode reads as a place.
         public static PuzzleMap Build(
-            IReadOnlyList<PuzzleData> levels, RunProgress progress, int focusIndex = -1)
+            IReadOnlyList<PuzzleData> levels, RunProgress progress, int focusIndex = -1) =>
+            Build(levels, progress, focusIndex, 0);
+
+        // The ending's map reserves the next chapter's share on the arc, so the story systems sit
+        // exactly where the next map puts them and the dim slot becomes that chapter. No job is added.
+        public static PuzzleMap BuildEnding(
+            IReadOnlyList<PuzzleData> levels, RunProgress progress, int futureSize,
+            int focusIndex = -1) =>
+            Build(levels, progress, focusIndex, futureSize);
+
+        private static PuzzleMap Build(
+            IReadOnlyList<PuzzleData> levels, RunProgress progress, int focusIndex, int futureSize)
         {
             List<string> ids = new();
             List<int> sizes = new();
             GroupChapters(levels, ids, sizes);
 
-            PuzzleMapLayout layout = PuzzleMapLayout.Systems(sizes);
+            List<int> layoutSizes = new(sizes);
+            if (futureSize > 0)
+                layoutSizes.Add(futureSize);
+            PuzzleMapLayout layout = PuzzleMapLayout.Systems(layoutSizes);
+
             MapChapter[] chapters = new MapChapter[ids.Count];
             int start = 0;
             for (int i = 0; i < ids.Count; i++)
@@ -36,7 +51,11 @@ namespace DigitalLove.Game.PuzzleSelection
                 start += sizes[i];
             }
 
-            return PuzzleMap.FromLevels(levels, progress, layout, chapters, focusIndex);
+            FutureSystem future = futureSize > 0
+                ? new FutureSystem(layout.Centre(ids.Count), layout.Radius(ids.Count))
+                : default;
+            return PuzzleMap.FromLevels(
+                levels, progress, layout, chapters, focusIndex, future);
         }
 
         // Consecutive jobs with the same chapter id ("02" of "02_03") form one group.

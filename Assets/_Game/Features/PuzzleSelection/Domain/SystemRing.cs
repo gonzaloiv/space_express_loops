@@ -29,15 +29,19 @@ namespace DigitalLove.Game.PuzzleSelection
             return flat.sqrMagnitude < Radius * Radius;
         }
 
-        public static SystemRing[] For(PuzzleMap map, float margin)
+        public static SystemRing[] For(PuzzleMap map, float margin, bool includeFuture = false)
         {
-            SystemRing[] rings = new SystemRing[map.Chapters.Count];
-            for (int i = 0; i < rings.Length; i++)
+            bool hasFuture = includeFuture && map.Future.Has;
+            int count = map.Chapters.Count + (hasFuture ? 1 : 0);
+            SystemRing[] rings = new SystemRing[count];
+            for (int i = 0; i < map.Chapters.Count; i++)
             {
                 MapChapter chapter = map.Chapters[i];
                 rings[i] = new SystemRing(chapter.Centre, Reach(map, chapter) + margin);
             }
 
+            if (hasFuture)
+                rings[count - 1] = new SystemRing(map.Future.Centre, map.Future.Radius + margin);
             return rings;
         }
 

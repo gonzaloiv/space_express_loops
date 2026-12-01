@@ -6,8 +6,9 @@ the freelance contracts.
 
 ## The shape: two parts (decided 2026-11-30, for now)
 
-**Part one, Space: chapters 1–4.** Chapters 1–3 ship in the store release; chapter 4 is more broken
-space and closes the part. **Part two, Time: chapters 5–6.** Time is already promised in the game (the
+**Part one, Space: chapters 1–4.** Chapters 1–3 ship in the store release (1.0); chapter 4 is more
+broken space and closes the part, as the **free 1.2 update** (decided 2026-12-01,
+[release](../design/release.md) §Store framing). **Part two, Time: chapters 5–6.** Time is already promised in the game (the
 ending's slogan, *"Today the space. Tomorrow the time."*, and `sector_wire_20`, *TIME WRAP PROTOTYPE
 DELAYED*), so it is the second half, not one chapter. Fragile cargo and stops are no longer chapters:
 they can be modifiers inside the time chapters or freelance contracts.

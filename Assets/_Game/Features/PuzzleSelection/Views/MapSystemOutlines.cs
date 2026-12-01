@@ -21,15 +21,20 @@ namespace DigitalLove.Game.PuzzleSelection
 
         private ViewPool<LineRenderer> pool;
         private PuzzleMap shown;
+        private bool futureRequested;
+        private bool futureShown;
         private int used;
 
         private ViewPool<LineRenderer> Pool =>
             pool ??= new ViewPool<LineRenderer>(prototype, prototype.transform.parent, "System Outline", null);
 
+        // The ending reveals the next chapter's ring after its incoming contract.
+        public void ShowFuture(bool value) => futureRequested = value;
+
         private void LateUpdate()
         {
             PuzzleMap map = view.CurrentMap;
-            if (map != shown)
+            if (map != shown || futureRequested != futureShown)
                 Build(map);
 
             if (map != null)
@@ -39,17 +44,20 @@ namespace DigitalLove.Game.PuzzleSelection
         private void OnDisable()
         {
             shown = null;
+            futureRequested = false;
+            futureShown = false;
             HideFrom(0);
         }
 
         private void Build(PuzzleMap map)
         {
             shown = map;
+            futureShown = futureRequested;
             prototype.enabled = false;
             used = 0;
-            if (map != null && map.Chapters.Count > 1)
+            if (map != null && (map.Chapters.Count > 1 || (futureShown && map.Future.Has)))
             {
-                SystemRing[] rings = SystemRing.For(map, margin);
+                SystemRing[] rings = SystemRing.For(map, margin, futureShown);
                 for (int i = 0; i < rings.Length; i++)
                     AddRing(rings, i);
             }

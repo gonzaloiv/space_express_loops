@@ -996,6 +996,22 @@ MonoBehaviour:
     m_Localized: Seat two stays open. That is the whole plan.
     m_Metadata:
       m_Items: []
+  - m_Id: 7610346165001
+    m_Localized: '> INCOMING: CONTRACT 04-01'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610346165002
+    m_Localized: "> SECTOR NOT MAPPED \xB7 HOLD"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610346165003
+    m_Localized: UNMAPPED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610346165004
+    m_Localized: END OF PART ONE
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

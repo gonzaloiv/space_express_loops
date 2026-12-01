@@ -9,16 +9,18 @@ namespace DigitalLove.Game.PuzzleSelection
         private readonly JobEntry[] entries;
         private readonly Vector3[] positions;
         private readonly MapChapter[] chapters;
+        private readonly FutureSystem future;
         private readonly int focusIndex;
         private int selectedIndex;
 
         private PuzzleMap(
             JobEntry[] entries, Vector3[] positions, MapChapter[] chapters, int selectedIndex,
-            int focusIndex)
+            int focusIndex, FutureSystem future)
         {
             this.entries = entries;
             this.positions = positions;
             this.chapters = chapters ?? System.Array.Empty<MapChapter>();
+            this.future = future;
             this.focusIndex = focusIndex >= 0 && focusIndex < entries.Length ? focusIndex : -1;
             this.selectedIndex = entries.Length > 0
                 ? Mathf.Clamp(selectedIndex, 0, entries.Length - 1)
@@ -28,6 +30,9 @@ namespace DigitalLove.Game.PuzzleSelection
         public int Count => entries.Length;
 
         public IReadOnlyList<MapChapter> Chapters => chapters;
+
+        // The next chapter's preview slot; absent on a normal map.
+        public FutureSystem Future => future;
 
         // The route's hop between two systems: the job that opens a new chapter.
         public bool StartsChapter(int index)
@@ -131,14 +136,15 @@ namespace DigitalLove.Game.PuzzleSelection
 
         public static PuzzleMap FromLevels(
             IReadOnlyList<PuzzleData> levels, RunProgress progress, PuzzleMapLayout layout,
-            MapChapter[] chapters = null, int focusIndex = -1)
+            MapChapter[] chapters = null, int focusIndex = -1, FutureSystem future = default)
         {
             JobEntry[] entries = RunJobs.FromLevels(levels, progress);
             Vector3[] positions = new Vector3[entries.Length];
             for (int i = 0; i < entries.Length; i++)
                 positions[i] = layout.At(i);
 
-            return new PuzzleMap(entries, positions, chapters, progress.CurrentIndex, focusIndex);
+            return new PuzzleMap(
+                entries, positions, chapters, progress.CurrentIndex, focusIndex, future);
         }
 
         private bool IsInRange(int index) => index >= 0 && index < entries.Length;

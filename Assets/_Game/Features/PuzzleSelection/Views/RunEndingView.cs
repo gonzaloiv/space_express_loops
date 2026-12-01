@@ -25,11 +25,20 @@ namespace DigitalLove.Game.PuzzleSelection
         [SerializeField] private SynthPatch typeCue;
         [SerializeField] private string[] jimKeys;
         [SerializeField] private string consoleKey;
+        [SerializeField] private MapSystemOutlines mapOutlines;
+        [SerializeField] private MapFutureSystemView futureView;
+        [SerializeField] private GameObject endCardRoot;
+        [SerializeField] private TMP_Text endCard;
+        [SerializeField] private string incomingLine1Key;
+        [SerializeField] private string incomingLine2Key;
+        [SerializeField] private string endCardKey;
         [SerializeField, Min(0f)] private float nodeSecs = 0.14f;
         [SerializeField, Min(0f)] private float finishSecs = 0.35f;
         [SerializeField, Min(0f)] private float charsPerSec = 40f;
         [SerializeField, Min(0f)] private float lineHoldSecs = 0.3f;
         [SerializeField, Min(0f)] private float typeGapSecs = 0.06f;
+        [SerializeField, Min(0f)] private float systemHoldSecs = 1.5f;
+        [SerializeField, Min(0f)] private float endCardHoldSecs = 2f;
 
         private Coroutine sequence;
         private Action onComplete;
@@ -52,6 +61,9 @@ namespace DigitalLove.Game.PuzzleSelection
             wasShowAll = mapView.ShowAll;
             revealed = false;
             root.SetActive(true);
+            endCardRoot.SetActive(false);
+            futureView.Hide();
+            mapOutlines.ShowFuture(false);
             total.gameObject.SetActive(false);
             console.text = string.Empty;
             title.SetActive(false);
@@ -90,7 +102,50 @@ namespace DigitalLove.Game.PuzzleSelection
                 console, int.MaxValue, charsPerSec, OnTyped);
             yield return WaitWhilePaused();
             sequence = null;
-            ttsPresenter.Play(jimKeys, Finish);
+            ttsPresenter.Play(jimKeys, PlayHook);
+        }
+
+        // Jim's last line has finished; the incoming contract and the next system close the part.
+        private void PlayHook()
+        {
+            if (!playing)
+                return;
+
+            ttsPresenter.HidePanel();
+            sequence = StartCoroutine(PlayHookSequence());
+        }
+
+        private IEnumerator PlayHookSequence()
+        {
+            yield return TypeIncoming();
+            yield return WaitUnpaused(lineHoldSecs);
+            mapOutlines.ShowFuture(true);
+            futureView.Show(mapView.CurrentMap.Future);
+            yield return WaitUnpaused(systemHoldSecs);
+            yield return ShowEndCard();
+            yield return WaitUnpaused(endCardHoldSecs);
+            sequence = null;
+            Finish();
+        }
+
+        private IEnumerator TypeIncoming()
+        {
+            console.text = IncomingText();
+            console.maxVisibleCharacters = 0;
+            yield return TerminalTypewriter.RevealTo(console, int.MaxValue, charsPerSec, OnTyped);
+        }
+
+        private string IncomingText() =>
+            LocalizationUtil.GetValue(TableName, incomingLine1Key) + "\n" +
+            LocalizationUtil.GetValue(TableName, incomingLine2Key);
+
+        private IEnumerator ShowEndCard()
+        {
+            title.SetActive(false);
+            endCardRoot.SetActive(true);
+            endCard.text = LocalizationUtil.GetValue(TableName, endCardKey);
+            endCard.maxVisibleCharacters = 0;
+            yield return TerminalTypewriter.RevealTo(endCard, int.MaxValue, charsPerSec, OnTyped);
         }
 
         private IEnumerator WaitWhilePaused()
@@ -128,6 +183,9 @@ namespace DigitalLove.Game.PuzzleSelection
         {
             playing = false;
             mapView.StopRunEnding();
+            futureView.Hide();
+            mapOutlines.ShowFuture(false);
+            endCardRoot.SetActive(false);
             if (sequence != null)
             {
                 StopCoroutine(sequence);

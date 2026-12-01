@@ -895,6 +895,22 @@ MonoBehaviour:
     m_Key: run_ending_jim_03_win
     m_Metadata:
       m_Items: []
+  - m_Id: 7610346165001
+    m_Key: run_ending_incoming_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610346165002
+    m_Key: run_ending_incoming_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610346165003
+    m_Key: run_ending_unmapped_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610346165004
+    m_Key: run_ending_end_card
+    m_Metadata:
+      m_Items: []
   - m_Id: 6237766775078912
     m_Key: chapter_90_title
     m_Metadata:

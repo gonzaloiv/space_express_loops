@@ -24,6 +24,14 @@ the first ten keeps its stars.
   for `90_04` / `90_09`).
 - A player who finished the story before the update will not replay 02_05 / 03_02, so the card line
   carries the joke for them.
+- **Broken bodies in freelance (2026-12-01).** None of the launch ten use chapter 3's anchors or
+  repulsors. Convert two or three of this update's rows to body briefs: they are new puzzles from
+  mechanics the player already knows, for bake time only. What bakes, from chapter 3
+  ([broken bodies](../../solutions/bake/broken-bodies.md)): single-ship anchors on the chord bake
+  easily; a repulsor needs **one zone** (`PushesNeedOneZone`) and is field-sensitive, so scan more
+  seeds; a body fleet bakes only through the body-aware anchor choice and costs ~150 s CPU a seed.
+  Start with the singles (`90_11` takes a repulsor as a Clear, like 03_03; `90_12` an anchor), and
+  keep the dark `90_13` / `90_17` sunless rather than adding bodies to them.
 
 ## Units
 
