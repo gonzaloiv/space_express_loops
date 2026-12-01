@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889858
-    m_Localized: The star is not a planet. It bends the same way. Stellar mass is included in your licence.
+    m_Localized: The star is not a planet. It bends space all the same. Stellar mass is included in your licence.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889860
@@ -79,7 +79,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889873
-    m_Localized: a pre-paid 2038 funeral urn
+    m_Localized: a prepaid 2038 funeral urn
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889874
@@ -253,7 +253,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610341969934
-    m_Localized: Madame Fink sent a thank you note. It is mostly complaints.
+    m_Localized: Madame Fink sent a thank-you note. It is mostly complaints.
     m_Metadata:
       m_Items: []
   - m_Id: 7610341969933
@@ -273,7 +273,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610341969926
-    m_Localized: Fuel for the launch, none after. The ledger is happy.
+    m_Localized: The star did the work. The ledger is happy.
     m_Metadata:
       m_Items: []
   - m_Id: 7610341969925
@@ -341,7 +341,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889891
-    m_Localized: Welcome, new employee. One push at launch, then the field steers. Wrap from any room.
+    m_Localized: Welcome, new employee. One push at launch, then the field steers it. Wrap from any room.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889893
@@ -405,7 +405,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889909
-    m_Localized: Bad news. Our green initiative is just me selling two delivery slots under the same safe limit.
+    m_Localized: Bad news. Nobody has asked how.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889910
@@ -521,7 +521,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164267
-    m_Localized: Two ships, one origin; bend near the start. Late is still late, times two.
+    m_Localized: Two ships, one origin. Bend near the start. Late is still late, times two.
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164268
@@ -697,7 +697,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524234
-    m_Localized: An anchored body ignores the Wrap. Route around it; the audit is not your concern.
+    m_Localized: An anchored body does not answer the Wrap. The audit is not your concern.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524235
@@ -761,7 +761,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524250
-    m_Localized: A repulsor pushes, not pulls. Shrink it to open the gap. All pushes are billed.
+    m_Localized: A repulsor pushes, not pulls. All pushes are billed.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524251
@@ -777,7 +777,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524254
-    m_Localized: A planet that pushes. The audit form has no box for that. I ticked "other".
+    m_Localized: A planet that pushes. The audit form has no box for that. I ticked “other”.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524255
@@ -865,7 +865,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524276
-    m_Localized: Three ships, one origin. Every broken body in the sector between us and them.
+    m_Localized: Three ships, one origin. Every broken body in the sector is between us and them.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524277
@@ -878,10 +878,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6176721209524279
     m_Localized: The auditor says the numbers add up. That is what worries me.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524280
-    m_Localized: The bodies are still broken. The deliveries still land.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524281
@@ -978,6 +974,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6237766825410581
     m_Localized: '> NEW JOBS. NO BRIEFING. SAME SAFE LIMIT.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610341969951
+    m_Localized: That was seat two's first job. Seat two has not had many.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610346164230
+    m_Localized: The tech team wants to give us more work. I want to keep the lights on. Same thing, apparently.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524282
+    m_Localized: The museum counted the cracks. There is one more than catalogued.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6176721209524283
+    m_Localized: Seat two stays open. That is the whole plan.
     m_Metadata:
       m_Items: []
   references:

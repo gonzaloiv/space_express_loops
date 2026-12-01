@@ -262,12 +262,12 @@ contract, not the dialogue.
 
 | # | Client | Cargo | Manual entry |
 |---|---|---|---|
-| 1 | Blödmeyer & Sons (no sons) | a pallet of refurbished 2019 copper valves | "Welcome, new employee. One push at launch, then the field steers. Wrap from any room." |
+| 1 | Blödmeyer & Sons (no sons) | a pallet of refurbished 2019 copper valves | "Welcome, new employee. One push at launch, then the field steers it. Wrap from any room." |
 | 2 | The Lighthouse Keepers' Union | one bulb | "The star bends space like any planet. Stellar mass is included in your licence." |
 | 3 | Strait & Narrow Ltd. | a decommissioned school bus (unoccupied) | "Shrink a world to widen the door. Residents are not notified." |
 | 4 | Madame Fink's Discount Gravity | a piano | "Where you work is a decision. Our Space Corp does not reimburse home office expenses." |
 | 5 | The Third Best Bakery | a wedding cake, still warm | "Multi-zone enabled. Stay under the safe limit and nothing tears. No liability if it does." |
-| 6 | Nobody & Co. | a pre-paid 2038 funeral urn | "The field is free. The Wrap is not. Use existing gravity before someone privatizes it." |
+| 6 | Nobody & Co. | a prepaid 2038 funeral urn | "The field is free. The Wrap is not. Use existing gravity before someone privatizes it." |
 | 7 | The Inheritance of Mr. Fink | the sector's final paper birth registry | "The manual was written for this one. Welcome, new employee. There is still no office." |
 
 ### Chapter 2 — the fleet
@@ -279,7 +279,7 @@ stay absurd; the greed is in Jim's opener and receipts, and the manual's fine pr
 
 | # | Client | Cargo | Manual entry |
 |---|---|---|---|
-| 2-1 | Twin Moons Catering | two dinners, one kitchen | "Two ships, one origin; bend near the start. Late is still late, times two." |
+| 2-1 | Twin Moons Catering | two dinners, one kitchen | "Two ships, one origin. Bend near the start. Late is still late, times two." |
 | 2-2 | Two Rival Bakeries | two cakes, one feud | "One cube between two runs. Both ships share the bend; the feud is not our problem." |
 | 2-3 | Halfmoon & Halfmoon | two identical parcels | "Two ships, one limit. The limit is per job, not per ship. Legal checked." |
 | 2-4 | Slightly Used Stars Ltd. | two secondhand fusion cores (slightly dimmed) | "One origin, two promises: bend near the start. Shared failures are billed twice." |
@@ -298,9 +298,9 @@ bills the consequence to the employee. The final entry carries the eleven-years 
 
 | # | Client | Cargo | Manual entry |
 |---|---|---|---|
-| 3-1 | The Museum of Small Disasters | a cracked marble | "An anchored body ignores the Wrap. Route around it; the audit is not your concern." |
+| 3-1 | The Museum of Small Disasters | a cracked marble | "An anchored body does not answer the Wrap. The audit is not your concern." |
 | 3-2 | Two Brothers, One Address | a shared inheritance | "Only one body here is fused. The others are decoys; the limit is not." |
-| 3-3 | The Quiet Hours Union | a night shift | "A repulsor pushes, not pulls. Shrink it to open the gap. All pushes are billed." |
+| 3-3 | The Quiet Hours Union | a night shift | "A repulsor pushes, not pulls. All pushes are billed." |
 | 3-4 | The Gravity Choir | a hymn in three parts | "Grow a repulsor to shove a ship off its line. The push is not free." |
 | 3-5 | The Last Two Customers | the other half of the gift | "Two damaged bodies, one Wrap. One will not move; the other must be paid for." |
 | 3-6 | The Sector Audit Office | the firm's entropy ledger | "Welcome, new employee. No new employee in eleven years. There is still no office." |
