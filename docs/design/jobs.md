@@ -283,7 +283,7 @@ stay absurd; the greed is in Jim's opener and receipts, and the manual's fine pr
 | 2-2 | Two Rival Bakeries | two cakes, one feud | "One cube between two runs. Both ships share the bend; the feud is not our problem." |
 | 2-3 | Halfmoon & Halfmoon | two identical parcels | "Two ships, one limit. The limit is per job, not per ship. Legal checked." |
 | 2-4 | The Bureau of Shared Walls | two doors, one frame | "Both runs cross the same blocker. Shrink it once; the limit stays one number." |
-| 2-5 | Slightly Used Stars Ltd. | two secondhand fusion cores (slightly dimmed) | "One origin, two promises: bend near the start. Shared failures are billed twice." |
+| 2-5 | Slightly Used Stars Ltd. | two secondhand fusion cores (slightly dimmed) | "One origin, two promises: find the shared start. The star was sold separately." |
 | 2-6 | The Last Two Customers | two halves of a gift | "Fix the shared approach once. Our Space Corp values every customer. Both of them." |
 | 2-7 | The Very Small Opera | the orchestra, one live animal | "Every ship draws on the same Wrap. Live cargo travels at its own existential risk." |
 | 2-8 | The Lost and Found Office | a crate of unclaimed umbrellas | "A blocker can hide among planets that only look involved. Read the runs." |
