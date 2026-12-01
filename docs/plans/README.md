@@ -7,9 +7,8 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 ## Now
 
 - **Before the timing pass:** [script pass](in-progress/script-pass.md) — U1–U4 in: on-screen and
-  spoken fixes, the thesis line cut, Jim's want (seat two), the Museum witness on 03_01; clips still
-  to regenerate, the star reactions decided after the headset run. Reasoning and exact lines:
-  [script-pass-notes.md](../reviews/script-pass-notes.md).
+  spoken fixes, the thesis line cut, Jim's want (seat two), the Museum witness on 03_01; clips
+  generated, the sheet mirror and the headset run left, then the star reactions decided.
 - **29 Nov:** [map arc](in-progress/chapter-3-map-arc.md) — chapter systems on an arc around the seat,
   so every job stays in reach; `ArcSpacing = 1` keeps today's spacing
 - **29 Nov:** [anchors](in-progress/chapter-3-anchors.md) — single-ship anchored planets; pinch

@@ -21,6 +21,9 @@ sooner; real players decide what comes next. Chapters beyond 3 are ideas ([later
   run; a chapter opens when the previous one's last job is solved.
 - **Same budget rule everywhere** ([core loop](core-loop.md) §3). Difficulty comes from scramble, planet
   count and depth, never a tighter budget.
+- **No revenue gate (2026-12-01).** Chapters open on solves, never on money: a revenue goal adds a
+  second tracked number and slides toward the management layer the vision excludes
+  ([vision](vision.md) §5, §8). If a chapter should feel earned, Jim narrates it.
 
 ## Chapter 1 — the Wrap (store release)
 

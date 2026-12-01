@@ -2,11 +2,11 @@
 
 **Status:** now · presentation · updated 2026-12-01 — before the 5 Dec timing pass: the on-screen
 fixes, the spoken fixes and cuts, Jim's want (seat two), one client witness; the star reactions only
-if the headset run asks for them. Lines and clips; code only in U5. U1–U4 in (U4 on 03_01); clips
-still to regenerate.
+if the headset run asks for them. Lines and clips; code only in U5. U1–U4 in (U4 on 03_01) and
+their clips generated; the sheet mirror and U5 remain.
 
-**Related:** [plans board](../README.md) · [notes](../../reviews/script-pass-notes.md) (the reasoning and the exact
-lines) · [story arc](../../solutions/narrative/story-arc.md) (keys, clips, the sheet mirror)
+**Related:** [plans board](../README.md) · [story arc](../../solutions/narrative/story-arc.md) (keys,
+clips, the sheet mirror, and the script's guardrails: show the theme, never say it)
 
 ## Goal
 
@@ -29,7 +29,7 @@ The line sheet mirror is still pending.
 
 ### U1 — on-screen fixes (no clips)
 
-- The notes' §Line fixes, On-screen table: `review_panel_body`, `level_01_06_init_cargo`, the
+- On-screen fixes (values in §Hand-off): `review_panel_body`, `level_01_06_init_cargo`, the
   01_01 / 01_02 / 02_01 manual entries, typographic quotes in `sector_wire_03`/`_10`/`_18` and
   `level_03_03_complete_02`.
 - Change 4: the 03_01 and 03_03 manual entries drop the instruction.
@@ -46,8 +46,8 @@ The line sheet mirror is still pending.
 
 ### U3 — Jim's want (seat two)
 
-- Three new lines (change 1) on 01_01, 01_07 and 03_06, placed in the order the notes give (03_06's
-  after the auditor line, so it is the last word). Keys stay consecutive, no gaps: a job's lines play
+- Three new lines (change 1) on 01_01, 01_07 and 03_06: each before the job's closing line (job 1's
+  map prompt, chapter 1's slogan), and 03_06's after the auditor line, so it is the run's last word. Keys stay consecutive, no gaps: a job's lines play
   sorted by key, so a new line takes the slot it plays in and the lines after it move up one.
 - Exit: keys, clips and downloader entries in; each plays in place in the editor.
 
@@ -64,9 +64,14 @@ The line sheet mirror is still pending.
 - Play 01_01 → 03_06 on the headset: the new lines land, nothing repeats, the arc reads as a turn.
 - Time job 1's receipt: six lines now. If it drags, cut `level_01_01_complete_03` (*"You bend space.
   Ships get through."*) first.
-- Then decide change 6. If yes: three `Global_en` keys + clips, a first-time-per-band hook in
-  `PuzzleCompleteState.Speak` after the job's complete line, skipped for jobs with no stars.
-- Exit: the run done, and change 6 either shipped with a test or dropped in the idea note.
+- Then decide change 6, the star reactions: a 1★ and a 3★ job read the same today. If yes, three
+  `Global_en` keys + clips, played after the job's own complete line, **the first time** the player
+  earns each band (the `HeardJobLines` pattern), never every job; skip jobs with no stars. The hook
+  goes in `PuzzleCompleteState.Speak`. Stars are entropy left, so 3★ is praise:
+  - 3★: *"Hardly touched the margin. The ledger is suspicious."*
+  - 2★: *"It landed. It cost what it cost."*
+  - 1★: *"That cost more than it paid. Do not do the math."*
+- Exit: the run done, and change 6 either shipped with a test or dropped here.
 
 ## Hand-off — clips to create, sheet rows to update
 

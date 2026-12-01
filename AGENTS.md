@@ -29,12 +29,6 @@ A plan is **one sitting of work**, not a roadmap. Keep it to what one agent can 
 - The **plans board** ([`docs/plans/README.md`](docs/plans/README.md)) is the entry point; run
   `docs/check.ps1` after moving files.
 
-## Reviews live in chat
-
-A review is delivered **in the chat**, not as a file: a one-line verdict, then ranked findings with
-`file:line` evidence. Do not create a `docs/reviews/` folder or review documents. When a review changes a
-plan or the code, apply it in the same change and say so in the chat.
-
 ## Commits at unit and plan completion
 
 When a plan unit's exit is met and the automated checks pass — stage only that unit's files and make a

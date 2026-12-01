@@ -49,6 +49,13 @@ entry; job 7 keeps the welcome and "There is still no office".
 **Episode 3 is *the damage*.** Its clients stay absurd; the sector audit is the frame. The six jobs
 and their clients/cargo live in [jobs](../../design/jobs.md) §Chapter 3.
 
+**Show the theme, never say it (script pass, 2026-12-01).** Jim reports and wants (seat two stays
+open); he never states the greed or the damage — the manual, the wire and a client who notices carry
+it. The manual gives the world rule and the fine print, never the solution. Keep: the manual as a
+second voice, *"The field remembers every wrap"*, the damage in the bodies, the absurd client names,
+the unresolved reading, the deadpan receipt template, and *"I'm Jim"* as the one contraction.
+Strings are en-GB (*licence*, *litre*, *colour*); company names may take a plural verb.
+
 **The wire is keyed to solved counts.** `SectorWire.Key(solved)` clamps to `LineCount - 1`; inserting
 a job shifts every later line. Keep `SectorWire.LineCount` in step and re-check the tail when the
 chapter job counts lock. The wire's 22 keys assume 21 story jobs plus the boot line (02_08 was parked

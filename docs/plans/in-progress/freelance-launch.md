@@ -5,7 +5,7 @@
 on the headset. U4 (2026-12-01) rescans `90_05`, which is still a copy of 01_05. The rows, chapter, exit and card keys are in ([jobs](freelance-jobs.md)), and so is the
 track ([track](freelance-track.md)).
 
-**Bakes:** off the editor — U2 (a seed scan and a bake per slot, ~2 attempts each)
+**Bakes:** off the editor — U2 and U4 (a seed scan and a bake per slot, ~2 attempts each)
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
 
 **Related:** [plans board](../README.md) · [jobs](freelance-jobs.md) · [track](freelance-track.md) ·
@@ -41,11 +41,12 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - **90_03 exception (2026-11-30).** The launch Clear single uses `SunRule.OutOfZone`, not
   `NoSunAnswer`: a centred sun plus Clear could not meet `NoSunAnswer` at a fair window (the 200-seed
   best was 0.055). It follows 01_03's Clear rule; the other singles keep the jobs plan's rule.
-- **90_05 is not a repeat (2026-12-01, replaces the 2026-11-30 exception).** It shipped as a copy of
-  01_05 (seed 140, the taught field), which a player fresh from the story recognises in a 40-job
-  game. Its stored window is `0.020` (`Answers/90_05.asset`), four times tighter than the `0.080`
-  that made job 4 a retune. The two tries so far kept a centred sun and 10 planets: Ring (best
-  `0.000`) and a fresh Spiral (`0.010`). U4 rescans it with a changed brief; the repeat does not ship.
+- **90_05 is not a repeat (2026-12-01, replaces the 2026-11-30 exception).** It shares 01_05's
+  brief and seed (`Seed 140`, Spiral, 10 planets, two zones), but the baked field is not 01_05's: the
+  assets and answers differ. Its stored window is `0.020` (`Answers/90_05.asset`), under the `0.02`
+  pass rule, four times tighter than the `0.080` that made job 4 a retune. The two tries so far kept
+  a centred sun and 10 planets: Ring (best `0.000`) and a fresh Spiral (`0.010`). U4 rescans it with a
+  changed brief for a wider window.
 - **Lit cards for 90_04/90_09 (local 2026-11-30, remote pending).** The English cargo values are now
   "two secondhand cores, star included" (`90_04`) and "two ships, one system, star included" (`90_09`);
   the clients stay Slightly Used Stars Ltd. Put the same two values on the remote sheet before the next
@@ -127,20 +128,26 @@ Ten freelance contracts that play well, open on the map after the story's ending
 
 ### U4 — rescan 90_05 (off the editor)
 
-- Keep the slot's lesson (a two-zone single, `Zones = 2`, `Translatable`), change the field. Try in
-  order, a 200-seed scan each (a single-ship seed is ~0.9 s, so minutes per brief):
+- Keep the slot's lesson (a two-zone single, `Zones = 2`, `Translatable`), change the field. Reset
+  `Seed = 0` for the scan (`PuzzleJobSeedScan` scans from the contract's `Seed`), add
+  `MinScaleDelta = 0.15f` (the cube must scale, as in `90_01`/`90_02`), and try in order, 200 seeds
+  each (seeds 0–199; 200 not the 100-seed retune, because the bar is 0.15 and there are three briefs;
+  a single-ship seed is ~0.9 s, so minutes per brief):
   1. **Edge sun:** `SunPlacement = OffCorridor` (the freelance norm), keep `OutOfZone`, 10 planets,
-     `Spiral`. Moving the star off the corridor should free the window the centred sun pinches.
+     `Spiral`. The corridor is picked without the sun, then the star is placed at the rim; the scan
+     decides whether that widens the window.
   2. **Cluster** (01_06's shape), edge sun.
   3. **12 planets**, edge sun, the better of the two shapes.
-- Pass: window `≥ 0.15` (job 4's target) and a scale delta the cube reaches (`≤ 0.5`). Read the scan's
-  `window` before pinning (U2's rule).
-- Fallback if no brief passes: give the slot another single-ship brief for launch (not a two-zone
-  single), and leave the two-zone single to the update's `90_12` (12 planets, two zones, two routes).
-- Same slot, already listed: pin, bake on `bake`, merge back; `90.asset` does not change. Run
-  `ShippedJobs_MeetTheContract`. Update this plan's U2 pin list and the jobs plan's `90_05` exception
-  ([jobs](freelance-jobs.md) §Sun placement).
-- Exit: `90_05`'s field is not 01_05's, its window is `≥ 0.15`, and it plays fair on the headset.
+- Pass: window `≥ 0.15` (job 4's target) and `0.15 ≤ scale delta ≤ 0.5` (the cube reaches it). Read the
+  scan's `window` before pinning (U2's rule).
+- Fallback if no brief passes: set `Zones = 1` and give the slot another single-ship brief for launch
+  (not a two-zone single), and leave the two-zone single to the update's `90_12` (12 planets, two
+  zones, two routes).
+- Same slot, already listed (`Pending = false`): pin, bake on `bake`, merge back; `90.asset` does not
+  change and there is no third commit. Run `ShippedJobs_MeetTheContract`. Update this plan's U2 pin
+  list and the jobs plan's `90_05` exception ([jobs](freelance-jobs.md) §Sun placement).
+- Exit: `90_05`'s window is `≥ 0.15` with a scale delta in `0.15–0.5`, and it plays fair on the
+  headset.
 
 ## Manual check (headset)
 
