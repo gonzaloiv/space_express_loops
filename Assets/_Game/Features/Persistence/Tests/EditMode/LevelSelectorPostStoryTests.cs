@@ -53,6 +53,16 @@ namespace DigitalLove.Game.Persistence.Tests
             Assert.AreEqual("90_02", levels[1].id);
         }
 
+        [Test]
+        public void IsPostStory_IsTrueForThePostStoryChapterOnly()
+        {
+            LevelSelector selector = Selector();
+
+            Assert.IsTrue(selector.IsPostStory(selector.GetLevelData<PuzzleData>("90_01")));
+            Assert.IsFalse(selector.IsPostStory(selector.GetLevelData<PuzzleData>("01_01")));
+            Assert.IsFalse(selector.IsPostStory(null));
+        }
+
         private LevelSelector Selector() =>
             fixtures.SelectorWithPostStory(
                 new[] { fixtures.Puzzle("01_01"), fixtures.Puzzle("01_02") },

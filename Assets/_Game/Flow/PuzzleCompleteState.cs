@@ -90,13 +90,26 @@ namespace DigitalLove.Game.Flow
 
         private void Speak(PuzzleData puzzle, bool solved)
         {
-            string cue = solved ? puzzle.CompleteKey : puzzle.FailKey;
             if (solved)
-                ttsPresenter.Play(new[] { cue }, ReturnWhenSaved);
-            else if (HeardJobLines.In(memoryDataClient).FirstTime(cue))
+            {
+                ttsPresenter.Play(new[] { CompleteCue(puzzle) }, ReturnWhenSaved);
+                return;
+            }
+
+            string cue = puzzle.FailKey;
+            if (HeardJobLines.In(memoryDataClient).FirstTime(cue))
                 ttsPresenter.Play(new[] { cue }, Restart);
             else
                 Restart();
+        }
+
+        // The job's own complete lines, or a shared sign-off for a post-story job that has none.
+        private string CompleteCue(PuzzleData puzzle)
+        {
+            if (ttsPresenter.HasLines(puzzle.CompleteKey) || !levelSelector.IsPostStory(puzzle))
+                return puzzle.CompleteKey;
+
+            return FreelanceSignOff.KeyFor(levelSelector.GetLevelOrdinal(puzzle));
         }
 
         private JobOpenResult RecordLateAndOpen(PuzzleData puzzle)

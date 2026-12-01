@@ -20,6 +20,9 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **1 Dec:** [broken bodies look](in-progress/broken-bodies-look.md) — anchors become dark broken rock
   (a LowPolySpace mesh), repulsors a pale rimmed planet with no ring, some plain planets grey; U1–U4
   in and reviewed; next the headset read (U5)
+- **1 Dec:** [freelance voice](in-progress/freelance-voice.md) — U1–U2 code in: the card shows on
+  graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; the six lines and clips
+  wait on the sheet mirror
 
 ## Next
 

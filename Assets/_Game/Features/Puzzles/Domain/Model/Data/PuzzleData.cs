@@ -78,6 +78,10 @@ namespace DigitalLove.Game.SpaceShaping
 
         public bool HasGoalLine => !string.IsNullOrEmpty(goalLineKey);
 
+        // The in-run contract card: a story job always shows it; a noIntro job shows it only when
+        // graded (job 1 skips both the intro and the card).
+        public bool ShowsContract => !noIntro || !noGrade;
+
         public ZoneConditions ToZoneConditions() =>
             new(translatable, resizable, Endpoints.ToArray());
 

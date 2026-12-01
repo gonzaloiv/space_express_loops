@@ -99,7 +99,7 @@ namespace DigitalLove.Game.Flow
 
         private void ShowContract(PuzzleData puzzle, int manualOrdinal)
         {
-            if (!puzzle.noIntro)
+            if (puzzle.ShowsContract)
                 contractCard.ShowInstant(puzzle, true, manualOrdinal);
         }
 
