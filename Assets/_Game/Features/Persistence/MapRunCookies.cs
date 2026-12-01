@@ -17,9 +17,11 @@ namespace DigitalLove.Game.Persistence
         {
             PuzzleData[] story = RunMap.ReadLevels(selector);
             RunProgress storyProgress = RunProgressCookies.Build(selector, playerData);
+            bool ended = RunProgressCookies.HasSeenEnding(playerData, storyProgress.Count);
+            int future = ended ? UnmappedShare(story) : 0;
             bool[] boardOpened = BoardGate.Opened(selector, playerData);
             if (!BoardGate.AnyOpen(boardOpened))
-                return new MapRun(story, storyProgress, -1);
+                return new MapRun(story, storyProgress, -1, future);
 
             List<PuzzleData> board = selector.GetPostStoryLevels<PuzzleData>();
             PuzzleData[] levels = CombineLevels(story, board);
@@ -29,11 +31,30 @@ namespace DigitalLove.Game.Persistence
             ReadSolves(playerData.GetLevelCompleteCookies(), levels, solved, stars);
             LateDeliveryCookies.Read(playerData, levels, late);
             bool[] opened = CombineOpened(storyProgress, boardOpened);
-            bool ended = RunProgressCookies.HasSeenEnding(playerData, storyProgress.Count);
             int focus = ended ? BoardFocus(story.Length, solved, opened) : StoryFocus(storyProgress);
             RunProgress progress = RunProgress.FromOpened(
                 levels.Length, focus, solved, new RunTallies(stars, late), opened);
-            return new MapRun(levels, progress, focus, ended ? board.Count : 0);
+            return new MapRun(levels, progress, focus, future);
+        }
+
+        // The unmapped system is the next chapter, so it takes an average story chapter's share of
+        // the arc: the story's jobs over its chapters. It does not follow the board, which grows.
+        private static int UnmappedShare(PuzzleData[] story)
+        {
+            int chapters = 0;
+            string previous = null;
+            for (int i = 0; i < story.Length; i++)
+            {
+                if (story[i] == null || string.IsNullOrEmpty(story[i].id))
+                    continue;
+
+                string chapter = LevelData.GetChapterId(story[i].id);
+                if (chapter != previous)
+                    chapters++;
+                previous = chapter;
+            }
+
+            return chapters > 0 ? System.Math.Max(1, (story.Length + chapters / 2) / chapters) : 0;
         }
 
         // The board bulletin plays once per save, on the first map with an open contract.

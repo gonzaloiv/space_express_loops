@@ -90,6 +90,29 @@ namespace DigitalLove.Game.Persistence.Tests
             Assert.IsFalse(BoardGate.Opened(selector, playerData)[0]);
         }
 
+        // The story's only sunless job is a single (a lit 02_05, a dark 03_02): a dark fleet waits for
+        // its chapter instead of staying shut for want of one job with both traits.
+        [Test]
+        public void Opened_TraitsAreCheckedApart_ADarkFleetWaitsForTheLatestChapter()
+        {
+            LevelSelector selector = fixtures.SelectorWithChapters(
+                new[]
+                {
+                    fixtures.Chapter("01", fixtures.Puzzle("01_01")),
+                    fixtures.Chapter("02", fixtures.Puzzle("02_01", ships: 2)),
+                    fixtures.Chapter("03", fixtures.Puzzle("03_01", sun: false))
+                },
+                new[] { fixtures.Chapter("90", fixtures.Puzzle("90_13", ships: 2, sun: false)) });
+            PlayerData playerData = new();
+            Complete(playerData, "01_01", "02_01");
+
+            Assert.IsFalse(BoardGate.Opened(selector, playerData)[0]);
+
+            fixtures.AddComplete(playerData, "03_01", 1);
+
+            Assert.IsTrue(BoardGate.Opened(selector, playerData)[0]);
+        }
+
         private LevelSelector Selector() =>
             fixtures.SelectorWithChapters(
                 new[]

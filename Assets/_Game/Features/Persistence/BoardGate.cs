@@ -6,9 +6,10 @@ using DigitalLove.Game.SpaceShaping;
 
 namespace DigitalLove.Game.Persistence
 {
-    // A freelance contract opens once the story has taught what it uses: the story chapter holding
-    // the first story job that covers it is passed. A job covers a contract when it has at least its
-    // ships and every trait the contract uses. A contract the story never covers stays shut.
+    // A freelance contract opens once the story has shown everything it uses: for each trait (its
+    // ship count, an anchor, a repulsor, no sun) find the story's first job with it, and wait for
+    // the latest of those jobs' chapters to be passed. Traits are checked apart, so a contract never
+    // hangs on one story job keeping a mix. A trait the story never shows keeps it shut.
     public static class BoardGate
     {
         public static bool[] Opened(LevelSelector selector, PlayerData playerData)
@@ -42,33 +43,56 @@ namespace DigitalLove.Game.Persistence
             return chapter != null && selector.IsChapterPassed(chapter, cookies);
         }
 
+        // The chapter of the latest trait's first story job; null when the story never shows one.
         private static string TeachingChapter(PuzzleData[] story, PuzzleData contract)
         {
             if (contract == null)
                 return null;
 
+            int last = FirstShowing(story, contract, Trait.Ships);
+            if (contract.HasAnchor)
+                last = Latest(last, FirstShowing(story, contract, Trait.Anchor));
+            if (contract.HasRepulsor)
+                last = Latest(last, FirstShowing(story, contract, Trait.Repulsor));
+            if (!contract.HasSun)
+                last = Latest(last, FirstShowing(story, contract, Trait.Sunless));
+
+            return last >= 0 ? LevelData.GetChapterId(story[last].id) : null;
+        }
+
+        private static int FirstShowing(PuzzleData[] story, PuzzleData contract, Trait trait)
+        {
             for (int i = 0; i < story.Length; i++)
             {
                 PuzzleData level = story[i];
-                if (level != null && !string.IsNullOrEmpty(level.id) && Covers(level, contract))
-                    return LevelData.GetChapterId(level.id);
+                if (level != null && !string.IsNullOrEmpty(level.id) && Shows(level, contract, trait))
+                    return i;
             }
 
-            return null;
+            return -1;
         }
 
-        private static bool Covers(PuzzleData story, PuzzleData contract)
+        private static bool Shows(PuzzleData level, PuzzleData contract, Trait trait)
         {
-            if (story.ShipCount < contract.ShipCount)
-                return false;
-            if (contract.HasAnchor && !story.HasAnchor)
-                return false;
-            if (contract.HasRepulsor && !story.HasRepulsor)
-                return false;
-            if (!contract.HasSun && story.HasSun)
-                return false;
+            if (trait == Trait.Ships)
+                return level.ShipCount >= contract.ShipCount;
+            if (trait == Trait.Anchor)
+                return level.HasAnchor;
+            if (trait == Trait.Repulsor)
+                return level.HasRepulsor;
 
-            return true;
+            return !level.HasSun;
+        }
+
+        // A missing trait (-1) keeps the contract shut.
+        private static int Latest(int a, int b) => a < 0 || b < 0 ? -1 : (a > b ? a : b);
+
+        private enum Trait
+        {
+            Ships,
+            Anchor,
+            Repulsor,
+            Sunless,
         }
     }
 }

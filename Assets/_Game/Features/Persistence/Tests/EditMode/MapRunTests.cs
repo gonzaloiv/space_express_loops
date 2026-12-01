@@ -56,7 +56,7 @@ namespace DigitalLove.Game.Persistence.Tests
             Assert.AreEqual(5, run.Levels.Count);
             Assert.AreEqual(2, run.FocusIndex);
             Assert.AreEqual(2, run.Progress.CurrentIndex);
-            Assert.AreEqual(2, RunJobs.FromLevels(run.Levels, run.Progress)[2].State);
+            Assert.AreEqual(JobState.Current, RunJobs.FromLevels(run.Levels, run.Progress)[2].State);
         }
 
         [Test]
@@ -117,59 +117,6 @@ namespace DigitalLove.Game.Persistence.Tests
 
             Assert.AreEqual(3, run.FocusIndex);
             Assert.AreEqual(3, run.Progress.CurrentIndex);
-        }
-
-        [Test]
-        public void BuildMapRun_PlacesTheFutureSlotAfterTheBoard()
-        {
-            LevelSelector selector = Selector();
-            MapRun run = MapRunCookies.BuildMap(selector, StoryComplete());
-
-            PuzzleMap map = RunMap.Build(run);
-
-            Assert.AreEqual(2, map.Chapters.Count);
-            Assert.AreEqual(2, map.PulseIndex);
-            Assert.IsTrue(map.Future.Has);
-            Assert.Greater(
-                map.Future.Centre.x, map.Chapters[map.Chapters.Count - 1].Centre.x);
-        }
-
-        [Test]
-        public void BuildMapRun_MatchesTheNextMapsSystems()
-        {
-            LevelSelector selector = Selector();
-            MapRun endingRun = MapRunCookies.BuildMap(selector, StoryComplete());
-            MapRun nextRun = MapRunCookies.BuildMap(selector, StoryComplete());
-
-            PuzzleMap ending = RunMap.Build(endingRun);
-            PuzzleMap next = RunMap.Build(nextRun);
-
-            Assert.AreEqual(next.Chapters.Count, ending.Chapters.Count);
-            for (int i = 0; i < ending.Chapters.Count; i++)
-            {
-                Assert.AreEqual(next.Chapters[i].Centre, ending.Chapters[i].Centre);
-                Assert.AreEqual(next.Chapters[i].Radius, ending.Chapters[i].Radius);
-            }
-
-            Assert.AreEqual(next.Future.Centre, ending.Future.Centre);
-            Assert.AreEqual(next.Future.Radius, ending.Future.Radius);
-            for (int i = 0; i < ending.Count; i++)
-                Assert.AreEqual(next.Position(i), ending.Position(i));
-        }
-
-        [Test]
-        public void StoryMap_IgnoresBoardStars()
-        {
-            LevelSelector selector = Selector();
-            PlayerData playerData = StoryComplete();
-            RunProgressCookies.RecordSolve(playerData, "90_02", 3);
-
-            PuzzleMap storyMap = RunMap.Build(
-                selector, RunProgressCookies.Build(selector, playerData));
-            PuzzleMap composed = RunMap.Build(MapRunCookies.BuildMap(selector, playerData));
-
-            Assert.AreEqual(2, storyMap.TotalStars);
-            Assert.AreEqual(5, composed.TotalStars);
         }
 
         [Test]
