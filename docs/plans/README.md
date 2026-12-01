@@ -26,7 +26,8 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **30 Nov:** [freelance jobs](in-progress/freelance-jobs.md) — U1–U2 done: 20 rows, empty chapter, exit
   prompt, contract test and launch card keys; the rest moved to the two plans below
 - **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 done: all ten baked, enabled and
-  listed; 90_04/90_09 lit cargo local (remote pending); next the headset pass
+  listed; U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), assets on `bake` to merge;
+  90_04/90_09 lit cargo local (remote pending); next the headset pass
 - **30 Nov:** [anchor look](in-progress/chapter-3-anchor-look.md) — anchored planets turn to stone
   (a grey version of their variant); the clamps are cut
 - **30 Nov:** [board opens](in-progress/freelance-unlock.md) — U1–U2 in; push the two keys to the remote

@@ -1,8 +1,9 @@
 # Freelance — the launch ten
 
-**Status:** now · space shaping · updated 2026-11-30 — U1 in: the 21 keys are on the remote sheet and
+**Status:** now · space shaping · updated 2026-12-01 — U1 in: the 21 keys are on the remote sheet and
 `PuzzleFreelanceKeyTests` is green. U2 is 10/10: all ten are baked, enabled and listed. U3 plays them
-on the headset. U4 (2026-12-01) rescans `90_05`, which is still a copy of 01_05. The rows, chapter, exit and card keys are in ([jobs](freelance-jobs.md)), and so is the
+on the headset. U4 in: `90_05` reseeded to 104 (edge sun, window 0.176); the asset merge and the
+headset check remain. The rows, chapter, exit and card keys are in ([jobs](freelance-jobs.md)), and so is the
 track ([track](freelance-track.md)).
 
 **Bakes:** off the editor — U2 and U4 (a seed scan and a bake per slot, ~2 attempts each)
@@ -70,7 +71,7 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - Per slot: `bake.ps1 -Job 90_xx -Mode scan -Seeds 200`, then the three commits above
   (`-Mode bake` on `bake`).
 - Progress (2026-11-30): 10/10 baked and listed — `90_01` 121, `90_02` 268, `90_03` 86, `90_04` 66,
-  `90_05` 140, `90_06` 167, `90_07` 171, `90_08` 82, `90_09` 66, `90_10` 0. `90.asset` lists all ten
+  `90_05` 104, `90_06` 167, `90_07` 171, `90_08` 82, `90_09` 66, `90_10` 0. `90.asset` lists all ten
   in play order; `90.asset` is in `postStoryChapters` (`7d416771`). `bake` = `our-space` at
   `2923595c`.
 - Next, in order:
@@ -127,6 +128,10 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - Exit: the manual check passes and five contracts are timed.
 
 ### U4 — rescan 90_05 (off the editor)
+
+**Landed 2026-12-01:** brief 1 passes: seed 104, window 0.176, scale delta 0.229, start 0.142 (12
+contract passes). Baked; `ShippedJobs_MeetTheContract` green on the bake checkout. The job asset and
+answer are on `bake` (merge pending).
 
 - Keep the slot's lesson (a two-zone single, `Zones = 2`, `Translatable`), change the field. Reset
   `Seed = 0` for the scan (`PuzzleJobSeedScan` scans from the contract's `Seed`), add
