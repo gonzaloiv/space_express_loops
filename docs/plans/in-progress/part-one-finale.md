@@ -1,8 +1,8 @@
 # Part One finale — a hook after the last line
 
 **Status:** now · presentation · updated 2026-12-01 — the release's ending closes on a contract that
-will not open and `END OF PART ONE`, so the run ends on a promise instead of a summary. Lines, a
-console beat and one dim map system; no bake.
+will not open and `END OF PART ONE`. U1 in and reviewed; sheet keys on the board tail, the pause guard
+is in, and the dim nodes have their own material. Next the editor run, then the headset read. No bake.
 
 **Related:** [plans board](../README.md) · [release](../../design/release.md) §Store framing ·
 [later chapters](../../ideas/later-chapters.md) · [story arc](../../solutions/narrative/story-arc.md)
@@ -89,6 +89,32 @@ the player more is coming, inside the fiction, and backs the store's "Part One" 
 - Tests: `FutureSystem` adds no jobs, stars or chapters; the tally and coverage are untouched.
 - Exit: fast suite green; the ending plays the beat in the editor; the placeholder is gone when the
   selection map returns.
+
+## Implementation review (2026-12-01)
+
+U1 is in code and wired (layout seam, beat, ring, authored scene objects, four keys); no bug blocks
+the editor run or the headset read.
+
+### Follow-ups
+
+- **Mirror the four keys to the sheet.** `run_ending_incoming_01`/`_02`, `run_ending_unmapped_title`
+  and `run_ending_end_card` are in `Levels Shared Data.asset` and `Levels_en.asset`, and the board's
+  sheet mirror tail lists them; push them to the remote sheet before the next sync.
+- **The pause guard.** Fixed: `PlayHookSequence` waits for the pause before `TypeIncoming` and before
+  `ShowEndCard` (`95270136`).
+- **The dim nodes had reused the planet greys.** Fixed: the three nodes wear `Future Node.mat`, a dim
+  slate with a low rim, so they do not read as the grey planets now in a field; U2 item 2 confirms the
+  read.
+
+Verified fine: `RunMap.BuildEnding` lays out story sizes + post-story count and `RunEndingState`
+passes `GetPostStoryLevels().Count`; `MapChapterTests` pins no added jobs, chapters or stars, and
+equal story systems, job positions and future slot against the post-ending map; `PlayHook` hides
+Jim's panel and keeps the beat in `sequence`, which ends in `Finish`; `StopSequence` hides the dim
+system, the future ring and the end card on every exit; `MapSystemOutlines` rebuilds on the future
+flag and resets in `OnDisable`, and draws nothing without a `FutureSystem`; "Future System" sits under
+the map root beside the route segments, its fields are wired and its nodes start inactive; the End
+Card sits under the ending canvas; `RunEndingView` 200 lines, `MapFutureSystemView` 41, every method
+under 25.
 
 ### U2 — headset read
 

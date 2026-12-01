@@ -21,8 +21,8 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   (a LowPolySpace mesh), repulsors a pale rimmed planet with no ring, some plain planets grey; U1–U4
   in and reviewed; next the headset read (U5)
 - **1 Dec:** [Part One finale](in-progress/part-one-finale.md) — U1 in and wired: the ending beat, the
-  future slot on the post-story layout, the dim ring/nodes and the `END OF PART ONE` card; next the
-  headset read
+  future slot on the post-story layout, the dim ring/nodes and the `END OF PART ONE` card; reviewed
+  (sheet keys, pause guard, node material); next the headset read
 - **1 Dec:** [freelance voice](in-progress/freelance-voice.md) — U1–U2 code in: the card shows on
   graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; the six lines and clips
   wait on the sheet mirror
@@ -95,7 +95,8 @@ One line each: what is left and where it lands.
 - **The sheet mirror:** push every `Levels_en` and `Global_en` change since 2026-11-25 to the line
   spreadsheet before the next sync, or the sync overwrites them: the story-arc lines, the two fuel lines
   and job 1's manual entry, chapter 2's cards and lines, the wire (two lines dropped since 2026-11-25,
-  22 keys), and the two freelance board bulletin lines.
+  22 keys), the two freelance board bulletin lines, and the four ending keys
+  (`run_ending_incoming_01`/`_02`, `run_ending_unmapped_title`, `run_ending_end_card`).
 - **Jim's repeats (optional):** cut intro lines that say what the card shows; each cut deletes a
   clip and its downloader key. Keep 2-7's `init_02` (which ship carries what).
 
