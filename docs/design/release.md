@@ -23,7 +23,7 @@ The release is **Part One: Space**, sold as a complete part that grows through f
 | Version | Adds | Price |
 |---|---|---|
 | **1.0** (the release) | Chapters 1–3 (21 story jobs) and 10 freelance contracts | ~€4 |
-| **1.1** (free) | 10 more freelance contracts ([freelance update](../plans/backlog/freelance-update.md)) | — |
+| **1.1** (free) | 10 more freelance contracts ([freelance update](../plans/in-progress/freelance-update.md)) | — |
 | **1.2** (free) | Chapter 4, the collapsed body; it closes Part One ([later chapters](../ideas/later-chapters.md)) | — |
 | **Part Two: Time** | Chapters 5–6 | similar to Part One; how it is sold is decided later |
 

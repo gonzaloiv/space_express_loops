@@ -3,8 +3,8 @@
 **Status:** now · flow · updated 2026-12-01 — U1–U2 code in: the card shows on graded `noIntro`
 jobs and Jim signs off from a slot-rotating pool; the six lines, clips and headset read remain.
 
-**Related:** [plans board](../README.md) · [freelance jobs](../in-progress/freelance-jobs.md) ·
-[freelance update](../backlog/freelance-update.md) · [release](../../design/release.md)
+**Related:** [plans board](../README.md) · [freelance board](../../solutions/flow/freelance-board.md) ·
+[freelance update](freelance-update.md) · [release](../../design/release.md)
 
 ## Goal
 
@@ -18,7 +18,7 @@ Jim says one sign-off line when the contract is delivered.
 - **A pool, not per-job lines.** Six shared lines, `freelance_complete_01`…`_06`, in Jim's voice
   booking the side work ("Off the books. Which means on mine."), with no expression suffix so Jim
   stays idle. The 1.1 contracts reuse them; no per-job complete key is authored, so
-  `LaunchCards_HaveNoStoryKeys` keeps guarding the launch ten.
+  `FreelanceCards_HaveNoStoryKeys` keeps guarding the chapter's listed slots.
 - **Pick by slot, stable.** Slot ordinal (`LevelSelector.GetLevelOrdinal`, 1-based) → line
   `((ordinal - 1) % 6) + 1`: a job always says the same line, and consecutive slots differ. The map
   opens every contract, so this does not promise a repeat-free run when slots are skipped (`90_01`

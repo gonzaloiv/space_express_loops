@@ -58,10 +58,20 @@ field agree.
 ~150 s CPU a seed for three ships, against ~132 s for the pristine pass
 ([scan timings](seed-scan-timings.md)).
 
+**Tell the bodies apart by one channel each.** An anchor changes **shape** (a dark broken rock,
+`AnchorRock.fbx`), a repulsor changes **luminance** (`Planet Pale.mat`: near-white with a strong rim,
+no ring). A body never gets both. Both materials are `DigitalLove/VFX/LitRim`, because the pulse and
+the map fade paint `_RimIntensity` and `_BaseColor`; a URP/Lit or emissive body would lose the fade.
+Scale the rock to the rendered size of the variant it replaces, not to the physics radius, so no job
+looks different. A seeded share of grey planets (mid luminance, own rim) keeps the odd bodies from
+being the only odd ones. Rock and pale win over grey. Repaint `baseColor` after every variant pick,
+or a pooled body keeps the last material's colour.
+
 ## Evidence
 
 - Contracts: `PuzzleChapterThreeContracts.cs`; listing `Chapters/03.asset`.
-- Field and look: `SpaceShapingSession.BuildField`, `LatticeWells`, `NodeBody`, `FieldPlanetLook`.
+- Field and look: `SpaceShapingSession.BuildField`, `LatticeWells`, `NodeBody`, `NodeBodyShape`,
+  `FieldPlanetLook`; tests `FieldPlanetGreyTests`.
 - Bake: `PuzzleBrokenBodyChoice`, `PuzzleMultiShipSearch`, `FleetBodyPass`, `PuzzleMultiShipBake`,
   `PuzzleRepulsorCheck`, `PuzzleAnchorCheck`.
 - Tests: `RepulsorFieldTests`, `PuzzleRepulsorCheckTests`, `PuzzleClearFleetTests`, `FleetFieldTests`,

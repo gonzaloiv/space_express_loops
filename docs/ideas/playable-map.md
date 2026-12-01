@@ -32,7 +32,7 @@ broken bodies before the move.
 - The story jobs stay an ordered spine through the galaxy. Optional side puzzles sit near spine nodes
   and open once a neighbour is solved; each uses only lessons the spine has already taught.
 - **The side puzzles may already exist.** The freelance contracts
-  ([freelance jobs](../plans/in-progress/freelance-jobs.md)) open after the story today; placing them
+  ([freelance jobs](../solutions/flow/freelance-board.md)) open after the story today; placing them
   beside the spine nodes that teach their lesson is the cheapest version. The map already shows a
   per-chapter tally (`map_chapter_tally`).
 - **Moving becomes needed.** Finding side puzzles means moving the cube, so the map would teach the

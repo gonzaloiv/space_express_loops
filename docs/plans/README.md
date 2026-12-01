@@ -8,27 +8,26 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 - **30 Nov:** [freelance track](in-progress/freelance-track.md) — U1–U3 in: the post-story selector, the
   composed map and the focus seam; the three fast suites green; the headset checks wait for the jobs
-- **30 Nov:** [freelance jobs](in-progress/freelance-jobs.md) — U1–U2 done: 20 rows, empty chapter, exit
-  prompt, contract test and launch card keys; the rest moved to the two plans below
 - **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 done: all ten baked, enabled and
   listed; U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), baked and merged;
   90_04/90_09 lit cargo local (remote pending); next the headset pass
-- **30 Nov:** [board opens](in-progress/freelance-unlock.md) — U1–U2 in; push the two keys to the remote
-  sheet before the next sync: a once-per-save console bulletin after the ending
-- **1 Dec:** [stake pass](in-progress/stake-pass.md) — kept open for job 4 only: pin seed 158 (window
-  0.166) and bake, then play 01_04 and 01_05; the exit label and the job 3 stars are in
-- **1 Dec:** [broken bodies look](in-progress/broken-bodies-look.md) — anchors become dark broken rock
-  (a LowPolySpace mesh), repulsors a pale rimmed planet with no ring, some plain planets grey; U1–U4
-  in and reviewed; next the headset read (U5)
+- **1 Dec:** [stake pass](in-progress/stake-pass.md) — job 4 baked at seed 158 (window 0.166), contract
+  test green; then play 01_04 and 01_05 on the headset; the exit label and job 3 stars are in
 - **1 Dec:** [Part One finale](in-progress/part-one-finale.md) — U1 in and wired: the ending beat, the
   future slot on the post-story layout, the dim ring/nodes and the `END OF PART ONE` card; reviewed
   (sheet keys, pause guard, node material); next the headset read
 - **1 Dec:** [freelance voice](in-progress/freelance-voice.md) — U1–U2 code in: the card shows on
   graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; the six lines and clips
   wait on the sheet mirror
-- **1 Dec:** [board opens early](in-progress/freelance-early-board.md) — U1–U2 code in, compile check
-  green; the Unity suites still to run: contracts open per chapter (ships, bodies, sold star), the
-  board appears with its first contract and the finale keeps the unmapped slot fifth
+- **1 Dec:** [dark systems](in-progress/dark-systems.md) — U1–U2 in: 02_05 (seed 113) and 03_02
+  (seed 181) baked dark; `ShippedJobs` green; the card line is local, sheet push pending; U4 waits
+- **1 Dec:** [board opens early](in-progress/freelance-early-board.md) — U1–U2 code in and wired;
+  reviewed: no blockers; the unmapped slot's size follows the board, and the ending's pulse moves to
+  the board (decision). See the plan's implementation review; the Unity suites still to run
+- **1 Dec:** [freelance update](in-progress/freelance-update.md) — U0 in: the dark pair and the two body
+  briefs on the rows; review applied: the key test takes its ids from the chapter; `90_13` stays a
+  fleet and the gate checks traits apart (chapter 2 with a dark 02_05, else chapter 3). Bakes after
+  launch
 
 ## Next
 
@@ -36,10 +35,6 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Later
 
-- **1.1, after launch:** [freelance update](backlog/freelance-update.md) — `90_11`–`90_20`: cards, bakes,
-  appended to chapter `90`; the two dark contracts (`90_13`, `90_17`); two or three body contracts
-- **1.1, with the update:** [dark systems](backlog/dark-systems.md) — sold-star variant:
-  02_05 and 03_02 rebaked dark; the map marker; rebakes, no code
 - **1.2, free:** chapter 4, the collapsed body, closes Part One — an idea until 1.1 ships
   ([later chapters](../ideas/later-chapters.md), [release](../design/release.md) §Store framing)
 
@@ -64,6 +59,12 @@ One line each: what is left and where it lands.
 - **Entitlement on a store build** (plan closed 2026-11-30, [note](../../Assets/_Modules/Docs~/solutions/best-practices/meta-entitlement-gate.md)):
   owning account boots as before; airplane mode still starts; a sideloaded build on a non-owning
   account closes within 10 s; one entitlement line in logcat. Push `_Modules` before the parent.
+- **Broken bodies look on the headset** (plan closed 2026-12-01,
+  [note](../solutions/bake/broken-bodies.md), [lessons](../lessons.md)): a first-time player names the
+  anchor and the repulsor without being told, with grey planets in the field; the rock reads as a
+  broken planet; both bodies read through the map's grey fade; grey reads as an ordinary planet (tune
+  the one-in-three share); a pooled anchor, repulsor or grey body looks right in the next job; the
+  frame rate holds on 03_06.
 - **Job 1 on the headset:** rebaked 2026-11-06 (seed 141) and never read on the headset.
 - **Chapter 2 headset pass** (plans closed 2026-11-27 and 2026-11-30, [lessons](../lessons.md)):
   02_07 (seed 86) solves by a bend, time it; 02_09 (seed 183) reads as a bend, not a Clear; their
@@ -92,14 +93,14 @@ One line each: what is left and where it lands.
 - **Story arc and job card on the headset** (closed 2026-11-26,
   [note](../solutions/narrative/story-arc.md)): new cards settle under 3 s, versions follow play order,
   the regenerated clips play.
-- **Chapter 2 manual entries:** 02_05's repeats 02_01's "bend near the start" (02_05 is the movable
-  fan-out: teach finding the shared start), and 02_03's ("Two ships, one budget…") still introduces
-  fleets, which 02_01 now does.
+- **Chapter 2 manual entries:** 02_03's ("Two ships, one budget…") still introduces fleets, which
+  02_01 now does. (02_05's was rewritten by [dark systems](in-progress/dark-systems.md) U1.)
 - **The sheet mirror:** push every `Levels_en` and `Global_en` change since 2026-11-25 to the line
   spreadsheet before the next sync, or the sync overwrites them: the story-arc lines, the two fuel lines
   and job 1's manual entry, chapter 2's cards and lines, the wire (two lines dropped since 2026-11-25,
-  22 keys), the two freelance board bulletin lines, and the four ending keys
-  (`run_ending_incoming_01`/`_02`, `run_ending_unmapped_title`, `run_ending_end_card`).
+  22 keys), the two freelance board bulletin lines, the four ending keys
+  (`run_ending_incoming_01`/`_02`, `run_ending_unmapped_title`, `run_ending_end_card`), and 02_05's
+  sold-star manual entry (`level_02_05_init_manual_entry`).
 - **Jim's repeats (optional):** cut intro lines that say what the card shows; each cut deletes a
   clip and its downloader key. Keep 2-7's `init_02` (which ship carries what).
 

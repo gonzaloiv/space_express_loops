@@ -40,7 +40,7 @@ ship; a fleet only once fleet bodies bake). A dark system with a collapsed core 
 can carry one of the middle jobs.
 
 **Dark systems are a variant, not a lesson** (2026-11-30): a system whose star was sold; the paid
-release converts 02_05 and 03_02 and adds two freelance slots ([dark systems](../plans/backlog/dark-systems.md)). `HasSun =
+release converts 02_05 and 03_02 and adds two freelance slots ([dark systems](../plans/in-progress/dark-systems.md)). `HasSun =
 false` is already a contract knob, so any chapter can use one for variety, like the edge sun. Needs a
 remnant marker on the map and one line at the first dark job. Once the collapsed body exists, a dark
 system can keep the star's collapsed core at its centre.

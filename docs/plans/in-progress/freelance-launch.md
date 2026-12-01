@@ -3,14 +3,14 @@
 **Status:** now · space shaping · updated 2026-12-01 — U1 in: the 21 keys are on the remote sheet and
 `PuzzleFreelanceKeyTests` is green. U2 is 10/10: all ten are baked, enabled and listed. U3 plays them
 on the headset. U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), baked and merged
-(`5e71a8b9`); its headset check remains. The rows, chapter, exit and card keys are in ([jobs](freelance-jobs.md)), and so is the
+(`5e71a8b9`); its headset check remains. The rows, chapter, exit and card keys are in ([freelance board](../../solutions/flow/freelance-board.md)), and so is the
 track ([track](freelance-track.md)).
 
 **Bakes:** off the editor — U2 and U4 (a seed scan and a bake per slot, ~2 attempts each)
 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
 
-**Related:** [plans board](../README.md) · [jobs](freelance-jobs.md) · [track](freelance-track.md) ·
-[first update](../backlog/freelance-update.md) · [release](../../design/release.md)
+**Related:** [plans board](../README.md) · [freelance board](../../solutions/flow/freelance-board.md) · [track](freelance-track.md) ·
+[first update](freelance-update.md) · [release](../../design/release.md)
 
 ## Goal
 
@@ -29,7 +29,7 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - **Fleets first.** `90_06`–`90_10` are two-ship slots and the slow scans; start them first.
 - **All ten lit (changed 2026-11-30).** The story does not introduce a sunless system before launch,
   so `90_04` and `90_09` are no longer dark; the dark pair moves to the
-  [update](../backlog/freelance-update.md) with [dark systems](../backlog/dark-systems.md).
+  [update](freelance-update.md) with [dark systems](dark-systems.md).
   Rewrite their rows like their lit neighbours:
   - `90_04` (single, Curve): `HasSun = true`, `SunPlacement.Centre`, `SunRule.NoSunAnswer`, one planet
     fewer (the dark extra goes).
@@ -41,7 +41,7 @@ Ten freelance contracts that play well, open on the map after the story's ending
   - Drop any pinned dark seed: the lit rows need a fresh scan.
 - **90_03 exception (2026-11-30).** The launch Clear single uses `SunRule.OutOfZone`, not
   `NoSunAnswer`: a centred sun plus Clear could not meet `NoSunAnswer` at a fair window (the 200-seed
-  best was 0.055). It follows 01_03's Clear rule; the other singles keep the jobs plan's rule.
+  best was 0.055). It follows 01_03's Clear rule; the other singles keep the centred-sun rule ([freelance board](../../solutions/flow/freelance-board.md)).
 - **90_05 on an edge sun (2026-12-01, replaces the 2026-11-30 exception).** It shared 01_05's brief
   and seed (140, centred sun) at a `0.020` window, four times tighter than the `0.080` that made job 4
   a retune. U4 rescanned it: `OffCorridor` sun, Spiral, 10 planets, two zones, `MinScaleDelta 0.15`.
@@ -150,7 +150,7 @@ answer are merged into `our-space` (`5e71a8b9`).
   zones, two routes).
 - Same slot, already listed (`Pending = false`): pin, bake on `bake`, merge back; `90.asset` does not
   change and there is no third commit. Run `ShippedJobs_MeetTheContract`. Update this plan's U2 pin
-  list and the jobs plan's `90_05` exception ([jobs](freelance-jobs.md) §Sun placement).
+  list and the `90_05` exception ([freelance board](../../solutions/flow/freelance-board.md), sun placement).
 - Exit: `90_05`'s window is `≥ 0.15` with a scale delta in `0.15–0.5`, and it plays fair on the
   headset.
 

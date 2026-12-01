@@ -5,7 +5,7 @@ suites still to run. Contracts open once the story has taught what they use, not
 the finale's unmapped slot moves to fifth.
 
 **Related:** [plans board](../README.md) · [track](freelance-track.md) ·
-[board opens](freelance-unlock.md) · [Part One finale](part-one-finale.md) ·
+[freelance board](../../solutions/flow/freelance-board.md) · [Part One finale](part-one-finale.md) ·
 [launch](freelance-launch.md) · [first update](freelance-update.md) ·
 [dark systems](dark-systems.md)
 
@@ -17,25 +17,27 @@ board is side work between chapters, not an anticlimax after the ending.
 
 ## Decisions
 
-- **Gate by chapter, derived from the job.** A contract opens when the story chapter holding the
-  first story job that covers it is passed (`LevelSelector.IsChapterPassed`). A story job covers a
-  contract when it has at least the contract's ships and every trait the contract uses:
-  - **Ships:** `ships.Length`, empty is one.
+- **Gate by chapter, one trait at a time.** For each trait a contract uses, find the story's first job
+  with that trait. The contract opens once the latest of those jobs' chapters is passed
+  (`LevelSelector.IsChapterPassed`). The traits:
+  - **Ships:** at least the contract's count (`ships.Length`, empty is one).
   - **Anchor** (a `fixedMass` source) and **repulsor** (a `pushes` source): chapter 3's bodies.
   - **Sunless** (no `centreOnly` source): the sold star.
 
-  All of it is read from the baked `PuzzleData`; no new authored field, so a rebake cannot drop it.
-  A contract the story never covers stays shut. The launch ten need only ships: singles open after
-  chapter 1, two-ship fleets after chapter 2.
+  Traits are checked apart (changed 2026-12-01). A contract never depends on one story job that
+  carries a whole mix, so a rebake of one job can delay a contract but never shut it. All of it is read
+  from the baked `PuzzleData`; there is no new authored field. A trait the story never shows keeps the
+  contract shut. The launch ten need only ships: singles open after chapter 1, two-ship fleets after
+  chapter 2.
 - **The update needs the traits, not new code.** In the [first update](freelance-update.md), the
   three-ship fleets `90_15`–`90_20` wait for the first three-ship story job, and the body contracts
   `90_11` (repulsor) and `90_12` (anchor) wait for chapter 3. By ships alone those two would open
   after chapter 1.
 - **No sold star before the story's.** The dark contracts `90_13` and `90_17` open only after the
-  chapter of the first dark story job (02_05 once [dark systems](dark-systems.md) U1 ships). A player
-  then meets the sold star in the story first, as that plan wants. If 02_05 stays lit, the first dark
-  story job is 03_02. If neither goes dark, the two contracts stay shut, so the two plans must ship
-  together.
+  chapter of a dark story job (02_05 once [dark systems](dark-systems.md) U1 ships). A player then
+  meets the sold star in the story first, as that plan wants. With a dark 02_05, both open after
+  chapter 2. If 02_05 stays lit and 03_02 is dark, both open after chapter 3. If neither goes dark,
+  both stay shut.
 - **Open is per job, not a prefix.** `RunProgress` takes an optional opened mask; the story keeps its
   prefix, the board adds its open jobs. Locked contracts show as locked nodes on the board's system.
 - **The board appears with its first open contract.** No open contract, no fourth system (as before
@@ -86,11 +88,14 @@ headset pass. The two Unity suites still have to run.
 - **The unmapped slot's size follows the board.** `MapRunCookies.BuildMap` passes `board.Count` as
   the future share. When the update grows chapter `90` from ten to twenty, a save past the ending lays
   the arc out again and the unmapped system doubles. Fix: a fixed share (for example, a story
-  chapter's size) shared by `BuildMap` and `RunEndingState`.
+  chapter's size) shared by `BuildMap` and `RunEndingState`. **Fixed 2026-12-01:** the share is the
+  story's jobs over its chapters (21 / 3 = 7), set in `MapRunCookies.UnmappedShare`; the ending and
+  the selection both read it through `BuildMap`.
 - **No open contract drops the unmapped slot.** `BuildMap` returns the story-only map before reading
   `ended` when `BoardGate.AnyOpen` is false, so a save past the ending with no covered contract loses
   the future slot too. The launch ten are all open after the ending, so this cannot happen today.
-  Fix: reserve the slot whenever the ending is seen.
+  Fix: reserve the slot whenever the ending is seen. **Fixed 2026-12-01:** the story-only map also
+  carries the slot once the ending is seen.
 - **The ending's pulse moves to the board.** After `MarkEndingSeen` the composed map's focus is
   `BoardFocus`, so while the ending plays the pulse sits on the board's first open contract, not on
   the story's last job. It matches the next map, so there is no jump. Decide on the headset whether it
@@ -100,10 +105,12 @@ headset pass. The two Unity suites still have to run.
   now covers the real contract. Delete the old test, or rename both `BuildEnding_*` tests to
   `BuildMapRun_*`, since `RunMap.BuildEnding` is gone.
 - **`MapRunTests` is 295 lines,** over the 250-line type limit. Move the bulletin and pulse tests
-  into their own fixture.
+  into their own fixture. **Fixed 2026-12-01:** the ending and unmapped-slot tests moved to
+  `MapRunEndingTests` (with three new ones for the share), and `MapRunTests` is now under the limit.
 
 Verified fine:
-- **Gate:** `BoardGate.Covers` checks ships, anchor, repulsor and sunless against one story job.
+- **Gate:** `BoardGate` checks ships, anchor, repulsor and sunless, each against its own first story
+  job (per trait since 2026-12-01).
   `PuzzleData.HasBody` skips the sun source.
 - **Composed map:** `RunProgress.FromOpened` keeps the story prefix and per-job board flags.
   `CombineOpened` keeps the story's current job open. `StoryFocus` mirrors `HighestCurrentIndex` on

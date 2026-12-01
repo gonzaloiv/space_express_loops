@@ -4,6 +4,31 @@ Short post-mortems, written when a plan closes (rule in [AGENTS.md](../AGENTS.md
 morning). Newest first. Each entry: what worked, what surprised us, the rule for next time. One idea per
 bullet; the code and tests are the record of what was built.
 
+## 2026-12-01 — Freelance jobs and the board bulletin
+
+- **Worked:** a post-story track beside the run instead of a fourth chapter. The ending, coverage and
+  wire stayed the story's with no special cases ([freelance board](solutions/flow/freelance-board.md)).
+- **Worked:** deciding the ten-now, ten-later split up front. The update is an append, not a risk.
+- **Surprised:** a bulletin line that named a count ("TEN JOBS") would go stale with the first update.
+  Lines that outlive an update don't count.
+- **Surprised:** the board's moment moved twice in a day (after the ending, then per taught chapter).
+  The bulletin survived because it keyed on "first open contract", not on the ending.
+- **Next time:** key a one-off announcement on the condition it announces, not on the flow step that
+  happens to cause it today.
+
+## 2026-12-01 — Broken bodies look
+
+- **Worked:** one visual channel per body (shape for the anchor, luminance for the repulsor), so no
+  colour is needed and the two can't be confused.
+- **Worked:** scaling the rock to the rendered size of the variant it replaces, not to the physics
+  radius; no job moved and nothing was rebaked.
+- **Surprised:** the first greys read as near-white beside the pale repulsor. A variety colour must sit
+  strictly between the two body cues; it went down from 0.72 to 0.45.
+- **Surprised:** a pooled body kept the previous material's colour. Any per-spawn material swap must
+  repaint the colour it caches.
+- **Next time:** check a new material against the pulse and the map fade (`LitRim`) before authoring
+  textures for it.
+
 ## 2026-12-01 — Script pass, stake pass and the late tally
 
 - **Worked:** reading every quoted line against `Levels_en` before acting; the review's premises were

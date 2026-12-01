@@ -1,9 +1,9 @@
 # Stake pass — three reads before the release
 
-**Status:** now · presentation · updated 2026-12-01 — kept open for U1 only when the rest closed:
-job 4's scan picked seed 158 (window `0.166` vs `0.080`); pin and bake it, then play 01_04 and 01_05.
-U2 (the exit label) and U3 (the job 3 stars) are in; their headset checks are on the board's open
-tails.
+**Status:** now · presentation · updated 2026-12-01 — U1's job 4 is pinned to seed 158 and baked
+(window `0.166` vs `0.080`; `ShippedJobs_MeetTheContract` green in the bake checkout); then play 01_04
+and 01_05. 01_05 still reads `0.015` and rescans if it plays as precision. U2 (the exit label) and U3
+(the job 3 stars) are in; their headset checks and the sheet mirror remain.
 
 **Bakes:** off the editor — U1 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor),
 `docs/tools/bake.ps1`).
@@ -44,9 +44,9 @@ finds the way back, and the stake arrives as a moment, not a surprise.
 
 ## Units
 
-**Landed 2026-12-01:** U2's exit-prompt label and U3's manual, `level_01_03_init_03` and its
-`TableDownloader` entry are in; the new clip is queued but not generated, so the line shows as text
-until then. U1's scan is done; its pin and bake are next.
+**Landed 2026-12-01:** U2's exit-prompt label and U3's manual and `level_01_03_init_03` are in;
+`level_01_03_init_03.mp3` is in `StreamingAssets` and waits on the headset read. U1's pin and bake
+are in.
 
 ### U1 — retune job 4 (off the editor)
 
@@ -58,6 +58,8 @@ until then. U1's scan is done; its pin and bake are next.
 - **Scan 2026-12-01 (seeds 79–278, 200 seeds; `../our_space_bake/Logs/bake-01_04.txt`):** 3 pass.
   **Seed 158** has window `0.166` (scale `0.297`, start `0.300`), double today's `0.080`; seed 208 also
   has `0.166` but a `0.568` scale delta. Pin 158.
+- **Baked 2026-12-01:** seed 158 is in this checkout; the answer and `Job_01_04_Puzzle.asset` are
+  baked, and `ShippedJobs_MeetTheContract` passed in `../our_space_bake`.
 - The contract has no budget or tolerance field (`PuzzleJobContract.cs:32-38`); do not touch
   `entropyBudget`, which is derived and only moves the star bar ([jobs](../../design/jobs.md):106-107).
   Swap the field (8-planet `Spiral` → simpler) only if a wider window still plays fiddly.
@@ -104,7 +106,8 @@ until then. U1's scan is done; its pin and bake are next.
 
 ## Hand-off — clip and sheet rows
 
-- Clip: `level_01_03_init_03` is queued in `Downloader - OS`; no mp3 exists yet.
+- Clip: `level_01_03_init_03.mp3` is in `Assets/StreamingAssets`; confirm it plays the line on the
+  headset.
 - `Levels_en`: `level_01_03_init_manual_entry` = *"Shrink a world to widen the door. Stars are the
   entropy left."*; new `level_01_03_init_03` = *"They paid in advance. Nobody pays in advance."*
 - `Global_en`: `gesture_prompt_exit` = *"> TWO PINCHES TOGETHER TO EXIT. RE-ENTER TO RESET."*

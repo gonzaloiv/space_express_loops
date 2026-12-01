@@ -4,13 +4,13 @@
 the focus seam; the fast suites green. Hidden until the ending; the headset checks wait for the jobs.
 The map arc (chapter systems on an arc around the seat, [chapters](../../design/chapters.md)) is in; U2 builds on its layout.
 
-**Related:** [plans board](../README.md) · [jobs](freelance-jobs.md) · [release](../../design/release.md) ·
+**Related:** [plans board](../README.md) · [freelance board](../../solutions/flow/freelance-board.md) · [release](../../design/release.md) ·
 [chapters](../../design/chapters.md#freelance-contracts-store-release)
 
 ## Goal
 
 The map can grow one extra system after the story ends without touching the run: the ending, the
-coverage count and the wire stay the story's. Content and bakes live in [freelance jobs](freelance-jobs.md).
+coverage count and the wire stay the story's. Content and bakes live in [freelance board](../../solutions/flow/freelance-board.md).
 
 ## Decisions
 

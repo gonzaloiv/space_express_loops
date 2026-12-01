@@ -10,6 +10,10 @@ Each entry shows the situation the note applies to. Also see [shared solution no
 - [One bake path — measure the seed search before building an answer-first generator](bake/one-bake-path.md) — Deciding whether to add an answer-first generator beside the seed search
 - [Bake scan speed — profile the scan's phases before cutting the candidate grid](bake/seed-scan-timings.md) — Deciding whether a seed scan needs a speed cut
 
+## flow
+
+- [Freelance board — a post-story chapter of contracts beside the run](flow/freelance-board.md) — Adding playable content outside the story's run (contracts, extras, a later pool)
+
 ## narrative
 
 - [Story arc across three chapters — seams, damage, and the solved-count wire](narrative/story-arc.md) — Writing or revising a multi-chapter story arc
