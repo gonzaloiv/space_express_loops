@@ -21,42 +21,39 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private List<Renderer> marks = new();
         [Tooltip("Base colour of the marks when no route colour is applied.")]
         [SerializeField] private ColorValue markColor;
-        [Tooltip("An anchored body's stone material, one per entry in Renderers, in the same order.")]
-        [SerializeField] private List<Material> stoneMaterials = new();
-        [Tooltip("Repulsor bodies' mark.")]
-        [SerializeField] private List<Renderer> pushMarks = new();
-        [Tooltip("Colour of the push mark when the body is neither tinted nor faded.")]
-        [SerializeField] private ColorValue pushColor;
+        [Tooltip("An anchored body's rock, one per entry in Renderers, in the same order.")]
+        [SerializeField] private List<Renderer> rocks = new();
+        [Tooltip("A plain body's grey material, one per entry in Renderers, in the same order.")]
+        [SerializeField] private List<Material> greyMaterials = new();
+        [Tooltip("A repulsor body's pale material.")]
+        [SerializeField] private Material paleMaterial;
 
-        private Renderer activeRenderer;
-        private int activeIndex;
-        private List<Material> bodyMaterials;
+        private NodeBodyShape shape;
+        private FieldPlanetLook look;
         private MaterialPropertyBlock tintBlock;
         private bool visible = true;
         private bool marksShown = true;
-        private NodeBodyMarks bodyMarks;
         private float radius = 0.1f;
+        private float pulse;
         private Color baseColor = Color.white;
         private Color routeColor = Color.white;
         private Color tintColor = Color.white;
         private bool hasRouteColor;
         private bool hasTint;
 
-        private NodeBodyMarks BodyMarks => bodyMarks ??= new NodeBodyMarks(pushMarks, pushColor);
+        private NodeBodyShape Shape => shape ??= new NodeBodyShape(renderers, rocks, greyMaterials, paleMaterial);
 
-        // Each variant's own material, read before any stone swap.
-        private List<Material> BodyMaterials => bodyMaterials ??= ReadBodyMaterials();
+        public bool IsAnchored => look.Anchored;
 
-        public bool IsAnchored => BodyMarks.Look.Anchored;
+        public Material BodyMaterial => Shape.Active != null ? Shape.Active.sharedMaterial : null;
 
-        public Material BodyMaterial => activeRenderer != null ? activeRenderer.sharedMaterial : null;
-
-        public bool IsPushed => BodyMarks.Look.Pushed;
+        public bool IsPushed => look.Pushed;
 
         public void Init(float radius, int variantSeed)
         {
             SetRadius(radius);
-            SetActiveRendererBySeed(variantSeed);
+            Shape.Select(variantSeed);
+            Repaint();
         }
 
         public void SetRadius(float value)
@@ -67,21 +64,15 @@ namespace DigitalLove.Game.SpaceShaping
 
         public void SetPulse(float amount)
         {
-            float pulse = Mathf.Clamp01(amount);
+            pulse = Mathf.Clamp01(amount);
             body.localScale = new Vector3(radius, radius, radius) * (1f + pulse * pulseSwell);
-            if (activeRenderer == null)
-                return;
-
-            activeRenderer.GetPropertyBlock(TintBlock);
-            TintBlock.SetFloat(RimIntensityId, pulse * pulseRim);
-            activeRenderer.SetPropertyBlock(TintBlock);
+            ApplyRim();
         }
 
         public void SetVisible(bool value)
         {
             visible = value;
-            if (activeRenderer != null)
-                activeRenderer.enabled = value;
+            Shape.SetVisible(value);
             ApplyMarksEnabled();
         }
 
@@ -92,91 +83,30 @@ namespace DigitalLove.Game.SpaceShaping
             ApplyMarksEnabled();
         }
 
-        public void SetLook(FieldPlanetLook look)
+        public void SetLook(FieldPlanetLook value)
         {
-            BodyMarks.SetLook(look);
-            ApplyBodyMaterial();
+            look = value;
+            Shape.SetLook(look.Anchored, look.Pushed);
             ApplyMarksEnabled();
+            Repaint();
+        }
+
+        // A variant or grey pick swaps the material; the cached base colour must follow it, or a
+        // pooled body paints the previous material's colour onto the new one.
+        private void Repaint()
+        {
+            baseColor = BaseColorOf(Shape.Active);
             ApplyBaseColor();
-        }
-
-        // An anchored body wears its variant's stone material; any other body its own.
-        private void ApplyBodyMaterial()
-        {
-            List<Material> own = BodyMaterials;
-            if (activeRenderer == null)
-                return;
-
-            activeRenderer.sharedMaterial = IsAnchored ? stoneMaterials[activeIndex] : own[activeIndex];
-            baseColor = BaseColorOf(activeRenderer);
-        }
-
-        private List<Material> ReadBodyMaterials()
-        {
-            List<Material> materials = new(renderers.Count);
-            for (int i = 0; i < renderers.Count; i++)
-                materials.Add(renderers[i] != null ? renderers[i].sharedMaterial : null);
-
-            return materials;
         }
 
         private void ApplyMarksEnabled()
         {
             for (int i = 0; i < marks.Count; i++)
                 marks[i].enabled = visible && marksShown;
-
-            BodyMarks.SetEnabled(visible, marksShown);
-        }
-
-        private void SetActiveRendererBySeed(int seed)
-        {
-            if (renderers == null || renderers.Count == 0)
-                return;
-
-            int startIndex = (int)((uint)seed % (uint)renderers.Count);
-            for (int i = 0; i < renderers.Count; i++)
-            {
-                int index = (startIndex + i) % renderers.Count;
-                if (renderers[index] == null)
-                    continue;
-
-                SetActiveRenderer(index);
-                return;
-            }
-        }
-
-        private void SetActiveRenderer(int index)
-        {
-            for (int i = 0; i < renderers.Count; i++)
-            {
-                if (renderers[i] != null)
-                    renderers[i].gameObject.SetActive(i == index);
-            }
-            activeRenderer = renderers[index];
-            activeIndex = index;
-            ApplyBodyMaterial();
-            activeRenderer.enabled = visible;
-            ApplyBaseColor();
-        }
-
-        private void EnsureReadyForRouteColor()
-        {
-            if (activeRenderer != null || renderers == null || renderers.Count == 0)
-                return;
-
-            for (int i = 0; i < renderers.Count; i++)
-            {
-                if (renderers[i] == null)
-                    continue;
-
-                SetActiveRenderer(i);
-                return;
-            }
         }
 
         public void SetRouteColor(Color color)
         {
-            EnsureReadyForRouteColor();
             routeColor = color;
             hasRouteColor = true;
             ApplyBaseColor();
@@ -203,13 +133,35 @@ namespace DigitalLove.Game.SpaceShaping
 
         private void ApplyBaseColor()
         {
-            if (activeRenderer != null)
-                Paint(activeRenderer, ColorFor(baseColor));
+            Renderer active = Shape.Active;
+            if (active != null)
+                Paint(active, ColorFor(baseColor));
 
             for (int i = 0; i < marks.Count; i++)
                 Paint(marks[i], ColorFor(markColor.value));
 
-            BodyMarks.Paint(hasTint, tintColor, TintBlock);
+            ApplyRim();
+        }
+
+        // The material's own rim plus the pulse's share: a property block would otherwise hold a
+        // stale rim across a material swap (a pale repulsor losing its glow after a reused spawn).
+        private void ApplyRim()
+        {
+            Renderer active = Shape.Active;
+            if (active == null)
+                return;
+
+            active.GetPropertyBlock(TintBlock);
+            TintBlock.SetFloat(RimIntensityId, MaterialRim(active) + pulse * pulseRim);
+            active.SetPropertyBlock(TintBlock);
+        }
+
+        private static float MaterialRim(Renderer renderer)
+        {
+            Material material = renderer.sharedMaterial;
+            return material != null && material.HasProperty(RimIntensityId)
+                ? material.GetFloat(RimIntensityId)
+                : 0f;
         }
 
         private Color ColorFor(Color own)
@@ -226,6 +178,9 @@ namespace DigitalLove.Game.SpaceShaping
 
         private static Color BaseColorOf(Renderer renderer)
         {
+            if (renderer == null)
+                return Color.white;
+
             Material material = renderer.sharedMaterial;
             if (material == null)
                 return Color.white;

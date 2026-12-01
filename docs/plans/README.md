@@ -17,6 +17,9 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   sheet before the next sync: a once-per-save console bulletin after the ending
 - **1 Dec:** [stake pass](in-progress/stake-pass.md) — kept open for job 4 only: pin seed 158 (window
   0.166) and bake, then play 01_04 and 01_05; the exit label and the job 3 stars are in
+- **1 Dec:** [broken bodies look](in-progress/broken-bodies-look.md) — anchors become dark broken rock
+  (a LowPolySpace mesh), repulsors a pale rimmed planet with no ring, some plain planets grey; U1–U4
+  in and reviewed; next the headset read (U5)
 
 ## Next
 
@@ -62,7 +65,7 @@ One line each: what is left and where it lands.
   `MinBlockers = 1` if the shipped fields pass.
 - **Chapter 3 headset pass** (seven plans closed 2026-12-01, [broken bodies](../solutions/bake/broken-bodies.md),
   [lessons](../lessons.md)): chapter 3 opens after 2-9 with its opener and the third map system on the
-  arc, every node in seated reach and no jump on entry; anchors read as stone through the map's fade
+  arc, every node in seated reach and no jump on entry; anchors read as broken rock through the map's fade
   and are solved through their neighbours; the three repulsor jobs show their bump before the first
   pinch and read as different fields (3-3 shrinks, 3-4 grows, 3-5 shrinks beside the anchor), then
   tune `PushReachFactor` and the repulsor strength; a no-change pinch is refused, every other pinch

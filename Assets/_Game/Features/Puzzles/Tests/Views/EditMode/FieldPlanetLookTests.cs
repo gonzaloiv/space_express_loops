@@ -33,7 +33,7 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
         }
 
         [Test]
-        public void Spawn_TurnsAnAnchorToStoneAndBack()
+        public void Spawn_ShowsTheRockAndRestoresThePlanet()
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             Assert.IsNotNull(prefab, PrefabPath);
@@ -43,15 +43,25 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 FieldPlanetBehaviour planet = instance.GetComponent<FieldPlanetBehaviour>();
                 planet.Initialize();
 
-                planet.Spawn(Vector3.zero, 0.1f, 1, "plain", default);
+                SerializedObject body = new(instance.GetComponentInChildren<NodeBody>());
+                Renderer planetRenderer = First(body, "renderers");
+                Renderer rock = First(body, "rocks");
+
+                planet.Spawn(Vector3.zero, 0.1f, 0, "plain", default);
                 Material own = planet.BodyMaterial;
+                Assert.AreSame(own, planetRenderer.sharedMaterial);
+                Assert.IsFalse(rock.gameObject.activeSelf);
 
-                planet.Spawn(Vector3.zero, 0.1f, 1, "anchor", new FieldPlanetLook(true));
-                Assert.AreNotSame(own, planet.BodyMaterial, "the anchor kept its own material");
-                StringAssert.Contains("Stone", planet.BodyMaterial.name);
+                planet.Spawn(Vector3.zero, 0.1f, 0, "anchor", new FieldPlanetLook(true));
+                Assert.IsTrue(planet.IsAnchored);
+                Assert.IsTrue(rock.gameObject.activeSelf, "the anchor did not show the rock");
+                Assert.IsFalse(planetRenderer.gameObject.activeSelf, "the anchor kept the planet");
+                Assert.AreSame(rock.sharedMaterial, planet.BodyMaterial);
 
-                planet.Spawn(Vector3.zero, 0.1f, 1, "plain again", default);
-                Assert.AreSame(own, planet.BodyMaterial, "a reused anchor stayed stone");
+                planet.Spawn(Vector3.zero, 0.1f, 0, "plain again", default);
+                Assert.IsFalse(rock.gameObject.activeSelf, "a reused anchor stayed rock");
+                Assert.IsTrue(planetRenderer.gameObject.activeSelf, "the planet did not come back");
+                Assert.AreSame(own, planet.BodyMaterial);
             }
             finally
             {
@@ -84,7 +94,7 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
         }
 
         [Test]
-        public void Spawn_EnablesTheAuthoredPushMark()
+        public void Spawn_PaintsTheRepulsorPaleAndBack()
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             Assert.IsNotNull(prefab, PrefabPath);
@@ -96,18 +106,19 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 planet.Initialize();
 
                 SerializedObject body = new(instance.GetComponentInChildren<NodeBody>());
-                SerializedProperty marks = body.FindProperty("pushMarks");
-                Assert.IsNotNull(marks);
-                Assert.Greater(marks.arraySize, 0, "FieldPlanet.prefab has no push mark");
-                Renderer mark = marks.GetArrayElementAtIndex(0).objectReferenceValue as Renderer;
-                Assert.IsNotNull(mark);
-                Assert.IsFalse(mark.enabled);
+                Material pale = body.FindProperty("paleMaterial").objectReferenceValue as Material;
+                Assert.IsNotNull(pale, "FieldPlanet.prefab has no pale material");
 
-                planet.Spawn(Vector3.zero, 0.1f, 1, "push", new FieldPlanetLook(false, true));
-                Assert.IsTrue(mark.enabled);
+                planet.Spawn(Vector3.zero, 0.1f, 0, "plain", default);
+                Material own = planet.BodyMaterial;
 
-                planet.Spawn(Vector3.zero, 0.1f, 1, "normal", default);
-                Assert.IsFalse(mark.enabled);
+                planet.Spawn(Vector3.zero, 0.1f, 0, "push", new FieldPlanetLook(false, true));
+                Assert.IsTrue(planet.IsPushed);
+                Assert.AreSame(pale, planet.BodyMaterial, "the repulsor is not pale");
+
+                planet.Spawn(Vector3.zero, 0.1f, 0, "normal", default);
+                Assert.IsFalse(planet.IsPushed);
+                Assert.AreSame(own, planet.BodyMaterial, "a reused repulsor stayed pale");
             }
             finally
             {
@@ -123,6 +134,14 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
             AssertNoBodies("Assets/_Game/Features/Puzzles/Models/Sun.prefab");
         }
 
+        private static Renderer First(SerializedObject body, string property)
+        {
+            SerializedProperty list = body.FindProperty(property);
+            Assert.IsNotNull(list, property);
+            Assert.Greater(list.arraySize, 0, property + " is empty");
+            return list.GetArrayElementAtIndex(0).objectReferenceValue as Renderer;
+        }
+
         private static void AssertNoBodies(string path)
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
@@ -133,9 +152,12 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 FieldPlanetBehaviour planet = instance.GetComponent<FieldPlanetBehaviour>();
                 Assert.IsNotNull(planet);
                 planet.Initialize();
-                planet.Spawn(Vector3.zero, 0.1f, 1, "body", default);
+                planet.Spawn(Vector3.zero, 0.1f, 2, "body", default);
                 Assert.IsFalse(planet.IsAnchored);
                 Assert.IsFalse(planet.IsPushed);
+                Assert.IsFalse(FieldPlanetGreyTests.IsGrey(planet.BodyMaterial), path + " wears a grey planet");
+                if (path.EndsWith("Sun.prefab"))
+                    StringAssert.Contains("Sun", planet.BodyMaterial.name, path + " lost its own material");
             }
             finally
             {
