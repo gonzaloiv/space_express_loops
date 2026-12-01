@@ -54,12 +54,14 @@ per-variant scale that matches the variant's rendered size.
 
 - Preview the three `Planet_4_xAst` meshes beside a planet variant at the same rendered size; pick the
   one that reads as a broken planet, not a different object.
-- Extract that one mesh from the FBX into a standalone mesh asset at
-  `Assets/_Game/Features/Puzzles/FieldContent/Models/Anchor/AnchorRock.asset` (with its `.meta`),
-  normalised to unit diameter. Copying the FBX would ship every mesh in it; never reference `_Ignore`
-  from a game prefab.
-- Two `DigitalLove/VFX/LitRim` materials in the same folder: `Anchor Rock.mat` (dark stone, low rim)
-  and `Planet Pale.mat` (near-white, strong rim). No texture.
+- Extract that one mesh (`Planet_4_3Ast`) into a one-mesh FBX at
+  `Assets/_Game/Features/Puzzles/FieldContent/Models/Anchor/AnchorRock.fbx`, centred and normalised
+  to unit diameter, Y up, no object rotation, UVs kept for an occlusion bake. Copying the pack's FBX
+  would ship every mesh in it; never reference `_Ignore` from a game prefab. (The pack is FBX 6.1,
+  which Blender cannot import: it went Unity mesh → OBJ → Blender → FBX.)
+- Two `DigitalLove/VFX/LitRim` materials in the same folder: `Anchor Rock.mat` (dark stone, low rim;
+  `Anchor Rock Albedo.png` and `Anchor Rock Normal.png` on the FBX's UVs, base colour 0.3, 512 on
+  Android) and `Planet Pale.mat` (near-white, strong rim, no texture).
 - Exit: the mesh and both materials are in the feature folder; a screenshot beside a planet is in the
   chat.
 
@@ -117,7 +119,8 @@ The grey tests live in `FieldPlanetGreyTests` (the look tests were over 250 line
 Verified fine: `Sun.prefab` overrides `greyMaterials` to empty, and `AssertNoBodies` spawns the sun at
 a grey index (2) and checks it keeps its sun material; `IsGrey` is `(seed + seed / 3) % 3 == 2`
 (2, 4, 6, … one of each variant per nine); `ReusedGreyRepaintsTheNewMaterialsColour` checks the painted
-`_BaseColor` after grey (0.72) → own (1.0) on the same renderer, so it fails without the repaint;
+`_BaseColor` after grey (0.45; lowered from 0.72 because the greys read near-white beside the pale
+repulsor) → own (1.0) on the same renderer, so it fails without the repaint;
 `GreyEvery` sits at the top; the serialized lists are no longer null-checked (the per-renderer checks
 stay, since the sun variant removes two planet children); rock and pale win over grey; the prefab
 wires grey, rocks and pale; `NodeBodyShape` 127 lines, every method under 25.
