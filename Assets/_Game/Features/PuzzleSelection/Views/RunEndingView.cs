@@ -117,11 +117,13 @@ namespace DigitalLove.Game.PuzzleSelection
 
         private IEnumerator PlayHookSequence()
         {
+            yield return WaitWhilePaused();
             yield return TypeIncoming();
             yield return WaitUnpaused(lineHoldSecs);
             mapOutlines.ShowFuture(true);
             futureView.Show(mapView.CurrentMap.Future);
             yield return WaitUnpaused(systemHoldSecs);
+            yield return WaitWhilePaused();
             yield return ShowEndCard();
             yield return WaitUnpaused(endCardHoldSecs);
             sequence = null;
