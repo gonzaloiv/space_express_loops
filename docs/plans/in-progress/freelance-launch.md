@@ -2,8 +2,8 @@
 
 **Status:** now · space shaping · updated 2026-12-01 — U1 in: the 21 keys are on the remote sheet and
 `PuzzleFreelanceKeyTests` is green. U2 is 10/10: all ten are baked, enabled and listed. U3 plays them
-on the headset. U4 in: `90_05` reseeded to 104 (edge sun, window 0.176); the asset merge and the
-headset check remain. The rows, chapter, exit and card keys are in ([jobs](freelance-jobs.md)), and so is the
+on the headset. U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), baked and merged
+(`5e71a8b9`); its headset check remains. The rows, chapter, exit and card keys are in ([jobs](freelance-jobs.md)), and so is the
 track ([track](freelance-track.md)).
 
 **Bakes:** off the editor — U2 and U4 (a seed scan and a bake per slot, ~2 attempts each)
@@ -42,12 +42,11 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - **90_03 exception (2026-11-30).** The launch Clear single uses `SunRule.OutOfZone`, not
   `NoSunAnswer`: a centred sun plus Clear could not meet `NoSunAnswer` at a fair window (the 200-seed
   best was 0.055). It follows 01_03's Clear rule; the other singles keep the jobs plan's rule.
-- **90_05 is not a repeat (2026-12-01, replaces the 2026-11-30 exception).** It shares 01_05's
-  brief and seed (`Seed 140`, Spiral, 10 planets, two zones), but the baked field is not 01_05's: the
-  assets and answers differ. Its stored window is `0.020` (`Answers/90_05.asset`), under the `0.02`
-  pass rule, four times tighter than the `0.080` that made job 4 a retune. The two tries so far kept
-  a centred sun and 10 planets: Ring (best `0.000`) and a fresh Spiral (`0.010`). U4 rescans it with a
-  changed brief for a wider window.
+- **90_05 on an edge sun (2026-12-01, replaces the 2026-11-30 exception).** It shared 01_05's brief
+  and seed (140, centred sun) at a `0.020` window, four times tighter than the `0.080` that made job 4
+  a retune. U4 rescanned it: `OffCorridor` sun, Spiral, 10 planets, two zones, `MinScaleDelta 0.15`.
+  Seed 104 passes at window `0.176`, scale delta `0.229` (`Answers/90_05.asset`); the edge sun also
+  sets it apart from 01_05's field.
 - **Lit cards for 90_04/90_09 (local 2026-11-30, remote pending).** The English cargo values are now
   "two secondhand cores, star included" (`90_04`) and "two ships, one system, star included" (`90_09`);
   the clients stay Slightly Used Stars Ltd. Put the same two values on the remote sheet before the next
@@ -80,7 +79,8 @@ Ten freelance contracts that play well, open on the map after the story's ending
   2. ~~Clean the bake checkout.~~ Done: the stray mp3 `.meta` and `ProjectSettings` changes are
      discarded.
   3. ~~Fleets: `90_08`, `90_09` (now lit), `90_10`.~~ Done: seeds 82, 66, 0.
-  4. ~~Singles: `90_03`, `90_04` (now lit), `90_05`.~~ Done: seeds 86, 66, 140.
+  4. ~~Singles: `90_03`, `90_04` (now lit), `90_05`.~~ Done: seeds 86, 66, 140 (`90_05` later
+     rescanned to 104, U4).
   5. ~~Run `ShippedJobs_MeetTheContract` and `PuzzleJobChapterTests` after each enable.~~ Done; the
      final run is 6/6 (with `PuzzleFreelanceKeyTests`).
   6. Keep the progress line above current: slot and seed.
@@ -96,7 +96,7 @@ Ten freelance contracts that play well, open on the map after the story's ending
   order (guids match the slots), pins and answers agree. The review items:
   1. **`90_05` is 01_05 (kept).** Tried a Ring field (best window 0.000) and a fresh Spiral (0.010);
      the 01_05 field at 0.020 is the fairest, so it is kept as a deliberate repeat. **Superseded
-     2026-12-01:** the repeat does not ship; U4 rescans the slot.
+     2026-12-01:** U4 rescanned the slot to seed 104 (edge sun, window 0.176).
   2. **`90_01`/`90_02` nudges fixed.** `90_01` reseeded to 121 (scale 0.30); `90_02` is back on its
      Ring field at 268 (scale 0.22), both at `MinScaleDelta = 0.15`. See the check below.
   3. **`90_10` seed 0** is a real scanned pass; the contract row carries a comment saying so.
@@ -106,13 +106,13 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - **Check of the retune (2026-11-30) — resolved.** The `window: 0` on the retuned `90_01`/`90_02`
   was a bake bug, not knife-edge fields: `PuzzleTestSetBuilder.BuildOne` saved the job asset before
   the answer, and on a rebake `SaveVariant` copies into the existing asset and destroys the baked
-  puzzle, so the window measured a destroyed object as 0. Every rebake stored 0 (`02_06`, `02_09`,
+  puzzle, so the window measured a destroyed object as 0. Every rebake stored 0 (`02_07`, `02_09`,
   `90_01`, `90_02`); first bakes were right. Fixed in `5bcd10db` (answer first).
   - `90_01`: seed 121 kept; its real window is 0.44 (the best of 9 passes at `MinScaleDelta`
     0.15), scale delta 0.30.
   - `90_02`: back on its Ring/`NoSunAnswer` row with `MinScaleDelta` 0.15 (`0942efd9`); scanned
     200, pinned 268 (window 0.49, scale delta 0.22; the only other pass was 0.025).
-  - `02_06` and `02_09` rebaked at their seeds: fields unchanged (they only gain the default
+  - `02_07` and `02_09` rebaked at their seeds: fields unchanged (they only gain the default
     `pushes` field), windows now 0.397 and 0.246, as their scans said (`2923595c`).
   - Rule for every rescan: read the scan's `window` before pinning; under 0.02 is not a pass for a
     contract.
@@ -131,7 +131,7 @@ Ten freelance contracts that play well, open on the map after the story's ending
 
 **Landed 2026-12-01:** brief 1 passes: seed 104, window 0.176, scale delta 0.229, start 0.142 (12
 contract passes). Baked; `ShippedJobs_MeetTheContract` green on the bake checkout. The job asset and
-answer are on `bake` (merge pending).
+answer are merged into `our-space` (`5e71a8b9`).
 
 - Keep the slot's lesson (a two-zone single, `Zones = 2`, `Translatable`), change the field. Reset
   `Seed = 0` for the scan (`PuzzleJobSeedScan` scans from the contract's `Seed`), add

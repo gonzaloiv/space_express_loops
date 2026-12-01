@@ -31,7 +31,7 @@ status histogram.
   single seed is ~0.9 s.
 - `02_03` two ships: 658 s at `-Workers 1`, 105 s at 31 workers; 93% probe, 120,627 simulations; ~43 s
   of CPU a seed.
-- `02_06` three ships: 199 s at 31 workers; 92% probe, 332,020 simulations; ~132 s of CPU a seed.
+- `02_07` three ships: 199 s at 31 workers; 92% probe, 332,020 simulations; ~132 s of CPU a seed.
 - **Body fleets cost more.** The numbers above are the pristine pass. A brief with `Anchors` or
   `Pushes` runs a second probe (`PuzzleMultiShipSearch.RunBodies`), so measure a body fleet before
   sizing the capstone scan; do not reuse the plain three-ship figure.

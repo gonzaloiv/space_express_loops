@@ -29,7 +29,8 @@ finds the way back, and the stake arrives as a moment, not a surprise.
   would add a hand-tracked target to a minimal field that a mid-pinch hand can hit, wiping a good
   attempt, and needs an authored prefab, field-relative placement and a headset check; it would only
   help the player who is stuck but has not failed, since a budget fail already restarts. Say
-  "re-enter", never "relaunch" (it reads as restarting the app or relaunching the ship). A button
+  "retry" or "re-enter", never "relaunch" (it reads as restarting the app or relaunching the ship),
+  and keep the caption within ~30 characters (the prompt frame does not grow). A button
   comes back only if the headset check shows players still stuck with the prompt in.
 - **Job 3 turns on the stars, not the limit.** Job 1 is the only no-fail job; the fail is live at job 2
   (`01_02 NoFail = false`) and `01_03` is the first `NoGrade = false`. The entropy bar is always shown;
@@ -51,7 +52,7 @@ until then. U1's scan is done; its pin and bake are next.
 
 - Job 4 asks for too fine a touch, so it reads as precision, not placement
   ([progression](../../design/systems/progression.md) §The learning path). Its stored answer's window
-  is `0.080` (`Assets/_Game/Features/PuzzleCreator/Answers/01_04.asset:23`), narrow next to 02_06's
+  is `0.080` (`Assets/_Game/Features/PuzzleCreator/Answers/01_04.asset:23`), narrow next to 02_07's
   `0.397` and 03_03's `0.245`. Rescan for a seed with a wider window — aim for `≥0.15` — and pin it;
   optionally raise `MinStartDistance` so the move stays visible.
 - **Scan 2026-12-01 (seeds 79–278, 200 seeds; `../our_space_bake/Logs/bake-01_04.txt`):** 3 pass.
@@ -77,7 +78,9 @@ until then. U1's scan is done; its pin and bake are next.
   automatic restart (`PuzzleCompleteState.cs:118` → `PuzzleStartState.cs:39-46`) and exit → re-enter,
   which restarts the field (`PuzzleEditionState.cs:143-152`).
 - **Labelled 2026-12-01, ahead of the check:** `gesture_prompt_exit` (Global) now reads *"> TWO
-  PINCHES TOGETHER TO EXIT. RE-ENTER TO RESET."* The after-first-fail `ShowAlways` already surfaces it
+  PINCHES TO EXIT OR RETRY"*. The first wording (*"…TOGETHER TO EXIT. RE-ENTER TO RESET."*, 51
+  characters) overflowed the panel: `GesturePromptPanel`'s frame is a fixed size and every caption
+  fits in ~30 characters, so a caption change stays within that. The after-first-fail `ShowAlways` already surfaces it
   (`PuzzleEditionState.cs:53-54`); no new gesture or control. Mirror the `Global_en` change to the line
   sheet.
 - Watch a first-time player stuck on a bad edit: do they connect the exit prompt with a restart?
@@ -104,7 +107,7 @@ until then. U1's scan is done; its pin and bake are next.
 - Clip: `level_01_03_init_03` is queued in `Downloader - OS`; no mp3 exists yet.
 - `Levels_en`: `level_01_03_init_manual_entry` = *"Shrink a world to widen the door. Stars are the
   entropy left."*; new `level_01_03_init_03` = *"They paid in advance. Nobody pays in advance."*
-- `Global_en`: `gesture_prompt_exit` = *"> TWO PINCHES TOGETHER TO EXIT. RE-ENTER TO RESET."*
+- `Global_en`: `gesture_prompt_exit` = *"> TWO PINCHES TO EXIT OR RETRY"*
 - Mirror the three rows to the line sheet before the next sync; the manual and prompt are on-screen
   and need no clip.
 

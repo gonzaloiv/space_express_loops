@@ -12,7 +12,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             "Assets/_Game/Features/PuzzleCreator/Data/SpaceShapingSettings.asset";
 
         // 02_09 is the capstone fleet and the first shipped edge-sun fleet, so it is the accepting
-        // fixture. 02_03 stays the two-ship negative fixture; 02_06 no longer solves (no candidate
+        // fixture. 02_03 stays the two-ship negative fixture; 02_07 no longer solves (no candidate
         // zone rescues all three ships).
         private const string FleetPath = "Assets/_Game/Resources/Chapters/02/Job_02_03_Puzzle.asset";
         private const string EdgeFleetPath =

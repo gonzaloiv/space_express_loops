@@ -69,7 +69,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "02_04", Seed = 4, Attempts = 1, PlanetCount = 12, FieldShape = PuzzleFieldShape.Spiral,
+                Id = "02_05", Seed = 4, Attempts = 1, PlanetCount = 12, FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Any, Zones = 1, MinRoutes = 1, Ships = 2,
@@ -78,7 +78,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "02_05", Seed = 14, Attempts = 1, PlanetCount = 12, FieldShape = PuzzleFieldShape.Spiral,
+                Id = "02_06", Seed = 14, Attempts = 1, PlanetCount = 12, FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Any, Zones = 1, MinRoutes = 1, Ships = 2,
@@ -124,12 +124,12 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Translatable = false, NoFail = false, NoGrade = false, NoIntro = false,
                 MaxScaleDelta = 0.5f,
             },
-            // 02_06: the three-ship Separate job from the jobs row (14 + sun, edge sun). The 2026-11-27
+            // 02_07: the three-ship Separate job from the jobs row (14 + sun, edge sun). The 2026-11-27
             // 200-seed scan found a field; seed 86 is the widest answer (window 0.397, scale 0.40,
             // start 0.269).
             new PuzzleJobContract
             {
-                Id = "02_06", Pending = false, Seed = 86, Attempts = 1, PlanetCount = 14,
+                Id = "02_07", Pending = false, Seed = 86, Attempts = 1, PlanetCount = 14,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer,
@@ -141,7 +141,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // after the movable fleets and before the capstone. The two-blocker job did not bake.
             new PuzzleJobContract
             {
-                Id = "02_07", Pending = false, Seed = 19, Attempts = 1, PlanetCount = 10,
+                Id = "02_04", Pending = false, Seed = 19, Attempts = 1, PlanetCount = 10,
                 FieldShape = PuzzleFieldShape.Ring,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
@@ -149,7 +149,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Relation = PuzzleShipRelation.Separate,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = false,
             },
-            // Parked 2026-11-27: repeats 02_07 (Clear, one blocker shared by both runs). Keep the asset
+            // Parked 2026-11-27: repeats 02_04 (Clear, one blocker shared by both runs). Keep the asset
             // and its lines for a freelance job; the chapter and the shipped check skip it.
             new PuzzleJobContract
             {

@@ -67,7 +67,7 @@ on a frame that can scale a body. Runs alongside [anchors](chapter-3-anchors.md)
   expected and shipped agree. When `settings` is null (test-only validator path) still run the coverage
   check, building specs from `Home`/`FixedMass`; skip the placement comparison, which needs
   solves-in-place.
-- Re-place the six frames that cover no scalable body: 02_03, 02_04, 02_05, 02_06, 02_07, 02_09. Use
+- Re-place the six frames that cover no scalable body: 02_03, 02_05, 02_06, 02_07, 02_04, 02_09. Use
   `PuzzleStartFrame.Place` at the same size; a movable answer is field-wide
   (`PuzzleSolutionSearch.cs:43-60`; `TryFindAtFrame` is fixed-only `:24-41`), so no planet or answer
   changes. Do it with a one-off pass (an editor script or a small harness) that loads each asset and

@@ -22,7 +22,7 @@ the first ten keeps its stars.
   They ship in the same update as the story's dark jobs ([dark systems](dark-systems.md) U1–U2), so
   the sold star is one beat. Their cargo lines say the star was sold (reuse the dark lines written
   for `90_04` / `90_09`).
-- A player who finished the story before the update will not replay 02_04 / 03_02, so the card line
+- A player who finished the story before the update will not replay 02_05 / 03_02, so the card line
   carries the joke for them.
 
 ## Units

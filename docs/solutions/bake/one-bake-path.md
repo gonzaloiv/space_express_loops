@@ -33,7 +33,7 @@ the only bake path.
 the jobs that worked. A second path doubles every bake rule — a `Generator` field, a scratch folder,
 pins with attempts, two sets of statuses — for a speed-up nobody measured.
 
-**Measure a fleet idea by the search's passing seeds, not by a guessed recipe.** 02_06 already had
+**Measure a fleet idea by the search's passing seeds, not by a guessed recipe.** 02_07 already had
 33 passing seeds in its 200-seed scan. A construct recipe that has not passed one seed is not a
 shortcut; it is an untested physics problem.
 

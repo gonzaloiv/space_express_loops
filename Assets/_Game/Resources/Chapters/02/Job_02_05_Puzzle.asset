@@ -14,95 +14,95 @@ MonoBehaviour:
   m_EditorClassIdentifier: DigitalLove.Game.SpaceShaping.Model::DigitalLove.Game.SpaceShaping.PuzzleData
   id: 02_05
   prefab: {fileID: 0}
-  origin: {x: -0.15756527, y: 0.17863286, z: 0.110941105}
-  destination: {x: 0.20458083, y: -0.038191378, z: 0.21698537}
-  zoneCentre: {x: -0.023710214, y: 0.07022074, z: 0.08881664}
+  origin: {x: -0.13885772, y: -0.094173804, z: 0.1121102}
+  destination: {x: 0.19741304, y: 0.15756977, z: -0.0047600735}
+  zoneCentre: {x: 0.02927766, y: 0.03169798, z: 0.14341623}
   cubeSizeMin: 0.022
-  cubeSizeMax: 0.122469105
+  cubeSizeMax: 0.1286583
   frames:
-  - centre: {x: -0.08663517, y: -0.057968426, z: 0.16186419}
-    size: 0.122469105
-  captureRadius: 0.036010455
+  - centre: {x: 0.18641925, y: 0.04815486, z: 0.17534997}
+    size: 0.1286583
+  captureRadius: 0.01827144
   translatable: 1
   zones: 1
   routes: 1
   resizable: 0
   growOnly: 0
-  entropyBudget: 1.7999997
+  entropyBudget: 0.60000014
   noFail: 0
   noGrade: 0
   noIntro: 0
   goalLineKey: 
   sources:
-  - home: {x: -0.42860234, y: -0.16701736, z: -0.17753291}
+  - home: {x: -0.38908583, y: 0.15756977, z: -0.2599789}
     scale: 0.12
     name: cestragua
     fixedMass: 0
     centreOnly: 1
-  - home: {x: -0.08663517, y: -0.057968426, z: 0.16186419}
-    scale: 0.0355778
+  - home: {x: 0.14446889, y: 0.05735244, z: -0.1048748}
+    scale: 0.11100215
     name: solmuigawa
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.09169901, y: 0.080804534, z: -0.16104999}
-    scale: 0.015388956
+  - home: {x: -0.13885772, y: -0.094173804, z: 0.1121102}
+    scale: 0.025019828
     name: xanzonides
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.15756527, y: 0.17863286, z: 0.110941105}
-    scale: 0.109353565
+  - home: {x: 0.19741304, y: 0.15756977, z: -0.0047600735}
+    scale: 0.03654288
     name: thennilia
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.16014095, y: -0.16701736, z: -0.11052699}
-    scale: 0.061639357
+  - home: {x: -0.19460769, y: -0.17597887, z: 0.008377492}
+    scale: 0.02299045
     name: chelluna
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.25200126, y: 0.050984215, z: -0.03935209}
-    scale: 0.04688454
+  - home: {x: 0.18641925, y: 0.04815486, z: 0.17534997}
+    scale: 0.11696209
     name: teiter
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.257555, y: -0.02593854, z: 0.040245064}
-    scale: 0.086126514
+  - home: {x: -0.18154478, y: -0.08014171, z: -0.16906454}
+    scale: 0.09518082
     name: thuamia
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.19662574, y: 0.074066274, z: -0.21570633}
-    scale: 0.04508693
+  - home: {x: 0.043729667, y: 0.05732346, z: 0.29159254}
+    scale: 0.03251465
     name: gniviter
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.20458083, y: -0.038191378, z: 0.21698537}
-    scale: 0.07202091
+  - home: {x: -0.040131122, y: -0.080937535, z: -0.28695232}
+    scale: 0.013991618
     name: phexogantu
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.03085167, y: 0.034539793, z: -0.337763}
-    scale: 0.04226153
+  - home: {x: -0.16639727, y: 0.04612363, z: 0.29386663}
+    scale: 0.065387286
     name: zippe 3VGR
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.03000793, y: -0.03834505, z: 0.33762735}
-    scale: 0.111335546
+  - home: {x: 0.15817045, y: 0.007861716, z: -0.3044749}
+    scale: 0.08751156
     name: trolla JUE
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.19249438, y: -0.042261966, z: -0.32608503}
-    scale: 0.022231905
+  - home: {x: -0.345752, y: -0.023369158, z: 0.1580013}
+    scale: 0.05250693
     name: xumuter
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.19567704, y: 0.027908871, z: 0.32557333}
-    scale: 0.035076
+  - home: {x: 0.34970918, y: -0.0025987262, z: -0.15289862}
+    scale: 0.0723479
     name: socizuno
     fixedMass: 0
     centreOnly: 0
   ships:
-  - origin: {x: -0.15756527, y: 0.17863286, z: 0.110941105}
-    destination: {x: 0.20458083, y: -0.038191378, z: 0.21698537}
-    captureRadius: 0.036010455
-  - origin: {x: -0.25200126, y: 0.050984215, z: -0.03935209}
-    destination: {x: 0.20458083, y: -0.038191378, z: 0.21698537}
-    captureRadius: 0.036010455
+  - origin: {x: -0.13885772, y: -0.094173804, z: 0.1121102}
+    destination: {x: 0.19741304, y: 0.15756977, z: -0.0047600735}
+    captureRadius: 0.01827144
+  - origin: {x: -0.13885772, y: -0.094173804, z: 0.1121102}
+    destination: {x: 0.043729667, y: 0.05732346, z: 0.29159254}
+    captureRadius: 0.016257325

@@ -46,27 +46,27 @@ capstone 2-9 closes the chapter.
 | 2-1 | **One pinch, two ships** | The fixed cube near the shared origin bends both paths at once. |
 | 2-2 | **One zone between** | One zone placed between two runs rescues both. |
 | 2-3 | **Two ships** | One field, two runs; each ship has its own fix. |
-| 2-4 | **Fan-out** | An edit near the shared origin bends both paths. |
-| 2-5 | **Converge** | The planet by the shared destination fixes both approaches. |
-| 2-6 | **Three ships** | One Wrap carries three ships; the field carries more than one ship. |
-| 2-7, 2-8 | **Clear with a fleet** | One obstacle in more than one ship's path: one blocker → among decoys. 2-8 is parked (2026-11-27) because it repeats 2-7; the old two-blocker variant never baked. |
+| 2-4, 2-8 | **Clear with a fleet** | One obstacle in more than one ship's path: one blocker → among decoys. 2-8 is parked (2026-11-27) because it repeats 2-4; the old two-blocker variant never baked. |
+| 2-5 | **Fan-out** | An edit near the shared origin bends both paths. |
+| 2-6 | **Converge** | The planet by the shared destination fixes both approaches. |
+| 2-7 | **Three ships** | One Wrap carries three ships; the field carries more than one ship. |
 | 2-9 | **Fleet capstone** | Placement, shared paths and the field across every ship. |
 
 **Every system keeps a star** (decided 2026-11-26): chapter 1 keeps the sun at the system's centre;
 chapter 2 puts it at the edge, level with the planets, never the answer (`SunPlacement`, `NoSunAnswer`;
-an off-corridor sun floated above the field before 2026-11-26). 02_06 moved from a centred sun to the
+an off-corridor sun floated above the field before 2026-11-26). 02_07 moved from a centred sun to the
 edge on 2026-11-27 because no valid three-ship puzzles came out centred. The map
 anchors each job on its system's centre, not its star, and a starless system would read as a gap; dark
 systems on purpose are an idea ([later chapters](../ideas/later-chapters.md) §Other options).
 
-The ids follow play order (renumbered 2026-11-26; the original four are now 2-3 to 2-6)
+The ids follow play order (renumbered 2026-11-26; the original four are now 2-3 and 2-5 to 2-7; the Clear fleet moved up to 2-4 on 2026-12-01, so the two-ship jobs climb by what they share — a blocker, an origin, a destination — before the three-ship jobs)
 ([lessons](../lessons.md), 2026-11-27). Multi-ship bakes need ≥ 9 planets, use
 one cube (fixed or movable), and can request Curve or Clear; the bake checks the role, and the shipped
-answer is replayed by `ShippedJobs_MeetTheContract`. **Slightly Used Stars Ltd.** returns at 2-4.
+answer is replayed by `ShippedJobs_MeetTheContract`. **Slightly Used Stars Ltd.** returns at 2-5.
 
-**The original four (now 2-3 to 2-6) moved into v1** (decided 2026-11-11, after the two-ship headset test: the fleet bakes play
+**The original four (now 2-3, 2-5 to 2-7) moved into v1** (decided 2026-11-11, after the two-ship headset test: the fleet bakes play
 better than the single-ship jobs). They ship as episode 2 of the story ([lore](world/lore.md)
-§Episodes); **The Very Small Opera** is 2-6 and the fleet capstone is 2-9. Headset pass done 2026-11-15.
+§Episodes); **The Very Small Opera** is 2-7 and the fleet capstone is 2-9. Headset pass done 2026-11-15.
 
 **On the map**, each chapter is its own system on the arc around the seat, with an episode title and a
 fainter route hop (`PuzzleMapLayout.Systems`; kept after the headset pass 2026-11-15).

@@ -820,14 +820,7 @@ MonoBehaviour:
   downloader: {fileID: 674238885}
   tableName: Levels
   keys:
-  - chapter_02_init_02
-  - level_01_02_complete_03
-  - level_03_06_init_02
-  - level_01_01_complete_05
-  - level_01_07_complete_05
-  - level_03_01_complete_03
-  - level_03_06_complete_03
-  - level_01_03_init_03
+  - level_02_03_complete_02
   containsFilter:
   doesNotContainFilter:
   - manual

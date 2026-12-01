@@ -33,7 +33,7 @@ bullet; the code and tests are the record of what was built.
 - **Surprised:** the fleet recipe never converged. The lesson placed the blockers but every bend offset
   failed on a crowded crossing; bend-first moved the failure to the start curve (310/474) and the
   scale (155/474). Clear was 1/20, Curve 0/20.
-- **Next time:** test a new fleet idea by measuring the search's passing seeds first (02_06 already had
+- **Next time:** test a new fleet idea by measuring the search's passing seeds first (02_07 already had
   33/200). A recipe that has not passed one seed is not a shortcut.
 - **Next time:** measure the speed-up before building the second path. Two bake paths double every rule
   (`Generator`, scratch folder, pins) for an unmeasured gain.
@@ -57,7 +57,7 @@ bullet; the code and tests are the record of what was built.
 - **Worked:** one list for every chapter 2 scan across two checkouts, each job taken from its own
   branch through git, kept nine bakes and their pins straight.
 - **Worked:** stopping the long scans and rescanning only their candidate seeds saved hours (02_08,
-  then 02_07, came from seed 65 of a 200-seed run).
+  then 02_04, came from seed 65 of a 200-seed run).
 - **Surprised:** both checkouts rewrite `Chapters/02.asset` and `PuzzleJobContracts.cs`, so every merge
   conflicted and the chapter order had to be set by hand afterwards.
 - **Surprised:** renumbering to play order after the bakes touched ids, assets, contracts, lines and
@@ -67,7 +67,7 @@ bullet; the code and tests are the record of what was built.
 
 ## 2026-11-27 — Edge sun
 
-- **Worked:** making the validator check where the sun is caught 02_06's above-field sun, committed
+- **Worked:** making the validator check where the sun is caught 02_07's above-field sun, committed
   under a `Centre` contract that nothing checked.
 - **Surprised:** a height-only check passes a centred sun (y = 0 sits inside most bands); the edge needs
   the height band and a horizontal distance beyond the rim.
@@ -102,7 +102,7 @@ bullet; the code and tests are the record of what was built.
   Clear; trying the probe's own 13 scales first made the re-solve exact by construction.
 - **Surprised:** "two shared blockers" baked on none of 17 seeds, and the two Clear jobs that shipped
   share one contract, so the playtest read them (and the `Any` capstone after them) as one solution.
-- **Surprised:** three-ship seeds are rare and slow, and a shipped three-ship job (02_06) stopped
+- **Surprised:** three-ship seeds are rare and slow, and a shipped three-ship job (02_07) stopped
   solving under a settings change with nothing to say so.
 - **Next time:** two jobs need two different contracts; a ramp only the headset can tell apart
   ("decoys judged by playing") is one job twice. A capstone names the mechanism it must be solved by.
@@ -426,7 +426,7 @@ bullet; the code and tests are the record of what was built.
   another. The non-bake fixes landed the same day while the scans ran off the editor.
 - **Worked:** storing each job's answer and replaying it in `ShippedJobs_MeetTheContract`. The
   backfill exposed the shipped 02_09 as unsolvable before a player did.
-- **Surprised:** a shipped field can stop being solvable when the physics changes under it. 02_06
+- **Surprised:** a shipped field can stop being solvable when the physics changes under it. 02_07
   and 02_09 both baked fine and failed on the headset weeks later.
 - **Surprised:** parking one job (02_08) shifted every later wire line; the countdown beat had to be
   moved by hand to keep "3 → 2 → 1".

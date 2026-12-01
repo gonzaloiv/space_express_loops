@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: DigitalLove.Game.SpaceShaping.Model::DigitalLove.Game.SpaceShaping.PuzzleData
   id: 02_07
   prefab: {fileID: 0}
-  origin: {x: -0.040889006, y: 0.084315, z: 0.25038922}
-  destination: {x: -0.10249363, y: 0.024251008, z: -0.22392765}
-  zoneCentre: {x: 0.03931679, y: 0.054283004, z: 0.013230786}
-  cubeSizeMin: 0.033762567
-  cubeSizeMax: 0.13040741
+  origin: {x: -0.1775006, y: -0.09088775, z: -0.20925039}
+  destination: {x: 0.09237351, y: -0.03965412, z: 0.11753973}
+  zoneCentre: {x: 0.0014962181, y: -0.062943794, z: -0.048829705}
+  cubeSizeMin: 0.023971807
+  cubeSizeMax: 0.122006655
   frames:
-  - centre: {x: -0.06768636, y: 0.044220466, z: 0.37217632}
-    size: 0.13040741
-  captureRadius: 0.058801867
+  - centre: {x: 0.130583, y: 0.07815335, z: -0.16567487}
+    size: 0.122006655
+  captureRadius: 0.014058204
   translatable: 1
   zones: 1
   routes: 1
@@ -34,65 +34,103 @@ MonoBehaviour:
   noIntro: 0
   goalLineKey: 
   sources:
-  - home: {x: -0.3824486, y: -0.17714591, z: 0.25554395}
+  - home: {x: 0.07025532, y: -0.31202272, z: 0.35319752}
     scale: 0.12
-    name: xumuter
+    name: teria
     fixedMass: 0
     centreOnly: 1
-  - home: {x: -0.021069922, y: 0.052769303, z: 0.13066278}
-    scale: 0.078191146
+    pushes: 0
+  - home: {x: 0.09237351, y: -0.03965412, z: 0.11753973}
+    scale: 0.028116409
     name: solmuigawa
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.040889006, y: 0.084315, z: 0.25038922}
-    scale: 0.0993895
+    pushes: 0
+  - home: {x: -0.25090146, y: -0.005765244, z: 0.012023554}
+    scale: 0.09144755
     name: xanzonides
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.2566391, y: 0.026593128, z: 0.032327563}
-    scale: 0.118552186
+    pushes: 0
+  - home: {x: 0.13356547, y: -0.19158992, z: -0.21302576}
+    scale: 0.06090477
     name: thennilia
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.10249363, y: 0.024251008, z: -0.22392765}
-    scale: 0.117603734
+    pushes: 0
+  - home: {x: -0.1775006, y: -0.09088775, z: -0.20925039}
+    scale: 0.08358752
     name: chelluna
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.17315821, y: -0.17714591, z: -0.16705796}
-    scale: 0.057207733
+    pushes: 0
+  - home: {x: 0.25942516, y: -0.032752007, z: -0.11845213}
+    scale: 0.07161496
     name: teiter
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.33527267, y: 0.027360048, z: 0.17859386}
-    scale: 0.048566647
+    pushes: 0
+  - home: {x: 0.092997245, y: 0.2595923, z: -0.08155974}
+    scale: 0.053730316
     name: thuamia
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.06768636, y: 0.044220466, z: 0.37217632}
-    scale: 0.046095043
+    pushes: 0
+  - home: {x: -0.13976999, y: 0.2519925, z: -0.12511094}
+    scale: 0.07331313
     name: gniviter
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.37010193, y: 0.07817856, z: 0.04432573}
-    scale: 0.03069324
+    pushes: 0
+  - home: {x: -0.019386182, y: -0.2941992, z: -0.101438284}
+    scale: 0.11091514
     name: phexogantu
     fixedMass: 0
     centreOnly: 0
-  - home: {x: -0.166611, y: -0.05135288, z: -0.33860856}
-    scale: 0.11207394
+    pushes: 0
+  - home: {x: 0.130583, y: 0.07815335, z: -0.16567487}
+    scale: 0.021792552
     name: zippe 3VGR
     fixedMass: 0
     centreOnly: 0
-  - home: {x: 0.2770802, y: -0.008470008, z: -0.26116455}
-    scale: 0.06502435
+    pushes: 0
+  - home: {x: 0.09947143, y: 0.069400616, z: -0.07865559}
+    scale: 0.088557035
     name: trolla JUE
     fixedMass: 0
     centreOnly: 0
+    pushes: 0
+  - home: {x: -0.18210524, y: -0.097817376, z: 0.09821136}
+    scale: 0.10032955
+    name: xumuter
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.06783857, y: 0.18613513, z: -0.21519914}
+    scale: 0.10445387
+    name: socizuno
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.18509768, y: -0.31202272, z: -0.042099997}
+    scale: 0.05427504
+    name: cestragua
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.03416159, y: 0.23271447, z: 0.25196996}
+    scale: 0.06401647
+    name: adronoe
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
   ships:
-  - origin: {x: -0.040889006, y: 0.084315, z: 0.25038922}
-    destination: {x: -0.10249363, y: 0.024251008, z: -0.22392765}
-    captureRadius: 0.058801867
-  - origin: {x: 0.33527267, y: 0.027360048, z: 0.17859386}
-    destination: {x: -0.2566391, y: 0.026593128, z: 0.032327563}
-    captureRadius: 0.059276093
+  - origin: {x: -0.1775006, y: -0.09088775, z: -0.20925039}
+    destination: {x: 0.09237351, y: -0.03965412, z: 0.11753973}
+    captureRadius: 0.014058204
+  - origin: {x: -0.18210524, y: -0.097817376, z: 0.09821136}
+    destination: {x: 0.13356547, y: -0.19158992, z: -0.21302576}
+    captureRadius: 0.030452386
+  - origin: {x: 0.18509768, y: -0.31202272, z: -0.042099997}
+    destination: {x: -0.06783857, y: 0.18613513, z: -0.21519914}
+    captureRadius: 0.052226935

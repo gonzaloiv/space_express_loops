@@ -31,12 +31,12 @@ entitlement check yet**.
 |---|---|---|
 | Fixed-cube fleet (chapter 2 intro) | One pinch on a fixed cube moves two ships | Low: the multi-ship bake already ships a fixed frame |
 | Fleet capstone (2-9) | 3 ships, fan-out, high scramble | Low — the sun answer is fixed |
-| Clear with a fleet | Shrink an obstacle that blocks more than one ship | Low — the fleet bake can request `Clear`; 2-7 ships it |
+| Clear with a fleet | Shrink an obstacle that blocks more than one ship | Low — the fleet bake can request `Clear`; 2-4 ships it |
 | Anchored bodies (chapter 3) | A planet the Wrap cannot change; bend the line with its neighbours | Low: `fixedMass`, marking, look and validator rule are in |
 | Repulsors (chapter 3) | A body that pushes; shrink it to open a gap, grow it to shove a ship | Medium: a negative strength, a raised lattice bump, a look, bake support |
 
-- **Chapter 2 grows to eight jobs.** Two fixed-cube fleet jobs open it (2-1, 2-2), then 2-3 to 2-6,
-  the Clear fleet (2-7), and the capstone (2-9); 2-8 is parked.
+- **Chapter 2 grows to eight jobs.** Two fixed-cube fleet jobs open it (2-1, 2-2), then 2-3, the Clear fleet (2-4),
+  2-5 to 2-7, and the capstone (2-9); 2-8 is parked.
 - **A new chapter 3 has ~6 jobs on broken bodies** (decided 2026-11-25): anchored planets, then
   repulsors, then both, with its own episode and client rows. **Its fields are presented as damage**
   (decided 2026-11-18): the scramble is spacetime torn, and the player's Wraps put the route back;

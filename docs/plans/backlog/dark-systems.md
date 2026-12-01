@@ -1,7 +1,7 @@
 # Dark systems
 
 **Status:** later · space shaping · updated 2026-11-30 — sold-star systems (`HasSun = false`) as a
-variant in the paid release: two story jobs rebaked dark (02_04, 03_02) and two freelance
+variant in the paid release: two story jobs rebaked dark (02_05, 03_02) and two freelance
 contracts. No code; rebakes and one manual line. **Moved to the first update (2026-11-30):** it ships
 with the [freelance update](freelance-update.md), whose `90_13` / `90_17` are the dark contracts; the
 launch ten are all lit.
@@ -27,7 +27,7 @@ deals in stars). Spread through the release so it is a recurring surprise, not o
   (`SectorWire`, keyed to solved counts), the ending and the play-order ids stay as they are.
 - **Which jobs.** Not chapter 1: job 2 teaches the star and the act ends lean on it, so the chapter
   sets the norm a dark system breaks. Not 02_01 (Jim names the edge sun) nor 01_02. The fits:
-  - **02_04, Slightly Used Stars Ltd.** (two ships, fan-out): the star dealer's own system has no
+  - **02_05, Slightly Used Stars Ltd.** (two ships, fan-out): the star dealer's own system has no
     star. Its cargo is already "two secondhand fusion cores (slightly dimmed)".
   - **03_02, Two Brothers, One Address** (anchor among decoys): baked lit (seed 26), so going dark is
     a rebake. It scanned well lit (23 of 200).
@@ -36,20 +36,20 @@ deals in stars). Spread through the release so it is a recurring surprise, not o
     rebaked here.
 - **A sunless field has one body less.** Give a dark job one more planet than its lit contract.
 - **The line lives on the card.** A spoken line would need a clip; the manual entry's fine print is on
-  screen. 02_04: *"One origin, two promises: bend near the start. The star was sold separately."*
+  screen. 02_05: *"One origin, two promises: bend near the start. The star was sold separately."*
   (replaces "Shared failures are billed twice."). 03_02 keeps its entry; its client line can carry it
   in U2 if the read needs it.
 
 ## Units
 
-### U1 — 02_04 goes dark
+### U1 — 02_05 goes dark
 
 - Contract: `HasSun = false`, `PlanetCount` 13 (from 12), the sun fields left at their defaults; keep
   the rest. Scan ~200 seeds (two ships, ~5 min on the default workers), pin the widest passing seed,
-  bake. The bake rewrites `Chapters/02/Job_02_04_Puzzle.asset` and `Answers/02_04.asset` in place, so
+  bake. The bake rewrites `Chapters/02/Job_02_05_Puzzle.asset` and `Answers/02_05.asset` in place, so
   the guid and the chapter slot stay.
 - Manual entry: the fine print above in `Levels_en` (≤ 90 characters).
-- If no seed passes, keep 02_04 lit and record it here.
+- If no seed passes, keep 02_05 lit and record it here.
 - Exit: `ShippedJobs_MeetTheContract` green in the bake checkout with the new asset; the chapter
   order unchanged.
 
@@ -77,8 +77,8 @@ deals in stars). Spread through the release so it is a recurring surprise, not o
 
 ## Manual check (headset)
 
-1. 02_04 and 03_02 open with no sun and read as a different system, not a missing asset.
+1. 02_05 and 03_02 open with no sun and read as a different system, not a missing asset.
 2. Both stay solvable and fair with one body less; time them.
 3. The map node of a dark system reads as a sold star (with or without U4).
-4. 02_04's card fine print fits and reads as the joke.
-5. The lit jobs around them are unchanged (02_03, 02_05, 03_01, 03_03).
+4. 02_05's card fine print fits and reads as the joke.
+5. The lit jobs around them are unchanged (02_03, 02_06, 03_01, 03_03).
