@@ -821,14 +821,13 @@ MonoBehaviour:
   tableName: Levels
   keys:
   - chapter_02_init_02
-  - level_02_06_init_01_surprised
-  - level_03_05_complete_02
   - level_01_02_complete_03
   - level_03_06_init_02
-  - level_01_01_complete_06
-  - level_01_07_complete_06
+  - level_01_01_complete_05
+  - level_01_07_complete_05
   - level_03_01_complete_03
-  - level_03_06_complete_04
+  - level_03_06_complete_03
+  - level_01_03_init_03
   containsFilter:
   doesNotContainFilter:
   - manual

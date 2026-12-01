@@ -79,7 +79,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 73233989640048640
-    m_Localized: '> TWO PINCHES TOGETHER TO EXIT'
+    m_Localized: '> TWO PINCHES TOGETHER TO EXIT. RE-ENTER TO RESET.'
     m_Metadata:
       m_Items: []
   - m_Id: 73233989640048641
@@ -219,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272654
-    m_Localized: "JOBS {0}/{1} \xB7 STARS {2}/{3}"
+    m_Localized: "JOBS {0}/{1} \xB7 STARS {2}/{3} \xB7 LATE {4}"
     m_Metadata:
       m_Items: []
   references:

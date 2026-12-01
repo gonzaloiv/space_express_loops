@@ -60,6 +60,38 @@ namespace DigitalLove.Game.Persistence.Tests
         }
 
         [Test]
+        public void Build_CarriesTheLateCountAndSurvivesARebuild()
+        {
+            LevelSelector selector = fixtures.Selector(
+                fixtures.Puzzle("01_01"), fixtures.Puzzle("01_02"));
+            PlayerData playerData = new();
+
+            LateDeliveryCookies.Record(playerData, "01_01");
+            LateDeliveryCookies.Record(playerData, "01_01");
+
+            RunProgress progress = RunProgressCookies.Build(selector, playerData);
+
+            Assert.AreEqual(2, progress.Late(0));
+            Assert.AreEqual(0, progress.Late(1));
+            Assert.AreEqual(2, RunProgressCookies.Build(selector, playerData).Late(0));
+            Assert.AreEqual(0, playerData.GetLevelCompleteCookies().Count);
+        }
+
+        [Test]
+        public void RecordLate_StopsOnceTheJobIsSolved()
+        {
+            LevelSelector selector = fixtures.Selector(
+                fixtures.Puzzle("01_01"), fixtures.Puzzle("01_02"));
+            PlayerData playerData = new();
+
+            Assert.IsTrue(LateDeliveryCookies.Record(playerData, "01_01"));
+            fixtures.AddComplete(playerData, "01_01", 1);
+            Assert.IsFalse(LateDeliveryCookies.Record(playerData, "01_01"));
+
+            Assert.AreEqual(1, RunProgressCookies.Build(selector, playerData).Late(0));
+        }
+
+        [Test]
         public void OpenChapter_IsTrueOnlyTheFirstTime()
         {
             PlayerData playerData = new();

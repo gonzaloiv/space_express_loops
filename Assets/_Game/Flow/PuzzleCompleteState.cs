@@ -47,7 +47,7 @@ namespace DigitalLove.Game.Flow
             if (result.Solved)
                 pendingSave = SaveSolve(puzzle, result.Grade);
             else
-                open = OpenNext(puzzle);
+                open = RecordLateAndOpen(puzzle);
 
             signpostIndex = open.SignpostIndex;
             showExitPrompt = open.ShowExitPrompt;
@@ -99,12 +99,13 @@ namespace DigitalLove.Game.Flow
                 Restart();
         }
 
-        private JobOpenResult OpenNext(PuzzleData puzzle)
+        private JobOpenResult RecordLateAndOpen(PuzzleData puzzle)
         {
             PlayerData playerData = memoryDataClient.Get<PlayerData>();
+            bool recorded = LateDeliveryCookies.Record(playerData, puzzle.id);
             JobOpenResult open = RunProgressCookies.OpenNext(playerData, levelSelector, puzzle);
-            pendingSave = open.Changed
-                ? Put(playerData, "opened job")
+            pendingSave = recorded || open.Changed
+                ? Put(playerData, "late delivery")
                 : Task.CompletedTask;
             return open;
         }

@@ -81,6 +81,8 @@ namespace DigitalLove.Game.PuzzleSelection
 
         public int StarsIn(MapChapter chapter) => SumStars(First(chapter), End(chapter));
 
+        public int LateIn(MapChapter chapter) => SumLate(First(chapter), End(chapter));
+
         public int MaxStarsIn(MapChapter chapter) =>
             GradedCount(First(chapter), End(chapter)) * PuzzleGrade.MaxStars;
 
@@ -168,6 +170,16 @@ namespace DigitalLove.Game.PuzzleSelection
             }
 
             return count;
+        }
+
+        // Every job that can fail counts, graded or not: job 2 has no stars but its budget can run out.
+        private int SumLate(int from, int to)
+        {
+            int total = 0;
+            for (int i = from; i < to; i++)
+                total += entries[i].Late;
+
+            return total;
         }
     }
 }

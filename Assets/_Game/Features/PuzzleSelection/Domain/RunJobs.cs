@@ -20,7 +20,8 @@ namespace DigitalLove.Game.PuzzleSelection
         {
             JobState state = StateAt(index, progress);
             bool noGrade = puzzle != null && puzzle.noGrade;
-            return new JobEntry(index, puzzle, state, progress.Stars(index), noGrade);
+            JobTally tally = new(progress.Stars(index), progress.Late(index), noGrade);
+            return new JobEntry(index, puzzle, state, tally);
         }
 
         private static JobState StateAt(int index, RunProgress progress)

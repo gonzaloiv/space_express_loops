@@ -50,7 +50,8 @@ namespace DigitalLove.Game.PuzzleSelection
         private static string Tally(PuzzleMap map, MapChapter chapter) =>
             LocalizationUtil.Format(
                 TallyKey, map.SolvedIn(chapter).ToString(), chapter.Count.ToString(),
-                map.StarsIn(chapter).ToString(), map.MaxStarsIn(chapter).ToString());
+                map.StarsIn(chapter).ToString(), map.MaxStarsIn(chapter).ToString(),
+                map.LateIn(chapter).ToString());
 
         private void HideFrom(int index) => Pool.ForEachFrom(index, title => title.Hide());
     }

@@ -21,11 +21,13 @@ namespace DigitalLove.Game.Persistence
             int count = selector.TotalLevelsCount;
             bool[] solved = new bool[count];
             int[] stars = new int[count];
+            int[] late = new int[count];
             List<LevelCompleteCookie> cookies = playerData.GetLevelCompleteCookies();
             List<LevelData> levels = StoryLevels(selector, count);
             MapRunCookies.ReadSolves(cookies, levels, solved, stars);
-            return RunProgress.FromSolved(
-                count, CurrentIndex(selector, cookies), solved, stars,
+            LateDeliveryCookies.Read(playerData, levels, late);
+            return RunProgress.FromTallies(
+                count, CurrentIndex(selector, cookies), solved, new RunTallies(stars, late),
                 HighestOpenedIndex(selector, playerData));
         }
 

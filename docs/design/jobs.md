@@ -264,7 +264,7 @@ contract, not the dialogue.
 |---|---|---|---|
 | 1 | Blödmeyer & Sons (no sons) | a pallet of refurbished 2019 copper valves | "Welcome, new employee. One push at launch, then the field steers it. Wrap from any room." |
 | 2 | The Lighthouse Keepers' Union | one bulb | "The star bends space like any planet. Stellar mass is included in your licence." |
-| 3 | Strait & Narrow Ltd. | a decommissioned school bus (unoccupied) | "Shrink a world to widen the door. Residents are not notified." |
+| 3 | Strait & Narrow Ltd. | a decommissioned school bus (unoccupied) | "Shrink a world to widen the door. Stars are the entropy left." |
 | 4 | Madame Fink's Discount Gravity | a piano | "Where you work is a decision. Our Space Corp does not reimburse home office expenses." |
 | 5 | The Third Best Bakery | a wedding cake, still warm | "Multi-zone enabled. Stay under the safe limit and nothing tears. No liability if it does." |
 | 6 | Nobody & Co. | a prepaid 2038 funeral urn | "The field is free. The Wrap is not. Use existing gravity before someone privatizes it." |

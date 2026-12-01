@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889858
-    m_Localized: The star is not a planet. It bends space all the same. Stellar mass is included in your licence.
+    m_Localized: The star is not a planet. It bends all the same. Stellar mass is included in your licence.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889860
@@ -39,7 +39,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889862
-    m_Localized: Shrink a world to widen the door. Residents are not notified.
+    m_Localized: Shrink a world to widen the door. Stars are the entropy left.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889863
@@ -358,6 +358,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 72150890864889896
     m_Localized: The school closed last year. The bus is all that is left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7610341969952
+    m_Localized: They paid in advance. Nobody pays in advance.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889897

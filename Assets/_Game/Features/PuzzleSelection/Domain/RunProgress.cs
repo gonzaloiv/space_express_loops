@@ -6,19 +6,21 @@ namespace DigitalLove.Game.PuzzleSelection
     {
         private readonly bool[] solved;
         private readonly int[] stars;
+        private readonly int[] late;
 
         public int CurrentIndex { get; }
         public int Count { get; }
         public int HighestOpenedIndex { get; }
 
         private RunProgress(
-            int currentIndex, int count, bool[] solved, int[] stars, int highestOpened)
+            int currentIndex, int count, bool[] solved, RunTallies tallies, int highestOpened)
         {
             CurrentIndex = Clamp(currentIndex, count);
             Count = Math.Max(count, 0);
             HighestOpenedIndex = Math.Min(highestOpened, Count - 1);
             this.solved = CopySolved(solved, Count);
-            this.stars = CopyStars(stars, Count);
+            stars = CopyInts(tallies.Stars, Count);
+            late = CopyInts(tallies.Late, Count);
         }
 
         public bool IsSolved(int index) => IsInRange(index) && solved[index];
@@ -28,6 +30,8 @@ namespace DigitalLove.Game.PuzzleSelection
         public bool IsOpenedUnsolved(int index) => IsOpened(index) && !IsSolved(index);
 
         public int Stars(int index) => IsInRange(index) ? stars[index] : 0;
+
+        public int Late(int index) => IsInRange(index) ? late[index] : 0;
 
         public int SolvedCount
         {
@@ -78,7 +82,13 @@ namespace DigitalLove.Game.PuzzleSelection
         public static RunProgress FromSolved(
             int count, int currentIndex, bool[] solvedFlags, int[] starValues = null,
             int highestOpened = -1) =>
-            new(currentIndex, count, solvedFlags, starValues, highestOpened);
+            FromTallies(
+                count, currentIndex, solvedFlags, RunTallies.StarsOnly(starValues), highestOpened);
+
+        public static RunProgress FromTallies(
+            int count, int currentIndex, bool[] solvedFlags, RunTallies tallies,
+            int highestOpened = -1) =>
+            new(currentIndex, count, solvedFlags, tallies, highestOpened);
 
         private bool IsInRange(int index) => index >= 0 && index < solved.Length;
 
@@ -103,7 +113,7 @@ namespace DigitalLove.Game.PuzzleSelection
             return result;
         }
 
-        private static int[] CopyStars(int[] source, int count)
+        private static int[] CopyInts(int[] source, int count)
         {
             int[] result = new int[count];
             if (source == null)

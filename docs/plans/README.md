@@ -6,6 +6,10 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Now
 
+- **Before the timing pass:** [script pass](in-progress/script-pass.md) — U1–U4 in: on-screen and
+  spoken fixes, the thesis line cut, Jim's want (seat two), the Museum witness on 03_01; clips still
+  to regenerate, the star reactions decided after the headset run. Reasoning and exact lines:
+  [script-pass-notes.md](../reviews/script-pass-notes.md).
 - **29 Nov:** [map arc](in-progress/chapter-3-map-arc.md) — chapter systems on an arc around the seat,
   so every job stays in reach; `ArcSpacing = 1` keeps today's spacing
 - **29 Nov:** [anchors](in-progress/chapter-3-anchors.md) — single-ship anchored planets; pinch
@@ -28,6 +32,11 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   (a grey version of their variant); the clamps are cut
 - **30 Nov:** [board opens](in-progress/freelance-unlock.md) — U1–U2 in; push the two keys to the remote
   sheet before the next sync: a once-per-save console bulletin after the ending
+- **1 Dec:** [late tally](in-progress/stake-late-tally.md) — U1–U2 in: the save counts each late
+  delivery per job, the chapter line reads `· LATE n`, the three suites green; the sheet mirror and the
+  headset check remain
+- **1 Dec:** [stake pass](in-progress/stake-pass.md) — U2's exit-prompt label and U3's stars manual and
+  line in; job 4's retune waits for the bake checkout
 ## Next
 
 - **5 Dec:** timing pass, build, upload

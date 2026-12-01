@@ -58,6 +58,19 @@ namespace DigitalLove.Game.Persistence.Tests
         }
 
         [Test]
+        public void BuildMap_AfterTheEnding_KeepsPostStoryLate()
+        {
+            LevelSelector selector = Selector();
+            PlayerData playerData = StoryComplete();
+            LateDeliveryCookies.Record(playerData, "90_01");
+
+            MapRun run = MapRunCookies.BuildMap(selector, playerData);
+
+            Assert.AreEqual(0, run.Progress.Late(0));
+            Assert.AreEqual(1, run.Progress.Late(2));
+        }
+
+        [Test]
         public void BuildMap_AllPostStorySolved_FocusesTheLastJob()
         {
             LevelSelector selector = Selector();

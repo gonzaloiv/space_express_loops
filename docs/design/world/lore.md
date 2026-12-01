@@ -51,6 +51,9 @@ would say, not narration.
   field from the contract card) and relays the receipt or the silence at the end. He is the only voice in the run.
 - **Two consoles, two kitchens.** Jim works from his kitchen, you from yours; the company is two people
   who have never shared a room.
+- **Jim wants seat two to stay open.** His one want, said once per act: job 1 notes seat two has not
+  had many jobs, chapter 1 closes on keeping the lights on, and the run's last line is *"Seat two
+  stays open. That is the whole plan."* It is fragile, not lonely: Jim is seat one.
 
 ## The tech: spacetime wrapping
 

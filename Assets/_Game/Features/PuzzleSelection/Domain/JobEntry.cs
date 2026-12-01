@@ -7,18 +7,21 @@ namespace DigitalLove.Game.PuzzleSelection
         public readonly int Index;
         public readonly PuzzleData Puzzle;
         public readonly JobState State;
-        public readonly int Stars;
-        public readonly bool NoGrade;
+        public readonly JobTally Tally;
 
-        public JobEntry(
-            int index, PuzzleData puzzle, JobState state, int stars, bool noGrade)
+        public JobEntry(int index, PuzzleData puzzle, JobState state, JobTally tally)
         {
             Index = index;
             Puzzle = puzzle;
             State = state;
-            Stars = stars;
-            NoGrade = noGrade;
+            Tally = tally;
         }
+
+        public int Stars => Tally.Stars;
+
+        public int Late => Tally.Late;
+
+        public bool NoGrade => Tally.NoGrade;
 
         // Every graded job shows its stars: lit for what a solve earned, unlit while it is still to
         // complete or not reached yet. Only the ungraded tutorial shows none.

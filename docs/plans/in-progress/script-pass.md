@@ -5,7 +5,7 @@ fixes, the spoken fixes and cuts, Jim's want (seat two), one client witness; the
 if the headset run asks for them. Lines and clips; code only in U5. U1–U4 in (U4 on 03_01); clips
 still to regenerate.
 
-**Related:** [plans board](../README.md) · [notes](script-pass-notes.md) (the reasoning and the exact
+**Related:** [plans board](../README.md) · [notes](../../reviews/script-pass-notes.md) (the reasoning and the exact
 lines) · [story arc](../../solutions/narrative/story-arc.md) (keys, clips, the sheet mirror)
 
 ## Goal
@@ -40,13 +40,15 @@ The line sheet mirror is still pending.
 - `level_03_06_init_02` (missing verb), `level_01_02_complete_03` (the repeated fuel line),
   `chapter_02_init_02` (change 2), `level_01_04_complete_02` (hyphen; clip only if it reads
   differently).
-- Cut `level_03_06_complete_03` (change 3): the key, its clip and its downloader entry.
+- Cut the thesis line (change 3): its mp3 is gone, and its key `level_03_06_complete_03` now holds
+  U3's seat-two line, so the numbering has no gap.
 - Exit: changed keys listed in the commit, their clips regenerated, the downloader list matches.
 
 ### U3 — Jim's want (seat two)
 
-- Three new lines (change 1): next free `_complete_NN` key on 01_01, 01_07 and 03_06, placed in the
-  order the notes give (03_06's after the auditor line, so it is the last word).
+- Three new lines (change 1) on 01_01, 01_07 and 03_06, placed in the order the notes give (03_06's
+  after the auditor line, so it is the last word). Keys stay consecutive, no gaps: a job's lines play
+  sorted by key, so a new line takes the slot it plays in and the lines after it move up one.
 - Exit: keys, clips and downloader entries in; each plays in place in the editor.
 
 ### U4 — the client witness
@@ -60,6 +62,8 @@ The line sheet mirror is still pending.
 ### U5 — headset run, then the star reactions (decide)
 
 - Play 01_01 → 03_06 on the headset: the new lines land, nothing repeats, the arc reads as a turn.
+- Time job 1's receipt: six lines now. If it drags, cut `level_01_01_complete_03` (*"You bend space.
+  Ships get through."*) first.
 - Then decide change 6. If yes: three `Global_en` keys + clips, a first-time-per-band hook in
   `PuzzleCompleteState.Speak` after the job's complete line, skipped for jobs with no stars.
 - Exit: the run done, and change 6 either shipped with a test or dropped in the idea note.
@@ -68,27 +72,32 @@ The line sheet mirror is still pending.
 
 ### Clips to create (already queued in `TableDownloader.keys`)
 
-The stale mp3 for each changed key was removed, so these play as text until regenerated.
+The stale mp3 for each changed key was removed, so these lines are silent until regenerated (`StreamingAssetsSpeaker` skips a missing file).
 
 | Key | Line |
 |---|---|
 | `chapter_02_init_02` | Bad news. Nobody has asked how. |
 | `level_01_02_complete_03` | The star did the work. The ledger is happy. |
 | `level_03_06_init_02` | Three ships, one origin. Every broken body in the sector is between us and them. |
-| `level_01_01_complete_06` | That was seat two's first job. Seat two has not had many. |
-| `level_01_07_complete_06` | The tech team wants to give us more work. I want to keep the lights on. Same thing, apparently. |
+| `level_01_01_complete_05` | That was seat two's first job. Seat two has not had many. |
+| `level_01_07_complete_05` | The tech team wants to give us more work. I want to keep the lights on. Same thing, apparently. |
 | `level_03_01_complete_03` | The museum counted the cracks. There is one more than catalogued. |
-| `level_03_06_complete_04` | Seat two stays open. That is the whole plan. |
+| `level_03_06_complete_03` | Seat two stays open. That is the whole plan. |
+
+Renamed so seat two plays before the closing line (a job's lines play sorted by key): the job 1
+prompt is now `level_01_01_complete_06_win` and the chapter 1 slogan `level_01_07_complete_06_laughing`,
+their mp3s renamed with them (no regeneration). Rename both rows in the sheet too.
 
 Conditional: `level_01_04_complete_02` (*"…sent a thank-you note…"*) keeps its clip unless the voice
-reads the hyphen differently. Cut: `level_03_06_complete_03` needs no clip (key and mp3 removed).
+reads the hyphen differently. The cut thesis line's mp3 is removed; its key `level_03_06_complete_03`
+now carries the seat-two line, queued above.
 
 ### `Levels_en` rows to update in the remote sheet
 
 | Key | New value |
 |---|---|
 | `level_01_01_init_manual_entry` | Welcome, new employee. One push at launch, then the field steers it. Wrap from any room. |
-| `level_01_02_init_manual_entry` | The star is not a planet. It bends space all the same. Stellar mass is included in your licence. |
+| `level_01_02_init_manual_entry` | The star is not a planet. It bends all the same. Stellar mass is included in your licence. |
 | `level_02_01_init_manual_entry` | Two ships, one origin. Bend near the start. Late is still late, times two. |
 | `level_03_01_init_manual_entry` | An anchored body does not answer the Wrap. The audit is not your concern. |
 | `level_03_03_init_manual_entry` | A repulsor pushes, not pulls. All pushes are billed. |
@@ -98,12 +107,16 @@ reads the hyphen differently. Cut: `level_03_06_complete_03` needs no clip (key 
 | `level_01_02_complete_03` | The star did the work. The ledger is happy. |
 | `chapter_02_init_02` | Bad news. Nobody has asked how. |
 | `level_03_06_init_02` | Three ships, one origin. Every broken body in the sector is between us and them. |
-| `level_01_01_complete_06` | That was seat two's first job. Seat two has not had many. |
-| `level_01_07_complete_06` | The tech team wants to give us more work. I want to keep the lights on. Same thing, apparently. |
+| `level_01_01_complete_05` | That was seat two's first job. Seat two has not had many. |
+| `level_01_07_complete_05` | The tech team wants to give us more work. I want to keep the lights on. Same thing, apparently. |
 | `level_03_01_complete_03` | The museum counted the cracks. There is one more than catalogued. |
-| `level_03_06_complete_04` | Seat two stays open. That is the whole plan. |
+| `level_03_06_complete_03` | Seat two stays open. That is the whole plan. |
 
-Delete the `level_03_06_complete_03` row (*"The bodies are still broken. The deliveries still land."*).
+`level_03_06_complete_03` is an edit, not a delete: its old text (*"The bodies are still broken. The
+deliveries still land."*) becomes the seat-two line. Rows to **add** (not yet in the sheet):
+`level_01_01_complete_05`, `level_01_07_complete_05`, `level_03_01_complete_03`. Rows to **rename**,
+text unchanged: `level_01_01_complete_05_win` → `_06_win`, `level_01_07_complete_05_laughing` →
+`_06_laughing` (rename before adding the new `_05` rows).
 
 ### `Global_en` rows to update in the remote sheet
 

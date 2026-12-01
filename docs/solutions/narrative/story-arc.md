@@ -59,6 +59,13 @@ screen, not TTS. Changing a spoken line in place keeps its key and leaves the ol
 changed key and regenerate its clip. Renaming a key needs a new clip and the downloader list; do not
 leave a stale mp3.
 
+**A job's line keys stay consecutive (2026-12-01).** Its lines are found by key prefix and played
+sorted by key (`MarkdownProcesser`), so a gap would still play, but the numbering must read as the
+play order: `_01`, `_02`, `_03`, never `_01`, `_02`, `_04`. A cut line's slot is reused or the later
+keys move down; a new line takes the slot it plays in and the later keys move up. When only the
+number changes, rename the mp3 (and its `.meta`) with the key instead of regenerating it, and rename
+the row in the line sheet rather than deleting and re-adding it.
+
 **Lines live in `Levels_en`; the sheet is a mirror.** If the line spreadsheet is still authoritative,
 mirror the strings before the next sync or the sync will overwrite the change. The sheet credentials
 are local and gitignored (`Assets/_Game/Editor/Localization/Google Sheets Service.asset`).
@@ -94,7 +101,7 @@ card sets what later manual entries may not repeat; re-read them when the play o
 - Lines: `Assets/_Game/Resources/Localization/Levels/Levels_en.asset`;
   wire: `Assets/_Game/Resources/Localization/Global/Global_en.asset`.
 - Clips: `Assets/StreamingAssets/level_01_01_complete_03.mp3`,
-  `level_01_07_complete_05_laughing.mp3`, `level_02_06_complete_02_confused.mp3`.
+  `level_01_07_complete_06_laughing.mp3`, `level_02_06_complete_02_confused.mp3`.
 - Card: `JobCardPanel`, `JobCardTypewriter`, `JobCardStamp` (PuzzleSelection), `PuzzleData.ManualVersionFor`,
   `LevelSelector.GetLevelOrdinal` (modules `c978074`); the entries table in
   [jobs](../../design/jobs.md) §The manual's arc.

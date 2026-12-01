@@ -22,11 +22,14 @@ namespace DigitalLove.Game.Persistence
             PuzzleData[] levels = CombineLevels(story, postStory);
             bool[] solved = new bool[levels.Length];
             int[] stars = new int[levels.Length];
+            int[] late = new int[levels.Length];
             List<LevelCompleteCookie> cookies = playerData.GetLevelCompleteCookies();
             ReadSolves(cookies, levels, solved, stars);
+            LateDeliveryCookies.Read(playerData, levels, late);
             int focus = FocusIndex(story.Length, solved);
-            RunProgress progress = RunProgress.FromSolved(
-                levels.Length, focus, solved, stars, highestOpened: levels.Length - 1);
+            RunProgress progress = RunProgress.FromTallies(
+                levels.Length, focus, solved, new RunTallies(stars, late),
+                highestOpened: levels.Length - 1);
             return new MapRun(levels, progress, focus);
         }
 

@@ -201,6 +201,41 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
             Assert.AreEqual(6, map.MaxStars);
         }
 
+        [Test]
+        public void LateIn_SumsOnlyTheChapterJobs()
+        {
+            PuzzleData[] levels = Levels(3);
+            levels[0].id = "01_01";
+            levels[1].id = "01_02";
+            levels[2].id = "02_01";
+
+            PuzzleMap map = RunMap.Build(
+                levels,
+                RunProgress.FromTallies(
+                    3, 0, new[] { false, false, false },
+                    new RunTallies(new[] { 0, 0, 0 }, new[] { 1, 2, 5 })));
+
+            Assert.AreEqual(3, map.LateIn(map.Chapters[0]));
+            Assert.AreEqual(5, map.LateIn(map.Chapters[1]));
+        }
+
+        [Test]
+        public void LateIn_CountsAnUngradedJob()
+        {
+            PuzzleData[] levels = Levels(2);
+            levels[0].id = "01_02";
+            levels[0].noGrade = true;
+            levels[1].id = "01_03";
+
+            PuzzleMap map = RunMap.Build(
+                levels,
+                RunProgress.FromTallies(
+                    2, 0, new[] { false, false },
+                    new RunTallies(new[] { 0, 0 }, new[] { 4, 1 })));
+
+            Assert.AreEqual(5, map.LateIn(map.Chapters[0]));
+        }
+
         private PuzzleData[] Levels(int count)
         {
             PuzzleData[] levels = new PuzzleData[count];

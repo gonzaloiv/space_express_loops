@@ -1,7 +1,7 @@
 # Field elements — making the field read like a galaxy
 
-**Status:** idea · space shaping · updated 2026-11-30 — what is left of the element pack after the
-store release. Not scheduled.
+**Status:** idea · space shaping · updated 2026-12-01 — what is left of the element pack after the
+store release: decor moons and the later systems. Not scheduled.
 
 **Related:** [the cube](../design/systems/cube.md) · [jobs](../design/jobs.md) ·
 [later chapters](later-chapters.md) (debris, broken bodies)
@@ -11,9 +11,11 @@ store release. Not scheduled.
 More and smaller planets (just `PuzzleSource` entries), the sun as a real source at the system's centre
 (`hasSun`, `fixedMass` as a per-level lock), and seeded dust drawn through the lattice warp
 (`DustLayout`, `FieldDust`). Anchored bodies and repulsors are chapter 3
-([broken bodies](../plans/in-progress/chapter-3-anchors.md)). **Edge suns** are in: chapter 2 places
-the star at the edge, level with the planets (`SunPlacement.OffCorridor`;
-`PuzzleSunPlacementChoice.TryHome` already uses the planet height band), and 02_06 and 02_09 ship it.
+([broken bodies](../plans/in-progress/chapter-3-anchors.md)). **Edge suns** are in and recurring: the
+star sits at the edge, level with the planets (`PuzzleSunPlacement.OffCorridor`;
+`PuzzleSunPlacementChoice.TryHome` uses the planet height band). Every chapter 2 contract asks for it,
+chapter 3 and the freelance contracts mix edge and centre, and Jim names it in 02_01. Sunless systems
+are a plan, not an idea ([dark systems](../plans/backlog/dark-systems.md)).
 
 ## Still ideas
 
@@ -23,10 +25,8 @@ the star at the edge, level with the planets (`SunPlacement.OffCorridor`;
   necessity: see the rules below.
 - **Later systems, for the field or the sector backdrop:** an asteroid belt, a nebula (billboards or
   particles, not volumetric), a station, a comet, a gate, a black hole. Each is a system, not a body, and
-  needs a perf budget and a decor-or-gameplay call before art.
-- **Edge suns as a recurring rule.** The placement is in; what remains is a rule for when a system
-  gets one and a line that introduces it beyond chapter 2. It is still the chapter 2 fallback if a job
-  cannot bake with a centred sun ([lessons](../lessons.md), fleet rebake).
+  needs a perf budget and a decor-or-gameplay call before art. Do them with the
+  [playable map](playable-map.md) in mind: anything in the field is also on the map, many times over.
 
 ## Rules any element must keep
 
