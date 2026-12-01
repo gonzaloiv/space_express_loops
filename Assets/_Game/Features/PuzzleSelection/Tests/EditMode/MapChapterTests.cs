@@ -141,14 +141,14 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
             PuzzleData[] story = Levels("01_01", "01_02", "02_01", "02_02", "03_01");
             RunProgress progress = RunProgress.FromSolved(story.Length, 0, null);
             PuzzleMap plain = RunMap.Build(story, progress);
-            PuzzleMap ending = RunMap.BuildEnding(story, progress, 2);
+            PuzzleMap ending = RunMap.Build(new MapRun(story, progress, -1, 2));
 
             Assert.AreEqual(plain.Count, ending.Count);
             Assert.AreEqual(plain.Chapters.Count, ending.Chapters.Count);
             Assert.AreEqual(plain.TotalStars, ending.TotalStars);
             Assert.AreEqual(plain.MaxStars, ending.MaxStars);
             Assert.IsTrue(ending.Future.Has);
-            Assert.IsFalse(RunMap.BuildEnding(story, progress, 0).Future.Has);
+            Assert.IsFalse(RunMap.Build(new MapRun(story, progress, -1, 0)).Future.Has);
         }
 
         [Test]
@@ -157,7 +157,7 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
             PuzzleData[] story = Levels("01_01", "01_02", "02_01", "02_02", "03_01");
             PuzzleData[] post = Levels("90_01", "90_02", "90_03");
             RunProgress progress = RunProgress.FromSolved(story.Length, 0, null);
-            PuzzleMap ending = RunMap.BuildEnding(story, progress, post.Length);
+            PuzzleMap ending = RunMap.Build(new MapRun(story, progress, -1, post.Length));
             PuzzleMap next = RunMap.Build(Combine(story, post), progress);
 
             Assert.AreEqual(next.Chapters.Count, ending.Chapters.Count + 1);

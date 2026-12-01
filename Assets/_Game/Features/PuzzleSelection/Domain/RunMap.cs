@@ -19,17 +19,15 @@ namespace DigitalLove.Game.PuzzleSelection
         public static PuzzleMap Build(LevelSelector selector, RunProgress progress) =>
             Build(ReadLevels(selector), progress);
 
+        // A composed run carries the future slot's share, so the ending and every map after it lay
+        // out the same systems and the dim slot becomes the next chapter. No job is added.
+        public static PuzzleMap Build(MapRun run) =>
+            Build(run.Levels, run.Progress, run.FocusIndex, run.FutureSize);
+
         // Each chapter is its own system on the map, so an episode reads as a place.
         public static PuzzleMap Build(
             IReadOnlyList<PuzzleData> levels, RunProgress progress, int focusIndex = -1) =>
             Build(levels, progress, focusIndex, 0);
-
-        // The ending's map reserves the next chapter's share on the arc, so the story systems sit
-        // exactly where the next map puts them and the dim slot becomes that chapter. No job is added.
-        public static PuzzleMap BuildEnding(
-            IReadOnlyList<PuzzleData> levels, RunProgress progress, int futureSize,
-            int focusIndex = -1) =>
-            Build(levels, progress, focusIndex, futureSize);
 
         private static PuzzleMap Build(
             IReadOnlyList<PuzzleData> levels, RunProgress progress, int focusIndex, int futureSize)

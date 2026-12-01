@@ -10,42 +10,36 @@ namespace DigitalLove.Game.Persistence
     {
         private const string BoardBulletinSeenCookieId = "board_bulletin_seen";
 
+        // The map is the story plus the board once a contract is open (BoardGate). The story keeps
+        // the pulse until the ending; after it the pulse moves to the board and every later map
+        // reserves the unmapped slot the ending revealed, so nothing jumps.
         public static MapRun BuildMap(LevelSelector selector, PlayerData playerData)
         {
             PuzzleData[] story = RunMap.ReadLevels(selector);
             RunProgress storyProgress = RunProgressCookies.Build(selector, playerData);
-            List<PuzzleData> postStory = selector.GetPostStoryLevels<PuzzleData>();
-            if (!RunProgressCookies.HasSeenEnding(playerData, storyProgress.Count)
-                || postStory.Count == 0)
+            bool[] boardOpened = BoardGate.Opened(selector, playerData);
+            if (!BoardGate.AnyOpen(boardOpened))
                 return new MapRun(story, storyProgress, -1);
 
-            PuzzleData[] levels = CombineLevels(story, postStory);
+            List<PuzzleData> board = selector.GetPostStoryLevels<PuzzleData>();
+            PuzzleData[] levels = CombineLevels(story, board);
             bool[] solved = new bool[levels.Length];
             int[] stars = new int[levels.Length];
             int[] late = new int[levels.Length];
-            List<LevelCompleteCookie> cookies = playerData.GetLevelCompleteCookies();
-            ReadSolves(cookies, levels, solved, stars);
+            ReadSolves(playerData.GetLevelCompleteCookies(), levels, solved, stars);
             LateDeliveryCookies.Read(playerData, levels, late);
-            int focus = FocusIndex(story.Length, solved);
-            RunProgress progress = RunProgress.FromTallies(
-                levels.Length, focus, solved, new RunTallies(stars, late),
-                highestOpened: levels.Length - 1);
-            return new MapRun(levels, progress, focus);
+            bool[] opened = CombineOpened(storyProgress, boardOpened);
+            bool ended = RunProgressCookies.HasSeenEnding(playerData, storyProgress.Count);
+            int focus = ended ? BoardFocus(story.Length, solved, opened) : StoryFocus(storyProgress);
+            RunProgress progress = RunProgress.FromOpened(
+                levels.Length, focus, solved, new RunTallies(stars, late), opened);
+            return new MapRun(levels, progress, focus, ended ? board.Count : 0);
         }
 
-        // The board bulletin plays once per save, on the first map after the ending, when the
-        // post-story chapter has at least one listed job.
-        public static bool IsBoardBulletinDue(LevelSelector selector, PlayerData playerData)
-        {
-            RunProgress story = RunProgressCookies.Build(selector, playerData);
-            if (!RunProgressCookies.HasSeenEnding(playerData, story.Count))
-                return false;
-
-            if (selector.GetPostStoryLevels<PuzzleData>().Count == 0)
-                return false;
-
-            return !playerData.HasCookie(BoardBulletinSeenCookieId);
-        }
+        // The board bulletin plays once per save, on the first map with an open contract.
+        public static bool IsBoardBulletinDue(LevelSelector selector, PlayerData playerData) =>
+            !playerData.HasCookie(BoardBulletinSeenCookieId)
+            && BoardGate.AnyOpen(BoardGate.Opened(selector, playerData));
 
         public static void MarkBoardBulletinSeen(PlayerData playerData) =>
             playerData.AddCookie(new Cookie(BoardBulletinSeenCookieId));
@@ -78,15 +72,45 @@ namespace DigitalLove.Game.Persistence
             return levels;
         }
 
-        private static int FocusIndex(int storyCount, bool[] solved)
+        private static bool[] CombineOpened(RunProgress story, bool[] boardOpened)
         {
-            for (int i = storyCount; i < solved.Length; i++)
+            bool[] opened = new bool[story.Count + boardOpened.Length];
+            for (int i = 0; i < story.Count; i++)
+                opened[i] = story.IsOpened(i) || i == story.CurrentIndex;
+            boardOpened.CopyTo(opened, story.Count);
+            return opened;
+        }
+
+        // The story's pulse as a story-only map places it: the highest open unsolved job, else the
+        // last solved one.
+        private static int StoryFocus(RunProgress story)
+        {
+            int highest = -1;
+            int lastSolved = -1;
+            for (int i = 0; i < story.Count; i++)
             {
-                if (!solved[i])
-                    return i;
+                if (story.IsSolved(i))
+                    lastSolved = i;
+                else if (story.IsOpened(i) || i == story.CurrentIndex)
+                    highest = i;
             }
 
-            return solved.Length - 1;
+            return highest >= 0 ? highest : lastSolved;
+        }
+
+        // The board's first open unsolved contract; the last solved board job when none is left.
+        private static int BoardFocus(int storyCount, bool[] solved, bool[] opened)
+        {
+            int lastSolved = -1;
+            for (int i = storyCount; i < solved.Length; i++)
+            {
+                if (opened[i] && !solved[i])
+                    return i;
+                if (solved[i])
+                    lastSolved = i;
+            }
+
+            return lastSolved;
         }
     }
 }

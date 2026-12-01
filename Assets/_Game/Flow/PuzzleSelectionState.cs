@@ -30,6 +30,8 @@ namespace DigitalLove.Game.Flow
         [SerializeField] private JobCardPanel card;
         [SerializeField] private SectorReadout sector;
         [SerializeField] private MapChapterTitles chapterTitles;
+        [SerializeField] private MapSystemOutlines mapOutlines;
+        [SerializeField] private MapFutureSystemView futureView;
         [Tooltip("Types the episode and board bulletins before the map.")]
         [SerializeField] private ConsoleScreen console;
         [SerializeField, Min(0f)] private float tickCooldownSecs = 0.06f;
@@ -108,8 +110,8 @@ namespace DigitalLove.Game.Flow
             return true;
         }
 
-        // The board bulletin plays once per save on the first map after the ending, announcing the
-        // freelance contracts. None authored, none played.
+        // The board bulletin plays once per save on the first map with an open contract, announcing
+        // the freelance contracts. None authored, none played.
         private bool TryPlayBoardBulletin(PlayerData playerData, RunProgress progress)
         {
             if (!MapRunCookies.IsBoardBulletinDue(levelSelector, playerData))
@@ -141,13 +143,24 @@ namespace DigitalLove.Game.Flow
 
             MapRun mapRun = MapRunCookies.BuildMap(
                 levelSelector, memoryDataClient.Get<PlayerData>());
-            map = RunMap.Build(mapRun.Levels, mapRun.Progress, mapRun.FocusIndex);
+            map = RunMap.Build(mapRun);
             map.SelectPuzzle(memoryDataClient.Get<MapReturn>().Puzzle);
             memoryDataClient.Remove<MapReturn>();
             view.Show(map);
             chapterTitles.Show(map);
+            ShowFuture(map.Future.Has);
             ShowSector(storyProgress);
             prompts.Show(GestureKind.Enter);
+        }
+
+        // After the ending the unmapped system stays on the arc, dim and out of reach, until 1.2.
+        private void ShowFuture(bool value)
+        {
+            mapOutlines.ShowFuture(value);
+            if (value)
+                futureView.Show(map.Future);
+            else
+                futureView.Hide();
         }
 
         private void ShowSector(RunProgress progress)
@@ -171,6 +184,7 @@ namespace DigitalLove.Game.Flow
             if (map == null)
                 return;
 
+            ShowFuture(false);
             view.Hide();
             map = null;
         }

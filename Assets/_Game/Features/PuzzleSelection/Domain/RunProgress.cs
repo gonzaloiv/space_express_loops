@@ -7,25 +7,33 @@ namespace DigitalLove.Game.PuzzleSelection
         private readonly bool[] solved;
         private readonly int[] stars;
         private readonly int[] late;
+        private readonly bool[] opened;
 
         public int CurrentIndex { get; }
         public int Count { get; }
         public int HighestOpenedIndex { get; }
 
         private RunProgress(
-            int currentIndex, int count, bool[] solved, RunTallies tallies, int highestOpened)
+            int currentIndex, int count, bool[] solved, RunTallies tallies, int highestOpened,
+            bool[] openedFlags = null)
         {
             CurrentIndex = Clamp(currentIndex, count);
             Count = Math.Max(count, 0);
-            HighestOpenedIndex = Math.Min(highestOpened, Count - 1);
-            this.solved = CopySolved(solved, Count);
+            opened = openedFlags != null ? CopyFlags(openedFlags, Count) : null;
+            HighestOpenedIndex = opened != null ? LastSet(opened) : Math.Min(highestOpened, Count - 1);
+            this.solved = CopyFlags(solved, Count);
             stars = CopyInts(tallies.Stars, Count);
             late = CopyInts(tallies.Late, Count);
         }
 
         public bool IsSolved(int index) => IsInRange(index) && solved[index];
 
-        public bool IsOpened(int index) => index >= 0 && index <= HighestOpenedIndex;
+        // The run opens a prefix; a composed map passes one flag per job, since the board opens apart
+        // from the story.
+        public bool IsOpened(int index) =>
+            opened != null
+                ? IsInRange(index) && opened[index]
+                : index >= 0 && index <= HighestOpenedIndex;
 
         public bool IsOpenedUnsolved(int index) => IsOpened(index) && !IsSolved(index);
 
@@ -90,6 +98,10 @@ namespace DigitalLove.Game.PuzzleSelection
             int highestOpened = -1) =>
             new(currentIndex, count, solvedFlags, tallies, highestOpened);
 
+        public static RunProgress FromOpened(
+            int count, int currentIndex, bool[] solvedFlags, RunTallies tallies, bool[] openedFlags) =>
+            new(currentIndex, count, solvedFlags, tallies, -1, openedFlags ?? Array.Empty<bool>());
+
         private bool IsInRange(int index) => index >= 0 && index < solved.Length;
 
         private static int Clamp(int index, int count)
@@ -100,7 +112,18 @@ namespace DigitalLove.Game.PuzzleSelection
             return Math.Min(Math.Max(index, 0), count - 1);
         }
 
-        private static bool[] CopySolved(bool[] source, int count)
+        private static int LastSet(bool[] flags)
+        {
+            for (int i = flags.Length - 1; i >= 0; i--)
+            {
+                if (flags[i])
+                    return i;
+            }
+
+            return -1;
+        }
+
+        private static bool[] CopyFlags(bool[] source, int count)
         {
             bool[] result = new bool[count];
             if (source == null)

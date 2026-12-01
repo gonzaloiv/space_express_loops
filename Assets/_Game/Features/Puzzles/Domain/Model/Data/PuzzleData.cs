@@ -46,6 +46,14 @@ namespace DigitalLove.Game.SpaceShaping
             + "it a multi-ship level, solved when every ship arrives.")]
         public PuzzleShip[] ships;
 
+        public int ShipCount => ships != null && ships.Length > 0 ? ships.Length : 1;
+
+        public bool HasAnchor => HasBody(true, false);
+
+        public bool HasRepulsor => HasBody(false, true);
+
+        public bool HasSun => HasSunSource();
+
         public string ClientKey => IntroKey + "_client";
 
         public string CargoKey => IntroKey + "_cargo";
@@ -103,6 +111,40 @@ namespace DigitalLove.Game.SpaceShaping
             }
 
             return 0f;
+        }
+
+        private bool HasBody(bool fixedMass, bool pushes)
+        {
+            if (sources == null)
+                return false;
+
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (sources[i].centreOnly)
+                    continue;
+                if (fixedMass && !sources[i].fixedMass)
+                    continue;
+                if (pushes && !sources[i].pushes)
+                    continue;
+
+                return true;
+            }
+
+            return false;
+        }
+
+        private bool HasSunSource()
+        {
+            if (sources == null)
+                return false;
+
+            for (int i = 0; i < sources.Length; i++)
+            {
+                if (sources[i].centreOnly)
+                    return true;
+            }
+
+            return false;
         }
     }
 }

@@ -45,6 +45,8 @@ namespace DigitalLove.Game.PuzzleSelection
         private bool playing;
         private bool revealed;
         private bool wasShowAll;
+        private int totalStars;
+        private int maxStars;
 
         private void Update()
         {
@@ -52,12 +54,15 @@ namespace DigitalLove.Game.PuzzleSelection
                 Stop();
         }
 
-        public void Play(PuzzleMap map, Action onComplete)
+        public void Play(
+            PuzzleMap map, int storyStars, int storyMaxStars, Action onComplete)
         {
             if (playing)
                 StopSequence();
 
             this.onComplete = onComplete;
+            totalStars = storyStars;
+            maxStars = storyMaxStars;
             wasShowAll = mapView.ShowAll;
             revealed = false;
             root.SetActive(true);
@@ -70,7 +75,7 @@ namespace DigitalLove.Game.PuzzleSelection
             cuePlayer.Play(litCue);
             mapView.PlayRunEnding(map, nodeSecs, finishSecs, OnRevealed);
             playing = true;
-            sequence = StartCoroutine(PlayLines(map));
+            sequence = StartCoroutine(PlayLines());
         }
 
         public void Stop()
@@ -85,13 +90,13 @@ namespace DigitalLove.Game.PuzzleSelection
             onComplete = null;
         }
 
-        private IEnumerator PlayLines(PuzzleMap map)
+        private IEnumerator PlayLines()
         {
             while (!revealed)
                 yield return null;
 
             yield return WaitWhilePaused();
-            total.text = $"{map.TotalStars} / {map.MaxStars}";
+            total.text = $"{totalStars} / {maxStars}";
             total.gameObject.SetActive(true);
             title.SetActive(true);
             yield return WaitUnpaused(lineHoldSecs);

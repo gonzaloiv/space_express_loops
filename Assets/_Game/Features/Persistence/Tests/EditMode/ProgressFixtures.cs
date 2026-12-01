@@ -11,44 +11,44 @@ namespace DigitalLove.Game.Persistence.Tests
     {
         private readonly List<Object> created = new();
 
-        public LevelSelector Selector(params PuzzleData[] levels)
-        {
-            ChapterData chapter = ScriptableObject.CreateInstance<ChapterData>();
-            chapter.id = "01";
-            chapter.levels = levels;
-            created.Add(chapter);
+        public LevelSelector Selector(params PuzzleData[] levels) =>
+            SelectorWithChapters(new[] { Chapter("01", levels) });
 
+        public LevelSelector SelectorWithChapters(
+            ChapterData[] story, ChapterData[] postStory = null)
+        {
             LevelSelector selector = ScriptableObject.CreateInstance<LevelSelector>();
             created.Add(selector);
             SerializedObject serialized = new(selector);
-            SerializedProperty chapters = serialized.FindProperty("chapters");
-            chapters.arraySize = 1;
-            chapters.GetArrayElementAtIndex(0).objectReferenceValue = chapter;
+            SetChapters(serialized, "chapters", story);
+            if (postStory != null)
+                SetChapters(serialized, "postStoryChapters", postStory);
             serialized.ApplyModifiedPropertiesWithoutUndo();
             return selector;
         }
 
         public LevelSelector SelectorWithPostStory(
-            PuzzleData[] story, PuzzleData[] postStory, string postStoryChapterId = "90")
-        {
-            LevelSelector selector = Selector(story);
-            ChapterData chapter = ScriptableObject.CreateInstance<ChapterData>();
-            chapter.id = postStoryChapterId;
-            chapter.levels = postStory;
-            created.Add(chapter);
+            PuzzleData[] story, PuzzleData[] postStory, string postStoryChapterId = "90") =>
+            SelectorWithChapters(
+                new[] { Chapter("01", story) },
+                new[] { Chapter(postStoryChapterId, postStory) });
 
-            SerializedObject serialized = new(selector);
-            SerializedProperty chapters = serialized.FindProperty("postStoryChapters");
-            chapters.arraySize = 1;
-            chapters.GetArrayElementAtIndex(0).objectReferenceValue = chapter;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-            return selector;
+        public ChapterData Chapter(string id, params PuzzleData[] levels)
+        {
+            ChapterData chapter = ScriptableObject.CreateInstance<ChapterData>();
+            chapter.id = id;
+            chapter.levels = levels;
+            created.Add(chapter);
+            return chapter;
         }
 
-        public PuzzleData Puzzle(string id)
+        public PuzzleData Puzzle(
+            string id, int ships = 1, bool anchor = false, bool repulsor = false, bool sun = true)
         {
             PuzzleData puzzle = ScriptableObject.CreateInstance<PuzzleData>();
             puzzle.id = id;
+            puzzle.ships = ships > 1 ? new PuzzleShip[ships] : null;
+            puzzle.sources = Sources(anchor, repulsor, sun);
             created.Add(puzzle);
             return puzzle;
         }
@@ -70,6 +70,27 @@ namespace DigitalLove.Game.Persistence.Tests
                 Object.DestroyImmediate(created[i]);
 
             created.Clear();
+        }
+
+        private static void SetChapters(
+            SerializedObject serialized, string name, ChapterData[] chapters)
+        {
+            SerializedProperty property = serialized.FindProperty(name);
+            property.arraySize = chapters.Length;
+            for (int i = 0; i < chapters.Length; i++)
+                property.GetArrayElementAtIndex(i).objectReferenceValue = chapters[i];
+        }
+
+        private static PuzzleSource[] Sources(bool anchor, bool repulsor, bool sun)
+        {
+            List<PuzzleSource> sources = new();
+            if (sun)
+                sources.Add(new PuzzleSource { centreOnly = true });
+            if (anchor)
+                sources.Add(new PuzzleSource { fixedMass = true });
+            if (repulsor)
+                sources.Add(new PuzzleSource { pushes = true });
+            return sources.ToArray();
         }
     }
 }

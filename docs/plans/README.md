@@ -26,6 +26,9 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **1 Dec:** [freelance voice](in-progress/freelance-voice.md) — U1–U2 code in: the card shows on
   graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; the six lines and clips
   wait on the sheet mirror
+- **1 Dec:** [board opens early](in-progress/freelance-early-board.md) — U1–U2 code in, compile check
+  green; the Unity suites still to run: contracts open per chapter (ships, bodies, sold star), the
+  board appears with its first contract and the finale keeps the unmapped slot fifth
 
 ## Next
 

@@ -5,7 +5,6 @@ using DigitalLove.DataAccess;
 using DigitalLove.FlowControl;
 using DigitalLove.Game.Persistence;
 using DigitalLove.Game.PuzzleSelection;
-using DigitalLove.Game.SpaceShaping;
 using DigitalLove.TTS;
 using Reflex.Attributes;
 using UnityEngine;
@@ -56,10 +55,11 @@ namespace DigitalLove.Game.Flow
             if (!active)
                 return;
 
-            PuzzleData[] levels = RunMap.ReadLevels(levelSelector);
-            int futureSize = levelSelector.GetPostStoryLevels<PuzzleData>().Count;
-            PuzzleMap map = RunMap.BuildEnding(levels, progress, futureSize);
-            endingView.Play(map, ReturnToMap);
+            // The ending is marked seen, so the map is the story, the board and the unmapped slot.
+            MapRun mapRun = MapRunCookies.BuildMap(levelSelector, memoryDataClient.Get<PlayerData>());
+            PuzzleMap storyMap = RunMap.Build(levelSelector, progress);
+            endingView.Play(
+                RunMap.Build(mapRun), storyMap.TotalStars, storyMap.MaxStars, ReturnToMap);
         }
 
         private async Task SaveEnding(PlayerData playerData)

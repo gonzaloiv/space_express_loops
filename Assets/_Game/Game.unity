@@ -4733,6 +4733,8 @@ MonoBehaviour:
   card: {fileID: 476077590}
   sector: {fileID: 756417655}
   chapterTitles: {fileID: 967966617}
+  mapOutlines: {fileID: 967966618}
+  futureView: {fileID: 8100000000000001}
   console: {fileID: 1363334527}
   tickCooldownSecs: 0.06
   selectRandom:
