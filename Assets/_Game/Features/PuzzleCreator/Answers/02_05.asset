@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: 02_05
   m_EditorClassIdentifier: DigitalLove.Game.SpaceShaping.Creator.Data::DigitalLove.Game.SpaceShaping.Creator.PuzzleAnswerAsset
   id: 02_05
-  kind: 0
+  kind: 1
   zones:
-  - centre: {x: 0.14446889, y: 0.05735244, z: -0.1048748}
-    halfExtents: {x: 0.06432915, y: 0.06432915, z: 0.06432915}
-    scale: 0.6
+  - centre: {x: 0.28707018, y: -0.08362427, z: 0.17370002}
+    halfExtents: {x: 0.059247762, y: 0.059247762, z: 0.059247762}
+    scale: 1.2
     falloff: 0.5
-  seed: 4
-  window: 0.23115578
-  scaleDelta: 0.39999998
-  startDistance: 0.28349665
+  seed: 113
+  window: 0.53266335
+  scaleDelta: 0.20000005
+  startDistance: 0.3303813
