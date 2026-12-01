@@ -28,9 +28,11 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 2,
                 Translatable = false, NoFail = false, NoGrade = false,
             },
+            // Retuned 2026-12-01: seed 158 widens the answer window to 0.166 from 0.080, so the
+            // job asks where to put the cube rather than for a fine touch.
             new PuzzleJobContract
             {
-                Id = "01_04", Seed = 79, Attempts = 1, PlanetCount = 8, FieldShape = PuzzleFieldShape.Spiral,
+                Id = "01_04", Seed = 158, Attempts = 1, PlanetCount = 8, FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunOnChord = false, SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2,
                 Translatable = true, StartRule = PuzzleStartRule.FieldCentre,

@@ -15,11 +15,11 @@ MonoBehaviour:
   id: 01_04
   kind: 1
   zones:
-  - centre: {x: -0.07785695, y: -0.035130605, z: -0.20285216}
-    halfExtents: {x: 0.062323786, y: 0.062323786, z: 0.062323786}
-    scale: 1.1806451
+  - centre: {x: -0.22219463, y: 0.0008904072, z: 0.20202449}
+    halfExtents: {x: 0.054365985, y: 0.054365985, z: 0.054365985}
+    scale: 1.2967741
     falloff: 0.5
-  seed: 79
-  window: 0.08040201
-  scaleDelta: 0.18064511
-  startDistance: 0.22010194
+  seed: 158
+  window: 0.16582915
+  scaleDelta: 0.29677415
+  startDistance: 0.3003084
