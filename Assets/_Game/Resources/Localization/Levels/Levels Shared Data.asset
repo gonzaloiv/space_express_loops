@@ -1003,6 +1003,30 @@ MonoBehaviour:
     m_Key: freelance_board_bulletin_02
     m_Metadata:
       m_Items: []
+  - m_Id: 6237766825410582
+    m_Key: freelance_complete_01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410583
+    m_Key: freelance_complete_02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410584
+    m_Key: freelance_complete_03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410585
+    m_Key: freelance_complete_04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410586
+    m_Key: freelance_complete_05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410587
+    m_Key: freelance_complete_06
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

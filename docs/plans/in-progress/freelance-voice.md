@@ -91,6 +91,8 @@ Jim says one sign-off line when the contract is delivered.
 - U2 code in: `LevelSelector.IsPostStory`, `FreelanceSignOff.KeyFor` and the solved-branch fallback
   in `PuzzleCompleteState`; `FreelanceSignOffTests` and `LevelSelectorPostStoryTests` green; the
   release row reads ~17 min with Jim's sign-off.
-- Remaining: the six lines on the remote sheet, the pull into `Levels_en` / shared data, the
-  `TableDownloader` keys and the clip batch; then U3's headset read. The key-existence assertion
-  lands with that content.
+- Lines in locally (2026-12-01): the six `freelance_complete_*` keys in `Levels Shared Data` /
+  `Levels_en`, the `TableDownloader` keys in `Downloader - OS.unity`, and
+  `PuzzleFreelanceKeyTests.SignOffPool_HasEveryLine`.
+- Remaining: push the six lines to the remote sheet (a pull before that drops them), run the clip
+  batch, then U3's headset read.

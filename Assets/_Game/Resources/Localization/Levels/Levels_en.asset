@@ -1012,6 +1012,30 @@ MonoBehaviour:
     m_Localized: END OF PART ONE
     m_Metadata:
       m_Items: []
+  - m_Id: 6237766825410582
+    m_Localized: Off the books. Which means on mine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410583
+    m_Localized: Delivered. No audit, no receipt. I could get used to this.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410584
+    m_Localized: A client with no contract. The tech team calls that a lead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410585
+    m_Localized: They paid in cash. Do not ask me in what.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410586
+    m_Localized: Same safe limit. Less paperwork. Nobody tell the auditor.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6237766825410587
+    m_Localized: The firm survives another day. That is the whole plan now.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

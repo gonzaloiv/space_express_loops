@@ -32,6 +32,18 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         }
 
         [Test]
+        public void SignOffPool_HasEveryLine()
+        {
+            StringTable table = UnityEditor.AssetDatabase.LoadAssetAtPath<StringTable>(TablePath);
+            Assert.IsNotNull(table, TablePath);
+            for (int ordinal = 1; ordinal <= 6; ordinal++)
+            {
+                string key = FreelanceSignOff.KeyFor(ordinal);
+                Assert.IsFalse(string.IsNullOrEmpty(Entry(table, key)), key);
+            }
+        }
+
+        [Test]
         public void LaunchCards_HaveNoStoryKeys()
         {
             StringTable table = UnityEditor.AssetDatabase.LoadAssetAtPath<StringTable>(TablePath);
