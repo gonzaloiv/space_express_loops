@@ -82,8 +82,9 @@ Entropy is the Wrap's cost and the only resource the player manages: a **budget*
   until the line arrives. Entropy starts to bite at job 5, where the first zone is committed before the
   second.
 - **The budget is derived by the bake.** The creator finds a solution, then sets the job's budget to
-  **3× that solution's entropy**. Stars are at **1/2 and 2/3 of the budget**: 3★ means spending up to
-  **1.5× the bake's solution**, 2★ up to twice it, otherwise 1★. The thresholds are the same shape every
+  **3× that solution's entropy**. Stars are at **0.4 and 2/3 of the budget**: 3★ means spending up to
+  **1.2× the bake's solution** (tightened from 1/2 on 2026-12-02 to make the perfect more precise),
+  2★ up to twice it, otherwise 1★. The thresholds are the same shape every
   job; the field sets the absolute cost.
 - **The budget is exhausted when committed spend reaches it:** new edits are refused and an unsolved
   job **fails** (job 1 is exempt). If the same commit both arrives and empties the budget, the solve wins.
@@ -100,10 +101,10 @@ Entropy is the Wrap's cost and the only resource the player manages: a **budget*
 in the fiction as the company's cost ([lore](world/lore.md)). The readout shows the result and the stars;
 the entropy bar lives **in the field**, as a **post on the grid's back-left vertical edge** (decided
 2026-11-10, replacing the base-edge arms; moved from the front edge 2026-11-11, which sat below the
-seated eye line) — not in a panel; the lab panel is a diagnostic. The post is
+seated eye line; set out to the left of the field on 2026-12-02, since the field hid it) — not in a panel; the lab panel is a diagnostic. The post is
 the **remaining entropy**: spending cuts it from the top, a pinch shows its cost just below the top
 before it commits (danger if it would overrun), and the last committed edit sits dimmed above. Moving
-the cube and launching are visibly free. Notches at the **1/2 and 2/3** use limits carry a **star beside
+the cube and launching are visibly free. Notches at the **0.4 and 2/3** use limits carry a **star beside
 each band**: a star holds while the top stays above its notch, flickers while a pinch would cost it, and
 goes dark once spent past — so the player sees which star an edit is worth before releasing. The grade
 itself is still awarded on a solve.

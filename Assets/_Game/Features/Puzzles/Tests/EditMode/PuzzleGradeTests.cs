@@ -14,9 +14,9 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         }
 
         [Test]
-        public void OneAndAHalfTimesTheReference_StillGradesThreeStars()
+        public void FifteenPercentOverTheReference_StillGradesThreeStars()
         {
-            Assert.AreEqual(3, PuzzleGrade.Stars(Reference * 1.5f, Budget));
+            Assert.AreEqual(3, PuzzleGrade.Stars(Reference * 1.15f, Budget));
         }
 
         [Test]

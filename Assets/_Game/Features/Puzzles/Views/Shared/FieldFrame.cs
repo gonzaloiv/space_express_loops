@@ -11,9 +11,10 @@ namespace DigitalLove.Game.SpaceShaping
         // seated player's view of the field. The post and the prompts that point at it share it.
         public static readonly Vector2 MeterEdge = new(-1f, 1f);
 
-        // A point on the meter edge at a height (y offset from the frame centre), pushed out by an outset.
+        // A point on the meter edge at a height (y offset from the frame centre), pushed sideways by an
+        // outset: out of the field's silhouette from the seat, not further back.
         public static Vector3 OnMeterEdge(float half, float y, float outset) =>
-            new(MeterEdge.x * (half + outset), y, MeterEdge.y * (half + outset));
+            new(MeterEdge.x * (half + outset), y, MeterEdge.y * half);
 
         public static void Measure(SpaceShapingSession session, out Vector3 centre, out float half)
         {

@@ -489,7 +489,7 @@ MonoBehaviour:
   lostStarAlpha: 0.15
   riskFlickerHz: 4
   labelHeight: 0.004
-  labelOutset: 0.006
+  labelOutset: 0.05
   labelGap: 0.008
 --- !u!114 &9100000000000650
 MonoBehaviour:
@@ -512,7 +512,7 @@ MonoBehaviour:
   - {fileID: 6558329165550015831}
   - {fileID: 2245317143875047431}
   - {fileID: 8988670604335896953}
-  postOutset: 0.006
+  postOutset: 0.05
   notchLength: 0.012
   starSide: 0.022
 --- !u!1 &1622073220784055895

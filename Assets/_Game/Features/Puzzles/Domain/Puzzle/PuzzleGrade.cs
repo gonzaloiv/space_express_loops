@@ -6,7 +6,7 @@ namespace DigitalLove.Game.SpaceShaping
 
         public const int MaxStars = 3;
 
-        public const float ThreeStarUse = 0.5f;
+        public const float ThreeStarUse = 0.4f;
         public const float TwoStarUse = 2f / 3f;
 
         public static int Stars(float spent, float budget)

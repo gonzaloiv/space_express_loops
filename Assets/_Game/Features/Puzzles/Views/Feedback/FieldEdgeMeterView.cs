@@ -18,7 +18,8 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private RectTransform starsRoot;
         [Tooltip("Top to bottom: 3 stars, 2 stars, 1 star.")]
         [SerializeField] private RawImage[] stars;
-        [SerializeField, Min(0f)] private float postOutset = 0.006f;
+        [Tooltip("How far the post stands out to the side of the grid, so the field does not hide it (field metres).")]
+        [SerializeField, Min(0f)] private float postOutset = 0.05f;
         [SerializeField, Min(0f)] private float notchLength = 0.012f;
         [SerializeField, Min(0f)] private float starSide = 0.022f;
 
