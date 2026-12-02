@@ -208,7 +208,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // floor, a Spiral field (90_18 passes three ships there). Drop MinScaleDelta next if needed.
             new PuzzleJobContract
             {
-                Id = "90_19", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
+                Id = "90_19", Pending = true, Seed = 17, Attempts = 1, PlanetCount = 14,
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
