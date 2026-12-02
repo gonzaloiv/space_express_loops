@@ -150,14 +150,14 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_14", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                Id = "90_14", Pending = true, Seed = 65, Attempts = 1, PlanetCount = 12,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1, Ships = 2,
                 Relation = PuzzleShipRelation.Separate,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
-                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+                MinScaleDelta = 0.15f, MinStartDistance = 0.15f,
             },
             new PuzzleJobContract
             {
