@@ -155,6 +155,28 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
             Object.DestroyImmediate(zoneObject);
         }
 
+        [Test]
+        public void CubeFeedback_AFixedCubeRestsAsADimOutline()
+        {
+            GameObject zoneObject = ZoneObject(out CubeView zone);
+            MeshRenderer frame = new GameObject("Frame").AddComponent<MeshRenderer>();
+            MeshRenderer fill = new GameObject("Fill").AddComponent<MeshRenderer>();
+            CubePalette palette = new() { Neutral = Color.white, FixedFrameAlpha = 0.3f };
+            CubeFeedback feedback = new(frame, fill, palette);
+
+            zone.SetConditions(new ZoneConditions(false, true));
+            feedback.Apply(zone, 0, false, CubeHover.None);
+            Assert.AreEqual(0.3f, ReadBaseColor(frame).a, 1e-4f);
+
+            zone.SetConditions(new ZoneConditions(true, true));
+            feedback.Apply(zone, 0, false, CubeHover.None);
+            Assert.AreEqual(1f, ReadBaseColor(frame).a, 1e-4f);
+
+            Object.DestroyImmediate(zoneObject);
+            Object.DestroyImmediate(frame.gameObject);
+            Object.DestroyImmediate(fill.gameObject);
+        }
+
         private static Color ReadBaseColor(Renderer renderer)
         {
             MaterialPropertyBlock block = new();

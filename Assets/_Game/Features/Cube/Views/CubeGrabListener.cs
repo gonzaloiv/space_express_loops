@@ -33,6 +33,9 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         [SerializeField, Range(0f, 0.6f)] private float bracketMove = 0.45f;
         [SerializeField, Range(0f, 0.6f)] private float bracketActive = 0.6f;
         [SerializeField, Min(0f)] private float bracketSecs = 0.15f;
+        [Tooltip("A cube that cannot move: how far its brackets reach at rest (0.5+ is the whole frame) and its outline's alpha.")]
+        [SerializeField, Range(0f, 0.6f)] private float bracketFixed = 0.6f;
+        [SerializeField, Range(0f, 1f)] private float fixedFrameAlpha = 0.45f;
 
         [Header("Fill - the scaled space")]
         [SerializeField] private float fillIdleAlpha = 0.1f;
@@ -209,7 +212,9 @@ namespace DigitalLove.Game.SpaceShaping.Cube
                 BracketHover = bracketHover,
                 BracketMove = bracketMove,
                 BracketActive = bracketActive,
-                BracketSecs = bracketSecs
+                BracketSecs = bracketSecs,
+                BracketFixed = bracketFixed,
+                FixedFrameAlpha = fixedFrameAlpha
             };
 
         private CubeGestureSettings BuildGestureSettings() =>

@@ -88,7 +88,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
         public void Apply(CubeView zone, int selectingPoints, bool frameGrab, CubeHover hover)
         {
-            brackets.Ease(BracketFor(selectingPoints, hover), palette.BracketSecs);
+            brackets.Ease(BracketFor(zone, selectingPoints, hover), palette.BracketSecs);
             if (dormant)
             {
                 // Danger is the map's locked colour; a dormant cube keeps it, its fill at idle alpha.
@@ -106,7 +106,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
             if (selectingPoints == 0)
             {
-                ApplyIdle(hover);
+                ApplyIdle(zone, hover);
                 return;
             }
 
@@ -123,13 +123,16 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         private bool IsRefusing => Time.unscaledTime < refusedUntil;
 
         // Short brackets at rest, longer under a hand, longer still where a pinch would pick the cube
-        // up, the whole frame while held or refusing.
-        private float BracketFor(int selectingPoints, CubeHover hover)
+        // up, the whole frame while held or refusing. A cube that cannot move shows its whole frame at
+        // rest: corner brackets read as handles, so it has none.
+        private float BracketFor(CubeView zone, int selectingPoints, CubeHover hover)
         {
             if (dormant)
                 return palette.BracketIdle;
             if (selectingPoints > 0 || IsRefusing)
                 return palette.BracketActive;
+            if (!zone.CanMove)
+                return palette.BracketFixed;
             if (hover == CubeHover.Move)
                 return palette.BracketMove;
 
@@ -140,10 +143,13 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         private bool EndpointRefusal => refusal == ZoneRefusal.OutOfBounds && endpoint >= 0;
 
         // The frame turns accent under any hand; the fill says what a pinch there does: brighter where
-        // one hand would move the cube, faintly lit where two hands would scale it.
-        private void ApplyIdle(CubeHover hover)
+        // one hand would move the cube, faintly lit where two hands would scale it. A fixed cube's whole
+        // outline rests dimmer, so it reads as a frame and not as a held cube.
+        private void ApplyIdle(CubeView zone, CubeHover hover)
         {
             Color fallback = hover == CubeHover.None ? palette.Neutral : palette.Accent;
+            if (!zone.CanMove)
+                fallback = fallback.WithAlpha(palette.FixedFrameAlpha);
             frameTint.Set(frameRenderer, PredictionColor(fallback));
             fillTint.Set(fillRenderer, IdleFill(hover));
         }

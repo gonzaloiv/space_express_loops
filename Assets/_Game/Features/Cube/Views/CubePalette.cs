@@ -20,5 +20,8 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         public float BracketMove = 0.45f;
         public float BracketActive = 0.6f;
         public float BracketSecs = 0.15f;
+        // A cube that cannot move rests as a whole, dim outline: no corner handles to grab.
+        public float BracketFixed = 0.6f;
+        public float FixedFrameAlpha = 0.45f;
     }
 }
