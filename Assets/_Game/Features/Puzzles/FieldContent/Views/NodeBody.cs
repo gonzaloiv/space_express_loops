@@ -25,8 +25,9 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private List<Renderer> rocks = new();
         [Tooltip("A plain body's grey material, one per entry in Renderers, in the same order.")]
         [SerializeField] private List<Material> greyMaterials = new();
-        [Tooltip("A repulsor body's pale material.")]
-        [SerializeField] private Material paleMaterial;
+        [Tooltip("A repulsor body's own model: a smooth, pale sphere, so it reads apart from the " +
+                 "faceted planets. Empty on bodies that never push (endpoints, the sun).")]
+        [SerializeField] private Renderer repulsor;
 
         private NodeBodyShape shape;
         private FieldPlanetLook look;
@@ -41,7 +42,7 @@ namespace DigitalLove.Game.SpaceShaping
         private bool hasRouteColor;
         private bool hasTint;
 
-        private NodeBodyShape Shape => shape ??= new NodeBodyShape(renderers, rocks, greyMaterials, paleMaterial);
+        private NodeBodyShape Shape => shape ??= new NodeBodyShape(renderers, rocks, greyMaterials, repulsor);
 
         public bool IsAnchored => look.Anchored;
 

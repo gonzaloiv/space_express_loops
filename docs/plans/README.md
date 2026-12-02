@@ -53,9 +53,8 @@ One line each: what is left and where it lands.
 - **Field wells** (on in `Puzzle.prefab`): describe them in [the cube](../design/systems/cube.md)
   §Feedback; decide whether `LatticeWells` keeps its toggle; `LatticeMeshBuilder.SamplesPerLine` back
   from 48 to 32.
-- **Endpoint rings** (one small ring under every endpoint): describe them in
-  [the cube](../design/systems/cube.md) §Feedback; delete the unused `OpenRing.asset` (nothing
-  references it).
+- **Endpoint markers** (origin and destination now carry a spinning diamond, 2026-12-02): delete the
+  unused `OpenRing.asset` (nothing references it); `FilledRing.asset` still serves the interchange.
 - **Entitlement on a store build** (plan closed 2026-11-30, [note](../../Assets/_Modules/Docs~/solutions/best-practices/meta-entitlement-gate.md)):
   owning account boots as before; airplane mode still starts; a sideloaded build on a non-owning
   account closes within 10 s; one entitlement line in logcat. Push `_Modules` before the parent.

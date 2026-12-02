@@ -94,7 +94,7 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
         }
 
         [Test]
-        public void Spawn_PaintsTheRepulsorPaleAndBack()
+        public void Spawn_ShowsTheRepulsorModelAndBack()
         {
             GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             Assert.IsNotNull(prefab, PrefabPath);
@@ -106,19 +106,24 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 planet.Initialize();
 
                 SerializedObject body = new(instance.GetComponentInChildren<NodeBody>());
-                Material pale = body.FindProperty("paleMaterial").objectReferenceValue as Material;
-                Assert.IsNotNull(pale, "FieldPlanet.prefab has no pale material");
+                Renderer planetRenderer = First(body, "renderers");
+                Renderer repulsor = body.FindProperty("repulsor").objectReferenceValue as Renderer;
+                Assert.IsNotNull(repulsor, "FieldPlanet.prefab has no repulsor model");
 
                 planet.Spawn(Vector3.zero, 0.1f, 0, "plain", default);
                 Material own = planet.BodyMaterial;
+                Assert.IsFalse(repulsor.gameObject.activeSelf);
 
                 planet.Spawn(Vector3.zero, 0.1f, 0, "push", new FieldPlanetLook(false, true));
                 Assert.IsTrue(planet.IsPushed);
-                Assert.AreSame(pale, planet.BodyMaterial, "the repulsor is not pale");
+                Assert.IsTrue(repulsor.gameObject.activeSelf, "the repulsor did not show its model");
+                Assert.IsFalse(planetRenderer.gameObject.activeSelf, "the repulsor kept the planet");
+                Assert.AreSame(repulsor.sharedMaterial, planet.BodyMaterial);
 
                 planet.Spawn(Vector3.zero, 0.1f, 0, "normal", default);
                 Assert.IsFalse(planet.IsPushed);
-                Assert.AreSame(own, planet.BodyMaterial, "a reused repulsor stayed pale");
+                Assert.IsFalse(repulsor.gameObject.activeSelf, "a reused repulsor kept its model");
+                Assert.AreSame(own, planet.BodyMaterial, "a reused repulsor lost the planet's material");
             }
             finally
             {

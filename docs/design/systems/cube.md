@@ -58,7 +58,9 @@ A locked job lets the pinch start but stops it early and refuses. The map never 
 the next job is preselected, so moving is optional until job 4 teaches it.
 
 **The brief selects the gestures.** A fixed level locks the move, a locked frame locks the resize, and
-the scale inside the cube is always available. In chapter 1's seven-job run, several zones arrive with the
+the scale inside the cube is always available. A cube that cannot move rests as a **whole, dim
+outline**; a movable cube rests with **corner brackets**, which read as handles (decided 2026-12-02,
+after 02_01's fixed cube looked like the movable ones). In chapter 1's seven-job run, several zones arrive with the
 movable cube ([jobs](../jobs.md) §The run — the mechanics). The game never shows a move
 count.
 
@@ -124,8 +126,10 @@ count.
   stay neutral. The line ends in
   the outcome — arrive, crash or miss — so the result reads at the end of the route, not across the
   whole line. The pending preview is the route colour dimmed, so the routes still read while shaping.
-- **Endpoints read by shape.** The origin is a filled ring, the destination an open ring, both in the
-  route colour; a shared endpoint is a neutral interchange ring with one pip per route colour. On the
+- **Endpoints read by a marker.** The origin and the destination each carry a small diamond (a cube
+  on its corner, turning about the vertical) under the planet, in the route colour (decided
+  2026-12-02, replacing the flat rings); a shared endpoint is a neutral interchange ring with one pip
+  per route colour. On the
   map the pips stay neutral, so their count still reads as a station's notches at diorama size.
 
 ## Failure

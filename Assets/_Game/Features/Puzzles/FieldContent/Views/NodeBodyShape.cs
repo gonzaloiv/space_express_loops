@@ -3,16 +3,16 @@ using UnityEngine;
 
 namespace DigitalLove.Game.SpaceShaping
 {
-    // The body's silhouette and material: one planet variant, or its rock when the body is anchored.
-    // A pooled body may be reused across jobs, so every swap keeps the variant's own material and
-    // can be undone.
+    // The body's silhouette and material: one planet variant, its rock when the body is anchored, or
+    // the repulsor's own smooth model when it pushes. A pooled body may be reused across jobs, so
+    // every swap keeps the variant's own material and can be undone.
     public sealed class NodeBodyShape
     {
         private readonly List<Renderer> planets;
         private readonly List<Renderer> rocks;
         private readonly List<Material> ownMaterials;
         private readonly List<Material> greyMaterials;
-        private readonly Material paleMaterial;
+        private readonly Renderer repulsor;
 
         // About one plain body in three wears the grey copy of its variant. Evenly spread across the
         // source indices and one of each variant per nine, so a field always has some variety.
@@ -26,12 +26,12 @@ namespace DigitalLove.Game.SpaceShaping
 
         public NodeBodyShape(
             List<Renderer> planets, List<Renderer> rocks, List<Material> greyMaterials,
-            Material paleMaterial)
+            Renderer repulsor)
         {
             this.planets = planets;
             this.rocks = rocks;
             this.greyMaterials = greyMaterials;
-            this.paleMaterial = paleMaterial;
+            this.repulsor = repulsor;
             int count = planets.Count;
             ownMaterials = new List<Material>(count);
             for (int i = 0; i < count; i++)
@@ -82,7 +82,7 @@ namespace DigitalLove.Game.SpaceShaping
             for (int i = 0; i < planets.Count; i++)
             {
                 if (planets[i] != null)
-                    planets[i].gameObject.SetActive(!anchored && i == index);
+                    planets[i].gameObject.SetActive(IsPlain && i == index);
             }
 
             for (int i = 0; i < rocks.Count; i++)
@@ -91,20 +91,24 @@ namespace DigitalLove.Game.SpaceShaping
                     rocks[i].gameObject.SetActive(anchored && i == index);
             }
 
-            Active = anchored ? At(rocks, index) : At(planets, index);
+            bool pushes = pushed && !anchored && repulsor != null;
+            if (repulsor != null)
+                repulsor.gameObject.SetActive(pushes);
+
+            Active = anchored ? At(rocks, index) : pushes ? repulsor : At(planets, index);
             if (Active != null)
                 Active.enabled = visible;
         }
 
+        // A repulsor without its own model (an endpoint or the sun) stays a plain planet.
+        private bool IsPlain => !anchored && !(pushed && repulsor != null);
+
         private void ApplyMaterial()
         {
-            if (anchored || Active == null)
+            if (!IsPlain || Active == null)
                 return;
 
-            Material material = pushed
-                ? paleMaterial
-                : (grey ? greyMaterials[index] : ownMaterials[index]);
-            Active.sharedMaterial = material;
+            Active.sharedMaterial = grey ? greyMaterials[index] : ownMaterials[index];
         }
 
         private static bool IsGrey(int seed) =>
