@@ -10901,7 +10901,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: DigitalLove.Game.States.Setup::DigitalLove.Casual.Flow.Setup.PlayerDataChecker
   resetDataPanel: {fileID: 3258995010952126744}
   skip:
-    value: 1
+    value: 0
 --- !u!114 &1730347954
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15501,6 +15501,7 @@ GameObject:
   - component: {fileID: 3258995010952126742}
   - component: {fileID: 3258995010952126741}
   - component: {fileID: 3258995010952126744}
+  - component: {fileID: 3258995010952126745}
   m_Layer: 5
   m_Name: ExceptionPanel
   m_TagString: Untagged
@@ -15683,8 +15684,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   distanceToCamera: 0.5
-  yDistanceFromCenter: 0.15
-  levelWithHorizon: 0
+  yDistanceFromCenter: 0.08
+  levelWithHorizon: 1
   content: {fileID: 1161459793934978001}
   tween:
     secs: 0
@@ -15692,7 +15693,7 @@ MonoBehaviour:
   showHide: {fileID: 0}
   cols:
   - {fileID: 4737829908927659249}
-  isFollowing: 1
+  isFollowing: 0
   secsToMove: 1
   updateCheckSecs: 1
 --- !u!114 &3258995010952126741
@@ -15758,6 +15759,21 @@ MonoBehaviour:
   cardPanel: {fileID: 8206733354682096856}
   btnGroupPanel: {fileID: 1847699214}
   canvas: {fileID: 7834780671779256475}
+--- !u!114 &3258995010952126745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1100241226147189586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 981d2d1c63fca52459b80d8065fc2b99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: DigitalLove.Game.UI.Console::DigitalLove.Game.UI.Console.ConsoleAnchoredPanel
+  console: {fileID: 1363334520}
+  content: {fileID: 3977067961795316207}
+  offset: {x: 0, y: -0.235, z: 0}
 --- !u!82 &3710031469948875600
 AudioSource:
   m_ObjectHideFlags: 0
