@@ -131,7 +131,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
-                Mechanism = PuzzleMechanism.Curve, Zones = 2, MinRoutes = 2, Anchors = 1,
+                Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Anchors = 1,
                 Translatable = true, StartRule = PuzzleStartRule.FieldCentre,
                 NoFail = false, NoGrade = false, NoIntro = true,
                 MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
