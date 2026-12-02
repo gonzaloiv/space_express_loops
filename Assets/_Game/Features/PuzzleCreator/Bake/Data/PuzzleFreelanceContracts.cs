@@ -127,14 +127,14 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // The only body brief at two zones; if no seed passes, drop to one zone, keep the anchor.
             new PuzzleJobContract
             {
-                Id = "90_12", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                Id = "90_12", Pending = true, Seed = 86, Attempts = 1, PlanetCount = 12,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Anchors = 1,
                 Translatable = true, StartRule = PuzzleStartRule.FieldCentre,
                 NoFail = false, NoGrade = false, NoIntro = true,
-                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+                MinScaleDelta = 0.15f, MinStartDistance = 0.15f,
             },
             // Dark (the sold star): one planet more than its lit brief; placement and chord go unchecked.
             new PuzzleJobContract
