@@ -12,6 +12,9 @@ namespace DigitalLove.Game.UI.Console
     // off. The launch boot drives it line by line; other moments (a fail restart) play a short message.
     public class ConsoleScreen : MonoBehaviour
     {
+        // Far beyond any real line, in the text's own units: TMP's "no characters" box sits out here.
+        private const float MaxTextExtent = 100000f;
+
         [SerializeField] private SubtitlesLikeFollow view;
         [SerializeField] private Transform content;
         [Tooltip("The line a message is typed on.")]
@@ -69,8 +72,18 @@ namespace DigitalLove.Game.UI.Console
             if (current == null || !current.gameObject.activeInHierarchy)
                 return false;
 
+            // The line may have changed this frame; its bounds are only rebuilt on the mesh update.
+            // They hold only the visible characters: a line that has just started typing has none,
+            // and TMP then reports a bogus box, so there is nothing to measure yet.
+            current.ForceMeshUpdate();
+            if (current.maxVisibleCharacters <= 0 || current.textInfo.characterCount == 0)
+                return false;
+
             Bounds bounds = current.textBounds;
-            bottom = current.transform.TransformPoint(new Vector3(bounds.center.x, bounds.min.y, 0f));
+            if (bounds.size.y <= 0f || Mathf.Abs(bounds.min.y) > MaxTextExtent)
+                return false;
+
+            bottom = current.transform.TransformPoint(new Vector3(0f, bounds.min.y, 0f));
             return true;
         }
 

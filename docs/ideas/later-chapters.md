@@ -45,6 +45,14 @@ false` is already a contract knob, so any chapter can use one for variety, like 
 remnant marker on the map and one line at the first dark job. Once the collapsed body exists, a dark
 system can keep the star's collapsed core at its centre.
 
+**Odd bodies make the field non-obvious** (2026-12-02, after seeing anchors and repulsors with
+their own models): a field with several bodies that break the usual rule reads as a puzzle to study,
+not a path to trace. So later chapters should lean on **more of them per field**, not only one per
+job: two or three anchors and repulsors mixed with plain planets, and each new body (collapsed,
+husk, debris) added to that mix rather than taught alone. Each kind wears its own model in the
+planets' colour, so the shape tells the rule. Watch the bake: body briefs need a second probe, and
+repulsors beside the chord pass few seeds, so size the scan before planning a chapter on them.
+
 **Later options:**
 
 - **Debris:** a tight cluster of 3–5 fragments, each a kind (normal, anchor, husk, collapsed), so one

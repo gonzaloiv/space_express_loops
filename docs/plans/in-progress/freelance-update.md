@@ -91,6 +91,13 @@ the dark and body fields (Creator suite, not yet run):
 - Play each new slot and rebake the ones that are not fun or fair.
 - Check that a save with the launch ten solved keeps its stars, and that the pulse moves to `90_11`.
 - With the early board: a save mid-story sees the new ten locked until their chapters are passed.
+- Decide (2026-12-02): if freelance plays easy, add difficulty through the dials (scramble:
+  `MinScaleDelta` 0.35 → ~0.45 and `MinStartDistance`; more planets; depth), not the budget. A
+  tighter freelance budget only moves the star bar: the bands are fractions of the budget, so at
+  2.5× with three stars at 0.4 a perfect solve must match the bake's answer exactly
+  ([jobs](../../design/jobs.md) §The ramp). Only if the dials are not enough: scale the stored
+  freelance budgets and grade the stars against the bake's answer instead of the budget (a grading
+  change, no rebake).
 
 ## Implementation review (2026-12-01)
 
