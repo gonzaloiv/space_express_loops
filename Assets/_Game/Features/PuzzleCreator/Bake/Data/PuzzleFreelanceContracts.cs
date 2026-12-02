@@ -194,7 +194,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             },
             new PuzzleJobContract
             {
-                Id = "90_18", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
+                Id = "90_18", Pending = true, Seed = 197, Attempts = 1, PlanetCount = 14,
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
