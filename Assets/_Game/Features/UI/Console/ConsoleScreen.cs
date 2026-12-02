@@ -61,6 +61,19 @@ namespace DigitalLove.Game.UI.Console
 
         public void ShowInCameraView() => view.ShowInCameraView();
 
+        // The bottom of the line on screen, in world space, so a panel can sit under what the console
+        // shows rather than under its whole frame. False when no line is showing.
+        public bool TryGetShownBottom(out Vector3 bottom)
+        {
+            bottom = default;
+            if (current == null || !current.gameObject.activeInHierarchy)
+                return false;
+
+            Bounds bounds = current.textBounds;
+            bottom = current.transform.TransformPoint(new Vector3(bounds.center.x, bounds.min.y, 0f));
+            return true;
+        }
+
         public IEnumerator Boot()
         {
             Booted?.Invoke();
