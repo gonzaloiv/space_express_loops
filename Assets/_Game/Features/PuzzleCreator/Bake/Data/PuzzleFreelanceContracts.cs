@@ -139,7 +139,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // Dark (the sold star): one planet more than its lit brief; placement and chord go unchecked.
             new PuzzleJobContract
             {
-                Id = "90_13", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 13,
+                Id = "90_13", Pending = true, Seed = 98, Attempts = 1, PlanetCount = 13,
                 FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = false, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.Any, MinBlockers = 0,
