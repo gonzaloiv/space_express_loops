@@ -203,13 +203,16 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
             },
+            // Retuned 2026-12-02: as a three-ship Converge Clear on a Cluster with a blocker, 200 seeds
+            // gave no pass (196 NoSolution). Keep the three converging ships; any mechanism, no blocker
+            // floor, a Spiral field (90_18 passes three ships there). Drop MinScaleDelta next if needed.
             new PuzzleJobContract
             {
                 Id = "90_19", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
-                FieldShape = PuzzleFieldShape.Cluster,
+                FieldShape = PuzzleFieldShape.Spiral,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
-                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
-                Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 1, Ships = 3,
+                SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
+                Mechanism = PuzzleMechanism.Any, Zones = 1, MinRoutes = 1, Ships = 3,
                 Relation = PuzzleShipRelation.Converge,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MinScaleDelta = 0.35f, MinStartDistance = 0.15f,

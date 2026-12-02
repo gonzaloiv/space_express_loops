@@ -82,6 +82,9 @@ the dark and body fields (Creator suite, not yet run):
   them first).
 - Exit: `Chapters/90.asset` lists twenty in play order. `ShippedJobs_MeetTheContract` and
   `PuzzleJobChapterTests` are green.
+- 2026-12-02: `90_19` passed no seed in 200 (196 NoSolution) as a three-ship Converge Clear on a
+  Cluster with a blocker. Retuned to `Mechanism = Any`, `MinBlockers = 0`, `Spiral`, still three
+  converging ships; rescan. If it still fails, drop `MinScaleDelta` (as `90_10`).
 
 ### U3 — headset pass
 
