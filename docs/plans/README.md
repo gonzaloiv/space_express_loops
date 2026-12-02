@@ -11,16 +11,9 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 done: all ten baked, enabled and
   listed; U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), baked and merged;
   90_04/90_09 lit cargo on the sheet; next the headset pass
-- **1 Dec:** [stake pass](in-progress/stake-pass.md) — job 4 baked at seed 158 (window 0.166), contract
-  test green; then play 01_04 and 01_05 on the headset; the exit label and job 3 stars are in
-- **1 Dec:** [Part One finale](in-progress/part-one-finale.md) — U1 in and wired: the ending beat, the
-  future slot on the post-story layout, the dim ring/nodes and the `END OF PART ONE` card; reviewed
-  (sheet keys, pause guard, node material); next the headset read
 - **1 Dec:** [freelance voice](in-progress/freelance-voice.md) — U1–U2 code in: the card shows on
   graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; lines on the sheet, clips
   in; next the headset read
-- **1 Dec:** [dark systems](in-progress/dark-systems.md) — U1–U2 in: 02_05 (seed 113) and 03_02
-  (seed 181) baked dark; `ShippedJobs` green; the card line is on the sheet; U4 waits
 - **1 Dec:** [board opens early](in-progress/freelance-early-board.md) — U1–U2 code in and wired;
   reviewed: follow-ups fixed, fast suites green (210/210); left: the Creator suite in the bake
   checkout, and on the headset whether the ending's pulse on the board reads as a hint
@@ -49,6 +42,21 @@ Plans parked for after the release, kept so they are not lost (`archive/`).
 ## Open tails
 
 One line each: what is left and where it lands.
+
+- **Stake pass on the headset** (plan closed 2026-12-02, [note](../solutions/flow/chapter-one-stakes.md)):
+  a first-time player solves 01_04 (seed 158, window 0.166) by choosing where, not by precision; play
+  01_05 (window 0.015) and rescan it for ≥ 0.15 if it reads as precision; a player stuck on a bad edit
+  connects "re-enter to reset" with a restart (a reset button only if not); job 3's stars read as new
+  before the first pinch and `level_01_03_init_03` plays.
+- **Dark systems on the headset** (plan closed 2026-12-02, [note](../solutions/bake/dark-systems.md)):
+  02_05 and 03_02 read as a sold star, not a missing asset; both stay fair with one more planet (time
+  them); 02_05's card line fits; the lit neighbours (02_03, 02_06, 03_01, 03_03) are unchanged; a dark
+  map node reads as deliberate, else add the sold-star marker (a "no sun at all" test, ~half a day).
+- **Part One ending on the headset** (plan closed 2026-12-02, [note](../solutions/narrative/story-arc.md)):
+  the beat lands after Jim's last line; the dim `UNMAPPED` system (planet models) reads as "not yet",
+  its ring does not clip chapter 3's; pinching during the beat does nothing; afterwards the board
+  takes the slot with no leftover or jump; `END OF PART ONE` lands after the system; the ending stays
+  under ~40 s; decide whether "unmapped becomes the board" needs a bulletin line.
 
 - **Field wells** (on in `Puzzle.prefab`): describe them in [the cube](../design/systems/cube.md)
   §Feedback; decide whether `LatticeWells` keeps its toggle; `LatticeMeshBuilder.SamplesPerLine` back
@@ -92,7 +100,7 @@ One line each: what is left and where it lands.
   [note](../solutions/narrative/story-arc.md)): new cards settle under 3 s, versions follow play order,
   the regenerated clips play.
 - **Chapter 2 manual entries:** 02_03's ("Two ships, one budget…") still introduces fleets, which
-  02_01 now does. (02_05's was rewritten by [dark systems](in-progress/dark-systems.md) U1.)
+  02_01 now does. (02_05's was rewritten by [dark systems](../solutions/bake/dark-systems.md).)
 - **Jim's repeats (optional):** cut intro lines that say what the card shows; each cut deletes a
   clip and its downloader key. Keep 2-7's `init_02` (which ship carries what).
 

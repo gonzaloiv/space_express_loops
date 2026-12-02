@@ -29,7 +29,7 @@ Ten freelance contracts that play well, open on the map after the story's ending
 - **Fleets first.** `90_06`–`90_10` are two-ship slots and the slow scans; start them first.
 - **All ten lit (changed 2026-11-30).** The story does not introduce a sunless system before launch,
   so `90_04` and `90_09` are no longer dark; the dark pair moves to the
-  [update](freelance-update.md) with [dark systems](dark-systems.md).
+  [update](freelance-update.md) with [dark systems](../../solutions/bake/dark-systems.md).
   Rewrite their rows like their lit neighbours:
   - `90_04` (single, Curve): `HasSun = true`, `SunPlacement.Centre`, `SunRule.NoSunAnswer`, one planet
     fewer (the dark extra goes).

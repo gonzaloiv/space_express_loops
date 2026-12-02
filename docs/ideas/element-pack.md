@@ -15,7 +15,7 @@ More and smaller planets (just `PuzzleSource` entries), the sun as a real source
 star sits at the edge, level with the planets (`PuzzleSunPlacement.OffCorridor`;
 `PuzzleSunPlacementChoice.TryHome` uses the planet height band). Every chapter 2 contract asks for it,
 chapter 3 and the freelance contracts mix edge and centre, and Jim names it in 02_01. Sunless systems
-are a plan, not an idea ([dark systems](../plans/in-progress/dark-systems.md)).
+are a plan, not an idea ([dark systems](../solutions/bake/dark-systems.md)).
 
 ## Still ideas
 

@@ -97,6 +97,16 @@ are local and gitignored (`Assets/_Game/Editor/Localization/Google Sheets Servic
 into the `Downloader - OS` scene's `TableDownloader.keys`, which is the batch's list. A chapter's first
 card sets what later manual entries may not repeat; re-read them when the play order changes.
 
+**The ending hooks the next part (2026-12-02).** After Jim's last line the ending clears the console,
+types a contract that cannot open (`> INCOMING: CONTRACT 04-01`, `> SECTOR NOT MAPPED · HOLD`), fades in
+a dim `UNMAPPED` system on the map arc and closes on an authored `END OF PART ONE` card. It never
+explains (no "more chapters coming" in Jim's voice) and plays once, on the ending's cookie. The future
+slot is **map data, not a fake job**: `PuzzleMap` carries an optional `FutureSystem`, laid out with the
+post-ending map's system sizes so the story systems do not move and the freelance board takes that
+slot afterwards; its size share is fixed (`MapRunCookies.UnmappedShare`). The nodes and title are
+authored scene objects (`MapFutureSystemView`; dim planet models in `Future Node.mat`), and
+`RunEndingView` hides them on every exit path, so a stopped ending cannot leak them onto the map.
+
 ## Evidence
 
 - Arc and turns: [lore](../../design/world/lore.md) §Episodes, §Canon.

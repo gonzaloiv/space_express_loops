@@ -5,9 +5,9 @@ suites still to run. Contracts open once the story has taught what they use, not
 the finale's unmapped slot moves to fifth.
 
 **Related:** [plans board](../README.md) · [track](freelance-track.md) ·
-[freelance board](../../solutions/flow/freelance-board.md) · [Part One finale](part-one-finale.md) ·
+[freelance board](../../solutions/flow/freelance-board.md) · [ending hook](../../solutions/narrative/story-arc.md) ·
 [launch](freelance-launch.md) · [first update](freelance-update.md) ·
-[dark systems](dark-systems.md)
+[dark systems](../../solutions/bake/dark-systems.md)
 
 ## Goal
 
@@ -34,7 +34,7 @@ board is side work between chapters, not an anticlimax after the ending.
   `90_11` (repulsor) and `90_12` (anchor) wait for chapter 3. By ships alone those two would open
   after chapter 1.
 - **No sold star before the story's.** The dark contracts `90_13` and `90_17` open only after the
-  chapter of a dark story job (02_05 once [dark systems](dark-systems.md) U1 ships). A player then
+  chapter of a dark story job (02_05 once [dark systems](../../solutions/bake/dark-systems.md) U1 ships). A player then
   meets the sold star in the story first, as that plan wants. With a dark 02_05, both open after
   chapter 2. If 02_05 stays lit and 03_02 is dark, both open after chapter 3. If neither goes dark,
   both stay shut.

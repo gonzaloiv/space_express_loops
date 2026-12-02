@@ -23,7 +23,7 @@ the first ten keeps its stars.
   and `90_17` (single), apart and not in a row. Each gets `HasSun = false`, `SunRule = Any` (a
   sunless row fails every other rule), and one extra planet (`PlanetCount` 13 and 15); leave the
   placement and chord fields alone. They ship in the same update as the story's dark jobs
-  ([dark systems](../in-progress/dark-systems.md) U1–U2), so the sold star is one beat. Their cargo lines say the
+  ([dark systems](../../solutions/bake/dark-systems.md) U1–U2), so the sold star is one beat. Their cargo lines say the
   star was sold (reuse the dark lines written for `90_04` / `90_09`). `90_13` stays a two-ship fleet
   (decided 2026-12-01). The gate checks its two traits apart: two ships (chapter 2) and sunless (the
   first dark story job). So it opens after chapter 2 with a dark 02_05, or after chapter 3 if only
@@ -43,7 +43,7 @@ the first ten keeps its stars.
   the three-ship fleets (`90_15`–`90_20`) after the first three-ship story job, and the dark pair after
   the first dark story job. The gate reads all of this from the baked job, so this update still needs
   no code. The dark pair stays shut until a story job goes dark, so ship this with
-  [dark systems](../in-progress/dark-systems.md).
+  [dark systems](../../solutions/bake/dark-systems.md).
 
 ## Units
 
@@ -116,7 +116,7 @@ bakes and the listing (U1–U2) are not started, and chapter `90` still lists te
   and the twenty once U2 appends them.
 - **`90_13` needs 02_05 dark, not "the first dark story job".** `BoardGate.Covers` asks one story job
   to hold every trait, so the two-ship dark `90_13` needs a dark story job with two ships: only 02_05.
-  If [dark systems](dark-systems.md) U1 keeps 02_05 lit (that plan allows it), `90_13` never opens,
+  If [dark systems](../../solutions/bake/dark-systems.md) U1 keeps 02_05 lit (that plan allows it), `90_13` never opens,
   while `90_17` would still open on 03_02. Decide: ship `90_13` only with a dark 02_05, or make `90_13`
   a single. **Superseded 2026-12-01:** `BoardGate` now checks each trait apart, so `90_13` no longer
   hangs on 02_05: it opens after chapter 2 with a dark 02_05, else after chapter 3. The earlier decision

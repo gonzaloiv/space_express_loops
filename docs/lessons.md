@@ -4,6 +4,19 @@ Short post-mortems, written when a plan closes (rule in [AGENTS.md](../AGENTS.md
 morning). Newest first. Each entry: what worked, what surprised us, the rule for next time. One idea per
 bullet; the code and tests are the record of what was built.
 
+## 2026-12-02 — Stake pass, dark systems and the Part One finale
+
+- **Worked:** labelling the exit prompt "re-enter to reset" instead of adding a reset button; the
+  missing piece was knowing the reset existed, not a new control.
+- **Worked:** dark systems as a contract knob converted in place; no runtime code, and both story jobs
+  baked dark on the first scan.
+- **Surprised:** a teaching job can fail its lesson on tolerance alone. Job 4's answer window (0.080)
+  made "choose where" read as precision; the fix was a rescan, not the budget.
+- **Surprised:** the ending's future slot looked like a layout problem but was a data one; laying the
+  ending out with the next map's system sizes removed the jump entirely.
+- **Next time:** read each teaching job's answer window against its chapter before the headset pass,
+  and scan for ≥ 0.15 where the lesson is placement.
+
 ## 2026-12-01 — Freelance jobs and the board bulletin
 
 - **Worked:** a post-story track beside the run instead of a fourth chapter. The ending, coverage and

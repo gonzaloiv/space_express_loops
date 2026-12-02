@@ -35,8 +35,8 @@ the UI. Do not introduce a third word for the same idea.
 | **well** | A planet's gravity well. A bigger planet makes a deeper well (`mass ∝ radius³`) and bends the path more. A smaller one is a smaller obstacle on the line. |
 | **obstacle** | A body on the origin→destination line. Shrinking it shrinks its collision radius, so the path can clear. |
 | **curve / clear** | The two roles of the scale: **grow to curve** (a well bends the path), **shrink to clear** (a smaller obstacle leaves the line). A multi-zone solution can mix them. |
-| **anchor (anchored body)** | A body fused in place: the Wrap cannot change its scale, so the player bends the line with its neighbours. The source flag is `fixedMass`. |
-| **repulsor** | A body that pushes instead of pulling: the lattice bulges up, shrinking it opens a gap, growing it shoves a ship aside. The source carries a negative strength. |
+| **anchor (anchored body)** | A body fused in place: the Wrap cannot change its scale, so the player bends the line with its neighbours. The source flag is `fixedMass`. It wears a broken-rock model. |
+| **repulsor** | A body that pushes instead of pulling: the lattice bulges up, shrinking it opens a gap, growing it shoves a ship aside. The source carries a negative strength. It wears a spiked model. |
 | **the damage** | Chapter 3's frame: the scramble is spacetime torn and some bodies no longer behave (anchors, repulsors). The Wrap puts the **route** back, not the body. Use **broken bodies** for the field content. |
 | **readout** | The derived surface for one run: result, entropy and stars. The final bar lives **in the field**, not a panel; the lab panel is a diagnostic. |
 | **bubble** | The playfield: the miniature universe anchored in the room. |
@@ -47,6 +47,8 @@ the UI. Do not introduce a third word for the same idea.
 | **the seed** | The authoring recipe for a job — its field, brief conditions and dials; the **level** is the baked result. |
 | **the map (level selector)** | The field of numbered **nodes**, one per job; solving lights them. The cube picks a node. **Direct pick only**; a fail restarts the job, a solve returns to the map. |
 | **the sun** | The source at the field centre. Scalable by its centre by default; a puzzle can lock it to fixed mass. Job 1 has a sun the cube does not cover; the centre job makes it the lesson. Never a run endpoint. |
+| **dark system** | A job whose star was sold: no sun, one planet more. A variant, not a lesson (`HasSun = false`, `SunRule = Any`); 02_05 and 03_02 in the story ([dark systems](../solutions/bake/dark-systems.md)). |
+| **the unmapped system** | The dim, unplayable fourth system the ending reveals on the map arc; map data (`FutureSystem`), not a job. The freelance board takes its slot after the ending. |
 | **the company** | The lore wrapper (identity, contracts); flavour only, no economy. |
 | **the console** | The company-issued Wrap client: a portable dispatch terminal that projects the bubble into the player's room and carries the contract map between jobs. It explains MR anchoring in-fiction; furniture and the map, not a second interactive system. |
 | **Room / Bubble** | The **bubble** is the play view (the miniature universe anchored in the room); **Room** is the legacy room-scale view, **cut** ([vision](vision.md) §3). |

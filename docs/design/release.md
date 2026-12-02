@@ -29,7 +29,7 @@ The release is **Part One: Space**, sold as a complete part that grows through f
 
 - The store page says what is in today and that **free updates add chapters**; it promises no dates.
 - The game says it too: the release's ending closes on `END OF PART ONE` and a contract that will not
-  open yet ([Part One finale](../plans/in-progress/part-one-finale.md)).
+  open yet ([ending hook](../solutions/narrative/story-arc.md)).
 - The 6 Dec date is a personal goal, not a red line.
 
 ### Store text (draft for 1.0)
