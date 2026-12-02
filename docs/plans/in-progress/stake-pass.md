@@ -1,9 +1,9 @@
 # Stake pass — three reads before the release
 
-**Status:** now · presentation · updated 2026-12-01 — U1's job 4 is pinned to seed 158 and baked
+**Status:** now · presentation · updated 2026-12-02 — U1's job 4 is pinned to seed 158 and baked
 (window `0.166` vs `0.080`; `ShippedJobs_MeetTheContract` green in the bake checkout); then play 01_04
 and 01_05. 01_05 still reads `0.015` and rescans if it plays as precision. U2 (the exit label) and U3
-(the job 3 stars) are in; their headset checks and the sheet mirror remain.
+(the job 3 stars) are in, their rows on the sheet; their headset checks remain.
 
 **Bakes:** off the editor — U1 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor),
 `docs/tools/bake.ps1`).

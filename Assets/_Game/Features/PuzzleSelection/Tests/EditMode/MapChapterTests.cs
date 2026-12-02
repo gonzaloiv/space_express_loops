@@ -136,7 +136,7 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
         }
 
         [Test]
-        public void BuildEnding_AddsNoJobsOrStars()
+        public void BuildMapRun_AddsNoJobsOrStars()
         {
             PuzzleData[] story = Levels("01_01", "01_02", "02_01", "02_02", "03_01");
             RunProgress progress = RunProgress.FromSolved(story.Length, 0, null);
@@ -149,37 +149,6 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
             Assert.AreEqual(plain.MaxStars, ending.MaxStars);
             Assert.IsTrue(ending.Future.Has);
             Assert.IsFalse(RunMap.Build(new MapRun(story, progress, -1, 0)).Future.Has);
-        }
-
-        [Test]
-        public void BuildEnding_MatchesTheNextMapsSystems()
-        {
-            PuzzleData[] story = Levels("01_01", "01_02", "02_01", "02_02", "03_01");
-            PuzzleData[] post = Levels("90_01", "90_02", "90_03");
-            RunProgress progress = RunProgress.FromSolved(story.Length, 0, null);
-            PuzzleMap ending = RunMap.Build(new MapRun(story, progress, -1, post.Length));
-            PuzzleMap next = RunMap.Build(Combine(story, post), progress);
-
-            Assert.AreEqual(next.Chapters.Count, ending.Chapters.Count + 1);
-            for (int i = 0; i < ending.Chapters.Count; i++)
-            {
-                Assert.AreEqual(next.Chapters[i].Centre, ending.Chapters[i].Centre);
-                Assert.AreEqual(next.Chapters[i].Radius, ending.Chapters[i].Radius);
-            }
-
-            MapChapter future = next.Chapters[next.Chapters.Count - 1];
-            Assert.AreEqual(future.Centre, ending.Future.Centre);
-            Assert.AreEqual(future.Radius, ending.Future.Radius);
-            for (int i = 0; i < ending.Count; i++)
-                Assert.AreEqual(next.Position(i), ending.Position(i));
-        }
-
-        private static PuzzleData[] Combine(PuzzleData[] first, PuzzleData[] second)
-        {
-            PuzzleData[] all = new PuzzleData[first.Length + second.Length];
-            first.CopyTo(all, 0);
-            second.CopyTo(all, first.Length);
-            return all;
         }
 
         private static void AssertInside(PuzzleMapLayout layout, int index, int system)

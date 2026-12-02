@@ -10,20 +10,20 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   composed map and the focus seam; the three fast suites green; the headset checks wait for the jobs
 - **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 done: all ten baked, enabled and
   listed; U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), baked and merged;
-  90_04/90_09 lit cargo local (remote pending); next the headset pass
+  90_04/90_09 lit cargo on the sheet; next the headset pass
 - **1 Dec:** [stake pass](in-progress/stake-pass.md) — job 4 baked at seed 158 (window 0.166), contract
   test green; then play 01_04 and 01_05 on the headset; the exit label and job 3 stars are in
 - **1 Dec:** [Part One finale](in-progress/part-one-finale.md) — U1 in and wired: the ending beat, the
   future slot on the post-story layout, the dim ring/nodes and the `END OF PART ONE` card; reviewed
   (sheet keys, pause guard, node material); next the headset read
 - **1 Dec:** [freelance voice](in-progress/freelance-voice.md) — U1–U2 code in: the card shows on
-  graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; the six lines and clips
-  wait on the sheet mirror
+  graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; lines on the sheet, clips
+  in; next the headset read
 - **1 Dec:** [dark systems](in-progress/dark-systems.md) — U1–U2 in: 02_05 (seed 113) and 03_02
-  (seed 181) baked dark; `ShippedJobs` green; the card line is local, sheet push pending; U4 waits
+  (seed 181) baked dark; `ShippedJobs` green; the card line is on the sheet; U4 waits
 - **1 Dec:** [board opens early](in-progress/freelance-early-board.md) — U1–U2 code in and wired;
-  reviewed: no blockers; the unmapped slot's size follows the board, and the ending's pulse moves to
-  the board (decision). See the plan's implementation review; the Unity suites still to run
+  reviewed: follow-ups fixed, fast suites green (210/210); left: the Creator suite in the bake
+  checkout, and on the headset whether the ending's pulse on the board reads as a hint
 - **1 Dec:** [freelance update](in-progress/freelance-update.md) — U0 in: the dark pair and the two body
   briefs on the rows; review applied: the key test takes its ids from the chapter; `90_13` stays a
   fleet and the gate checks traits apart (chapter 2 with a dark 02_05, else chapter 3). Bakes after
@@ -88,19 +88,12 @@ One line each: what is left and where it lands.
   six receipt lines do not drag (else cut `level_01_01_complete_03`); job 3's manual marks the stars;
   the exit prompt wraps to two lines inside its frame with the leader from its bottom edge; a budget
   fail before a first solve shows `LATE n` on the chapter line, a failed replay does not. Then decide
-  [star reactions](../ideas/star-reactions.md). Mirror `map_chapter_tally` and `gesture_prompt_exit`
-  to the line sheet if not done; generate `level_02_03_complete_02`.
+  [star reactions](../ideas/star-reactions.md).
 - **Story arc and job card on the headset** (closed 2026-11-26,
   [note](../solutions/narrative/story-arc.md)): new cards settle under 3 s, versions follow play order,
   the regenerated clips play.
 - **Chapter 2 manual entries:** 02_03's ("Two ships, one budget…") still introduces fleets, which
   02_01 now does. (02_05's was rewritten by [dark systems](in-progress/dark-systems.md) U1.)
-- **The sheet mirror:** push every `Levels_en` and `Global_en` change since 2026-11-25 to the line
-  spreadsheet before the next sync, or the sync overwrites them: the story-arc lines, the two fuel lines
-  and job 1's manual entry, chapter 2's cards and lines, the wire (two lines dropped since 2026-11-25,
-  22 keys), the two freelance board bulletin lines, the four ending keys
-  (`run_ending_incoming_01`/`_02`, `run_ending_unmapped_title`, `run_ending_end_card`), and 02_05's
-  sold-star manual entry (`level_02_05_init_manual_entry`).
 - **Jim's repeats (optional):** cut intro lines that say what the card shows; each cut deletes a
   clip and its downloader key. Keep 2-7's `init_02` (which ship carries what).
 

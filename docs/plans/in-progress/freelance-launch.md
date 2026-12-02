@@ -3,7 +3,7 @@
 **Status:** now · space shaping · updated 2026-12-01 — U1 in: the 21 keys are on the remote sheet and
 `PuzzleFreelanceKeyTests` is green. U2 is 10/10: all ten are baked, enabled and listed. U3 plays them
 on the headset. U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), baked and merged
-(`5e71a8b9`); its headset check remains. The rows, chapter, exit and card keys are in ([freelance board](../../solutions/flow/freelance-board.md)), and so is the
+(`5e71a8b9`); its headset check remains. 90_04/90_09 lit cargo on the remote sheet (2026-12-02). The rows, chapter, exit and card keys are in ([freelance board](../../solutions/flow/freelance-board.md)), and so is the
 track ([track](freelance-track.md)).
 
 **Bakes:** off the editor — U2 and U4 (a seed scan and a bake per slot, ~2 attempts each)

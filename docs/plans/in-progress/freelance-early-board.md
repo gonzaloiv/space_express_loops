@@ -81,7 +81,8 @@ board is side work between chapters, not an anticlimax after the ending.
 ## Implementation review (2026-12-01)
 
 U1 and U2 are in code, and `Game.unity` wires the new `PuzzleSelectionState` fields. Nothing blocks the
-headset pass. The two Unity suites still have to run.
+headset pass. 2026-12-02: the fast suites (SpaceShaping, PuzzleSelection, Persistence) pass, 210/210;
+the bake-heavy Creator suite still runs in the bake checkout once its current job ends.
 
 ### Follow-ups
 
@@ -103,7 +104,8 @@ headset pass. The two Unity suites still have to run.
 - **Stale layout test.** `MapChapterTests.BuildEnding_MatchesTheNextMapsSystems` still checks the old
   premise (the future slot sits where the board appears next). `MapRunTests.BuildMapRun_MatchesTheNextMapsSystems`
   now covers the real contract. Delete the old test, or rename both `BuildEnding_*` tests to
-  `BuildMapRun_*`, since `RunMap.BuildEnding` is gone.
+  `BuildMapRun_*`, since `RunMap.BuildEnding` is gone. **Fixed 2026-12-02:** the old test is deleted;
+  `BuildEnding_AddsNoJobsOrStars` is now `BuildMapRun_AddsNoJobsOrStars`.
 - **`MapRunTests` is 295 lines,** over the 250-line type limit. Move the bulletin and pulse tests
   into their own fixture. **Fixed 2026-12-01:** the ending and unmapped-slot tests moved to
   `MapRunEndingTests` (with three new ones for the share), and `MapRunTests` is now under the limit.

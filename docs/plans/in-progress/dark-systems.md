@@ -1,7 +1,7 @@
 # Dark systems
 
-**Status:** now · space shaping · updated 2026-12-01 — U1 (02_05, seed 113) and U2 (03_02, seed
-181) baked dark; `ShippedJobs_MeetTheContract` green; the card line is local, sheet push pending;
+**Status:** now · space shaping · updated 2026-12-02 — U1 (02_05, seed 113) and U2 (03_02, seed
+181) baked dark; `ShippedJobs_MeetTheContract` green; the card line is on the sheet (2026-12-02);
 U4 waits. **Moved to the first update (2026-11-30):** it ships with the
 [freelance update](freelance-update.md), whose `90_13` / `90_17` are the dark contracts;
 the launch ten are all lit.

@@ -1,7 +1,8 @@
 # Freelance voice — Jim signs off, the card stays up
 
-**Status:** now · flow · updated 2026-12-01 — U1–U2 code in: the card shows on graded `noIntro`
-jobs and Jim signs off from a slot-rotating pool; the six lines, clips and headset read remain.
+**Status:** now · flow · updated 2026-12-02 — U1–U2 code in: the card shows on graded `noIntro`
+jobs and Jim signs off from a slot-rotating pool; the six lines are on the sheet and the clips in
+`StreamingAssets` (2026-12-02); the headset read remains.
 
 **Related:** [plans board](../README.md) · [freelance board](../../solutions/flow/freelance-board.md) ·
 [freelance update](freelance-update.md) · [release](../../design/release.md)

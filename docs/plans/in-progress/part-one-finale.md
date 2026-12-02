@@ -1,7 +1,7 @@
 # Part One finale — a hook after the last line
 
-**Status:** now · presentation · updated 2026-12-01 — the release's ending closes on a contract that
-will not open and `END OF PART ONE`. U1 in and reviewed; sheet keys on the board tail, the pause guard
+**Status:** now · presentation · updated 2026-12-02 — the release's ending closes on a contract that
+will not open and `END OF PART ONE`. U1 in and reviewed; the ending keys are on the sheet, the pause guard
 is in, and the dim nodes have their own material. Next the editor run, then the headset read. No bake.
 
 **Related:** [plans board](../README.md) · [release](../../design/release.md) §Store framing ·
