@@ -131,6 +131,22 @@ turns from delivering cargo to repairing spacetime with the Wrap.
   empty space: the map anchors every job on its sun today), and a rule for which later jobs stay dark.
   For the store release every system keeps a star (decided 2026-11-26); this could carry chapter 3's
   damage or a later episode.
+- **Many clients at once (2026-12-02).** A fleet job today is one client sending several parcels.
+  Instead, each ship could carry a different client's order: the firm, short on Wrap, squeezes several
+  customers into one shared edit. The card lists one client and cargo per route (in its route colour),
+  and the comedy comes from who gets bundled together; it also sells the cost-cutting the lore is about.
+  Needs a card with a row per route and per-route keys (`_client_02`…), and Jim's lines must not
+  assume one customer. Fits the fleets from chapter 2 on and the freelance three-ship contracts.
+- **A delivery round: one ship, several stops (2026-12-02).** The many-clients idea for a single
+  ship: it lands at the first client, relaunches to the next, and ends at the last. Each leg is an
+  ordinary run (launch from a planet, arrive at a planet), so a round is runs chained end to start,
+  flown in order by one ship, on one cube and one budget. Most of it exists: fleets already share a
+  cube and a budget, and a shared endpoint is how fan-out and converge work. New: a `Chain` ship
+  relation (run *n* starts where run *n − 1* ends), the ship flying its legs in sequence instead of
+  in parallel (a short stop at each client), one marker per stop, and a card row per stop (client
+  and cargo). The bake treats it like a two-ship fleet with a shared endpoint, which already bakes
+  (02_05, 02_06). About a day plus a bake check. Not this version: fly-bys, where one curved path must
+  thread several stops without landing; a new mechanic whose staged search would pass few seeds.
 - **Ghost of your best path.** A faint line of your previous best trajectory on retry; makes chasing
   3★ readable.
 - **Hard versions of solved jobs.** Same field, budget at 1.5× the solution instead of 3×. It breaks

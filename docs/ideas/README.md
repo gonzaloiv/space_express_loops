@@ -6,7 +6,7 @@
 The detailed notes live beside this file; this is the index.
 
 - **[Later chapters](later-chapters.md)** — the two-part shape (space 1–4, time 5–6), chapter 4's broken bodies, debris and
-  inverted bodies, sold stars, the ghost path, hard versions, player-made contracts. *Why not now:* the store release
+  inverted bodies, sold stars, many clients per fleet job, the ghost path, hard versions, player-made contracts. *Why not now:* the store release
   ([chapters](../design/chapters.md)) comes first; real players decide what comes next.
 - **[Field elements](element-pack.md)** — what is left after the release: decor moons and the later
   systems (belt, nebula, station, black hole), with the rules any element must keep. Dust, the sun,

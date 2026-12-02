@@ -190,7 +190,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 SunRule = PuzzleSunRule.Any, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Clear, Zones = 1, MinRoutes = 2,
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
-                MinScaleDelta = 0.35f, MinStartDistance = 0.15f,
+                MinScaleDelta = 0.15f, MinStartDistance = 0.15f,
             },
             new PuzzleJobContract
             {
