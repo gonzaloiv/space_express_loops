@@ -820,13 +820,9 @@ MonoBehaviour:
   downloader: {fileID: 674238885}
   tableName: Levels
   keys:
-  - freelance_complete_01
-  - freelance_complete_02
-  - freelance_complete_03
-  - freelance_complete_04
-  - freelance_complete_05
-  - freelance_complete_06
-  containsFilter:
+  - level_01_07_complete_05
+  - level_01_07_complete_06_laughing
+  containsFilter: level_01_05_init_02_surprised
   doesNotContainFilter:
   - manual
   - cargo

@@ -385,7 +385,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889903
-    m_Localized: Nobody pays extra anymore. Do not waste it.
+    m_Localized: Nobody pays for that these days. Make it count.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889904
@@ -781,7 +781,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524254
-    m_Localized: A planet that pushes. The audit form has no box for that. I ticked “other”.
+    m_Localized: "A planet that pushes. The audit form has no box for that. I ticked \u201Cother\u201D."
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524255
