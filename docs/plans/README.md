@@ -17,10 +17,9 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **1 Dec:** [board opens early](in-progress/freelance-early-board.md) — U1–U2 code in and wired;
   reviewed: follow-ups fixed, fast suites green (210/210); left: the Creator suite in the bake
   checkout, and on the headset whether the ending's pulse on the board reads as a hint
-- **1 Dec:** [freelance update](in-progress/freelance-update.md) — U0 in: the dark pair and the two body
-  briefs on the rows; review applied: the key test takes its ids from the chapter; `90_13` stays a
-  fleet and the gate checks traits apart (chapter 2 with a dark 02_05, else chapter 3). Bakes after
-  launch
+- **2 Dec:** [freelance update](in-progress/freelance-update.md) — U0 in and all ten baked at their
+  seeds (`90_11`–`90_20`); `90_13` stays a fleet and the gate checks traits apart (chapter 2 with a
+  dark 02_05, else chapter 3). The card pairs and the chapter listing remain
 
 ## Next
 

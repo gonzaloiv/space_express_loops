@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afc685c9661c5ab44b0e99d732e8b5fa, type: 3}
+  m_Name: 90_19
+  m_EditorClassIdentifier: DigitalLove.Game.SpaceShaping.Creator.Data::DigitalLove.Game.SpaceShaping.Creator.PuzzleAnswerAsset
+  id: 90_19
+  kind: 1
+  zones:
+  - centre: {x: 0.34291685, y: -0.052087206, z: -0.015006234}
+    halfExtents: {x: 0.060558245, y: 0.060558245, z: 0.060558245}
+    scale: 1.5
+    falloff: 0.5
+  seed: 17
+  window: 0.2964824
+  scaleDelta: 0.5
+  startDistance: 0.46122962

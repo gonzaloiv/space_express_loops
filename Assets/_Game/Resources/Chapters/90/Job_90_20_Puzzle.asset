@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10000000000000000000000000000016, type: 3}
+  m_Name: Job_90_20_Puzzle
+  m_EditorClassIdentifier: DigitalLove.Game.SpaceShaping.Model::DigitalLove.Game.SpaceShaping.PuzzleData
+  id: 90_20
+  prefab: {fileID: 0}
+  origin: {x: -0.07117046, y: 0.073923185, z: -0.36677274}
+  destination: {x: -0.004931763, y: -0.027051367, z: 0.22043288}
+  zoneCentre: {x: -0.098341905, y: 0.002541665, z: -0.05227533}
+  cubeSizeMin: 0.022
+  cubeSizeMax: 0.1310284
+  frames:
+  - centre: {x: -0.054824114, y: -0.07593477, z: 0.1012141}
+    size: 0.1310284
+  captureRadius: 0.030237975
+  translatable: 1
+  zones: 1
+  routes: 1
+  resizable: 0
+  growOnly: 0
+  entropyBudget: 1.1999999
+  noFail: 0
+  noGrade: 0
+  noIntro: 1
+  goalLineKey: 
+  sources:
+  - home: {x: 0.094019696, y: 0.103414245, z: 0.47266915}
+    scale: 0.12
+    name: mueyama
+    fixedMass: 0
+    centreOnly: 1
+    pushes: 0
+  - home: {x: -0.054824114, y: -0.07593477, z: 0.1012141}
+    scale: 0.018580642
+    name: solmuigawa
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.18970612, y: -0.11814761, z: 0.08534579}
+    scale: 0.05380202
+    name: xanzonides
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.004931763, y: -0.027051367, z: 0.22043288}
+    scale: 0.06047595
+    name: thennilia
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.19175205, y: -0.068839855, z: 0.09107033}
+    scale: 0.09592308
+    name: chelluna
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.18935888, y: 0.09890559, z: -0.09064153}
+    scale: 0.06405512
+    name: teiter
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.0065926043, y: -0.06498803, z: -0.24576347}
+    scale: 0.088854596
+    name: thuamia
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.24706915, y: 0.08149543, z: -0.11925099}
+    scale: 0.11156895
+    name: gniviter
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.19684263, y: -0.002466209, z: 0.19142069}
+    scale: 0.09894055
+    name: phexogantu
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.122779384, y: -0.027019447, z: 0.26222208}
+    scale: 0.07071188
+    name: zippe 3VGR
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.2863227, y: 0.005821607, z: -0.035594173}
+    scale: 0.076336056
+    name: trolla JUE
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.057049148, y: 0.103414245, z: -0.27742952}
+    scale: 0.0643462
+    name: xumuter
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.33332044, y: 0.061179016, z: -0.17380081}
+    scale: 0.0460922
+    name: socizuno
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: 0.27618113, y: -0.11385936, z: 0.23624593}
+    scale: 0.11911672
+    name: cestragua
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.16098504, y: -0.118086845, z: 0.32433227}
+    scale: 0.1060526
+    name: adronoe
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.37430388, y: -0.03801018, z: -0.059193976}
+    scale: 0.076828174
+    name: teria
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  - home: {x: -0.07117046, y: 0.073923185, z: -0.36677274}
+    scale: 0.05588982
+    name: malea
+    fixedMass: 0
+    centreOnly: 0
+    pushes: 0
+  ships:
+  - origin: {x: -0.07117046, y: 0.073923185, z: -0.36677274}
+    destination: {x: -0.004931763, y: -0.027051367, z: 0.22043288}
+    captureRadius: 0.030237975
+  - origin: {x: -0.07117046, y: 0.073923185, z: -0.36677274}
+    destination: {x: -0.19175205, y: -0.068839855, z: 0.09107033}
+    captureRadius: 0.04796154
+  - origin: {x: -0.07117046, y: 0.073923185, z: -0.36677274}
+    destination: {x: -0.122779384, y: -0.027019447, z: 0.26222208}
+    captureRadius: 0.03535594

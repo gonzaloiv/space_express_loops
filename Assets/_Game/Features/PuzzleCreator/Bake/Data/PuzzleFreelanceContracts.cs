@@ -124,7 +124,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MinStartDistance = 0.15f,
             },
-            // The only body brief at two zones; if no seed passes, drop to one zone, keep the anchor.
+            // An anchor as a Curve. Baked 2026-12-02 at one zone, a centred sun and a Cluster field, with a
+            // 0.15 scale floor (planned at two zones; it shipped at one, like every chapter-3 anchor).
             new PuzzleJobContract
             {
                 Id = "90_12", Pending = true, Seed = 86, Attempts = 1, PlanetCount = 12,
@@ -159,6 +160,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 Translatable = true, NoFail = false, NoGrade = false, NoIntro = true,
                 MinScaleDelta = 0.15f, MinStartDistance = 0.15f,
             },
+            // Seed 0 is a real scanned pass for 90_15, not the unpinned placeholder.
             new PuzzleJobContract
             {
                 Id = "90_15", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 14,
