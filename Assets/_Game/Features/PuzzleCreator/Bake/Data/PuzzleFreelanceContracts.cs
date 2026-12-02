@@ -128,7 +128,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             new PuzzleJobContract
             {
                 Id = "90_12", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
-                FieldShape = PuzzleFieldShape.Spiral,
+                FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 0,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 2, Anchors = 1,
