@@ -590,6 +590,7 @@ MonoBehaviour:
   - {fileID: 2100000, guid: cf33d9482f763bf4b80557852536c9b6, type: 2}
   - {fileID: 2100000, guid: 1b06fb16deaad1844ba344ac105c0513, type: 2}
   repulsor: {fileID: 8691050394462679810}
+  shadeNoise: 0.2
 --- !u!114 &1039710075085549719
 MonoBehaviour:
   m_ObjectHideFlags: 0

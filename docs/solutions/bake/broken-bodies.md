@@ -58,17 +58,20 @@ field agree.
 ~150 s CPU a seed for three ships, against ~132 s for the pristine pass
 ([scan timings](seed-scan-timings.md)).
 
-**Tell the bodies apart by shape first.** An anchor is a dark broken rock (`AnchorRock.fbx`); a
+**Tell the bodies apart by shape alone.** An anchor is a broken rock (`AnchorRock.fbx`); a
 repulsor is a **spiked** body, its spikes pointing out (`Models/Repulsor/Repulsor.fbx`, the
 LowPolySpace pack's `Asteroid_3_6` with baked contact shadows; the `Repulsor` child of
-`FieldPlanet.prefab`, scale 1.7 so its core matches a planet) in `Repulsor.mat` (the pale look:
-near-white with a strong rim, plus the baked albedo and normal). Luminance alone was not enough: the
-planets are near-white too (changed 2026-12-02). Import a baked body like `AnchorRock.fbx`: no
+`FieldPlanet.prefab`, scale 1.7 so its core matches a planet). Both wear the plain planets' colour
+(white base, no rim, no emission) over their own baked albedo and normal: the models differ enough
+that a dark rock or a glowing pale body only made them look foreign (changed 2026-12-02; before, the
+rock was dark and the repulsor pale with a strong rim). Import a baked body like `AnchorRock.fbx`: no
 imported materials, the mesh used directly (Blender's ×100 node scale does not apply). Both materials are `DigitalLove/VFX/LitRim`, because the pulse and
 the map fade paint `_RimIntensity` and `_BaseColor`; a URP/Lit or emissive body would lose the fade.
 Scale the rock to the rendered size of the variant it replaces, not to the physics radius, so no job
-looks different. A seeded share of grey planets (mid luminance, own rim) keeps the odd bodies from
-being the only odd ones. Rock and pale win over grey. Repaint `baseColor` after every variant pick,
+looks different. A seeded share of grey planets (0.65, one in three) gives the field some variety;
+the bodies always wear white, never the grey copy. On top, every field body is shaded up to 20%
+darker by its seed (`NodeBody.shadeNoise` on `FieldPlanet.prefab`; zero on the sun and endpoints),
+so a field has a spread of shades rather than two levels. Repaint `baseColor` after every variant pick,
 or a pooled body keeps the last material's colour.
 
 ## Evidence

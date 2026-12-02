@@ -101,7 +101,12 @@ namespace DigitalLove.Game.SpaceShaping.Views.Tests.EditMode
                 Assert.IsNotNull(renderer);
                 MaterialPropertyBlock block = new();
                 renderer.GetPropertyBlock(block);
-                Assert.AreEqual(material.GetColor("_BaseColor"), block.GetColor("_BaseColor"),
+                // The body may be shaded up to its shade noise below its material, never to the grey.
+                float own = material.GetColor("_BaseColor").r;
+                float painted = block.GetColor("_BaseColor").r;
+                float noise = new SerializedObject(instance.GetComponentInChildren<NodeBody>())
+                    .FindProperty("shadeNoise").floatValue;
+                Assert.That(painted, Is.InRange(own * (1f - noise) - 1e-4f, own + 1e-4f),
                     "a reused body kept the previous material's painted colour");
             }
             finally

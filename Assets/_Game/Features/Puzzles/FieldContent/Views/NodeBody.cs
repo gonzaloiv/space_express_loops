@@ -25,9 +25,12 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private List<Renderer> rocks = new();
         [Tooltip("A plain body's grey material, one per entry in Renderers, in the same order.")]
         [SerializeField] private List<Material> greyMaterials = new();
-        [Tooltip("A repulsor body's own model: a smooth, pale sphere, so it reads apart from the " +
-                 "faceted planets. Empty on bodies that never push (endpoints, the sun).")]
+        [Tooltip("A repulsor body's own model: a spiked body, so it reads apart from the planets. " +
+                 "Empty on bodies that never push (endpoints, the sun).")]
         [SerializeField] private Renderer repulsor;
+        [Tooltip("How much darker a body may be than its material, picked per body from its seed " +
+                 "(0 = none), so a field has more than two shades. Zero on the sun and endpoints.")]
+        [SerializeField, Range(0f, 0.5f)] private float shadeNoise;
 
         private NodeBodyShape shape;
         private FieldPlanetLook look;
@@ -41,6 +44,7 @@ namespace DigitalLove.Game.SpaceShaping
         private Color tintColor = Color.white;
         private bool hasRouteColor;
         private bool hasTint;
+        private float shade = 1f;
 
         private NodeBodyShape Shape => shape ??= new NodeBodyShape(renderers, rocks, greyMaterials, repulsor);
 
@@ -54,7 +58,16 @@ namespace DigitalLove.Game.SpaceShaping
         {
             SetRadius(radius);
             Shape.Select(variantSeed);
+            shade = 1f - shadeNoise * Noise01(variantSeed);
             Repaint();
+        }
+
+        // A stable value in [0, 1] per seed, spread so neighbouring seeds land far apart.
+        private static float Noise01(int seed)
+        {
+            uint hash = unchecked((uint)seed * 2654435761u);
+            hash ^= hash >> 16;
+            return (hash & 0xFFFF) / 65535f;
         }
 
         public void SetRadius(float value)
@@ -96,7 +109,8 @@ namespace DigitalLove.Game.SpaceShaping
         // pooled body paints the previous material's colour onto the new one.
         private void Repaint()
         {
-            baseColor = BaseColorOf(Shape.Active);
+            Color own = BaseColorOf(Shape.Active);
+            baseColor = new Color(own.r * shade, own.g * shade, own.b * shade, own.a);
             ApplyBaseColor();
         }
 
