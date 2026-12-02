@@ -116,7 +116,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // on the first scan; put 0.35 back only if seeds still pass widely.
             new PuzzleJobContract
             {
-                Id = "90_11", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 12,
+                Id = "90_11", Pending = true, Seed = 200, Attempts = 1, PlanetCount = 12,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = true, SunPlacement = PuzzleSunPlacement.OffCorridor, SunOnChord = false,
                 SunRule = PuzzleSunRule.NoSunAnswer, MinBlockers = 1,
@@ -184,7 +184,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
             // Dark (the sold star): one planet more than its lit brief; placement and chord go unchecked.
             new PuzzleJobContract
             {
-                Id = "90_17", Pending = true, Seed = 0, Attempts = 1, PlanetCount = 15,
+                Id = "90_17", Pending = true, Seed = 145, Attempts = 1, PlanetCount = 15,
                 FieldShape = PuzzleFieldShape.Cluster,
                 HasSun = false, SunPlacement = PuzzleSunPlacement.Centre, SunOnChord = false,
                 SunRule = PuzzleSunRule.Any, MinBlockers = 1,
