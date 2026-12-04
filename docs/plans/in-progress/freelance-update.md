@@ -10,7 +10,7 @@ change.
 **Bakes:** off the editor — U2 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor),
 `docs/tools/bake.ps1`).
 
-**Related:** [plans board](../README.md) · [launch](../in-progress/freelance-launch.md) ·
+**Related:** [plans board](../README.md) · [freelance board](../../solutions/flow/freelance-board.md) ·
 [release](../../design/release.md)
 
 ## Goal
@@ -39,7 +39,7 @@ the first ten keeps its stars.
   seeds; a body fleet bakes only through the body-aware anchor choice and costs ~150 s CPU a seed.
   Start with the singles (`90_11` takes a repulsor as a Clear, like 03_03; `90_12` an anchor), and
   keep the dark `90_13` / `90_17` sunless rather than adding bodies to them.
-- **If the board opens early** ([board opens early](../in-progress/freelance-early-board.md)), each contract opens
+- **The board opens early** ([freelance board](../../solutions/flow/freelance-board.md)), so each contract opens
   after the story chapter that first covers it: the body contracts (`90_11`, `90_12`) after chapter 3,
   the three-ship fleets (`90_15`–`90_20`) after the first three-ship story job, and the dark pair after
   the first dark story job. The gate reads all of this from the baked job, so this update still needs
@@ -79,7 +79,8 @@ the dark and body fields (Creator suite, not yet run):
 
 ### U2 — bake and list the ten (off the editor)
 
-- The same scan and three commits as [launch](../in-progress/freelance-launch.md) U2. The rows are
+- `bake.ps1 -Job 90_xx -Mode scan -Seeds 200`, then the three commits
+  ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor)). The rows are
   already in `PuzzleFreelanceContracts` (the hard half; `90_15`–`90_20` are three-ship fleets, so scan
   them first).
 - Exit: `Chapters/90.asset` lists twenty in play order. `ShippedJobs_MeetTheContract` and

@@ -21,7 +21,7 @@ tags:
 ## Context
 
 The store release ships ten freelance contracts after the story (twenty with the first update):
-1–3 stars, one client and cargo line each, no Jim, no manual. They sit on the map as one more system
+1–3 stars, one client and cargo line each, no Jim intro, no manual. They sit on the map as one more system
 but must not change the run's count, ending, coverage or wire.
 
 ## Guidance
@@ -45,10 +45,22 @@ never writes the chapter asset, so the chapter tests never see an enabled slot t
 - **Exceptions:** `90_02`, `90_03` and `90_05` use `OutOfZone`. A centred sun with Clear or two zones
   did not reach a fair window.
 
-**A story-less job is a set of absent keys.** `noIntro` skips the opener and the Edition card. No
-manual, complete or fail keys means no manual and no voice cues. `PuzzleFreelanceKeyTests` asserts that
+**A story-less job is a set of absent keys.** `noIntro` skips the opener. No manual, complete or fail
+keys means no manual and no per-job voice cues. `PuzzleFreelanceKeyTests` asserts that
 the client and cargo keys exist and that the story keys are absent. It takes the slot ids from
 `Chapters/90.asset`, so it checks what ships and grows with the listing.
+
+**A contract keeps its card and gets a sign-off.** The Edition card shows when
+`PuzzleData.ShowsContract` (`!noIntro || !noGrade`), so a contract's client and cargo stay up during
+play while job 1 shows none. On a solve with no complete key, `PuzzleCompleteState` asks
+`FreelanceSignOff.KeyFor(ordinal)` for one of six `freelance_complete_*` lines when
+`LevelSelector.IsPostStory`; a failed contract stays silent.
+
+**Open a contract once the story has taught it.** `BoardGate` reads each contract's baked job (ships,
+anchor, repulsor, sunless) and checks each trait against the first story job that carries it, so the
+board appears mid-run (after 01_07 for the singles) instead of after the ending. The ending's unmapped
+slot takes a fixed share (`MapRunCookies.UnmappedShare`, a story chapter's size), so it does not grow
+when the board does.
 
 **A graded `noIntro` job keeps its exit.** `noIntro` also hides the Exit gesture, so the prompt shows
 on every entry of a graded `noIntro` job, and job 1 keeps no exit.
@@ -72,4 +84,5 @@ open risk in the plan.
 - Contracts and listing: `PuzzleFreelanceContracts`, `Chapters/90.asset`, `PuzzleJobChapterTests`.
 - Cards and bulletin: `PuzzleFreelanceKeyTests`, `PuzzleSelectionState.TryPlayBoardBulletin`,
   `PuzzleEditionState.ShowPrompts`.
-- When contracts open (in progress): [board opens early](../../plans/in-progress/freelance-early-board.md).
+- When contracts open: `BoardGate`, `BoardGateTests`, `MapRunEndingTests`.
+- Card and sign-off: `PuzzleContractCardTests`, `FreelanceSignOffTests`, `LevelSelectorPostStoryTests`.

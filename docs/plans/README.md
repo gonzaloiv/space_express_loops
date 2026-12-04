@@ -6,17 +6,6 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Now
 
-- **30 Nov:** [freelance track](in-progress/freelance-track.md) — U1–U3 in: the post-story selector, the
-  composed map and the focus seam; the three fast suites green; the headset checks wait for the jobs
-- **30 Nov:** [freelance launch](in-progress/freelance-launch.md) — U2 done: all ten baked, enabled and
-  listed; U4 in: `90_05` reseeded to 104 (edge sun, window 0.176), baked and merged;
-  90_04/90_09 lit cargo on the sheet; next the headset pass
-- **1 Dec:** [freelance voice](in-progress/freelance-voice.md) — U1–U2 code in: the card shows on
-  graded `noIntro` jobs, and a slot-rotating pool of six sign-off lines; lines on the sheet, clips
-  in; next the headset read
-- **1 Dec:** [board opens early](in-progress/freelance-early-board.md) — U1–U2 code in and wired;
-  reviewed: follow-ups fixed, fast suites green (210/210); left: the Creator suite in the bake
-  checkout, and on the headset whether the ending's pulse on the board reads as a hint
 - **2 Dec:** [freelance update](in-progress/freelance-update.md) — U0 in and all ten baked at their
   seeds (`90_11`–`90_20`); `90_13` stays a fleet and the gate checks traits apart (chapter 2 with a
   dark 02_05, else chapter 3). The card pairs and the chapter listing remain
@@ -42,6 +31,18 @@ Plans parked for after the release, kept so they are not lost (`archive/`).
 
 One line each: what is left and where it lands.
 
+- **Freelance board on the headset** (plans closed 2026-12-04, [note](../solutions/flow/freelance-board.md)):
+  fresh save, the board appears after 01_07 with `90_01`–`90_05` open and the pulse stays on 02_01;
+  chapter 2 opens `90_06`–`90_10` with no second bulletin; a contract solve stamps stars but not
+  coverage or the wire; the ending plays once at 03_06 with the story's star total, the unmapped slot
+  fades in fifth with no jump, and the five systems stay in seated reach; ten open contracts breathing
+  read as open, not as ten focus markers (else hide locked contracts until they open); `90_05` plays
+  fair; time five contracts (~1.5 min each); decide whether the ending's pulse on the board reads as
+  a hint. Not yet run: the bake-heavy Creator suite in the bake checkout.
+- **Contract voice on the headset** (plan closed 2026-12-04, [note](../solutions/flow/freelance-board.md)):
+  the contract card stays readable in play without hiding the field, cube or stars; a delivery plays
+  one Jim line and the map returns with no wait; `90_01` and `90_02` play different lines, a failure
+  stays silent; job 1 still has no card; decide whether six lines hold over twenty contracts.
 - **Stake pass on the headset** (plan closed 2026-12-02, [note](../solutions/flow/chapter-one-stakes.md)):
   a first-time player solves 01_04 (seed 158, window 0.166) by choosing where, not by precision; play
   01_05 (window 0.015) and rescan it for ≥ 0.15 if it reads as precision; a player stuck on a bad edit

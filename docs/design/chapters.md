@@ -128,9 +128,8 @@ The rotation details are to be folded in from the earlier rotation idea when thi
 ## Freelance contracts (store release)
 
 **The store release ships 10 hand-curated contracts and the first update another 10**
-([release](release.md), [freelance track](../plans/in-progress/freelance-track.md),
-[freelance board](../solutions/flow/freelance-board.md)): one extra system on the map, hidden until the ending and
-then fully open, ordered easy → hard, 1–3 stars, one client and cargo line each, no Jim intro. It is a
+([release](release.md), [freelance board](../solutions/flow/freelance-board.md)): one extra system on the
+map, each contract opening once the story has taught what it uses, ordered easy → hard, 1–3 stars, one client and cargo line each, no Jim intro. It is a
 post-story track outside the run's count and ending, so coverage and the wire stay the story's. Playing
 them replaces an automatic quality filter. No tiers, no daily contract.
 

@@ -4,6 +4,19 @@ Short post-mortems, written when a plan closes (rule in [AGENTS.md](../AGENTS.md
 morning). Newest first. Each entry: what worked, what surprised us, the rule for next time. One idea per
 bullet; the code and tests are the record of what was built.
 
+## 2026-12-04 — Freelance track, launch ten, contract voice and the early board
+
+- **Worked:** gating each contract on traits read from its baked job (`BoardGate`). Opening the board
+  mid-run, and later checking traits apart, needed no new data and no content edits.
+- **Worked:** "absent keys mean no story" plus one shared sign-off pool gave contracts a voice
+  without writing per-job complete lines.
+- **Surprised:** a rebake saved the job before its answer and stored a window of 0 for every rebaked
+  job. Bake output that looks like a hard field can be a pipeline bug; check it against the scan.
+- **Surprised:** the map split a fixed area between its systems, so adding the board squeezed every
+  chapter until jobs overlapped. It took the full content on the headset to show it.
+- **Next time:** size anything laid out per item (systems, nodes, slots) by the item, not by a share
+  of a fixed total, and test the layout at the largest count it will ship, not today's count.
+
 ## 2026-12-02 — Stake pass, dark systems and the Part One finale
 
 - **Worked:** labelling the exit prompt "re-enter to reset" instead of adding a reset button; the
