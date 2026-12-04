@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b855242730e7946409639cead857ca1c, type: 3}
+  m_Name: VoiceId.Jim in Pictures
+  m_EditorClassIdentifier: DigitalLove.TTS::DigitalLove.TTS.VoiceId
+  value: Jim
+  avatar: {fileID: 0}
+  expressions:
+  - id: 0
+    sprite: {fileID: 21300000, guid: 4c85733217e4f964e8c1c14a53d5481f, type: 3}
+  - id: 0
+    sprite: {fileID: 21300000, guid: a89a0ac2bb30fc645b7d72f2a5e4d2b2, type: 3}
+  - id: 0
+    sprite: {fileID: 21300000, guid: fd6356b0bb25f964eada10896f01aeb8, type: 3}
+  - id: 1
+    sprite: {fileID: 21300000, guid: 10caba9a69c14434da43cf19da6b97c8, type: 3}
+  - id: 2
+    sprite: {fileID: 21300000, guid: 732e2ff102ecb924e97047c494c6dfc5, type: 3}
+  - id: 3
+    sprite: {fileID: 21300000, guid: f5916556fb65c5c4db356fe08f2cffd9, type: 3}
+  - id: 4
+    sprite: {fileID: 21300000, guid: 02c718e85dd481c4397d41d5e70a0187, type: 3}
+  - id: 5
+    sprite: {fileID: 21300000, guid: 325b6175d69dcc149a193fdff41f3667, type: 3}
+  - id: 6
+    sprite: {fileID: 21300000, guid: 504bc354be27442428ee49f3490a49f0, type: 3}
