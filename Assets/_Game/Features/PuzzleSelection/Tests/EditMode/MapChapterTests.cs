@@ -87,7 +87,7 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
             for (int i = 1; i < sizes.Length; i++)
             {
                 float chord =
-                    Mathf.Max(radii[i - 1] - 0.05f + radii[i], 0f) * PuzzleMapLayout.ArcSpacing;
+                    Mathf.Max(radii[i - 1] + PuzzleMapLayout.SystemGap + radii[i], 0f) * PuzzleMapLayout.ArcSpacing;
                 Assert.AreEqual(
                     chord, Vector3.Distance(layout.Centre(i - 1), layout.Centre(i)), 0.0001f);
             }
@@ -108,14 +108,45 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
             int[][] sets =
             {
                 new[] { 7, 8 }, new[] { 7, 8, 6 }, new[] { 7, 8, 6, 10 }, new[] { 7, 8, 6, 20 },
+                new[] { 7, 8, 6, 10, 7 }, new[] { 7, 8, 6, 20, 7 },
             };
             for (int s = 0; s < sets.Length; s++)
             {
-                PuzzleMapLayout layout = PuzzleMapLayout.Systems(sets[s], 0.24f, -0.05f);
+                PuzzleMapLayout layout = PuzzleMapLayout.Systems(sets[s]);
                 for (int i = 0; i < layout.Count; i++)
                     Assert.LessOrEqual(
                         Vector3.Distance(layout.At(i), PuzzleMapLayout.Seat), 0.62f,
                         $"set {s} job {i}");
+            }
+        }
+
+        [Test]
+        public void Systems_AddingAChapterKeepsTheStorySystems()
+        {
+            PuzzleMapLayout story = PuzzleMapLayout.Systems(new[] { 7, 8, 6 });
+            PuzzleMapLayout composed = PuzzleMapLayout.Systems(new[] { 7, 8, 6, 10 });
+
+            for (int i = 0; i < story.SystemCount; i++)
+                Assert.AreEqual(story.Radius(i), composed.Radius(i), 0.0001f);
+        }
+
+        [Test]
+        public void Systems_KeepEveryJobApart()
+        {
+            int[][] sets =
+            {
+                new[] { 7, 8, 6 }, new[] { 7, 8, 6, 10 }, new[] { 7, 8, 6, 20 },
+                new[] { 7, 8, 6, 10, 7 }, new[] { 7, 8, 6, 20, 7 },
+            };
+            for (int s = 0; s < sets.Length; s++)
+            {
+                PuzzleMapLayout layout = PuzzleMapLayout.Systems(sets[s]);
+                for (int i = 0; i < layout.Count; i++)
+                {
+                    for (int j = i + 1; j < layout.Count; j++)
+                        Assert.GreaterOrEqual(
+                            Vector3.Distance(layout.At(i), layout.At(j)), 0.07f, $"set {s} jobs {i},{j}");
+                }
             }
         }
 
@@ -159,13 +190,9 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
 
         private static float[] Radii(int[] sizes, float radius)
         {
-            int total = 0;
-            for (int i = 0; i < sizes.Length; i++)
-                total += sizes[i];
-
             float[] radii = new float[sizes.Length];
             for (int i = 0; i < sizes.Length; i++)
-                radii[i] = radius * Mathf.Sqrt(sizes[i] / (float)total);
+                radii[i] = PuzzleMapLayout.SystemRadius(sizes[i], radius);
             return radii;
         }
 

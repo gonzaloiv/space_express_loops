@@ -145,7 +145,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.85, y: 0.85, z: 0.85}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1259334376}
@@ -5245,14 +5245,15 @@ MonoBehaviour:
   mapRoot: {fileID: 232612889}
   selectedSlot: {fileID: 1932802650}
   cube: {fileID: 1650000003}
-  cubeSize: 0.119
+  cubeSize: 0.101
   contractCard: {fileID: 476077590}
   levelSelector: {fileID: 11400000, guid: b85b9bd1f1508454b8fed75d4331c4ec, type: 2}
   viewRadius: 0.2
+  selectionStickiness: 0.25
   enterAt: 1.8
   pinchFade: 0.6
   enterSecs: 0.22
-  enterScale: 3.6
+  enterScale: 4.235
   lockedZoomLimit: 0.06
   pulseSecs: 2.4
   pulseDepth: 0.35

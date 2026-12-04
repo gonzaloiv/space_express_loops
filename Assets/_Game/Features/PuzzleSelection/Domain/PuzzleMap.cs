@@ -104,6 +104,30 @@ namespace DigitalLove.Game.PuzzleSelection
 
         public Vector3 Position(int index) => IsInRange(index) ? positions[index] : Vector3.zero;
 
+        // The job nearest a point in map space. The held job keeps the pick until another is closer by
+        // more than `stickiness` of the held job's distance, so the cube does not flicker between
+        // close jobs.
+        public int NearestTo(Vector3 point, int held = -1, float stickiness = 0f)
+        {
+            int nearest = -1;
+            float nearestDistance = float.MaxValue;
+            for (int i = 0; i < positions.Length; i++)
+            {
+                float distance = Vector3.Distance(positions[i], point);
+                if (distance >= nearestDistance)
+                    continue;
+
+                nearestDistance = distance;
+                nearest = i;
+            }
+
+            if (!IsInRange(held) || nearest == held)
+                return nearest;
+
+            float heldDistance = Vector3.Distance(positions[held], point);
+            return nearestDistance < heldDistance * (1f - Mathf.Clamp01(stickiness)) ? nearest : held;
+        }
+
         public bool Select(int index)
         {
             if (!IsInRange(index) || index == selectedIndex)

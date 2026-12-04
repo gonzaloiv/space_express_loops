@@ -21,6 +21,8 @@ namespace DigitalLove.Game.PuzzleSelection
         [SerializeField] private JobCardPanel contractCard;
         [SerializeField] private LevelSelector levelSelector;
         [SerializeField] private float viewRadius = 0.5f;
+        [Tooltip("How much nearer another job must be than the one shown, as a share of its distance, before the cube switches to it.")]
+        [SerializeField, Range(0f, 0.5f)] private float selectionStickiness = 0.25f;
         [Tooltip("Cube scale at which a pinch commits to entering the job.")]
         [SerializeField, Min(1.1f)] private float enterAt = 1.8f;
         [Tooltip("Share of the map that fades out by the time the pinch reaches enterAt; the enter animation fades the rest.")]
@@ -78,8 +80,8 @@ namespace DigitalLove.Game.PuzzleSelection
             tint = new MapNodeTint(
                 selectionCubeColors, lockedBrightness, pulseSecs, pulseDepth);
             readout = new MapSelectionReadout(contractCard, levelSelector);
-            fieldView = new MapFieldRenderer(selectedSlot, fields, tint, readout, showFrames);
-            selection = new MapCubeSelection(mapCube, pose, fieldView, readout);
+            fieldView = new MapFieldRenderer(selectedSlot, fields, tint, readout, showFrames, selectionStickiness);
+            selection = new MapCubeSelection(mapCube, pose, fieldView, readout, selectionStickiness);
             enter = new MapEnter(selectedSlot, enterSecs, enterScale);
         }
 

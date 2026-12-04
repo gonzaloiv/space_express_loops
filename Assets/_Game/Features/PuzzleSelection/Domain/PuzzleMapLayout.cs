@@ -9,6 +9,14 @@ namespace DigitalLove.Game.PuzzleSelection
         // Neighbouring systems sit this many chords apart on the arc. At 1 their rims overlap (the gap is
         // negative); 1.3 sets them just apart.
         public const float ArcSpacing = 1.3f;
+        // A system's radius holds the story's density: `radius` is the spread of this many jobs, so a
+        // chapter added after the story widens the map instead of squeezing every system.
+        public const int DensityJobs = 21;
+        // Keeps a large system's outer jobs within seated reach; past it the system packs tighter.
+        public const float MaxSystemRadius = 0.21f;
+        // Rim to rim between neighbouring systems. At -0.05 the rims overlapped, and on the five-system
+        // map (story, board, unmapped) a spiral's turn brought two chapters' jobs 0.055 apart.
+        public const float SystemGap = 0f;
 
         private readonly Vector3[] positions;
         private readonly Vector3[] centres;
@@ -50,12 +58,11 @@ namespace DigitalLove.Game.PuzzleSelection
         }
 
         // One small spiral per chapter, placed on an arc around the seat with a gap between them; the
-        // arc's span is centred on the map's front axis. Each spiral keeps the galaxy's density (its
-        // area grows with its job count), so the dioramas sit as far apart as they always did; one
-        // chapter is the plain galaxy. A spiral's rim is mostly empty, so a negative gap overlaps the
-        // circles while their jobs stay apart.
+        // arc's span is centred on the map's front axis. Each spiral keeps the story's density (its
+        // area grows with its job count, up to MaxSystemRadius), so the dioramas sit as far apart
+        // however many systems the map holds; one chapter is the plain galaxy.
         public static PuzzleMapLayout Systems(
-            IReadOnlyList<int> sizes, float radius = 0.24f, float gap = -0.05f) =>
+            IReadOnlyList<int> sizes, float radius = 0.24f, float gap = SystemGap) =>
             Systems(sizes, Seat, radius, gap);
 
         public static PuzzleMapLayout Systems(
@@ -67,7 +74,7 @@ namespace DigitalLove.Game.PuzzleSelection
 
             Vector3[] centres = new Vector3[sizes.Count];
             float[] radii = new float[sizes.Count];
-            FillRadii(sizes, total, Mathf.Max(radius, 0.01f), radii);
+            FillRadii(sizes, Mathf.Max(radius, 0.01f), radii);
             PlaceOnArc(sizes, seat, gap, centres, radii);
 
             Vector3[] result = new Vector3[total];
@@ -81,11 +88,13 @@ namespace DigitalLove.Game.PuzzleSelection
             return new PuzzleMapLayout(result, centres, radii);
         }
 
-        private static void FillRadii(
-            IReadOnlyList<int> sizes, int total, float radius, float[] radii)
+        public static float SystemRadius(int size, float radius = 0.24f) =>
+            Mathf.Min(radius * Mathf.Sqrt(Mathf.Max(size, 1) / (float)DensityJobs), MaxSystemRadius);
+
+        private static void FillRadii(IReadOnlyList<int> sizes, float radius, float[] radii)
         {
             for (int i = 0; i < sizes.Count; i++)
-                radii[i] = radius * Mathf.Sqrt(Mathf.Max(sizes[i], 1) / (float)total);
+                radii[i] = SystemRadius(sizes[i], radius);
         }
 
         private static void PlaceOnArc(

@@ -37,6 +37,30 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
         }
 
         [Test]
+        public void NearestTo_PicksTheClosestJob()
+        {
+            PuzzleMap map = PuzzleMap.FromLevels(
+                Levels(4), RunProgress.FromSolved(4, 0, null), PuzzleMapLayout.Galaxy(4));
+
+            for (int i = 0; i < map.Count; i++)
+                Assert.AreEqual(i, map.NearestTo(map.Position(i)));
+        }
+
+        [Test]
+        public void NearestTo_HoldsTheJobUntilAnotherIsClearlyNearer()
+        {
+            PuzzleMap map = PuzzleMap.FromLevels(
+                Levels(2), RunProgress.FromSolved(2, 0, null), PuzzleMapLayout.Galaxy(2));
+            Vector3 held = map.Position(0);
+            Vector3 other = map.Position(1);
+            Vector3 justPastMiddle = Vector3.Lerp(held, other, 0.55f);
+
+            Assert.AreEqual(1, map.NearestTo(justPastMiddle));
+            Assert.AreEqual(0, map.NearestTo(justPastMiddle, 0, 0.25f));
+            Assert.AreEqual(1, map.NearestTo(Vector3.Lerp(held, other, 0.8f), 0, 0.25f));
+        }
+
+        [Test]
         public void SelectPuzzle_SelectsTheJobLeft()
         {
             PuzzleData[] levels = Levels(4);

@@ -11,14 +11,16 @@ namespace DigitalLove.Game.PuzzleSelection
         private readonly MapNodeTint tint;
         private readonly MapSelectionReadout readout;
         private readonly bool showFrames;
+        private readonly float stickiness;
         private MapEnding ending;
 
         public RunSlotView CurrentSlot { get; private set; }
 
         public MapFieldRenderer(
             RunSlotView selectedSlot, ViewPool<RunSlotView> fields,
-            MapNodeTint tint, MapSelectionReadout readout, bool showFrames)
+            MapNodeTint tint, MapSelectionReadout readout, bool showFrames, float stickiness)
         {
+            this.stickiness = stickiness;
             this.selectedSlot = selectedSlot;
             this.fields = fields;
             this.tint = tint;
@@ -51,7 +53,8 @@ namespace DigitalLove.Game.PuzzleSelection
 
         public void PreviewNearest(PuzzleMap map, Transform mapRoot, Vector3 pointer)
         {
-            int nearest = MapSnap.Nearest(map, mapRoot, pointer);
+            int nearest = map.NearestTo(
+                mapRoot.InverseTransformPoint(pointer), readout.PreviewIndex, stickiness);
             if (nearest < 0 || nearest == readout.PreviewIndex)
                 return;
 
