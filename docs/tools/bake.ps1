@@ -6,7 +6,7 @@ param(
     [switch]$RunTests,
     [string]$TestFilter,
     [string]$ProjectPath,
-    [string]$Unity = "C:\Program Files\Unity\Hub\Editor\6000.6.10f1\Editor\Unity.exe"
+    [string]$Unity = "C:\Program Files\Unity\Hub\Editor\6000.7.1f1\Editor\Unity.exe"
 )
 
 $ErrorActionPreference = "Stop"

@@ -6,6 +6,7 @@
   <Project Path="DigitalLove.TTS.csproj" />
   <Project Path="DigitalLove.Interactables.Core.csproj" />
   <Project Path="DigitalLove.Interactables.OculusInteraction.csproj" />
+  <Project Path="Vendor.GameAnalytics.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.Creator.Data.csproj" />
   <Project Path="MegaFiers.Editor.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode.csproj" />
@@ -13,7 +14,6 @@
   <Project Path="DigitalLove.XR.Core.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.Tests.EditMode.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.Simulation.csproj" />
-  <Project Path="Vendor.GameAnalytics.Editor.csproj" />
   <Project Path="DigitalLove.Global.csproj" />
   <Project Path="DigitalLove.DataAccess.Remote.csproj" />
   <Project Path="DigitalLove.Game.Flow.csproj" />
@@ -22,7 +22,6 @@
   <Project Path="DigitalLove.Game.SpaceShaping.Creator.csproj" />
   <Project Path="Unity.XR.Interaction.Toolkit.Samples.StarterAssets.csproj" />
   <Project Path="DigitalLove.Game.States.Setup.csproj" />
-  <Project Path="Vendor.GameAnalytics.csproj" />
   <Project Path="DigitalLove.Interactables.XRI.csproj" />
   <Project Path="DigitalLove.Audio.Runtime.csproj" />
   <Project Path="DigitalLove.UI.Behaviours.csproj" />
@@ -55,6 +54,7 @@
   <Project Path="DigitalLove.VFX.Materials.Editor.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.Views.csproj" />
   <Project Path="DigitalLove.XR.OVR.csproj" />
+  <Project Path="Vendor.GameAnalytics.Editor.csproj" />
   <Project Path="DigitalLove.Localization.csproj" />
   <Project Path="DigitalLove.VFX.Fader.csproj" />
   <Project Path="DigitalLove.TTS.Samples.csproj" />
@@ -70,9 +70,9 @@
   <Project Path="DigitalLove.Theming.csproj" />
   <Project Path="DigitalLove.XR.Samples.csproj" />
   <Project Path="DigitalLove.Game.Placement.Domain.csproj" />
+  <Project Path="DigitalLove.Analytics.GameAnalytics.csproj" />
   <Project Path="DigitalLove.Timeline.Integrations.csproj" />
   <Project Path="DigitalLove.XR.MetaPlatform.csproj" />
-  <Project Path="DigitalLove.Analytics.GameAnalytics.csproj" />
   <Project Path="DigitalLove.Game.Spatial.csproj" />
   <Project Path="DigitalLove.VFX.Materials.csproj" />
   <Project Path="DigitalLove.Game.Persistence.csproj" />
