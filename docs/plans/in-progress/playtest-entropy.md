@@ -34,7 +34,7 @@ spend has reached the budget stays refused as it is (`SpaceShapingController.Tra
   the budget, computed in `EntropyBar.From` from the unclamped `EntropySpent + EntropyPending` before
   the clamps (so a release past zero keeps the danger during the flight, and hands returning shrink it
   to zero). It must be zero when the job is `NoFail` (see U2), and so must `Overflow`, the danger
-  colour and the over-budget label: job 1 has a budget (`1.587`) but its bar is informational.
+  colour and the over-budget label: job 1 has a budget (`1.548`) but its bar is informational.
 - Draw it as a danger segment **below the post's foot**, on a new `LineRenderer` child under
   `FieldMeter` in `Puzzle.prefab`, wired to a new serialized field on `FieldEdgeMeterView` and laid
   from the foot downward; cap its length (start at one post height), hide it at zero. It shrinks back

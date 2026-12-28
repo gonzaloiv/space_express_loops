@@ -1,8 +1,8 @@
 # Playtest — job 1's cube in front
 
 **Status:** now · space shaping · updated 2026-12-28 — turn job 1's field half a turn, so the cube
-sits on the player's side of the sun. U1 is in; the rebake (U2) remains, so the
-shipped job is still the old one.
+sits on the player's side of the sun. U1 and U2 are in; the headset check
+remains.
 
 **Bakes:** off the editor — U2 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor)).
 
@@ -16,8 +16,8 @@ sun.
 ## Decision — turn it, do not scan a new one
 
 - The flight depends only on distances between bodies, so half a turn around the vertical axis through
-  the field's centre (`Vector3.zero`) keeps seed 141, the same answer turned with it, its window
-  (0.231) and its budget. A half turn also keeps the cube's box aligned.
+  the field's centre (`Vector3.zero`) keeps seed 141 and the same planets. The rebake still searches
+  again with the current code, so the answer changed a little (see U2). A half turn also keeps the cube's box aligned.
 - The ship then flies left to right, and the two planets now nearest the player go to the back.
 - A new level is the fallback. Single-ship seeds are cheap to scan (about 1 s of CPU each), but nothing
   checks for "cube in front" yet, so it needs a new rule as well as a new seed.
@@ -45,8 +45,10 @@ sun.
 - Commit the code and merge it into `bake`, run `docs/tools/bake.ps1 -Job 01_01 -Mode bake`, and bring
   the job and its answer back through git. The slot is already listed and not `Pending`.
 - Exit: the cube frame and answer zone are at z ≈ -0.220 and the origin and destination are turned
-  too; the seed (141), answer scale (1.529), window (0.231) and budget (1.587) are unchanged;
+  too; the seed is still 141 and the goal line is kept (`GoalLineKey` on the contract);
   `ShippedJobs_MeetTheContract` is green.
+- Baked 2026-12-28: cube size 0.117 (was 0.076), answer scale 1.516 (1.529), window 0.251 (0.231),
+  budget 1.548 (1.587), routes 1 (2).
 
 ## Manual check (headset)
 

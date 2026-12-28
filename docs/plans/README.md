@@ -80,7 +80,7 @@ One line each: what is left and where it lands.
   broken planet; both bodies read through the map's grey fade; grey reads as an ordinary planet (tune
   the one-in-three share); a pooled anchor, repulsor or grey body looks right in the next job; the
   frame rate holds on 03_06.
-- **Job 1 on the headset:** rebaked 2026-11-06 (seed 141) and never read on the headset.
+- **Job 1 on the headset:** rebaked 2026-12-28 (seed 141, half a turn) and never read on the headset.
 - **Chapter 2 headset pass** (plans closed 2026-11-27 and 2026-11-30, [lessons](../lessons.md)):
   02_07 (seed 86) solves by a bend, time it; 02_09 (seed 183) reads as a bend, not a Clear; their
   suns at the band's edge read beside the system (else prefer the middle band in
