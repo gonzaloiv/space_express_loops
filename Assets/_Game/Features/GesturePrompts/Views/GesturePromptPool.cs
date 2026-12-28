@@ -27,6 +27,16 @@ namespace DigitalLove.Game.GesturePrompts
                 views.Views[i].Hide();
         }
 
+        public void Close(GestureKind kind)
+        {
+            ViewPool<GesturePromptPanel> views = Pool;
+            for (int i = 0; i < views.Views.Count; i++)
+            {
+                if (views.Views[i].Kind == kind && views.Views[i].IsShowing)
+                    views.Views[i].Close();
+            }
+        }
+
         public bool IsShowing(GestureKind kind)
         {
             ViewPool<GesturePromptPanel> views = Pool;

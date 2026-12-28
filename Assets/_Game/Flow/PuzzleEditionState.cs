@@ -112,11 +112,7 @@ namespace DigitalLove.Game.Flow
 
         private void OnFailed() => EndRun(false);
 
-        private void OnPinchCommitted()
-        {
-            if (!puzzle.noFail)
-                prompts.RequestSpend();
-        }
+        private void OnPinchCommitted() => prompts.PinchCommitted(!puzzle.noFail);
 
         private void OnFlightCrashed() => cuePlayer.Play(crashCue);
 

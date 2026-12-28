@@ -8,7 +8,7 @@ using UnityEngine;
 namespace DigitalLove.Game.GesturePrompts
 {
     // Decides when a prompt is earned: shows it only while the gesture is unlearned and keeps it
-    // beside its subject. The panel owns the timer and closes itself; the recorder persists the learn.
+    // beside its subject until the player acts, never on a timer. The recorder persists the learn.
     public class GesturePromptPresenter : MonoBehaviour
     {
         private static readonly int KindCount = Enum.GetValues(typeof(GestureKind)).Length;
@@ -23,20 +23,19 @@ namespace DigitalLove.Game.GesturePrompts
         [SerializeField] private GesturePromptContent goal;
         [SerializeField] private SpaceShapingView shapingView;
         [SerializeField] private PuzzleMapView mapView;
-        [SerializeField] private Vector3 scaleOffset = new(0.12f, 0.12f, 0f);
-        [SerializeField] private Vector3 moveOffset = new(-0.12f, 0.12f, 0f);
-        [SerializeField] private Vector3 enterOffset = new(0.12f, 0.12f, 0f);
-        [SerializeField] private Vector3 exitOffset = new(0f, 0.22f, 0f);
-        [SerializeField] private Vector3 spendOffset = new(-0.14f, 0.14f, 0f);
-        [SerializeField] private Vector3 starsOffset = new(-0.14f, 0.02f, 0f);
-        [SerializeField] private Vector3 goalOffset = new(0f, 0.14f, 0f);
+        [SerializeField] private Vector3 scaleOffset = new(0.14f, 0.14f, 0f);
+        [SerializeField] private Vector3 moveOffset = new(-0.14f, 0.14f, 0f);
+        [SerializeField] private Vector3 enterOffset = new(0.14f, 0.14f, 0f);
+        [SerializeField] private Vector3 exitOffset = new(0f, 0.25f, 0f);
+        [SerializeField] private Vector3 spendOffset = new(-0.16f, 0.14f, 0f);
+        [SerializeField] private Vector3 starsOffset = new(-0.16f, 0.02f, 0f);
+        [SerializeField] private Vector3 goalOffset = new(0f, 0.16f, 0f);
 
         [Inject] private MemoryDataClient memoryDataClient;
 
-        private bool spendPending;
-        private bool spendRequested;
+        private readonly PinchLesson lesson = new();
 
-        public bool SpendShown { get; private set; }
+        public bool SpendShown => lesson.SpendShown;
 
         // The middle of the entropy post on the grid's meter edge, where Spend and Stars point and sit.
         private Vector3 MeterPost =>
@@ -58,41 +57,44 @@ namespace DigitalLove.Game.GesturePrompts
 
             pool.Show(Content(kind), Position(kind), Facing(kind), Subject(kind));
             if (kind == GestureKind.Spend)
-                SpendShown = true;
+                lesson.MarkSpendShown();
         }
 
-        // Spend waits for the first committed pinch, then for Scale to leave so the two never stack.
-        public void RequestSpend()
+        // Exit, Stars and a Spend already up close on the player's edit. A Spend this pinch queues
+        // appears later, so the same pinch never closes it.
+        public void PinchCommitted(bool canFail)
         {
-            if (spendRequested)
-                return;
+            for (int i = 0; i < KindCount; i++)
+            {
+                GestureKind kind = (GestureKind)i;
+                if (PinchLesson.ClosesOnPinch(kind))
+                    pool.Close(kind);
+            }
 
-            spendRequested = true;
-            spendPending = true;
+            lesson.PinchCommitted(canFail);
         }
 
         public void HideAll()
         {
-            spendRequested = false;
-            spendPending = false;
-            SpendShown = false;
+            lesson.Reset();
             pool.HideAll();
         }
 
         private void LateUpdate()
         {
+            bool spendHeld = false;
             for (int i = 0; i < KindCount; i++)
             {
                 GestureKind kind = (GestureKind)i;
-                if (pool.IsShowing(kind))
-                    pool.Move(kind, Position(kind), Facing(kind), Subject(kind));
+                if (!pool.IsShowing(kind))
+                    continue;
+
+                pool.Move(kind, Position(kind), Facing(kind), Subject(kind));
+                spendHeld |= PinchLesson.HoldsSpend(kind);
             }
 
-            if (spendPending && !pool.IsShowing(GestureKind.Scale))
-            {
-                spendPending = false;
+            if (lesson.TakeSpend(spendHeld))
                 Show(GestureKind.Spend);
-            }
         }
 
         private bool IsLearned(GestureKind kind)

@@ -1,9 +1,9 @@
 # Playtest — prompts that wait
 
-**Status:** next · presentation · updated 2026-12-28 — gesture prompts are larger and close when the
-player acts, never on a timer.
+**Status:** now · presentation · updated 2026-12-28 — gesture prompts are larger and close when the
+player acts, never on a timer. Built; the headset pass remains.
 
-**Related:** [plans board](../README.md) · [the pinch](../in-progress/playtest-pinch.md)
+**Related:** [plans board](../README.md) · [the pinch](playtest-pinch.md)
 
 ## Goal
 
@@ -29,6 +29,8 @@ edit. **Closing is not learning:** an unlearned prompt comes back in the next jo
 ### U1 — no timer
 
 - Delete `showSecs` from `GesturePromptContent`, its assets and the panel.
+- `PinchCommitted` fired only on a job's first pinch; it now fires on every one, so Spend can close on
+  the next.
 - Today `Completed` both closes and learns. Give the presenter its own close for Stars, Spend and Exit.
 - Spend waits for Scale **and** Stars to leave, so it takes the empty place by the post. The pinch that
   opens Spend must not also close it.

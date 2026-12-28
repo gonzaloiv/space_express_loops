@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: DigitalLove.UI.Behaviours::DigitalLove.UI.Behaviours.GesturePromptContent
   kind: 5
   loop: {fileID: 11400000, guid: 6d90adc41fb51604286141eaeb23c1ec, type: 2}
-  showSecs: 6
   captionKey: gesture_prompt_stars

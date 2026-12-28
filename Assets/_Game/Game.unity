@@ -1606,13 +1606,13 @@ MonoBehaviour:
   goal: {fileID: 11400000, guid: b4a36423a42c5b645a97e8f87ea17653, type: 2}
   shapingView: {fileID: 1866590769}
   mapView: {fileID: 967966616}
-  scaleOffset: {x: 0.12, y: 0.12, z: 0}
-  moveOffset: {x: -0.12, y: 0.12, z: 0}
-  enterOffset: {x: 0.12, y: 0.12, z: 0}
-  exitOffset: {x: 0, y: 0.22, z: 0}
-  spendOffset: {x: -0.14, y: 0.14, z: 0}
-  starsOffset: {x: -0.14, y: 0.02, z: 0}
-  goalOffset: {x: 0, y: 0.14, z: 0}
+  scaleOffset: {x: 0.14, y: 0.14, z: 0}
+  moveOffset: {x: -0.14, y: 0.14, z: 0}
+  enterOffset: {x: 0.14, y: 0.14, z: 0}
+  exitOffset: {x: 0, y: 0.25, z: 0}
+  spendOffset: {x: -0.16, y: 0.14, z: 0}
+  starsOffset: {x: -0.16, y: 0.02, z: 0}
+  goalOffset: {x: 0, y: 0.16, z: 0}
 --- !u!114 &257544992
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12677,7 +12677,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.005, y: 0.005, z: 0.005}
+  m_LocalScale: {x: 0.0075, y: 0.0075, z: 0.0075}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1082410299}

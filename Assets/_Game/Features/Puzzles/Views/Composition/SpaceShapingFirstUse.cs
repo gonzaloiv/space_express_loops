@@ -3,11 +3,12 @@ using UnityEngine;
 
 namespace DigitalLove.Game.SpaceShaping
 {
+    // The player's use of the cube, for the prompts: every pinch that changed the scale, and the first
+    // completed move.
     internal sealed class SpaceShapingFirstUse
     {
         private const float ScaleEpsilon = 0.001f;
 
-        private bool pinchCommitted;
         private bool cubeMoved;
         private float scaleAtBegin;
 
@@ -17,7 +18,6 @@ namespace DigitalLove.Game.SpaceShaping
 
         public void Reset()
         {
-            pinchCommitted = false;
             cubeMoved = false;
             scaleAtBegin = 0f;
         }
@@ -26,11 +26,8 @@ namespace DigitalLove.Game.SpaceShaping
 
         public void ScalingEnded(float scale)
         {
-            if (pinchCommitted || Mathf.Abs(scale - scaleAtBegin) <= ScaleEpsilon)
-                return;
-
-            pinchCommitted = true;
-            PinchCommitted?.Invoke();
+            if (Mathf.Abs(scale - scaleAtBegin) > ScaleEpsilon)
+                PinchCommitted?.Invoke();
         }
 
         public void Moved()

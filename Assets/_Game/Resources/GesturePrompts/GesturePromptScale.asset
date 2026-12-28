@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: DigitalLove.UI.Behaviours::DigitalLove.UI.Behaviours.GesturePromptContent
   kind: 0
   loop: {fileID: 11400000, guid: d020cfff680bc414d8eda76a24041e13, type: 2}
-  showSecs: 6
   captionKey: gesture_prompt_scale

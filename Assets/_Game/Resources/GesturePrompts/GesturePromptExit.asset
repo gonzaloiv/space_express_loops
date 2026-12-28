@@ -14,5 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: DigitalLove.UI.Behaviours::DigitalLove.UI.Behaviours.GesturePromptContent
   kind: 3
   loop: {fileID: 11400000, guid: 0f2d6e65966bb094987ba30e5e0d6d6a, type: 2}
-  showSecs: 6
   captionKey: gesture_prompt_exit

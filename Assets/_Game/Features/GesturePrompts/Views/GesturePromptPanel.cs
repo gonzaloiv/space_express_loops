@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace DigitalLove.Game.GesturePrompts
 {
-    // Reusable prompt: the art, caption and timing come from the content asset, so one prototype
+    // Reusable prompt: the art and caption come from the content asset, so one prototype
     // serves every gesture and a second instance can be up at the same time.
     public class GesturePromptPanel : MonoBehaviour
     {
@@ -35,7 +35,6 @@ namespace DigitalLove.Game.GesturePrompts
         private float captionOverflow;
         private Vector3? subject;
         private GesturePromptContent content;
-        private float closeAt;
         private float nextFrameAt;
         private int frame;
         private bool closing;
@@ -115,7 +114,6 @@ namespace DigitalLove.Game.GesturePrompts
 
             closing = false;
             frame = 0;
-            closeAt = Time.unscaledTime + content.ShowSecs;
             nextFrameAt = Time.unscaledTime;
             source.Completed += OnGestureCompleted;
             ShowArt();
@@ -149,12 +147,6 @@ namespace DigitalLove.Game.GesturePrompts
         {
             if (closing)
                 return;
-
-            if (Time.unscaledTime >= closeAt)
-            {
-                Close();
-                return;
-            }
 
             if (content.FrameCount > 1 && Time.unscaledTime >= nextFrameAt)
                 AdvanceFrame();

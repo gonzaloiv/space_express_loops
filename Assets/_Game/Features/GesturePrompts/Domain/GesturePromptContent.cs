@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace DigitalLove.Game.GesturePrompts
 {
-    // One prompt's art and timing. The panel is shared; this asset is what differs per gesture.
+    // One prompt's art and caption. The panel is shared; this asset is what differs per gesture.
     [CreateAssetMenu(
         fileName = "GesturePrompt",
         menuName = "DigitalLove/Gesture Prompt")]
@@ -11,7 +11,6 @@ namespace DigitalLove.Game.GesturePrompts
     {
         [SerializeField] private GestureKind kind;
         [SerializeField] private GestureLoop loop;
-        [SerializeField, Min(0.5f)] private float showSecs = 6f;
         [SerializeField] private string captionKey;
 
         public GestureKind Kind => kind;
@@ -19,8 +18,6 @@ namespace DigitalLove.Game.GesturePrompts
         public int FrameCount => loop != null ? loop.FrameCount : 0;
 
         public float FrameSecs => loop != null ? loop.FrameSecs : 0.12f;
-
-        public float ShowSecs => showSecs;
 
         public string CaptionKey => captionKey;
 
