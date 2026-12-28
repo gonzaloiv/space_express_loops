@@ -10,6 +10,8 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         [SerializeField] private float contentInsetFraction = 0.05f;
         [Tooltip("Extra volume around the content, as a fraction of its half-size, where a pinch still scales instead of grabbing the frame.")]
         [SerializeField] private float scaleMarginFraction = 0.25f;
+        [Tooltip("How far the hands may stray before a scale under way freezes, over the content's half size.")]
+        [SerializeField, Min(0f)] private float scaleReachFraction = 2f;
         [SerializeField] private float throbAmount = 0.5f;
         [SerializeField] private Transform contentVisual;
         [SerializeField] private CubeGrabListener listener;
@@ -89,11 +91,17 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             return parent != null ? parent.InverseTransformPoint(world) : world;
         }
 
-        public bool ScaleContains(Vector3 world) =>
-            Contains(world, ContentSize * 0.5f * (1f + Mathf.Max(scaleMarginFraction, 0f)));
+        // Where a two-hand scale can start.
+        public bool ScaleContains(Vector3 world) => ContentContains(world, scaleMarginFraction);
+
+        // Where a scale under way keeps following the hands.
+        public bool ScaleReaches(Vector3 world) => ContentContains(world, scaleReachFraction);
 
         // The frame itself, no margin: where a one-hand pinch can pick the cube up.
         public bool FrameContains(Vector3 world) => Contains(world, Size * 0.5f);
+
+        private bool ContentContains(Vector3 world, float margin) =>
+            Contains(world, ContentSize * 0.5f * (1f + Mathf.Max(margin, 0f)));
 
         private bool Contains(Vector3 world, Vector3 half) =>
             SpaceZone.BoxContains(ToLocal(world), Centre, half);

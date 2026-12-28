@@ -147,10 +147,13 @@ solve ([core loop](../core-loop.md) §3), and the job-1 tutorial is exempt.
   `scaleMarginFraction` on `Cube.prefab`.
 - Falloff width (soft-brush blend) — tune in the lab.
 - **Holding never spends (2026-12-28).** A two-hand scale ends only when the player lets go. While the
-  point between the pinches is off the cube the scale freezes; back on it, it carries on from there.
+  hands are away (down to the lap) the scale freezes; back near the cube, it carries on from there.
+  "Away" is wider than where a scale starts: `scaleReachFraction` (2, about 16 cm from the centre of
+  job 1's cube), because stretching with one hand carries the point between the pinches off the cube.
+  With the start margin the cube stopped halfway through a stretch.
 - **Follow and release** are three knobs on `Cube.prefab` (`CubeGrabListener`, Scaling). `FarSecs`
-  (0.05) is how fast the cube catches up when far from the hands' scale; `NearSecs` (0.15) steadies it
-  close to them. `ReleaseSecs` (0.1) is how long the pinch must stay open before the edit commits, so a
+  (0.05) is how fast the cube catches up when far from the hands' scale; `NearSecs` (0.2) steadies it
+  close to them (a gap under 0.05). A lower value lets the hand's tremble and the opening fingers through. `ReleaseSecs` (0.1) is how long the pinch must stay open before the edit commits, so a
   tracking blink does not end it. The scale holds during that delay.
 - Entropy bar — the in-field bar's drain, band marks, last-edit segment and the line below zero; do not reuse the lattice tint.
 - Inner volume fill — follow the hand scale; use the throb only as an accent.

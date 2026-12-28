@@ -11,13 +11,16 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         private const float Release = 0.1f;
         private const float Start = 0.2f;
 
+        // Inside this gap the cube closes in slowly on purpose, to stay steady.
+        private const float SteadyGap = 0.05f;
+
         private CubeScaleGesture gesture;
 
         [SetUp]
         public void SetUp()
         {
             gesture = new CubeScaleGesture(new CubeScaleSettings
-                { Gain = 1f, FarSecs = 0.05f, NearSecs = 0.15f, ReleaseSecs = Release });
+                { Gain = 1f, FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = Release });
             gesture.Begin(1f);
             Hold(Start, Frame);
         }
@@ -113,7 +116,17 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         {
             Hold(Start * 1.5f, 0.25f);
 
-            Assert.AreEqual(1.5f, gesture.Scale, 0.03f);
+            Assert.AreEqual(1.5f, gesture.Scale, SteadyGap);
+        }
+
+        [Test]
+        public void ATremblingHand_StaysAtTheSteadyFollow()
+        {
+            float still = GapCovered(1.01f);
+            SetUp();
+            float trembling = GapCovered(1.04f);
+
+            Assert.AreEqual(still, trembling, 0.001f);
         }
 
         private float GapCovered(float ratio)
@@ -124,10 +137,10 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
 
         private void Hold(float distance, float secs) => Run(2, true, distance, secs);
 
-        private void Run(int hands, bool inside, float distance, float secs)
+        private void Run(int hands, bool withinReach, float distance, float secs)
         {
             for (float t = 0f; t < secs - Frame * 0.5f; t += Frame)
-                gesture.Tick(new CubeScaleHands(hands, inside, distance), Min, Max, Frame);
+                gesture.Tick(new CubeScaleHands(hands, withinReach, distance), Min, Max, Frame);
         }
     }
 }

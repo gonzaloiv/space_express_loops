@@ -3,13 +3,15 @@ using UnityEngine;
 
 namespace DigitalLove.Game.SpaceShaping.Cube
 {
-    // The two-hand scale from pinch to release. It ends only when the hands let go: while the pinch
-    // centre is off the cube the scale freezes, and a pinch that opens for less than the release time
+    // The two-hand scale from pinch to release. It ends only when the hands let go: while the hands
+    // are away from the cube the scale freezes, and a pinch that opens for less than the release time
     // carries on as the same edit.
     public sealed class CubeScaleGesture
     {
-        // The gap between the hands' scale and the cube's from which the cube follows at full speed.
-        private const float FarGap = 0.1f;
+        // The gap between the hands' scale and the cube's: up to NearGap the cube follows at its
+        // steadiest, so a hand's tremble stays out of it; from FarGap on, at full speed.
+        private const float NearGap = 0.05f;
+        private const float FarGap = 0.15f;
 
         private readonly CubeScaleSettings settings;
 
@@ -49,7 +51,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             }
 
             openSecs = 0f;
-            if (hands.CentreInside)
+            if (hands.WithinReach)
                 Follow(hands.Distance, min, max, deltaSecs);
             else
                 rebase = true;
@@ -84,19 +86,19 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
         // Far from the hands the cube catches up fast; close to them it stays steady.
         private float FollowSecs(float gap) =>
-            Mathf.Lerp(settings.NearSecs, settings.FarSecs, gap / FarGap);
+            Mathf.Lerp(settings.NearSecs, settings.FarSecs, Mathf.InverseLerp(NearGap, FarGap, gap));
     }
 
     public readonly struct CubeScaleHands
     {
         public readonly int Count;
-        public readonly bool CentreInside;
+        public readonly bool WithinReach;
         public readonly float Distance;
 
-        public CubeScaleHands(int count, bool centreInside, float distance)
+        public CubeScaleHands(int count, bool withinReach, float distance)
         {
             Count = count;
-            CentreInside = centreInside;
+            WithinReach = withinReach;
             Distance = distance;
         }
     }

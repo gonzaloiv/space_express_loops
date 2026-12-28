@@ -15,6 +15,11 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         public static bool PinchCentreInsideScale(CubeView zone, Grabbable grabbable) =>
             zone.ScaleContains(PinchCentre(zone, grabbable));
 
+        // Stretching with one hand carries the centre well off a small cube, so a scale under way
+        // keeps following over a wider volume than the one it starts in.
+        public static bool PinchCentreWithinReach(CubeView zone, Grabbable grabbable) =>
+            zone.ScaleReaches(PinchCentre(zone, grabbable));
+
         private static Vector3 PinchCentre(CubeView zone, Grabbable grabbable)
         {
             if (grabbable.GrabPoints.Count < 2)

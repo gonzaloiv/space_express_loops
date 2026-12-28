@@ -1,7 +1,8 @@
 # Playtest — the pinch
 
 **Status:** now · space shaping · updated 2026-12-28 — an edit is charged only when the player lets go,
-and the cube follows the hands without a lag. Built; the headset pass remains.
+and the cube follows the hands without a lag. Built, then
+corrected after a first try felt worse (see U4); the headset pass remains.
 
 **Related:** [plans board](../README.md) · [the cube](../../design/systems/cube.md) §Tuning ·
 [core loop](../../design/core-loop.md) §3 · then: [entropy](playtest-entropy.md)
@@ -27,7 +28,7 @@ and cube. Holding never spends; letting go commits the value the player saw.
 - **Following and releasing are separate knobs.** The lag steadied the value; removing it alone would
   make an accidental release worse.
 - **Follow by gap:** far from the hands' value the cube catches up fast (start at 0.05 s); close to it,
-  it stays steady (start at 0.15 s).
+  it stays steady (0.2 s; 0.15 let the tremble through).
 - **Release needs a moment:** fewer than two hands pinching must stay open about 0.1 s. Pinching
   again inside that time carries on the same edit. A one-hand move still ends at once.
 
@@ -63,16 +64,25 @@ and cube. Holding never spends; letting go commits the value the player saw.
 
 - Update [the cube](../../design/systems/cube.md) §Tuning with the three knobs and the hold rule.
 
+### U4 — the grab felt worse
+
+- The scale froze as soon as the point between the pinches left the cube (about 8 cm on job 1), which
+  happens in a normal stretch with one hand. A scale under way now follows up to `scaleReachFraction`.
+- The faster follow shook more and moved further while the fingers opened. The cube now follows at the old
+  0.2 s within a gap of 0.05, and speeds up only beyond it.
+- Exit: the Views suite is green; the headset says the grab is better than before the plan.
+
 ## Manual check (headset)
 
 1. Before U1, pinch, drift both hands off the cube and keep pinching: confirm the early commit.
 2. After U1, do the same: nothing launches and nothing is charged.
-3. Bring the hands back: the scale carries on without a jump.
-4. Drop both hands to the lap still pinched, then let go: the frozen value commits once.
-5. Pinch fast and let go at once: the result matches what the hands showed.
-6. Hold still on 01_05, the narrowest job: the value does not tremble.
-7. Hold for 20 s: no release happens by itself.
-8. Let go ten times: each one commits promptly. If it feels sticky, shorten the delay first.
-9. Leave the job from the menu while holding a pinch: nothing is charged and nothing launches.
-10. On the map, pinch the selection cube to grow the diorama and let go early: it snaps back after a
+3. Stretch with one hand while the other stays still: the cube follows all the way, without stopping.
+4. Bring the hands back: the scale carries on without a jump.
+5. Drop both hands to the lap still pinched, then let go: the frozen value commits once.
+6. Pinch fast and let go at once: the result matches what the hands showed.
+7. Hold still on 01_05, the narrowest job: the value does not tremble.
+8. Hold for 20 s: no release happens by itself.
+9. Let go ten times: each one commits promptly. If it feels sticky, shorten the delay first.
+10. Leave the job from the menu while holding a pinch: nothing is charged and nothing launches.
+11. On the map, pinch the selection cube to grow the diorama and let go early: it snaps back after a
     beat; re-pinch inside that beat and it carries on. Pinch to enter: the job opens as before.

@@ -159,7 +159,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         {
             Scaled = true;
             CubeScaleHands hands = new(
-                count, CubeGesture.PinchCentreInsideScale(zone, grabbable),
+                count, CubeGesture.PinchCentreWithinReach(zone, grabbable),
                 CubeGesture.HandDistance(grabbable));
             scale.Tick(hands, feedback.MinScale, feedback.MaxScale, deltaSecs);
             zone.SetScale(scale.Scale);
