@@ -1,7 +1,7 @@
 # Playtest — entropy you cannot miss
 
 **Status:** now · presentation · updated 2026-12-28 — the pinch shows its cost live, below zero
-included, and the whole room carries the warning.
+included, and the whole room carries the warning. Built; the headset pass remains.
 
 **Related:** [plans board](../README.md) · [core loop](../../design/core-loop.md) §3 · after
 [the pinch](playtest-pinch.md) · idea: [when the Wrap runs out](../../ideas/entropy-out.md)
@@ -66,7 +66,10 @@ spend has reached the budget stays refused as it is (`SpaceShapingController.Tra
   which only does brightness/contrast/saturation and cannot tint hue; a tint needs switching the
   layer's colour map (e.g. `SetColorMap` or a grayscale-to-colour gradient). Save the baseline
   `colorMapEditorType` on enable and restore it, with the other baselines, in `OnDisable`.
-- Ease every change; no flicker or strobing across the whole view.
+- **Built:** the tint is the layer's own colour scale (`colorScale`), so the colour map stays in
+  `ColorAdjustment`; both are restored on disable. The curve is `EntropyStrain`.
+- Ease every change; no flicker or strobing across the whole view. The old flash on losing a star band
+  is gone for that reason: the drain already moves with the spend.
 - Start a job neutral. On enable the view seeds `stress` from `view.Readout`, which is still the
   previous job's or failed retry's readout because `SpaceShapingView.Hide()` does not clear it, so the
   room would open strained and fade out over `easeSecs`. Clear or reset the readout when the field

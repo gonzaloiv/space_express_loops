@@ -109,6 +109,14 @@ each band**: a star holds while the top stays above its notch, flickers while a 
 goes dark once spent past — so the player sees which star an edit is worth before releasing. The grade
 itself is still awarded on a solve.
 
+**Below zero (2026-12-28).** While the hands hold, nothing is spent: past the budget the bar grows a
+danger line **below its foot**, which shrinks back as the hands return. Letting go there is the **last
+launch**: it solves (for one star) if the ship arrives, otherwise the job fails.
+
+**The room warns, the bar measures.** Passthrough greys and darkens from the first spend, the pinch in
+flight included, and takes the danger tint below zero; it recovers with the hands. Job 1 has neither,
+since it cannot fail.
+
 **The bar is the meter.** Entropy is read from the in-field bar, not a screen-space panel. The lattice
 tint already shows the zone warp, so entropy must not reuse it; a field-wide stress (rim or pulse) is
 optional and needs its own channel. It never shows a move count.

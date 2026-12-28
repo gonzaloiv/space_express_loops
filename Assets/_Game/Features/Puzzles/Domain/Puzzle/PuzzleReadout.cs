@@ -16,6 +16,7 @@ namespace DigitalLove.Game.SpaceShaping
         public bool IsFlying { get; }
         public bool IsSolved { get; }
         public bool IsFailed { get; }
+        public bool NoFail { get; }
         public bool NoGrade { get; }
         public int Grade { get; }
         public int CommandCount { get; }
@@ -27,6 +28,15 @@ namespace DigitalLove.Game.SpaceShaping
         public float Strain => EntropyBudget > 0f
             ? Mathf.Clamp01((EntropySpent + EntropyPending) / EntropyBudget)
             : 0f;
+
+        // The share of the budget spent, the pinch in flight included and past 1 when it overruns. A job
+        // that cannot fail has no budget to run out of.
+        public float BudgetUse => !NoFail && EntropyBudget > 0f
+            ? (EntropySpent + EntropyPending) / EntropyBudget
+            : 0f;
+
+        // How far below zero the bar is, as a share of the budget.
+        public float Overshoot => Mathf.Max(BudgetUse - 1f, 0f);
 
         private PuzzleReadout(
             SpaceShapingSession session, IReadOnlyList<TrajectoryResult> results,
@@ -44,6 +54,7 @@ namespace DigitalLove.Game.SpaceShaping
             IsFlying = hasResult && isFlying;
             IsSolved = isChecked && PredictedSolved;
             IsFailed = isChecked && hasResult && session.IsFailed(results);
+            NoFail = session.NoFail;
             NoGrade = session.NoGrade;
             Grade = IsSolved ? session.Grade() : 0;
             HasLastEdit = session.HasLastEdit;
@@ -77,6 +88,7 @@ namespace DigitalLove.Game.SpaceShaping
             && IsFlying == other.IsFlying
             && IsSolved == other.IsSolved
             && IsFailed == other.IsFailed
+            && NoFail == other.NoFail
             && NoGrade == other.NoGrade
             && Grade == other.Grade
             && CommandCount == other.CommandCount
@@ -88,7 +100,7 @@ namespace DigitalLove.Game.SpaceShaping
 
         public override int GetHashCode() =>
             HashCode.Combine(
-                HashCode.Combine(EntropySpent, EntropyPending, EntropyBudget, Outcome, NoGrade),
+                HashCode.Combine(EntropySpent, EntropyPending, EntropyBudget, Outcome, NoFail, NoGrade),
                 HashCode.Combine(
                     HasResult, PredictedSolved, IsChecked, IsFlying, IsSolved, IsFailed, Grade),
                 HashCode.Combine(CommandCount, HasLastEdit, LastEditCost, LastEditCentre));

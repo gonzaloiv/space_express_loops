@@ -93,8 +93,8 @@ count.
 ## Feedback
 
 - The mesh **starts flat and warps only with the player's zones** — the planets' wells are not drawn,
-  so any local bend reads as something the player did. Entropy is read from the **in-field bar**, not a
-  lattice tint: the zone warp already owns the tint. A field-wide stress (rim or pulse) is optional and
+  so any local bend reads as something the player did. Entropy is read from the **in-field bar** and the
+  room's strain ([core loop](../core-loop.md) §3), not a lattice tint: the zone warp already owns the tint. A field-wide stress (rim or pulse) is optional and
   needs its own channel; the lattice spans the run (sized from `origin`→`destination`).
 - While the pinch is in progress the **frame stays fixed** and the **inner volume** scales with the
   hands: the content it covers spreads and grows, the fill follows the hand scale (the throb is only an
@@ -152,7 +152,7 @@ solve ([core loop](../core-loop.md) §3), and the job-1 tutorial is exempt.
   (0.05) is how fast the cube catches up when far from the hands' scale; `NearSecs` (0.15) steadies it
   close to them. `ReleaseSecs` (0.1) is how long the pinch must stay open before the edit commits, so a
   tracking blink does not end it. The scale holds during that delay.
-- Entropy bar — the in-field bar's drain, band marks and last-edit segment; do not reuse the lattice tint.
+- Entropy bar — the in-field bar's drain, band marks, last-edit segment and the line below zero; do not reuse the lattice tint.
 - Inner volume fill — follow the hand scale; use the throb only as an accent.
 - Sun radius and mass — scalable by its centre by default; a puzzle can lock it if the bake finds
   scaling trivializes the level.

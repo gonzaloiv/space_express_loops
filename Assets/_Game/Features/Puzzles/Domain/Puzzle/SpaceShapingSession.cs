@@ -55,6 +55,8 @@ namespace DigitalLove.Game.SpaceShaping
 
         public float EntropyBudget => setup.EntropyBudget;
 
+        public bool NoFail => setup.NoFail;
+
         public bool IsOverBudget => !setup.NoFail && setup.EntropyBudget > 0f
             && log.Committed >= setup.EntropyBudget;
 

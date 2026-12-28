@@ -8,7 +8,7 @@ using UnityEngine.Localization.Settings;
 namespace DigitalLove.Game.SpaceShaping
 {
     // The entropy budget as a post on the grid's back-left edge. Spending cuts it from the top; a
-    // pinch shows its cost below the top before it commits; a star beside each band holds, flickers
+    // pinch shows its cost below the top before it commits, below the foot once it passes zero; a star beside each band holds, flickers
     // when the pinch would cost it, and goes dark once spent past.
     public class FieldEdgeMeter : MonoBehaviour
     {
@@ -41,7 +41,7 @@ namespace DigitalLove.Game.SpaceShaping
 
         private readonly float[] starHeights = new float[3];
         private bool starsVisible = true;
-        private EntropyPost reading = new(0f, 0f, 0f, false);
+        private EntropyPost reading = new(0f, 0f, 0f, 0f);
         private bool? labelOverBudget;
         private string jobId = string.Empty;
 
@@ -105,13 +105,14 @@ namespace DigitalLove.Game.SpaceShaping
         private void Render(PuzzleReadout readout)
         {
             EntropyBar bar = EntropyBar.From(readout);
-            reading = new EntropyPost(bar.Committed, bar.Pending, bar.LastEdit, bar.Overflow);
+            reading = new EntropyPost(bar.Committed, bar.Pending, bar.LastEdit, bar.Overshoot);
             drawing.SetBands(new MeterBands(
                 new MeterBand(reading.PreviewFrom, accent.value, 1f),
-                new MeterBand(reading.RemainingTop, bar.Overflow ? danger.value : neutral.value, 1f),
+                new MeterBand(reading.RemainingTop, reading.Overflow ? danger.value : neutral.value, 1f),
                 new MeterBand(reading.LastEditTop, neutral.value, lastEditAlpha),
                 new MeterBand(1f, neutral.value, spentAlpha)));
-            SetLabel(bar.Overflow);
+            drawing.SetBelowZero(reading.Overshoot, danger.value);
+            SetLabel(reading.Overflow);
             SetStarsVisible(!readout.NoGrade);
         }
 
