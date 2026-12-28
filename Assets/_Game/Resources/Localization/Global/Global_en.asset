@@ -122,6 +122,14 @@ MonoBehaviour:
     m_Localized: '> GET THE SHIP HERE'
     m_Metadata:
       m_Items: []
+  - m_Id: 73233989640048702
+    m_Localized: '> KEEP PINCHING: GUIDE THE LINE TO THE PLANET'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 73233989640048703
+    m_Localized: '> LET GO TO LAUNCH'
+    m_Metadata:
+      m_Items: []
   - m_Id: 74113009852272640
     m_Localized: JOB {0}
     m_Metadata:

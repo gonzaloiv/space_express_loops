@@ -17,6 +17,8 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   whole room as the warning
 - [Playtest: job 1's cube in front](in-progress/playtest-job-one.md) — half a turn of the field, same
   seed
+- [Playtest: the pinch prompt in three steps](in-progress/playtest-pinch-steps.md) — pinch, hold until the path
+  is right, let go
 
 ## Next
 

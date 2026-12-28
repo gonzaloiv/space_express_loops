@@ -105,6 +105,7 @@ namespace DigitalLove.Game.Flow
 
         private void OnSolved()
         {
+            promptSource.ReportScale();
             if (!puzzle.noGrade)
                 promptSource.ReportStars();
             EndRun(true);

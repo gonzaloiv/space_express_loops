@@ -30,6 +30,10 @@ namespace DigitalLove.Game.SpaceShaping
             remove => view.PinchCommitted -= value;
         }
 
+        // Null when no pinch is being shaped; otherwise whether the live path arrives.
+        public bool? PathArrives =>
+            run != null && wasScaling && run.LastResults != null ? run.LastResults.AllArrived() : null;
+
         public event Action CubeMoved
         {
             add => view.CubeMoved += value;

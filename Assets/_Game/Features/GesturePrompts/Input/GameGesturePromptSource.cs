@@ -20,14 +20,12 @@ namespace DigitalLove.Game.GesturePrompts
 
         private void OnEnable()
         {
-            puzzleController.PinchCommitted += OnPinchCommitted;
             puzzleController.CubeMoved += OnCubeMoved;
             mapView.EnterRequested += OnEnterRequested;
         }
 
         private void OnDisable()
         {
-            puzzleController.PinchCommitted -= OnPinchCommitted;
             puzzleController.CubeMoved -= OnCubeMoved;
             mapView.EnterRequested -= OnEnterRequested;
         }
@@ -35,12 +33,13 @@ namespace DigitalLove.Game.GesturePrompts
         // The exit gesture is read by the puzzle flow, which reports it here so the prompt is learned.
         public void ReportExit() => completed?.Invoke(GestureKind.Exit);
 
-        // The flow owns the lesson timing: Spend is learned when a failing job ends, Stars on a solve.
+        // The flow owns the lesson timing: Spend is learned when a failing job ends, Stars and Scale on
+        // a solve.
         public void ReportSpend() => completed?.Invoke(GestureKind.Spend);
 
         public void ReportStars() => completed?.Invoke(GestureKind.Stars);
 
-        private void OnPinchCommitted() => completed?.Invoke(GestureKind.Scale);
+        public void ReportScale() => completed?.Invoke(GestureKind.Scale);
 
         private void OnCubeMoved() => completed?.Invoke(GestureKind.Move);
 

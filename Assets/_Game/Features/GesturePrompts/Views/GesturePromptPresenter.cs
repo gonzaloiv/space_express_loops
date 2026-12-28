@@ -15,12 +15,15 @@ namespace DigitalLove.Game.GesturePrompts
 
         [SerializeField] private GesturePromptPool pool;
         [SerializeField] private GesturePromptContent scale;
+        [SerializeField] private GesturePromptContent scaleHold;
+        [SerializeField] private GesturePromptContent scaleRelease;
         [SerializeField] private GesturePromptContent enter;
         [SerializeField] private GesturePromptContent move;
         [SerializeField] private GesturePromptContent exit;
         [SerializeField] private GesturePromptContent spend;
         [SerializeField] private GesturePromptContent stars;
         [SerializeField] private GesturePromptContent goal;
+        [SerializeField] private SpaceShapingController controller;
         [SerializeField] private SpaceShapingView shapingView;
         [SerializeField] private PuzzleMapView mapView;
         [SerializeField] private Vector3 scaleOffset = new(0.14f, 0.14f, 0f);
@@ -34,6 +37,8 @@ namespace DigitalLove.Game.GesturePrompts
         [Inject] private MemoryDataClient memoryDataClient;
 
         private readonly PinchLesson lesson = new();
+        private readonly PinchSteps pinchSteps = new();
+        private PinchSteps.Step shownStep = PinchSteps.Step.Pinch;
 
         public bool SpendShown => lesson.SpendShown;
 
@@ -58,6 +63,11 @@ namespace DigitalLove.Game.GesturePrompts
             pool.Show(Content(kind), Position(kind), Facing(kind), Subject(kind));
             if (kind == GestureKind.Spend)
                 lesson.MarkSpendShown();
+            if (kind == GestureKind.Scale)
+            {
+                pinchSteps.Reset();
+                shownStep = PinchSteps.Step.Pinch;
+            }
         }
 
         // Exit, Stars and a Spend already up close on the player's edit. A Spend this pinch queues
@@ -77,6 +87,8 @@ namespace DigitalLove.Game.GesturePrompts
         public void HideAll()
         {
             lesson.Reset();
+            pinchSteps.Reset();
+            shownStep = PinchSteps.Step.Pinch;
             pool.HideAll();
         }
 
@@ -93,8 +105,44 @@ namespace DigitalLove.Game.GesturePrompts
                 spendHeld |= PinchLesson.HoldsSpend(kind);
             }
 
+            if (pool.IsShowing(GestureKind.Scale))
+                ApplyPinchStep();
+
             if (lesson.TakeSpend(spendHeld))
                 Show(GestureKind.Spend);
+        }
+
+        private void ApplyPinchStep()
+        {
+            PinchSteps.Step step = pinchSteps.Update(controller.PathArrives, Time.unscaledTime);
+            if (step == shownStep)
+                return;
+
+            shownStep = step;
+            if (step == PinchSteps.Step.Closed)
+            {
+                pool.Close(GestureKind.Scale);
+                return;
+            }
+
+            GesturePromptContent content = StepContent(step);
+            if (content != null)
+                pool.Replace(content);
+        }
+
+        private GesturePromptContent StepContent(PinchSteps.Step step)
+        {
+            switch (step)
+            {
+                case PinchSteps.Step.Hold:
+                    return scaleHold;
+                case PinchSteps.Step.LetGo:
+                    return scaleRelease;
+                case PinchSteps.Step.Pinch:
+                    return scale;
+                default:
+                    return null;
+            }
         }
 
         private bool IsLearned(GestureKind kind)

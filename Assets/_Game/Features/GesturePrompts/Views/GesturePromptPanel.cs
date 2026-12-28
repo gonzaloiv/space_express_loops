@@ -89,6 +89,18 @@ namespace DigitalLove.Game.GesturePrompts
             StartCoroutine(CutOff());
         }
 
+        // Swaps the content of a prompt already up, keeping its place and skipping the boot animation.
+        public void Replace(GesturePromptContent value)
+        {
+            if (value == null || content == null || closing)
+                return;
+
+            content = value;
+            frame = 0;
+            nextFrameAt = Time.unscaledTime;
+            ShowArt();
+        }
+
         // Captured before the first boot flattens it, so every reuse restores the authored size.
         private Vector3 FullScale => fullScale ??= transform.localScale;
 

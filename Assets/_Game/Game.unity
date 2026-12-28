@@ -1598,12 +1598,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: DigitalLove.Game.Flow::DigitalLove.Game.Flow.GesturePromptPresenter
   pool: {fileID: 257544992}
   scale: {fileID: 11400000, guid: 56657964dc6cd79418b5c1ffc705d5b1, type: 2}
+  scaleHold: {fileID: 11400000, guid: 68e301803f62f784d8e20ec2fd60dfea, type: 2}
+  scaleRelease: {fileID: 11400000, guid: 71c6ae946bb1d1b44942ea5279363f9d, type: 2}
   enter: {fileID: 11400000, guid: a55a963f82321314a934f5fcb94282d0, type: 2}
   move: {fileID: 11400000, guid: 2130cac27172975438b20202f0795a73, type: 2}
   exit: {fileID: 11400000, guid: e4c70d5f9251ba641920309187e90b21, type: 2}
   spend: {fileID: 11400000, guid: d1e2f3a4b5c6478899aabbccddeeff01, type: 2}
   stars: {fileID: 11400000, guid: d1e2f3a4b5c6478899aabbccddeeff02, type: 2}
   goal: {fileID: 11400000, guid: b4a36423a42c5b645a97e8f87ea17653, type: 2}
+  controller: {fileID: 1132899469}
   shapingView: {fileID: 1866590769}
   mapView: {fileID: 967966616}
   scaleOffset: {x: 0.14, y: 0.14, z: 0}
