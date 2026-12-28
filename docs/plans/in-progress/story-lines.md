@@ -1,10 +1,10 @@
 # Story lines — a quicker script
 
-**Status:** next · narrative · updated 2026-12-28 — cut 15 of Jim's lines, rewrite 28, and shorten the wait after
-each one. Not started.
+**Status:** now · narrative · updated 2026-12-28 — cut 15 of Jim's lines, rewrite 28, and shorten the wait after
+each one. Pause, clip renames and docs in; the sheet pull, clip regeneration and headset pass remain.
 
 **Related:** [plans board](../README.md) · [lore](../../design/world/lore.md) ·
-[story arc](../../solutions/narrative/story-arc.md) · [the pinch prompt](../in-progress/playtest-pinch-steps.md) (its texts
+[story arc](../../solutions/narrative/story-arc.md) · [the pinch prompt](playtest-pinch-steps.md) (its texts
 go in the same sheet)
 
 ## Goal
@@ -111,7 +111,7 @@ wire misses it; accepted. In the `Global` tab:
 - The user edits the `Levels` tab: delete the cut rows first, then change the keys and texts above. Then pull `Levels`.
 - The user changes `sector_wire_17` in the `Global` tab and pulls `Global`. Its Sheets Service Provider must
   point to `Google Sheets Service` first. The pinch prompt's `gesture_prompt_scale_hold` and
-  `gesture_prompt_scale_release` can go in the same edit; their texts are in [its plan](../in-progress/playtest-pinch-steps.md).
+  `gesture_prompt_scale_release` can go in the same edit; their texts are in [its plan](playtest-pinch-steps.md).
 - Never edit only the Unity table: the next pull undoes it.
 - Exit: the diffs of `Levels` and `Global` hold these changes and nothing else; the fast suite is green.
 
@@ -120,7 +120,7 @@ wire misses it; accepted. In the `Global` tab:
 - Delete the cut lines' clips in `Assets/StreamingAssets/`, with their `.meta`.
 - Rename the clips of the 9 lines that moved without a new text, with their `.meta`. Rename in key order, so
   no clip overwrites the next.
-- The user regenerates 27 clips with the `Downloader - OS` scene (`TableDownloader.keys`):
+- The user regenerates 27 clips with the `Downloader - OS` scene (`TableDownloader.keys` is set to this list):
 
 ```
 level_01_01_complete_03_win
@@ -161,7 +161,8 @@ freelance_complete_06
 
 - [Lore](../../design/world/lore.md) §Jim: job 1 now says seat two has been empty for a while.
 - [Story arc](../../solutions/narrative/story-arc.md) §Evidence: the renamed clips.
-- [Board](../README.md), open tails: drop the checks for `level_01_03_init_03` and for job 1's six lines.
+- [Board](../README.md), open tails: drop the checks for `level_01_03_init_03`, job 1's six lines and
+  2-1's edge-sun name; point 2-7's kept line at `init_01` (was `init_02`).
 - Exit: `docs/check.ps1` passes.
 
 ## Manual check (headset)

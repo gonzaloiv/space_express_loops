@@ -19,11 +19,11 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
   seed
 - [Playtest: the pinch prompt in three steps](in-progress/playtest-pinch-steps.md) — pinch, hold until the path
   is right, let go
+- [Story lines: a quicker script](in-progress/story-lines.md) — fewer and shorter lines from Jim, and a
+  shorter pause after each; the sheet pull, regenerated clips and headset pass remain
 
 ## Next
 
-- [Story lines: a quicker script](backlog/story-lines.md) — fewer and shorter lines from Jim, and a shorter
-  pause after each
 - **5 Dec:** timing pass, build, upload
 
 ## Later
@@ -59,7 +59,7 @@ One line each: what is left and where it lands.
   a first-time player solves 01_04 (seed 158, window 0.166) by choosing where, not by precision; play
   01_05 (window 0.015) and rescan it for ≥ 0.15 if it reads as precision; a player stuck on a bad edit
   connects "re-enter to reset" with a restart (a reset button only if not); job 3's stars read as new
-  before the first pinch and `level_01_03_init_03` plays.
+  before the first pinch.
 - **Dark systems on the headset** (plan closed 2026-12-02, [note](../solutions/bake/dark-systems.md)):
   02_05 and 03_02 read as a sold star, not a missing asset; both stay fair with one more planet (time
   them); 02_05's card line fits; the lit neighbours (02_03, 02_06, 03_01, 03_03) are unchanged; a dark
@@ -89,8 +89,8 @@ One line each: what is left and where it lands.
   02_07 (seed 86) solves by a bend, time it; 02_09 (seed 183) reads as a bend, not a Clear; their
   suns at the band's edge read beside the system (else prefer the middle band in
   `PuzzleSunPlacementChoice.TryHome` and rebake); shared endpoints stack one ring per route
-  (02_01, 02_05, 02_06, 02_09) without clutter; 02_01's Jim names the edge sun; every edge sun level
-  with its planets and none an answer; the map cube over each system's centre with no jump on entry;
+  (02_01, 02_05, 02_06, 02_09) without clutter; every edge sun level with its planets and none an
+  answer; the map cube over each system's centre with no jump on entry;
   the intros' `MaxScaleDelta = 0.5` (tighten to ~0.3 and rescan if they play hard); time the capstone
   (~3–4 min). Optional: count blockers on any ship's run for `Any` fleets and put 02_05/02_06 back to
   `MinBlockers = 1` if the shipped fields pass.
@@ -103,8 +103,8 @@ One line each: what is left and where it lands.
   spends; 03_04's narrow window (0.060) plays fair; the capstone's three ships land and the frame
   rate holds; the ending plays once after chapter 3; time each job (~3 min).
 - **Script, stake and late tally on the headset** (plans closed 2026-12-01, [lessons](../lessons.md)):
-  play 01_01 → 03_06: seat two's three lines land before each closing line, nothing repeats, job 1's
-  six receipt lines do not drag (else cut `level_01_01_complete_03`); job 3's manual marks the stars;
+  play 01_01 → 03_06: seat two's three lines land before each closing line, nothing repeats;
+  job 3's manual marks the stars;
   the exit prompt wraps to two lines inside its frame with the leader from its bottom edge; a budget
   fail before a first solve shows `LATE n` on the chapter line, a failed replay does not. Then decide
   [star reactions](../ideas/star-reactions.md).
@@ -114,7 +114,7 @@ One line each: what is left and where it lands.
 - **Chapter 2 manual entries:** 02_03's ("Two ships, one budget…") still introduces fleets, which
   02_01 now does. (02_05's was rewritten by [dark systems](../solutions/bake/dark-systems.md).)
 - **Jim's repeats (optional):** cut intro lines that say what the card shows; each cut deletes a
-  clip and its downloader key. Keep 2-7's `init_02` (which ship carries what).
+  clip and its downloader key. Keep 2-7's `init_01` (which ship carries what).
 
 ## Conventions
 

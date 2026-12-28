@@ -9752,7 +9752,7 @@ MonoBehaviour:
   speaker: {fileID: 5117775345025900649}
   localizationTableName: Levels
   minEntrySecs: 2
-  baseSecs: 1
+  baseSecs: 0.5
   secsPerChar: 0.06
   panel: {fileID: 781987392}
 --- !u!4 &1654487130

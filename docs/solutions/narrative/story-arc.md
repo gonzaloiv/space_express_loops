@@ -117,8 +117,9 @@ authored scene objects (`MapFutureSystemView`; dim planet models in `Future Node
 - Wire: `Assets/_Game/Features/PuzzleSelection/Domain/SectorWire.cs` (22 keys).
 - Lines: `Assets/_Game/Resources/Localization/Levels/Levels_en.asset`;
   wire: `Assets/_Game/Resources/Localization/Global/Global_en.asset`.
-- Clips: `Assets/StreamingAssets/level_01_01_complete_03.mp3`,
-  `level_01_07_complete_06_laughing.mp3`, `level_02_07_complete_02_confused.mp3`.
+- Clips: `Assets/StreamingAssets/level_01_02_complete_02.mp3` and
+  `level_01_07_complete_05_laughing.mp3` (renamed with their keys on 2026-12-28 when cut lines freed the
+  numbers), `level_02_07_complete_02_confused.mp3`.
 - Card: `JobCardPanel`, `JobCardTypewriter`, `JobCardStamp` (PuzzleSelection), `PuzzleData.ManualVersionFor`,
   `LevelSelector.GetLevelOrdinal` (modules `c978074`); the entries table in
   [jobs](../../design/jobs.md) §The manual's arc.
