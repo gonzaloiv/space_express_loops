@@ -129,6 +129,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator.EditorTools
                 PuzzleHalfTurn.Apply(result.Puzzle, result.Solution);
             PuzzleData baked = result.Puzzle;
             baked.id = job.Id;
+            baked.goalLineKey = job.GoalLineKey;
             // The answer first: on a rebake, SaveVariant copies into the existing asset and destroys
             // the baked puzzle, and the window would then measure a destroyed object as 0.
             SaveAnswer(job, result, settings);

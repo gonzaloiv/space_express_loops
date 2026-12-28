@@ -133,6 +133,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator.Tests.EditMode
             PuzzleJobContract contract, PuzzleData puzzle, PuzzleSimSettings sim,
             List<string> failures)
         {
+            if ((puzzle.goalLineKey ?? string.Empty) != (contract.GoalLineKey ?? string.Empty))
+                failures.Add($"{contract.Id}: goal line '{puzzle.goalLineKey}', not the contract's");
+
             PuzzleAnswerAsset answer = LoadAnswer(contract.Id, failures);
             if (answer == null)
                 return;

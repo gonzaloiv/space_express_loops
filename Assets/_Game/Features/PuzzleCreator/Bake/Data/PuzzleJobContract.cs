@@ -30,6 +30,9 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         public bool GrowOnly;
         public bool HalfTurn;
 
+        // The line shown at the destination, or null for none. Authored here so a rebake keeps it.
+        public string GoalLineKey;
+
         // Scramble bounds, each 0 = off. Low scramble: the solution's |scale - 1| stays at most
         // MaxScaleDelta. High scramble: it is at least MinScaleDelta, and on a movable job the cube
         // starts at least MinStartDistance from the solution zone. Checked against the stored answer,
