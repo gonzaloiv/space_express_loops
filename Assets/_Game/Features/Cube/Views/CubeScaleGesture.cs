@@ -4,8 +4,8 @@ using UnityEngine;
 namespace DigitalLove.Game.SpaceShaping.Cube
 {
     // The two-hand scale from pinch to release. It ends only when the hands let go: while the hands
-    // are away from the cube the scale freezes, and a pinch that opens for less than the release time
-    // carries on as the same edit.
+    // are away from the cube, or not tracked, the scale freezes, and a pinch that opens for less than the
+    // release time carries on as the same edit.
     public sealed class CubeScaleGesture
     {
         // The gap between the hands' scale and the cube's: up to NearGap the cube follows at its
@@ -19,6 +19,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         private float startDistance;
         private float openSecs;
         private bool rebase;
+        private bool fromGrab;
 
         public CubeScaleGesture(CubeScaleSettings settings)
         {
@@ -44,14 +45,17 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             if (!Active)
                 return;
 
-            if (hands.Count < 2)
+            if (hands.Hold == PinchHold.Open)
             {
                 Open(deltaSecs);
                 return;
             }
 
             openSecs = 0f;
-            if (hands.WithinReach)
+            // The grab and the bare hands measure from slightly different points: start over on a switch.
+            rebase |= hands.FromGrab != fromGrab;
+            fromGrab = hands.FromGrab;
+            if (hands.Hold == PinchHold.Pinching && hands.WithinReach)
                 Follow(hands.Distance, min, max, deltaSecs);
             else
                 rebase = true;
@@ -91,13 +95,16 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
     public readonly struct CubeScaleHands
     {
-        public readonly int Count;
+        public readonly PinchHold Hold;
+        // Measured by the SDK's grab, or read from the hands after it dropped one.
+        public readonly bool FromGrab;
         public readonly bool WithinReach;
         public readonly float Distance;
 
-        public CubeScaleHands(int count, bool withinReach, float distance)
+        public CubeScaleHands(PinchHold hold, bool fromGrab, bool withinReach, float distance)
         {
-            Count = count;
+            Hold = hold;
+            FromGrab = fromGrab;
             WithinReach = withinReach;
             Distance = distance;
         }

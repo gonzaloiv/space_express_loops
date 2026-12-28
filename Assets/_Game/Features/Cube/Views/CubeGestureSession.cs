@@ -13,6 +13,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         private readonly CubeFeedback feedback;
         private readonly CubeGestureSettings settings;
         private readonly CubeScaleGesture scale;
+        private readonly CubeHeldHands held;
 
         private bool classified;
         private bool frameGrab;
@@ -28,12 +29,13 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
         public CubeGestureSession(
             CubeView zone, Grabbable grabbable, CubeFeedback feedback, CubeGestureSettings settings,
-            CubeScaleSettings scaleSettings)
+            CubeScaleSettings scaleSettings, CubeHeldHands held)
         {
             this.zone = zone;
             this.grabbable = grabbable;
             this.feedback = feedback;
             this.settings = settings;
+            this.held = held;
             scale = new CubeScaleGesture(scaleSettings);
         }
 
@@ -111,6 +113,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         // pinches near the cube mid-move does not start a scale.
         private void SecondHandJoined()
         {
+            held.Capture();
             if (scale.Active)
                 return;
 
@@ -158,10 +161,8 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         private void ScaleUniverse(int count, float deltaSecs)
         {
             Scaled = true;
-            CubeScaleHands hands = new(
-                count, CubeGesture.PinchCentreWithinReach(zone, grabbable),
-                CubeGesture.HandDistance(grabbable));
-            scale.Tick(hands, feedback.MinScale, feedback.MaxScale, deltaSecs);
+            scale.Tick(
+                held.Read(count, zone, grabbable), feedback.MinScale, feedback.MaxScale, deltaSecs);
             zone.SetScale(scale.Scale);
         }
 

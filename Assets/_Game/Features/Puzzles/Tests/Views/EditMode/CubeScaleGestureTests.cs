@@ -15,12 +15,14 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         private const float SteadyGap = 0.05f;
 
         private CubeScaleGesture gesture;
+        private bool fromGrab;
 
         [SetUp]
         public void SetUp()
         {
             gesture = new CubeScaleGesture(new CubeScaleSettings
                 { Gain = 1f, FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = Release });
+            fromGrab = true;
             gesture.Begin(1f);
             Hold(Start, Frame);
         }
@@ -31,7 +33,7 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
             Hold(Start * 1.3f, 1f);
             float held = gesture.Scale;
 
-            Run(2, false, Start * 3f, 20f);
+            Run(PinchHold.Pinching, false, Start * 3f, 20f);
 
             Assert.IsTrue(gesture.Active);
             Assert.AreEqual(held, gesture.Scale);
@@ -42,7 +44,7 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         {
             Hold(Start * 1.3f, 1f);
             float held = gesture.Scale;
-            Run(2, false, Start * 3f, 0.5f);
+            Run(PinchHold.Pinching, false, Start * 3f, 0.5f);
 
             Hold(Start * 2f, 0.5f);
             Assert.AreEqual(held, gesture.Scale, 1e-4f);
@@ -56,9 +58,9 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         {
             Hold(Start * 1.3f, 1f);
             float held = gesture.Scale;
-            Run(2, false, Start * 3f, 0.5f);
+            Run(PinchHold.Pinching, false, Start * 3f, 0.5f);
 
-            Run(0, false, 0f, Release + Frame * 2f);
+            Run(PinchHold.Open, false, 0f, Release + Frame * 2f);
 
             Assert.IsFalse(gesture.Active);
             Assert.AreEqual(held, gesture.Scale);
@@ -75,30 +77,76 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
             Assert.AreEqual(1f, gesture.Scale);
         }
 
-        [TestCase(0)]
-        [TestCase(1)]
-        public void ABlinkShorterThanTheDelay_CarriesOnTheSameEdit(int handsLeft)
+        [Test]
+        public void ABlinkShorterThanTheDelay_CarriesOnTheSameEdit()
         {
             Hold(Start * 1.3f, 1f);
             float held = gesture.Scale;
 
-            Run(handsLeft, true, 0f, Release * 0.5f);
+            Run(PinchHold.Open, true, 0f, Release * 0.5f);
             Assert.IsTrue(gesture.Active);
             Assert.AreEqual(held, gesture.Scale);
 
             Hold(Start * 1.3f, 0.2f);
-            Run(handsLeft, true, 0f, Release * 0.5f);
+            Run(PinchHold.Open, true, 0f, Release * 0.5f);
             Assert.IsTrue(gesture.Active);
             Assert.AreEqual(held, gesture.Scale, 1e-4f);
         }
 
-        [TestCase(0)]
-        [TestCase(1)]
-        public void ARealRelease_EndsAfterTheDelay(int handsLeft)
+        [Test]
+        public void ARealRelease_EndsAfterTheDelay()
         {
-            Run(handsLeft, true, 0f, Release + Frame * 2f);
+            Run(PinchHold.Open, true, 0f, Release + Frame * 2f);
 
             Assert.IsFalse(gesture.Active);
+        }
+
+        [Test]
+        public void ALostHand_NeverCommits_AndCarriesOnWhenItComesBack()
+        {
+            Hold(Start * 1.3f, 1f);
+            float held = gesture.Scale;
+
+            Run(PinchHold.Lost, false, 0f, 5f);
+            Assert.IsTrue(gesture.Active);
+            Assert.AreEqual(held, gesture.Scale);
+
+            fromGrab = false;
+            Hold(Start * 1.5f, 0.2f);
+            Assert.AreEqual(held, gesture.Scale, 1e-4f);
+            Hold(Start * 1.7f, 1f);
+            Assert.Greater(gesture.Scale, held);
+        }
+
+        [Test]
+        public void GrabToBareHands_WithNoFrameBetween_DoesNotJump()
+        {
+            Hold(Start * 1.3f, 1f);
+            float held = gesture.Scale;
+
+            fromGrab = false;
+            Hold(Start * 1.4f, 0.5f);
+
+            Assert.AreEqual(held, gesture.Scale, 1e-4f);
+        }
+
+        [Test]
+        public void ALostHandThatComesBackOpen_IsARelease()
+        {
+            Run(PinchHold.Lost, false, 0f, 1f);
+            Run(PinchHold.Open, false, 0f, Release + Frame * 2f);
+
+            Assert.IsFalse(gesture.Active);
+        }
+
+        [TestCase(PinchHold.Pinching, PinchHold.Pinching, PinchHold.Pinching)]
+        [TestCase(PinchHold.Pinching, PinchHold.Lost, PinchHold.Lost)]
+        [TestCase(PinchHold.Lost, PinchHold.Open, PinchHold.Open)]
+        [TestCase(PinchHold.Open, PinchHold.Pinching, PinchHold.Open)]
+        public void TwoHands_AsOne(PinchHold first, PinchHold second, PinchHold expected)
+        {
+            Assert.AreEqual(expected, first.With(second));
+            Assert.AreEqual(expected, second.With(first));
         }
 
         [Test]
@@ -135,12 +183,12 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
             return (gesture.Scale - 1f) / (ratio - 1f);
         }
 
-        private void Hold(float distance, float secs) => Run(2, true, distance, secs);
+        private void Hold(float distance, float secs) => Run(PinchHold.Pinching, true, distance, secs);
 
-        private void Run(int hands, bool withinReach, float distance, float secs)
+        private void Run(PinchHold hold, bool withinReach, float distance, float secs)
         {
             for (float t = 0f; t < secs - Frame * 0.5f; t += Frame)
-                gesture.Tick(new CubeScaleHands(hands, withinReach, distance), Min, Max, Frame);
+                gesture.Tick(new CubeScaleHands(hold, fromGrab, withinReach, distance), Min, Max, Frame);
         }
     }
 }

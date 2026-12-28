@@ -180,7 +180,7 @@ MonoBehaviour:
     Gain: 0.9
     FarSecs: 0.05
     NearSecs: 0.2
-    ReleaseSecs: 0.1
+    ReleaseSecs: 0.15
   moveRefuseDistance: 0.02
   resizeRefuseRatio: 0.03
   refuseSecs: 0.18

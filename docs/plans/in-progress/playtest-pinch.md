@@ -2,7 +2,7 @@
 
 **Status:** now · space shaping · updated 2026-12-28 — an edit is charged only when the player lets go,
 and the cube follows the hands without a lag. Built, then
-corrected after a first try felt worse (see U4); the headset pass remains.
+corrected twice after headset tries (see U4 and U5); the headset pass remains.
 
 **Related:** [plans board](../README.md) · [the cube](../../design/systems/cube.md) §Tuning ·
 [core loop](../../design/core-loop.md) §3 · then: [entropy](playtest-entropy.md)
@@ -72,6 +72,15 @@ and cube. Holding never spends; letting go commits the value the player saw.
   0.2 s within a gap of 0.05, and speeds up only beyond it.
 - Exit: the Views suite is green; the headset says the grab is better than before the plan.
 
+### U5 — the edit let go by itself
+
+- A hand that lost tracking dropped the grab, and the SDK takes it back only on a new pinch on the cube, so
+  a pinch that never opened still committed after 0.1 s. The scale now reads the hands themselves
+  (`CubeHeldHands`): a lost hand pauses it with no time limit, and only fingers seen open are a release.
+- `ReleaseSecs` 0.1 → 0.15.
+- Exit: tests cover a lost hand, its return pinched and its return open; on the headset no edit commits
+  while both hands stay pinched.
+
 ## Manual check (headset)
 
 1. Before U1, pinch, drift both hands off the cube and keep pinching: confirm the early commit.
@@ -84,5 +93,8 @@ and cube. Holding never spends; letting go commits the value the player saw.
 8. Hold for 20 s: no release happens by itself.
 9. Let go ten times: each one commits promptly. If it feels sticky, shorten the delay first.
 10. Leave the job from the menu while holding a pinch: nothing is charged and nothing launches.
-11. On the map, pinch the selection cube to grow the diorama and let go early: it snaps back after a
+11. While scaling, turn away so one hand leaves the headset's view, still pinched, then look back: nothing
+    launches and the scale carries on. Do it again and open that hand out of view: it commits when the
+    hand is seen again.
+12. On the map, pinch the selection cube to grow the diorama and let go early: it snaps back after a
     beat; re-pinch inside that beat and it carries on. Pinch to enter: the job opens as before.

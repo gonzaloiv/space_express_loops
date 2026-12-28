@@ -153,8 +153,11 @@ solve ([core loop](../core-loop.md) §3), and the job-1 tutorial is exempt.
   With the start margin the cube stopped halfway through a stretch.
 - **Follow and release** are three knobs on `Cube.prefab` (`CubeGrabListener`, Scaling). `FarSecs`
   (0.05) is how fast the cube catches up when far from the hands' scale; `NearSecs` (0.2) steadies it
-  close to them (a gap under 0.05). A lower value lets the hand's tremble and the opening fingers through. `ReleaseSecs` (0.1) is how long the pinch must stay open before the edit commits, so a
-  tracking blink does not end it. The scale holds during that delay.
+  close to them (a gap under 0.05). A lower value lets the hand's tremble and the opening fingers through. `ReleaseSecs` (0.15) is how long the pinch must stay open before the edit commits.
+  The scale holds during that delay.
+- **A lost hand is not a release (2026-12-28).** The SDK drops a hand that loses tracking and takes it
+  back only on a new pinch on the cube, so a scale under way reads the hands themselves
+  (`CubeHeldHands`): it waits while a hand is not tracked and carries on if it comes back pinched.
 - Entropy bar — the in-field bar's drain, band marks, last-edit segment and the line below zero; do not reuse the lattice tint.
 - Inner volume fill — follow the hand scale; use the throb only as an accent.
 - Sun radius and mass — scalable by its centre by default; a puzzle can lock it if the bake finds
