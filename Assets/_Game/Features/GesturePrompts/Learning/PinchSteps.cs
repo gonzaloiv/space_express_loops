@@ -22,12 +22,13 @@ namespace DigitalLove.Game.GesturePrompts
         public Step Current => step;
 
         // pathArrives is null when no pinch is being shaped; otherwise whether the live path arrives.
-        public Step Update(bool? pathArrives, float now)
+        // launchArrives is whether the last launched path arrives, read only once the hands let go.
+        public Step Update(bool? pathArrives, bool launchArrives, float now)
         {
             if (step == Step.Closed)
                 return step;
 
-            Step want = Wanted(pathArrives);
+            Step want = Wanted(pathArrives, launchArrives);
             if (want == step)
             {
                 candidate = step;
@@ -53,13 +54,13 @@ namespace DigitalLove.Game.GesturePrompts
             candidate = Step.Pinch;
         }
 
-        // Released while the path arrives closes the prompt; released early goes back to Pinch.
-        private Step Wanted(bool? pathArrives)
+        // The launched path decides the release, not the words on screen: they trail the path by HoldSecs.
+        private static Step Wanted(bool? pathArrives, bool launchArrives)
         {
             if (pathArrives.HasValue)
                 return pathArrives.Value ? Step.LetGo : Step.Hold;
 
-            return step == Step.LetGo ? Step.Closed : Step.Pinch;
+            return launchArrives ? Step.Closed : Step.Pinch;
         }
     }
 }

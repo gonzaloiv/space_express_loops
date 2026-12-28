@@ -151,7 +151,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272645
-    m_Localized: '> WIRE: WRAP MAKER: ‘SAFE WITHIN LIMITS’'
+    m_Localized: "> WIRE: WRAP MAKER: \u2018SAFE WITHIN LIMITS\u2019"
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272646
@@ -179,7 +179,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272653
-    m_Localized: '> WIRE: TIME WRAP PROTOTYPE “ON SCHEDULE”'
+    m_Localized: "> WIRE: TIME WRAP PROTOTYPE \u201CON SCHEDULE\u201D"
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272655
@@ -207,11 +207,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272662
-    m_Localized: '> WIRE: A PLANET IN THE SECTOR WILL NOT MOVE'
+    m_Localized: '> WIRE: MUSEUM ASKS TO EXHIBIT A PLANET. IT WILL NOT MOVE'
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272663
-    m_Localized: '> WIRE: ‘ROUTINE,’ SAYS OUR SPACE CORP'
+    m_Localized: "> WIRE: \u2018ROUTINE,\u2019 SAYS OUR SPACE CORP"
     m_Metadata:
       m_Items: []
   - m_Id: 74113009852272664

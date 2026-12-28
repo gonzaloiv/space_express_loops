@@ -43,8 +43,9 @@ One prompt beside the cube changes its words. It never closes between steps.
   every 0.075 s. Do not read `Readout` during a pinch: it carries no path result then. The file is at
   246 lines and the type must stay under 250 (AGENTS.md), so the property is at most three physical
   lines. Return no value when `run` is null (after `Exit`) as well as when no pinch is being shaped.
-- When no pinch is shaped the input is `null`: after Let go it closes the prompt after the 0.15 s
-  hold; after any other step it returns to Pinch. `Readout.PredictedSolved` is not needed for this.
+- When no pinch is shaped the input is `null`, and `shapingView.Readout.PredictedSolved` decides: the
+  launched path arrives, so the prompt closes; or it misses, so it returns to Pinch. The step on screen
+  cannot decide it, since it trails the path and a quick release would end on the wrong words.
 - Exit: EditMode tests cover pinch → hold → let go, losing the path, the 0.15 s delay, and an early
   and a good release.
 

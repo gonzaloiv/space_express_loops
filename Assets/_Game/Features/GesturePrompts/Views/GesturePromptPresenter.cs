@@ -114,7 +114,8 @@ namespace DigitalLove.Game.GesturePrompts
 
         private void ApplyPinchStep()
         {
-            PinchSteps.Step step = pinchSteps.Update(controller.PathArrives, Time.unscaledTime);
+            PinchSteps.Step step = pinchSteps.Update(
+                controller.PathArrives, shapingView.Readout.PredictedSolved, Time.unscaledTime);
             if (step == shownStep)
                 return;
 
@@ -125,9 +126,7 @@ namespace DigitalLove.Game.GesturePrompts
                 return;
             }
 
-            GesturePromptContent content = StepContent(step);
-            if (content != null)
-                pool.Replace(content);
+            pool.Replace(StepContent(step));
         }
 
         private GesturePromptContent StepContent(PinchSteps.Step step)
@@ -138,10 +137,8 @@ namespace DigitalLove.Game.GesturePrompts
                     return scaleHold;
                 case PinchSteps.Step.LetGo:
                     return scaleRelease;
-                case PinchSteps.Step.Pinch:
-                    return scale;
                 default:
-                    return null;
+                    return scale;
             }
         }
 

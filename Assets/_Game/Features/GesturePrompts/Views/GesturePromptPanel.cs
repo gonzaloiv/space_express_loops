@@ -92,7 +92,7 @@ namespace DigitalLove.Game.GesturePrompts
         // Swaps the content of a prompt already up, keeping its place and skipping the boot animation.
         public void Replace(GesturePromptContent value)
         {
-            if (value == null || content == null || closing)
+            if (closing)
                 return;
 
             content = value;

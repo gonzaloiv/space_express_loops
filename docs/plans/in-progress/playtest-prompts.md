@@ -14,7 +14,7 @@ In a headset people look around first. A prompt that leaves after 6 s is gone be
 | Prompt | Closes on | Learned on (unchanged) |
 |---|---|---|
 | Enter | entering a job | the same |
-| Scale | the first committed pinch | the same |
+| Scale | letting go on a path that arrives ([three steps](playtest-pinch-steps.md)) | a solve |
 | Move | the first completed move | the same |
 | Goal | the end of the run | never; job 1 always shows it |
 | Stars | the first committed pinch | a solve |
@@ -48,7 +48,7 @@ edit. **Closing is not learning:** an unlearned prompt comes back in the next jo
 
 1. On a fresh save, look around the room for 30 s: the Enter prompt is still there.
 2. Enter job 1: Scale and Goal both stay, readable from the seat.
-3. Pinch and let go: Scale closes at once.
+3. Pinch and let go on a path that arrives: Scale closes; let go too early and it asks to pinch again.
 4. Job 2: Exit stays until the first edit.
 5. First starred job: Stars closes on the first edit, then Spend appears; Spend closes on the next.
 6. First movable job: the prompts do not overlap or hide the cube.
