@@ -15,6 +15,9 @@ namespace DigitalLove.Game.SpaceShaping
     // launch goes below the foot. A star at a use limit holds while the top stays at or above its height.
     public readonly struct EntropyPost
     {
+        // The overshoot, as a share of the budget, that shows half of the line below the foot.
+        private const float HalfLineOvershoot = 0.25f;
+
         public readonly float PreviewFrom;
         public readonly float RemainingTop;
         public readonly float LastEditTop;
@@ -30,6 +33,10 @@ namespace DigitalLove.Game.SpaceShaping
         }
 
         public bool Overflow => Overshoot > 0f;
+
+        // How much of the line below the foot shows, 0 to 1: it is plain after a small overshoot and
+        // never outgrows its limit, since a wide pinch can cost several budgets.
+        public float BelowFoot => Overshoot / (Overshoot + HalfLineOvershoot);
 
         // Where a use limit sits on the post: spending past it drops the top below it.
         public static float HeightOf(float useLimit) => 1f - Mathf.Clamp01(useLimit);

@@ -18,8 +18,8 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private LineRenderer[] notches;
         [Tooltip("Hangs from the post's foot while the spend is past zero.")]
         [SerializeField] private LineRenderer belowZero;
-        [Tooltip("The longest the line below the foot gets, in post heights.")]
-        [SerializeField, Min(0f)] private float belowZeroMax = 1f;
+        [Tooltip("The line below the foot at its longest, in post heights.")]
+        [SerializeField, Min(0f)] private float belowZeroMax = 0.15f;
         [SerializeField] private RectTransform starsRoot;
         [Tooltip("Top to bottom: 3 stars, 2 stars, 1 star.")]
         [SerializeField] private RawImage[] stars;
@@ -35,7 +35,7 @@ namespace DigitalLove.Game.SpaceShaping
         private Vector3 laidCentre;
         private float laidHalf = -1f;
         private Vector3 foot;
-        private float overshoot;
+        private float belowFoot;
 
         private Gradient Gradient => gradient ??= new Gradient { mode = GradientMode.Fixed };
 
@@ -66,11 +66,11 @@ namespace DigitalLove.Game.SpaceShaping
             post.colorGradient = Gradient;
         }
 
-        // How far past zero, as a share of the budget: the post's height is the whole budget.
-        public void SetBelowZero(float value, Color color)
+        // share: how much of the line shows, from none (0) to its longest (1).
+        public void SetBelowZero(float share, Color color)
         {
-            overshoot = value;
-            belowZero.enabled = value > 0f;
+            belowFoot = share;
+            belowZero.enabled = share > 0f;
             belowZero.startColor = color;
             belowZero.endColor = color;
             LayBelowZero();
@@ -78,7 +78,7 @@ namespace DigitalLove.Game.SpaceShaping
 
         private void LayBelowZero()
         {
-            float height = Mathf.Max(laidHalf, 0f) * 2f * Mathf.Min(overshoot, belowZeroMax);
+            float height = Mathf.Max(laidHalf, 0f) * 2f * belowZeroMax * belowFoot;
             belowZero.positionCount = 2;
             belowZero.SetPosition(0, foot);
             belowZero.SetPosition(1, foot + Vector3.down * height);

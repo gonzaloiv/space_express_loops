@@ -515,7 +515,7 @@ MonoBehaviour:
   - {fileID: 5286008843054791738}
   - {fileID: 1036470438108802607}
   belowZero: {fileID: 4519942569085637767}
-  belowZeroMax: 1
+  belowZeroMax: 0.15
   starsRoot: {fileID: 373392515836290760}
   stars:
   - {fileID: 6558329165550015831}

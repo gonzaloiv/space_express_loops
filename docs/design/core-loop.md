@@ -110,7 +110,7 @@ goes dark once spent past — so the player sees which star an edit is worth bef
 itself is still awarded on a solve.
 
 **Below zero (2026-12-28).** While the hands hold, nothing is spent: past the budget the bar grows a
-danger line **below its foot**, which shrinks back as the hands return. Letting go there is the **last
+short danger line **below its foot**, which shrinks back as the hands return. Letting go there is the **last
 launch**: it solves (for one star) if the ship arrives, otherwise the job fails.
 
 **The room warns, the bar measures.** Passthrough greys and darkens from the first spend, the pinch in

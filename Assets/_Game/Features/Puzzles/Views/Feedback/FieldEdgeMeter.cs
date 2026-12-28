@@ -111,7 +111,7 @@ namespace DigitalLove.Game.SpaceShaping
                 new MeterBand(reading.RemainingTop, reading.Overflow ? danger.value : neutral.value, 1f),
                 new MeterBand(reading.LastEditTop, neutral.value, lastEditAlpha),
                 new MeterBand(1f, neutral.value, spentAlpha)));
-            drawing.SetBelowZero(reading.Overshoot, danger.value);
+            drawing.SetBelowZero(reading.BelowFoot, danger.value);
             SetLabel(reading.Overflow);
             SetStarsVisible(!readout.NoGrade);
         }

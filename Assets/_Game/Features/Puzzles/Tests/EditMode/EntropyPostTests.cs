@@ -57,6 +57,15 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         }
 
         [Test]
+        public void TheLineBelowTheFoot_ShowsAtOnce_AndNeverOutgrowsItsLimit()
+        {
+            Assert.AreEqual(0f, new EntropyPost(1f, 0f, 0f, 0f).BelowFoot);
+            Assert.Greater(new EntropyPost(1f, 0f, 0f, 0.1f).BelowFoot, 0.25f);
+            Assert.Greater(new EntropyPost(1f, 0f, 0f, 2f).BelowFoot, new EntropyPost(1f, 0f, 0f, 1f).BelowFoot);
+            Assert.Less(new EntropyPost(1f, 0f, 0f, 10f).BelowFoot, 1f);
+        }
+
+        [Test]
         public void Overshoot_IsZeroUnderAndAtTheBudget_AndGrowsPastIt()
         {
             Assert.AreEqual(0f, Pinched(1.5f).Overshoot, 1e-5f);

@@ -37,7 +37,8 @@ spend has reached the budget stays refused as it is (`SpaceShapingController.Tra
   colour and the over-budget label: job 1 has a budget (`1.548`) but its bar is informational.
 - Draw it as a danger segment **below the post's foot**, on a new `LineRenderer` child under
   `FieldMeter` in `Puzzle.prefab`, wired to a new serialized field on `FieldEdgeMeterView` and laid
-  from the foot downward; cap its length (start at one post height), hide it at zero. It shrinks back
+  from the foot downward; keep it short (at most 0.15 of the post: the first
+  try, up to a full post height, was far too long), hide it at zero. It shrinks back
   as the hands return. **To confirm** on the headset: the segment stays in the seated view, clear of
   the labels and the room floor.
 - Make the post, notches and stars thicker and larger; start at 1.5× (`Puzzle.prefab`: Post and Notch
