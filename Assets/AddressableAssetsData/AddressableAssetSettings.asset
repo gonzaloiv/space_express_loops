@@ -72,12 +72,10 @@ MonoBehaviour:
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: 5af165290ba90412b841dfb638e7890b, type: 2}
-  - {fileID: 11400000, guid: 08a5583708cfe43b7812c25d18ca5150, type: 2}
   - {fileID: 11400000, guid: 72c8956965d004063943907bea1f1ef9, type: 2}
   - {fileID: 11400000, guid: a011b323d47ac4d63b441e4a0c3fbe43, type: 2}
   - {fileID: 11400000, guid: c2829dd0ef98f481ebac0cab566c22fb, type: 2}
   - {fileID: 11400000, guid: 2f863b8eec93248c8a73dcfb8a18881f, type: 2}
-  - {fileID: 11400000, guid: 8ef9358f8651149c796141e39622a458, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles

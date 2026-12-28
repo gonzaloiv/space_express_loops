@@ -15,7 +15,6 @@ MonoBehaviour:
   m_SharedTableData: {fileID: 11400000, guid: 5f3366d8a8f04457dbe70990b72f11fd, type: 2}
   m_Tables:
   - {fileID: 11400000, guid: 8a63e6f910bfa4f46b5271887608c198, type: 2}
-  - {fileID: 11400000, guid: 37b49b46d107c4ec48c6a70666b3882d, type: 2}
   m_Extensions:
   - rid: 7969258560382566538
   m_Group: String Table
@@ -26,13 +25,12 @@ MonoBehaviour:
       type: {class: GoogleSheetsExtension, ns: UnityEditor.Localization.Plugins.Google, asm: Unity.Localization.Editor}
       data:
         m_Collection: {fileID: 11400000}
-        m_SheetsServiceProvider: {fileID: 11400000, guid: c6238d3b5706f4b398df38c399d7139f, type: 2}
+        m_SheetsServiceProvider: {fileID: 11400000, guid: 982c7649c7fcbc24cb0765129aa1fe63, type: 2}
         m_SpreadsheetId: 1lL0lxN-Sh97ce1SQDTh_Nzflz0logQBOphOB5LftOfk
         m_SheetId: 914295735
         m_Columns:
         - rid: 7969258560382566542
         - rid: 7969258560382566540
-        - rid: 7969258560382566541
         m_RemoveMissingPulledKeys: 1
     - rid: 7969258560382566540
       type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
@@ -40,13 +38,6 @@ MonoBehaviour:
         m_Column: B
         m_LocaleIdentifier:
           m_Code: en
-        m_IncludeComments: 0
-    - rid: 7969258560382566541
-      type: {class: LocaleColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}
-      data:
-        m_Column: C
-        m_LocaleIdentifier:
-          m_Code: es
         m_IncludeComments: 0
     - rid: 7969258560382566542
       type: {class: KeyColumn, ns: UnityEditor.Localization.Plugins.Google.Columns, asm: Unity.Localization.Editor}

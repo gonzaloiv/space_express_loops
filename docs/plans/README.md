@@ -22,6 +22,8 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Next
 
+- [Story lines: a quicker script](backlog/story-lines.md) — fewer and shorter lines from Jim, and a shorter
+  pause after each
 - **5 Dec:** timing pass, build, upload
 
 ## Later

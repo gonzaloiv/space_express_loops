@@ -1726,7 +1726,7 @@ MonoBehaviour:
   playerControllerInstaller: {fileID: 194917959}
   setupFunnelHelper: {fileID: 1210227667}
   noSave:
-    value: 0
+    value: 1
   noSavePlayerData:
     userId: 
     sessionCount: 0

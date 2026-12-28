@@ -7,8 +7,8 @@ chapter listing remain. `90_13` stays a fleet; the gate checks each trait apart,
 chapter 2 with a dark 02_05 or after chapter 3 with only 03_02 dark. No runtime code and no layout
 change.
 
-**Bakes:** off the editor — U2 ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor),
-`docs/tools/bake.ps1`).
+**Bakes:** the ten are baked (off the editor, 2026-12-02); any U3 rebake runs off the editor
+([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor), `docs/tools/bake.ps1`).
 
 **Related:** [plans board](../README.md) · [freelance board](../../solutions/flow/freelance-board.md) ·
 [release](../../design/release.md)
@@ -24,8 +24,9 @@ the first ten keeps its stars.
   and `90_17` (single), apart and not in a row. Each gets `HasSun = false`, `SunRule = Any` (a
   sunless row fails every other rule), and one extra planet (`PlanetCount` 13 and 15); leave the
   placement and chord fields alone. They ship in the same update as the story's dark jobs
-  ([dark systems](../../solutions/bake/dark-systems.md) U1–U2), so the sold star is one beat. Their cargo lines say the
-  star was sold (reuse the dark lines written for `90_04` / `90_09`). `90_13` stays a two-ship fleet
+  ([dark systems](../../solutions/bake/dark-systems.md) U1–U2), so the sold star is one beat. Their cargo lines use
+  the sold-star joke: the lit pair `90_04` / `90_09` say "star included" (Slightly Used Stars Ltd.), and
+  02_05's manual line reads "The star was sold separately." `90_13` stays a two-ship fleet
   (decided 2026-12-01). The gate checks its two traits apart: two ships (chapter 2) and sunless (the
   first dark story job). So it opens after chapter 2 with a dark 02_05, or after chapter 3 if only
   03_02 is dark.
@@ -41,10 +42,10 @@ the first ten keeps its stars.
   keep the dark `90_13` / `90_17` sunless rather than adding bodies to them.
 - **The board opens early** ([freelance board](../../solutions/flow/freelance-board.md)), so each contract opens
   after the story chapter that first covers it: the body contracts (`90_11`, `90_12`) after chapter 3,
-  the three-ship fleets (`90_15`–`90_20`) after the first three-ship story job, and the dark pair after
-  the first dark story job. The gate reads all of this from the baked job, so this update still needs
-  no code. The dark pair stays shut until a story job goes dark, so ship this with
-  [dark systems](../../solutions/bake/dark-systems.md).
+  the fleets (`90_13`–`90_16`, `90_18`–`90_20`) after chapter 2 (the first two- and three-ship story
+  jobs), and the dark ones (`90_13`, `90_17`) after the first dark story job too. The gate reads all of
+  this from the baked job, so this update still needs no code. The dark pair stays shut until a story
+  job goes dark, so ship this with [dark systems](../../solutions/bake/dark-systems.md).
 
 ## Units
 
@@ -72,19 +73,24 @@ the dark and body fields (Creator suite, not yet run):
 ### U1 — the cards
 
 - Ten client and cargo pairs, `level_90_11`…`_20` `_init_client` / `_init_cargo`, in the release's
-  voice. Write them on the remote sheet first, then pull. Author no intro, manual, complete or fail
-  keys.
-- Extend `PuzzleFreelanceKeyTests` to the twenty.
-- Exit: the key test is green after a pull.
+  voice. The dark `90_13` / `90_17` cargo lines say the star was sold (echoing `90_04` / `90_09`'s
+  "star included" and 02_05's "The star was sold separately."). Write them on the remote sheet first,
+  then pull. Author no intro, manual, complete or fail keys.
+- No test edit: `PuzzleFreelanceKeyTests` already takes its ids from `Chapters/90.asset`, so it checks
+  the new ten as soon as U2 lists them (the story-key absence checks cover them too).
+- Exit: the fast `PuzzleFreelanceKeyTests` is green after a pull (it still checks only the ten until U2
+  lists the twenty).
 
-### U2 — bake and list the ten (off the editor)
+### U2 — list the ten
 
-- `bake.ps1 -Job 90_xx -Mode scan -Seeds 200`, then the three commits
-  ([AGENTS](../../../AGENTS.md#bakes-run-off-the-editor)). The rows are
-  already in `PuzzleFreelanceContracts` (the hard half; `90_15`–`90_20` are three-ship fleets, so scan
-  them first).
-- Exit: `Chapters/90.asset` lists twenty in play order. `ShippedJobs_MeetTheContract` and
-  `PuzzleJobChapterTests` are green.
+- The scans, bakes and first two commits are done (all ten baked at the seeds above; assets on `bake`
+  (`d9a31f79`) and back on `our-space` (`8bb4c762`)). Only the third commit remains: clear `Pending` on
+  the ten rows in `PuzzleFreelanceContracts.cs` and list the ten job assets in `Chapters/90.asset` in
+  play order (`90_11`…`_20`), in one commit. Land it after U1's pull: the fast `PuzzleFreelanceKeyTests`
+  checks the listed slots' card keys, and `PuzzleJobChapterTests` requires every enabled row listed.
+- Exit: `Chapters/90.asset` lists twenty in play order; `PuzzleFreelanceKeyTests` (fast) and the Creator
+  suite's `ShippedJobs_MeetTheContract`, `PuzzleJobChapterTests` and `PuzzleFreelanceContractTests` are
+  green (run the Creator suite deliberately, per AGENTS).
 - 2026-12-02: `90_19` passed no seed in 200 (196 NoSolution) as a three-ship Converge Clear on a
   Cluster with a blocker. Retuned to `Mechanism = Any`, `MinBlockers = 0`, `Spiral`, still three
   converging ships; it passed at seed 17 (window 0.296).
@@ -101,16 +107,17 @@ the dark and body fields (Creator suite, not yet run):
 - With the early board: a save mid-story sees the new ten locked until their chapters are passed.
 - Decide (2026-12-02): if freelance plays easy, add difficulty through the dials (scramble:
   `MinScaleDelta` 0.35 → ~0.45 and `MinStartDistance`; more planets; depth), not the budget. A
-  tighter freelance budget only moves the star bar: the bands are fractions of the budget, so at
-  2.5× with three stars at 0.4 a perfect solve must match the bake's answer exactly
-  ([jobs](../../design/jobs.md) §The ramp). Only if the dials are not enough: scale the stored
+  tighter freelance budget only moves the star bar: the bake sets the budget to 3× the answer's spend
+  and the star bands are fractions of it (0.4 and 2/3), so at 2.5× the 3-star notch would sit at
+  exactly the bake's answer ([core loop](../../design/core-loop.md) §3,
+  [jobs](../../design/jobs.md) §The ramp). Only if the dials are not enough: scale the stored
   freelance budgets and grade the stars against the bake's answer instead of the budget (a grading
   change, no rebake).
 
 ## Implementation review (2026-12-01)
 
-U0 is in code and U1's test covers the slots the chapter lists (ten today); the bakes are done, while
-the ten card pairs and the listing (U1–U2) are not started, and chapter `90` still lists ten. Review
+U0 is in code and the key test covers the slots the chapter lists (ten today); the bakes are done,
+while the ten card pairs and the listing (U1–U2) are not started, and chapter `90` still lists ten. Review
 applied 2026-12-01: the key-test bug is fixed and `90_13` is decided; sheet work and the listing remain.
 
 ### Bugs
@@ -133,14 +140,16 @@ applied 2026-12-01: the key-test bug is fixed and `90_13` is decided; sheet work
 
 ### Follow-ups
 
-- **The gate reads the baked asset, not the contract.** 02_05's contract row is already sunless
-  (seed 4), but `Job_02_05_Puzzle.asset` still carries its sun source, so until dark systems U1
-  rebakes it no dark contract opens. Bake the story's dark jobs before the update's dark pair.
-- **The dark cargo lines** for `90_13` / `90_17` ("…star sold separately", from `90_09` / `90_04`)
-  are not in `Levels_en` yet; write them with U1's ten.
+- **The gate reads the baked asset, not the contract.** Verified 2026-12-28: `Job_02_05_Puzzle.asset`
+  is baked sunless with two ships (`centreOnly: 0` on every source, 2 ships) and `Job_03_02_Puzzle.asset`
+  is baked sunless with an anchor, so once the dark pair is listed it opens after chapter 2 on a fresh
+  save.
+- **The dark cargo lines** for `90_13` / `90_17` ("…star sold separately", echoing `90_09` / `90_04`'s
+  "star included") are not in `Levels_en` yet; write them with U1's ten.
 
 Verified fine: the four U0 rows match the plan (`90_11` repulsor at one zone with an edge sun and one
 route, `90_12` anchor, the dark pair with `Any` and one extra planet); `PuzzleFreelanceContractTests`
 pins them; `90_11` meets `PushesNeedOneZone`; `BoardGate` gates bodies, ships and the sold star from
-the baked job; three-ship story jobs exist in chapter 2 (02_07, 02_09), so `90_15`–`90_20` open after
-chapter 2; chapter `90` lists the launch ten.
+the baked job; three-ship story jobs exist in chapter 2 (02_07, 02_09), so the three-ship jobs
+(`90_15`, `90_16`, `90_18`–`90_20`) open after chapter 2 (`90_17` is a single, gated only by the dark
+story job); chapter `90` lists the launch ten.

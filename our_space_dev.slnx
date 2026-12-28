@@ -14,6 +14,7 @@
   <Project Path="DigitalLove.XR.Core.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.Tests.EditMode.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.Simulation.csproj" />
+  <Project Path="DigitalLove.Game.SpaceShaping.Cube.csproj" />
   <Project Path="DigitalLove.Global.csproj" />
   <Project Path="DigitalLove.DataAccess.Remote.csproj" />
   <Project Path="DigitalLove.Game.Flow.csproj" />
@@ -40,7 +41,6 @@
   <Project Path="DigitalLove.Global.Editor.csproj" />
   <Project Path="DOTween.Modules.csproj" />
   <Project Path="DigitalLove.XR.MRUK.csproj" />
-  <Project Path="DigitalLove.Game.SpaceShaping.Cube.csproj" />
   <Project Path="Klak.Motion.Editor.csproj" />
   <Project Path="DigitalLove.Interactables.OculusInteraction.Samples.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.FieldContent.csproj" />
@@ -83,6 +83,7 @@
   <Project Path="Unity.XR.Hands.Samples.VisualizerSample.csproj" />
   <Project Path="DigitalLove.VFX.MegaFiers.csproj" />
   <Project Path="DigitalLove.Game.SpaceShaping.Grid.Editor.csproj" />
+  <Project Path="DigitalLove.Game.GesturePrompts.Tests.EditMode.csproj" />
   <Project Path="DigitalLove.VFX.ShadowLike.csproj" />
   <Project Path="Simple360Render.Runtime.csproj" />
   <Project Path="ChrisNolet.QuickOutline.csproj" />
@@ -104,7 +105,6 @@
   <Project Path="DigitalLove.Game.Store.csproj" />
   <Project Path="DigitalLove.XR.GestureArt.csproj" />
   <Project Path="DigitalLove.Audio.Samples.csproj" />
-  <Project Path="DigitalLove.Game.GesturePrompts.Tests.EditMode.csproj" />
   <Project Path="DigitalLove.Interactables.Keypad.csproj" />
   <Project Path="DigitalLove.FlowControl.Tests.EditMode.csproj" />
   <Project Path="TrinarySoftware.MEC.Runtime.csproj" />
