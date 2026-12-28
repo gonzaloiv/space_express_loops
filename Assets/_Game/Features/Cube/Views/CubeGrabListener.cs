@@ -44,8 +44,8 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         [SerializeField] private float fillActiveAlpha = 0.45f;
 
         [Header("Scale")]
-        [SerializeField] private float scaleGain = 0.9f;
-        [SerializeField] private float scaleSmoothSecs = 0.2f;
+        [SerializeField] private CubeScaleSettings scaling = new()
+            { Gain = 0.9f, FarSecs = 0.05f, NearSecs = 0.15f, ReleaseSecs = 0.1f };
         [SerializeField] private float moveRefuseDistance = 0.02f;
         [Tooltip("How far a one-hand pinch travels before the cube starts to follow it.")]
         [SerializeField, Min(0f)] private float moveDeadZone = 0.015f;
@@ -81,20 +81,24 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
         public Color Danger => feedback.Danger;
 
-        // A hand is grabbing the cube (a move or a scale in progress).
-        public bool IsHeld => !locked && grabbable.SelectingPointsCount > 0;
+        // A hand is grabbing the cube (a move or a scale in progress, its release delay included).
+        public bool IsHeld => !locked && (grabbable.SelectingPointsCount > 0 || gesture.IsScaling);
 
         private bool moving;
 
         private void Awake()
         {
             feedback = new CubeFeedback(frameRenderer, fillRenderer, BuildPalette());
-            gesture = new CubeGestureSession(zone, grabbable, feedback, BuildGestureSettings());
+            gesture = new CubeGestureSession(zone, grabbable, feedback, BuildGestureSettings(), scaling);
         }
 
         private void OnEnable() => grabbable.WhenPointerEventRaised += OnPointerEvent;
 
-        private void OnDisable() => grabbable.WhenPointerEventRaised -= OnPointerEvent;
+        private void OnDisable()
+        {
+            grabbable.WhenPointerEventRaised -= OnPointerEvent;
+            DropGesture();
+        }
 
         public void SetLocked(bool value)
         {
@@ -117,6 +121,13 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             for (int i = 0; i < releasing.Count; i++)
                 releasing[i].Unselect();
             releasing.Clear();
+        }
+
+        // Ends the gesture without completing it, when the cube is placed again or hidden under the hands.
+        public void DropGesture()
+        {
+            gesture.End();
+            SnapGrabVolumeHome();
         }
 
         public void ClearMoveRefusal() => feedback.ClearMoveRefusal();
@@ -144,13 +155,13 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             }
 
             int count = grabbable.SelectingPointsCount;
-            if (count == 0)
+            if (count == 0 && !gesture.IsScaling)
             {
                 EndGesture();
                 return;
             }
 
-            gesture.Tick(count);
+            gesture.Tick(count, Time.deltaTime);
             int hands = gesture.ActiveHands(count);
             bool stray = hands == 1 ? !gesture.MoveGrab : !gesture.TwoHandGrab;
             SetMoving(hands == 1 && zone.CanMove && !stray);
@@ -181,8 +192,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             if (moved && !scaled)
                 zone.ResetScale();
 
-            gesture.End();
-            SnapGrabVolumeHome();
+            DropGesture();
             ApplyFeedback(0);
         }
 
@@ -220,8 +230,6 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         private CubeGestureSettings BuildGestureSettings() =>
             new()
             {
-                ScaleGain = scaleGain,
-                ScaleSmoothSecs = scaleSmoothSecs,
                 MoveRefuseDistance = moveRefuseDistance,
                 MoveDeadZone = moveDeadZone,
                 ResizeRefuseRatio = resizeRefuseRatio,

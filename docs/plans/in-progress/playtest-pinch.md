@@ -1,10 +1,10 @@
 # Playtest — the pinch
 
-**Status:** next · space shaping · updated 2026-12-28 — an edit is charged only when the player lets go,
-and the cube follows the hands without a lag.
+**Status:** now · space shaping · updated 2026-12-28 — an edit is charged only when the player lets go,
+and the cube follows the hands without a lag. Built; the headset pass remains.
 
 **Related:** [plans board](../README.md) · [the cube](../../design/systems/cube.md) §Tuning ·
-[core loop](../../design/core-loop.md) §3 · then: [entropy](../in-progress/playtest-entropy.md)
+[core loop](../../design/core-loop.md) §3 · then: [entropy](playtest-entropy.md)
 
 ## Goal
 

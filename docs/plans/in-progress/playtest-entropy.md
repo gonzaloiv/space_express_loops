@@ -4,7 +4,7 @@
 included, and the whole room carries the warning.
 
 **Related:** [plans board](../README.md) · [core loop](../../design/core-loop.md) §3 · after
-[the pinch](../backlog/playtest-pinch.md) · idea: [when the Wrap runs out](../../ideas/entropy-out.md)
+[the pinch](playtest-pinch.md) · idea: [when the Wrap runs out](../../ideas/entropy-out.md)
 
 ## Goal
 

@@ -116,6 +116,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         public void Place(Vector3 centre, Vector3 size, float value)
         {
             gameObject.SetActive(true);
+            listener.DropGesture();
             ResetScale();
             SetFrame(centre, size);
             SetFalloff(value);

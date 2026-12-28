@@ -3,7 +3,7 @@
 **Status:** next · presentation · updated 2026-12-28 — gesture prompts are larger and close when the
 player acts, never on a timer.
 
-**Related:** [plans board](../README.md) · [the pinch](playtest-pinch.md)
+**Related:** [plans board](../README.md) · [the pinch](../in-progress/playtest-pinch.md)
 
 ## Goal
 

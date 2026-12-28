@@ -146,7 +146,12 @@ solve ([core loop](../core-loop.md) §3), and the job-1 tutorial is exempt.
   (decided 2026-11-15). The zone itself does not change: forgiveness is input only. Tune the collider size and
   `scaleMarginFraction` on `Cube.prefab`.
 - Falloff width (soft-brush blend) — tune in the lab.
-- Scale smoothing — the gesture eases toward its target so the scale, spread and warp move smoothly.
+- **Holding never spends (2026-12-28).** A two-hand scale ends only when the player lets go. While the
+  point between the pinches is off the cube the scale freezes; back on it, it carries on from there.
+- **Follow and release** are three knobs on `Cube.prefab` (`CubeGrabListener`, Scaling). `FarSecs`
+  (0.05) is how fast the cube catches up when far from the hands' scale; `NearSecs` (0.15) steadies it
+  close to them. `ReleaseSecs` (0.1) is how long the pinch must stay open before the edit commits, so a
+  tracking blink does not end it. The scale holds during that delay.
 - Entropy bar — the in-field bar's drain, band marks and last-edit segment; do not reuse the lattice tint.
 - Inner volume fill — follow the hand scale; use the throb only as an accent.
 - Sun radius and mass — scalable by its centre by default; a puzzle can lock it if the bake finds
