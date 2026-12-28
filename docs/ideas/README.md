@@ -1,6 +1,6 @@
 # Ideas — future candidates
 
-**Status:** idea · cross-area · updated 2026-12-01 — candidate ideas, **not plans**. Promote one to the
+**Status:** idea · cross-area · updated 2026-12-28 — candidate ideas, **not plans**. Promote one to the
 [plans board](../plans/README.md) when it is a morning's work.
 
 The detailed notes live beside this file; this is the index.
@@ -25,3 +25,9 @@ The detailed notes live beside this file; this is the index.
 - **[Bend provenance](bend-provenance.md)** — outline the bodies an edit changed and flash the old
   path on release, instead of tinting zones. *Why not now:* the field read is validated; polish for
   after launch.
+- **[One terminal on the left](left-terminal.md)** — Jim, the job and the entropy in one three-part
+  screen, with the field slightly to the right. *Why not now:* after the first store upload, and only
+  once a headset mock-up reads well.
+- **Snapping the scale** — the pinch settles on set values. *Why not now:* test the new
+  [pinch](../plans/backlog/playtest-pinch.md) first; some solutions are narrow (01_05's window is
+  0.015), so coarse steps could make a job unsolvable. A light tick per step is the safer version.

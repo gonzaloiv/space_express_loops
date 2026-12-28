@@ -28,6 +28,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
         public bool NoGrade;
         public bool NoIntro;
         public bool GrowOnly;
+        public bool HalfTurn;
 
         // Scramble bounds, each 0 = off. Low scramble: the solution's |scale - 1| stays at most
         // MaxScaleDelta. High scramble: it is at least MinScaleDelta, and on a movable job the cube

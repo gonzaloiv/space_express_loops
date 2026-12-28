@@ -9,8 +9,21 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - **2 Dec:** [freelance update](in-progress/freelance-update.md) — U0 in and all ten baked at their
   seeds (`90_11`–`90_20`); `90_13` stays a fleet and the gate checks traits apart (chapter 2 with a
   dark 02_05, else chapter 3). The card pairs and the chapter listing remain
+- [Playtest: entropy you cannot miss](in-progress/playtest-entropy.md) — a live cost below zero, and the
+  whole room as the warning
+- [Playtest: job 1's cube in front](in-progress/playtest-job-one.md) — half a turn of the field, same
+  seed
 
 ## Next
+
+From the first playtest with a new headset player (2026-12-28), in this order:
+
+- [Playtest: the pinch](backlog/playtest-pinch.md) — holding never spends entropy; the cube follows the
+  hands without a lag
+- [Playtest: prompts that wait](backlog/playtest-prompts.md) — larger, closed by the player's action, no
+  timer
+
+Then:
 
 - **5 Dec:** timing pass, build, upload
 

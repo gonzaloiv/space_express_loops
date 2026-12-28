@@ -13,6 +13,7 @@ namespace DigitalLove.Game.SpaceShaping.Creator
                 HasSun = true, SunOnChord = false, SunRule = PuzzleSunRule.OutOfZone, MinBlockers = 1,
                 Mechanism = PuzzleMechanism.Curve, Zones = 1, MinRoutes = 1,
                 Translatable = false, NoFail = true, NoGrade = true, NoIntro = true, GrowOnly = true,
+                HalfTurn = true,
             },
             new PuzzleJobContract
             {

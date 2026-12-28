@@ -125,6 +125,8 @@ namespace DigitalLove.Game.SpaceShaping.Creator.EditorTools
                 return null;
             }
 
+            if (job.HalfTurn)
+                PuzzleHalfTurn.Apply(result.Puzzle, result.Solution);
             PuzzleData baked = result.Puzzle;
             baked.id = job.Id;
             // The answer first: on a rebake, SaveVariant copies into the existing asset and destroys
