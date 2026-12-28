@@ -49,8 +49,8 @@ entry; job 7 keeps the welcome and "There is still no office".
 **Episode 3 is *the damage*.** Its clients stay absurd; the sector audit is the frame. The six jobs
 and their clients/cargo live in [jobs](../../design/jobs.md) §Chapter 3.
 
-**Show the theme, never say it (script pass, 2026-12-01).** Jim reports and wants (seat two stays
-open); he never states the greed or the damage — the manual, the wire and a client who notices carry
+**Show the theme, never say it (script pass, 2026-12-01).** Jim reports and wants (you keep your
+job); he never states the greed or the damage — the manual, the wire and a client who notices carry
 it. The manual gives the world rule and the fine print, never the solution. Keep: the manual as a
 second voice, *"The field remembers every wrap"*, the damage in the bodies, the absurd client names,
 the unresolved reading, the deadpan receipt template, and *"I'm Jim"* as the one contraction.

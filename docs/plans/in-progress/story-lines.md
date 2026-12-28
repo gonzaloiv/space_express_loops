@@ -1,6 +1,6 @@
 # Story lines — a quicker script
 
-**Status:** now · narrative · updated 2026-12-28 — cut 15 of Jim's lines, rewrite 28, and shorten the wait after
+**Status:** now · narrative · updated 2026-12-28 — cut 16 of Jim's lines, rewrite 28, and shorten the wait after
 each one. Pause, clip renames and docs in; the sheet pull, clip regeneration and headset pass remain.
 
 **Related:** [plans board](../README.md) · [lore](../../design/world/lore.md) ·
@@ -9,7 +9,7 @@ go in the same sheet)
 
 ## Goal
 
-Same voice, less waiting. The player waits through every receipt: 225 s over the story today, about 162 s
+Same voice, less waiting. The player waits through every receipt: 225 s over the story today, about 158 s
 after this. Chapter 2 also starts faster; chapter 3 only a little (see the openers below).
 
 ## Rules for every line
@@ -18,14 +18,15 @@ after this. Chapter 2 also starts faster; chapter 3 only a little (see the opene
 - Do not say what the player just saw.
 - Two lines per receipt. Only jobs 1, 7 and the last one get more.
 - One plant and one payoff per running joke: "the whole plan" is planted in job 1 and paid in 3-6
-  (`level_03_06_complete_03`, unchanged: "Seat two stays open. That is the whole plan.").
+  (`level_03_06_complete_03`: "You still have a job. That is the whole plan.").
+- Jim never says "seat two". The term needs explaining; the idea (Jim keeps you employed) does not.
 - An intro never explains the mechanic. 2-1 loses its line about the star: its manual teaches the job.
 - A line that is in neither list below stays exactly as it is.
 - "I'm Jim" stays the only contraction; British spelling.
 
 ## The lines
 
-**Cut:** `level_01_01_complete_03`, `level_01_02_complete_01_win`, `level_01_03_init_03`, `level_01_03_complete_03_win`, `level_01_04_complete_03`, `level_01_05_complete_02`, `level_01_06_complete_03`, `level_01_07_init_03_laughing`, `level_01_07_complete_04`, `chapter_02_init_03_confused`, `level_02_04_complete_02`, `level_02_07_init_01_surprised`, `level_02_09_init_02`, `level_03_01_complete_02`, `level_03_04_complete_01_win`.
+**Cut:** `level_01_01_complete_03`, `level_01_01_complete_05`, `level_01_02_complete_01_win`, `level_01_03_init_03`, `level_01_03_complete_03_win`, `level_01_04_complete_03`, `level_01_05_complete_02`, `level_01_06_complete_03`, `level_01_07_init_03_laughing`, `level_01_07_complete_04`, `chapter_02_init_03_confused`, `level_02_04_complete_02`, `level_02_07_init_01_surprised`, `level_02_09_init_02`, `level_03_01_complete_02`, `level_03_04_complete_01_win`.
 
 **Rewritten or moved.** Numbers stay consecutive, so a line after a cut takes the free slot. Two keys are both cut
 and reused by a rename (`level_01_02_complete_01_win`, `level_01_07_complete_04`): delete the cut rows first, then
@@ -36,8 +37,7 @@ rename. The rename chains checked against `Levels` do not collide once cuts are 
 | Key today | New key | Text today | New text |
 |---|---|---|---|
 | `level_01_01_complete_04_win` | `level_01_01_complete_03_win` | Fuel for the launch. After that, the field flies it. That is the whole business plan. | Fuel for the launch. The field does the rest. That is the whole business plan. |
-| `level_01_01_complete_05` | `level_01_01_complete_04` | That was seat two's first job. Seat two has not had many. | You are seat two. It has been empty for a while. |
-| `level_01_01_complete_06_win` | `level_01_01_complete_05_win` | Launch your next job from the map. | unchanged |
+| `level_01_01_complete_06_win` | `level_01_01_complete_04_win` | Launch your next job from the map. | unchanged |
 | `level_01_02_complete_02` | `level_01_02_complete_01_win` | The Keepers say it is the right colour. | The Keepers say the bulb is the right colour. |
 | `level_01_02_complete_03` | `level_01_02_complete_02` | The star did the work. The ledger is happy. | unchanged |
 | `level_01_02_fail_annoyed` | keeps its key | The bulb is in a solar orbit now. Mark it delivered to the general vicinity. | The bulb is in solar orbit. Mark it delivered, roughly. |
@@ -69,6 +69,7 @@ rename. The rename chains checked against `Levels` do not collide once cuts are 
 | `level_03_04_complete_02_confused` | `level_03_04_complete_01_confused` | We used a broken planet to make a delivery. That is either clever or evidence. | unchanged |
 | `level_03_05_init_01` | keeps its key | The last two customers again. They kept half the gift from last time. | The last two customers again. Half their gift broke. |
 | `level_03_06_init_02` | keeps its key | Three ships, one origin. Every broken body in the sector is between us and them. | Every broken planet in the sector is between us and them. |
+| `level_03_06_complete_03` | keeps its key | Seat two stays open. That is the whole plan. | You still have a job. That is the whole plan. |
 | `freelance_complete_02` | keeps its key | Delivered. No audit, no receipt. I could get used to this. | Delivered. No receipt. I could get used to this. |
 | `freelance_complete_05` | keeps its key | Same safe limit. Less paperwork. Nobody tell the auditor. | Same safe limit. Less paperwork. Tell nobody. |
 | `freelance_complete_06` | keeps its key | The firm survives another day. That is the whole plan now. | The firm survives another day. Nobody make a speech. |
@@ -100,9 +101,9 @@ wire misses it; accepted. In the `Global` tab:
 - The saving is smaller than "0.5 s per line". The reading time is `max(minEntrySecs, baseSecs + 0.06 × chars)`
   with `minEntrySecs = 2` (`LocalizedTTSVoice.cs:16`, `Game.unity` line 9751). So a line of 16 characters
   or fewer saves nothing, one of 17 to 25 saves part of it, and a longer line saves 0.5 s only while its reading time still runs after the speech. The receipts go
-  from 59 lines to 49: 225 s today (real clip lengths), 184 s with the new lines, 162 s with the pause too. The
+  from 59 lines to 48: 225 s today (real clip lengths), about 180 s with the new lines, 158 s with the pause too. The
   new clips are estimated at 15 letters a second; time one receipt before and after to confirm it.
-- If 0.5 sounds rushed, use 0.75 (receipts: 173 s). One value for every line: a pause per line type needs new code.
+- If 0.5 sounds rushed, use 0.75 (receipts: about 169 s). One value for every line: a pause per line type needs new code.
 - Exit: heard in Play mode on one receipt, one fail and one intro; the jokes still get a beat; the receipt's total time is
   logged before and after.
 
@@ -124,7 +125,6 @@ wire misses it; accepted. In the `Global` tab:
 
 ```
 level_01_01_complete_03_win
-level_01_01_complete_04
 level_01_02_complete_01_win
 level_01_02_fail_annoyed
 level_01_02_init_02_annoyed
@@ -147,6 +147,7 @@ level_03_03_fail_annoyed
 level_03_03_init_02_confused
 level_03_05_init_01
 level_03_06_init_02
+level_03_06_complete_03
 freelance_complete_02
 freelance_complete_05
 freelance_complete_06
@@ -159,7 +160,7 @@ freelance_complete_06
 
 ### U4 — the docs
 
-- [Lore](../../design/world/lore.md) §Jim: job 1 now says seat two has been empty for a while.
+- [Lore](../../design/world/lore.md) §Jim: Jim wants to keep you employed; no line says "seat two".
 - [Story arc](../../solutions/narrative/story-arc.md) §Evidence: the renamed clips.
 - [Board](../README.md), open tails: drop the checks for `level_01_03_init_03`, job 1's six lines and
   2-1's edge-sun name; point 2-7's kept line at `init_01` (was `init_02`).
@@ -167,7 +168,7 @@ freelance_complete_06
 
 ## Manual check (headset)
 
-1. Job 1's receipt: five lines, and it is clear that seat two is you.
+1. Job 1's receipt: four lines, ending on "Launch your next job from the map".
 2. Two receipts in a row: no long silence between lines, and the jokes still land.
 3. Chapter 2's and 3's first jobs: Jim finishes before you are deep in the puzzle (about 14 s and 22 s).
 4. 2-1 without the line about the star: the job is still understood.

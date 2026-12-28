@@ -103,7 +103,7 @@ One line each: what is left and where it lands.
   spends; 03_04's narrow window (0.060) plays fair; the capstone's three ships land and the frame
   rate holds; the ending plays once after chapter 3; time each job (~3 min).
 - **Script, stake and late tally on the headset** (plans closed 2026-12-01, [lessons](../lessons.md)):
-  play 01_01 → 03_06: seat two's three lines land before each closing line, nothing repeats;
+  play 01_01 → 03_06: Jim's last line ("You still have a job") lands, nothing repeats;
   job 3's manual marks the stars;
   the exit prompt wraps to two lines inside its frame with the leader from its bottom edge; a budget
   fail before a first solve shows `LATE n` on the chapter line, a failed replay does not. Then decide

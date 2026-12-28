@@ -821,7 +821,6 @@ MonoBehaviour:
   tableName: Levels
   keys:
   - level_01_01_complete_03_win
-  - level_01_01_complete_04
   - level_01_02_complete_01_win
   - level_01_02_fail_annoyed
   - level_01_02_init_02_annoyed
@@ -844,6 +843,7 @@ MonoBehaviour:
   - level_03_03_init_02_confused
   - level_03_05_init_01
   - level_03_06_init_02
+  - level_03_06_complete_03
   - freelance_complete_02
   - freelance_complete_05
   - freelance_complete_06

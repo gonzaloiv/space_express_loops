@@ -51,10 +51,9 @@ would say, not narration.
   field from the contract card) and relays the receipt or the silence at the end. He is the only voice in the run.
 - **Two consoles, two kitchens.** Jim works from his kitchen, you from yours; the company is two people
   who have never shared a room.
-- **Jim wants seat two to stay open.** His one want, said once per act: job 1 tells the player they
-  are seat two and it has been empty for a while, chapter 1 closes on keeping the lights on, and the
-  run's last line is *"Seat two stays open. That is the whole plan."* It is fragile, not lonely: Jim
-  is seat one.
+- **Jim wants to keep you employed.** His one want: chapter 1 closes on keeping the lights on, and the
+  run's last line is *"You still have a job. That is the whole plan."* It is fragile, not lonely. He
+  never says "seat two"; that name lives only on the console's boot card.
 
 ## The tech: spacetime wrapping
 
