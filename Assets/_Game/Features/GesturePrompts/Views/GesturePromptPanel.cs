@@ -198,12 +198,15 @@ namespace DigitalLove.Game.GesturePrompts
         private void FitFrame()
         {
             bool hasArt = HasArt;
+            // Read both before resizing: a panel first used without art must still keep its full size.
+            Vector3 homePosition = FrameHomePosition;
+            Vector2 homeSize = FrameHomeSize;
             Vector3 drop = Vector3.down * (captionOverflow * 0.5f);
             caption.rectTransform.localPosition = CaptionHomePosition + drop;
 
             Transform frameTransform = terminalFrame.transform;
-            frameTransform.localPosition = (hasArt ? FrameHomePosition : captionOnlyFramePosition) + drop;
-            Vector2 size = hasArt ? FrameHomeSize : captionOnlyFrameSize;
+            frameTransform.localPosition = (hasArt ? homePosition : captionOnlyFramePosition) + drop;
+            Vector2 size = hasArt ? homeSize : captionOnlyFrameSize;
             size.y += captionOverflow / frameTransform.localScale.y;
             terminalFrame.size = size;
         }

@@ -30,8 +30,8 @@ namespace DigitalLove.Game.GesturePrompts
         [SerializeField] private Vector3 moveOffset = new(-0.14f, 0.14f, 0f);
         [SerializeField] private Vector3 enterOffset = new(0.14f, 0.14f, 0f);
         [SerializeField] private Vector3 exitOffset = new(0f, 0.25f, 0f);
-        [SerializeField] private Vector3 spendOffset = new(-0.16f, 0.14f, 0f);
-        [SerializeField] private Vector3 starsOffset = new(-0.16f, 0.02f, 0f);
+        [SerializeField] private Vector3 spendOffset = new(0f, 0.14f, 0f);
+        [SerializeField] private Vector3 starsOffset = new(0f, 0.14f, 0f);
         [SerializeField] private Vector3 goalOffset = new(0f, 0.16f, 0f);
 
         [Inject] private MemoryDataClient memoryDataClient;
@@ -42,8 +42,8 @@ namespace DigitalLove.Game.GesturePrompts
 
         public bool SpendShown => lesson.SpendShown;
 
-        // The middle of the entropy post on the grid's meter edge, where Spend and Stars point and sit.
-        private Vector3 MeterPost =>
+        // The middle of the entropy bar, which Spend and Stars sit above and point at.
+        private Vector3 MeterBar =>
             shapingView.transform.TransformPoint(
                 shapingView.FieldCentre + FieldFrame.OnMeterEdge(shapingView.FieldHalf, 0f, 0f));
 
@@ -159,9 +159,9 @@ namespace DigitalLove.Game.GesturePrompts
                 case GestureKind.Exit:
                     return shapingView.CubePosition + FieldOffset(exitOffset);
                 case GestureKind.Spend:
-                    return MeterPost + FieldOffset(spendOffset);
+                    return MeterBar + FieldOffset(spendOffset);
                 case GestureKind.Stars:
-                    return MeterPost + FieldOffset(starsOffset);
+                    return MeterBar + FieldOffset(starsOffset);
                 case GestureKind.Goal:
                     return shapingView.DestinationPosition + FieldOffset(goalOffset);
                 default:
@@ -169,7 +169,7 @@ namespace DigitalLove.Game.GesturePrompts
             }
         }
 
-        // Spend and Stars stand upright beside the meter post (perpendicular to the floor), turned with
+        // Spend and Stars stand upright above the entropy bar (perpendicular to the floor), turned with
         // the field so they face the seat however the field is yawed.
         private Quaternion? Facing(GestureKind kind)
         {
@@ -194,7 +194,7 @@ namespace DigitalLove.Game.GesturePrompts
                     return mapView.SelectionCubePosition;
                 case GestureKind.Spend:
                 case GestureKind.Stars:
-                    return MeterPost;
+                    return MeterBar;
                 case GestureKind.Goal:
                     return shapingView.DestinationPosition;
                 default:
