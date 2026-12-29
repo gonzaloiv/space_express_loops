@@ -820,27 +820,7 @@ MonoBehaviour:
   downloader: {fileID: 674238885}
   tableName: Levels
   keys:
-  - level_01_01_complete_03_win
-  - level_01_02_complete_01_win
-  - level_01_02_fail_annoyed
-  - level_01_02_init_02_annoyed
-  - level_01_06_complete_02
-  - level_01_07_complete_04
-  - level_02_04_complete_01_win
-  - level_02_04_fail_annoyed
-  - level_02_06_complete_02
-  - level_02_07_complete_02_confused
-  - level_02_08_complete_02
-  - level_02_09_init_01_surprised
-  - chapter_03_init_03_confused
-  - chapter_03_init_04_annoyed
-  - level_03_03_fail_annoyed
-  - level_03_05_init_01
-  - level_03_06_init_02
-  - level_03_06_complete_03
-  - freelance_complete_02
-  - freelance_complete_05
-  - freelance_complete_06
+  - level_01_05_complete_02
   containsFilter: 
   doesNotContainFilter:
   - manual

@@ -29,5 +29,5 @@ The detailed notes live beside this file; this is the index.
   screen, with the field slightly to the right. *Why not now:* after the first store upload, and only
   once a headset mock-up reads well.
 - **Snapping the scale** — the pinch settles on set values. *Why not now:* test the new
-  [pinch](../plans/in-progress/playtest-pinch.md) first; some solutions are narrow (01_05's window is
+  [pinch](../design/systems/cube.md#tuning) first; some solutions are narrow (01_05's window is
   0.015), so coarse steps could make a job unsolvable. A light tick per step is the safer version.

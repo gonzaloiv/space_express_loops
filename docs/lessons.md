@@ -4,6 +4,29 @@ Short post-mortems, written when a plan closes (rule in [AGENTS.md](../AGENTS.md
 morning). Newest first. Each entry: what worked, what surprised us, the rule for next time. One idea per
 bullet; the code and tests are the record of what was built.
 
+## 2026-12-29 — Story lines: a quicker script
+
+- **Worked:** reading the card, the bulletin, the wire and Jim in the order the player meets them. The repeats only
+  show up in sequence, not line by line; eight intro lines went without recording anything new.
+- **Surprised:** cutting a spoiler from Jim's opener left the same spoiler in the console bulletin. Check a reveal in
+  every text channel.
+- **Surprised:** the downloader reads the pulled table and never replaces an existing clip, so downloading before the
+  pull silently recorded the old line.
+- **Next time:** sheet, pull, delete the old clip, download, in that order; then check that every spoken key has
+  exactly one clip.
+
+## 2026-12-29 — First-time player playtest: pinch, prompts, entropy and job 1
+
+- **Worked:** letting the player's action close a prompt instead of a timer. In a headset people look around first,
+  so any fixed time is too short for someone.
+- **Worked:** charging an edit only on release, with its cost shown live, below zero included. Probing stays free and
+  the fail stays reachable.
+- **Surprised:** the first pinch fix felt worse than the original. The easing we removed as lag was also hiding the
+  hands' tremble; fast far away and steady up close gave both.
+- **Surprised:** a hand that loses tracking looks the same as a hand letting go. Only fingers seen open are a release.
+- **Next time:** try a feel change on the headset before building the next plan on top of it, and tune following and
+  releasing as separate knobs.
+
 ## 2026-12-04 — Freelance track, launch ten, contract voice and the early board
 
 - **Worked:** gating each contract on traits read from its baked job (`BoardGate`). Opening the board

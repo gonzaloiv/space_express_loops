@@ -3,7 +3,7 @@
 **Status:** idea · presentation · updated 2026-12-28 — Jim, the job and the entropy in one three-part
 screen on the left, with the field slightly to the right.
 
-**Related:** [ideas](README.md) · [entropy plan](../plans/in-progress/playtest-entropy.md) ·
+**Related:** [ideas](README.md) · [core loop](../design/core-loop.md) §3 ·
 [lessons](../lessons.md) (2026-11-10, the panel bank)
 
 ## Why

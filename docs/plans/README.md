@@ -6,18 +6,7 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Now
 
-- [Playtest: the pinch](in-progress/playtest-pinch.md) — holding never spends entropy; the cube follows the
-  hands without a lag
-- [Playtest: prompts that wait](in-progress/playtest-prompts.md) — larger, closed by the player's action, no
-  timer
-- [Playtest: entropy you cannot miss](in-progress/playtest-entropy.md) — a live cost below zero, and the
-  whole room as the warning
-- [Playtest: job 1's cube in front](in-progress/playtest-job-one.md) — half a turn of the field, same
-  seed
-- [Playtest: the pinch prompt in three steps](in-progress/playtest-pinch-steps.md) — pinch, hold until the path
-  is right, let go
-- [Story lines: a quicker script](in-progress/story-lines.md) — fewer and shorter lines from Jim, and a
-  shorter pause after each; both passes are in; only the headset pass remains
+Nothing in progress; the headset checks are in [open tails](#open-tails).
 
 ## Next
 
@@ -83,7 +72,22 @@ One line each: what is left and where it lands.
   broken planet; both bodies read through the map's grey fade; grey reads as an ordinary planet (tune
   the one-in-three share); a pooled anchor, repulsor or grey body looks right in the next job; the
   frame rate holds on 03_06.
-- **Job 1 on the headset:** rebaked 2026-12-28 (seed 141, half a turn) and never read on the headset.
+- **Story lines on the headset** (plan closed 2026-12-29, [note](CLOSED.md)): solving 1-1 goes from Jim straight to the
+  map; 1-2's bulletin plays once; in 1-3, 1-6, 2-1, 2-5, 2-6, 3-1, 3-2 and 3-3 Jim's first line makes sense after the
+  card; every subtitle matches its clip; two receipts in a row do not feel rushed; 2-1 is understood without the star
+  line; the wire's museum line fits after 3-2.
+- **Job 1 on the headset** (plan closed 2026-12-29, [note](CLOSED.md)): the cube is in front of the sun and both hands
+  reach it; the opening flight crashes into a planet you can see; the goal line matches its planet's colour; the ship's
+  line, cube and prompts do not cover each other.
+- **The pinch on the headset** (plan closed 2026-12-29, [note](CLOSED.md)): a hand lost while pinched launches nothing;
+  a 20 s hold never releases; ten releases each commit promptly; 01_05 does not tremble; leaving a job mid-pinch charges
+  nothing; entering a job from the map still feels right.
+- **Prompts on the headset** (two plans closed 2026-12-29, [note](CLOSED.md)): on a fresh save the Enter prompt waits
+  30 s; job 1 goes pinch, keep pinching, let go, without flicker at the edge; an early release asks to pinch again; Stars
+  then Spend; no overlap in the first movable job; none remain on the map; both new captions fit their frame.
+- **Entropy on the headset** (plan closed 2026-12-29, [note](CLOSED.md)): bar and room drain together and recover when
+  the hands return; the segment below the post is obvious and clear of the labels and floor; a miss past zero restarts,
+  an arrival past zero solves; job 1 shows no strain; the map and a retry start neutral; the darkest room is comfortable.
 - **Chapter 2 headset pass** (plans closed 2026-11-27 and 2026-11-30, [lessons](../lessons.md)):
   02_07 (seed 86) solves by a bend, time it; 02_09 (seed 183) reads as a bend, not a Clear; their
   suns at the band's edge read beside the system (else prefer the middle band in
@@ -112,8 +116,6 @@ One line each: what is left and where it lands.
   the regenerated clips play.
 - **Chapter 2 manual entries:** 02_03's ("Two ships, one budget…") still introduces fleets, which
   02_01 now does. (02_05's was rewritten by [dark systems](../solutions/bake/dark-systems.md).)
-- **Jim's repeats (optional):** cut intro lines that say what the card shows; each cut deletes a
-  clip and its downloader key. Keep 2-7's `init_01` (which ship carries what).
 
 ## Conventions
 

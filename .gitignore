@@ -91,3 +91,4 @@ Assets/Screenshots
 # Google Sheets localization service: holds OAuth credentials, keep local
 Assets/Editor/Google Sheets Service.asset
 Assets/Editor/Google Sheets Service.asset.meta
+Assets/Oculus/Voice/Resources
