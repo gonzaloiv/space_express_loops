@@ -21,7 +21,7 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         public void SetUp()
         {
             gesture = new CubeScaleGesture(new CubeScaleSettings
-                { Gain = 1f, FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = Release });
+                { Travel = Start, FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = Release });
             fromGrab = true;
             gesture.Begin(1f);
             Hold(Start, Frame);
@@ -165,6 +165,26 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
             Hold(Start * 1.5f, 0.25f);
 
             Assert.AreEqual(1.5f, gesture.Scale, SteadyGap);
+        }
+
+        [TestCase(0.05f)]
+        [TestCase(0.3f)]
+        public void TheSameHandTravel_ChangesTheScaleTheSame_FromAnyGap(float gap)
+        {
+            gesture.Begin(1f);
+            Hold(gap, Frame);
+
+            Hold(gap + Start * 0.5f, 2f);
+
+            Assert.AreEqual(1.5f, gesture.Scale, 0.001f);
+        }
+
+        [Test]
+        public void ClosingTheHands_ShrinksByTheSameTravel()
+        {
+            Hold(Start * 0.75f, 2f);
+
+            Assert.AreEqual(0.75f, gesture.Scale, 0.001f);
         }
 
         [Test]

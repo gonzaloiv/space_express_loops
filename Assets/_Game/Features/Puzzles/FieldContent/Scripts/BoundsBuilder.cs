@@ -11,6 +11,9 @@ namespace DigitalLove.Game.SpaceShaping
         public Vector3 Centre => bounds.center;
         public float Extent => Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z)) * 0.5f;
 
+        // Half the height: how far the top is above the centre.
+        public float Top => bounds.extents.y;
+
         public void AddPoint(Vector3 point)
         {
             if (!any)

@@ -42,8 +42,10 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             return Vector3.Distance(grabbable.GrabPoints[0].position, grabbable.GrabPoints[1].position);
         }
 
-        public static float ScaleTarget(float startScale, float ratio, float gain, float min, float max) =>
-            Mathf.Clamp(startScale * Mathf.Pow(ratio, gain), min, max);
+        // By how far the hands moved, not by the ratio of their gaps: a ratio turns coarse when the
+        // hands start close together, which a small cube forces.
+        public static float ScaleTarget(float startScale, float moved, float travel, float min, float max) =>
+            Mathf.Clamp(startScale + moved / travel, min, max);
 
         public static float ResizeFactor(float ratio, float gain, float maxGrow) =>
             Mathf.Clamp(Mathf.Pow(ratio, gain), 1f, maxGrow);

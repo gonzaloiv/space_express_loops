@@ -83,7 +83,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             }
 
             float target = CubeGesture.ScaleTarget(
-                startScale, distance / startDistance, settings.Gain, min, max);
+                startScale, distance - startDistance, settings.Travel, min, max);
             float secs = FollowSecs(Mathf.Abs(target - Scale));
             Scale = Mathf.Lerp(Scale, target, 1f - Mathf.Exp(-deltaSecs / Mathf.Max(secs, 0.001f)));
         }
@@ -113,7 +113,8 @@ namespace DigitalLove.Game.SpaceShaping.Cube
     [Serializable]
     public struct CubeScaleSettings
     {
-        public float Gain;
+        [Tooltip("How far the hands move apart, in metres, to add 1 to the scale: higher is finer. The same for every cube size.")]
+        [Min(0.01f)] public float Travel;
         [Tooltip("Follow time while the cube is far from the hands' scale: lower catches up faster.")]
         [Min(0.001f)] public float FarSecs;
         [Tooltip("Follow time close to the hands' scale: higher is steadier.")]

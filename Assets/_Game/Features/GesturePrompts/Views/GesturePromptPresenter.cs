@@ -45,7 +45,8 @@ namespace DigitalLove.Game.GesturePrompts
         // The middle of the entropy bar, which Spend and Stars sit above and point at.
         private Vector3 MeterBar =>
             shapingView.transform.TransformPoint(
-                shapingView.FieldCentre + FieldFrame.OnMeterEdge(shapingView.FieldHalf, 0f, 0f));
+                shapingView.FieldCentre
+                + FieldFrame.OnMeterBar(shapingView.FieldHalf, shapingView.MeterHeight, 0f, 0f));
 
         public void Show(GestureKind kind)
         {

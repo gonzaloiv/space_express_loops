@@ -45,7 +45,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
         [Header("Scale")]
         [SerializeField] private CubeScaleSettings scaling = new()
-            { Gain = 0.9f, FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = 0.15f };
+            { Travel = 0.1875f, FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = 0.15f };
         [SerializeField] private float moveRefuseDistance = 0.02f;
         [Tooltip("How far a one-hand pinch travels before the cube starts to follow it.")]
         [SerializeField, Min(0f)] private float moveDeadZone = 0.015f;
