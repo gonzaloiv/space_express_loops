@@ -122,6 +122,21 @@ namespace DigitalLove.Game.Persistence.Tests
         }
 
         [Test]
+        public void DueBulletin_WaitsForTheFirstJobAfterATutorial()
+        {
+            PuzzleData tutorial = fixtures.Puzzle("01_01");
+            tutorial.goalLineKey = "goal";
+            LevelSelector selector = fixtures.Selector(tutorial, fixtures.Puzzle("01_02"));
+            PlayerData playerData = new();
+
+            fixtures.AddComplete(playerData, "01_01", 1);
+            Assert.IsNull(RunProgressCookies.DueBulletinChapter(selector, playerData));
+
+            fixtures.AddComplete(playerData, "01_02", 1);
+            Assert.AreEqual("01", RunProgressCookies.DueBulletinChapter(selector, playerData));
+        }
+
+        [Test]
         public void SeeCoverage_IsNewOnlyWhenTheCountGrows()
         {
             PlayerData playerData = new();

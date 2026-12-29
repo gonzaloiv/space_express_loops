@@ -88,8 +88,9 @@ namespace DigitalLove.Game.Flow
         private bool TryPlayConsole(PlayerData playerData, RunProgress progress) =>
             TryPlayBulletin(playerData, progress) || TryPlayBoardBulletin(playerData, progress);
 
-        // Once a chapter's first job is solved, the console types the episode's bulletin (the world the
-        // player now works in) before the map comes back. Once per chapter; none authored, none played.
+        // Once a chapter's first real job is solved (a tutorial does not count), the console types the
+        // episode's bulletin (the world the player now works in) before the map comes back. Once per
+        // chapter; none authored, none played.
         private bool TryPlayBulletin(PlayerData playerData, RunProgress progress)
         {
             string chapter = RunProgressCookies.DueBulletinChapter(levelSelector, playerData);

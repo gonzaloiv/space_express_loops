@@ -1,6 +1,7 @@
 # Freelance — the first update's ten
 
-**Status:** now · space shaping · updated 2026-12-02 — U0 in (the dark pair and the two body briefs are
+**Status:** next · space shaping · updated 2026-12-29 — paused: baked; waiting on the ten card texts
+(U1), then list (U2) and playtest (U3). U0 in (the dark pair and the two body briefs are
 on their rows) and all ten are baked (`d9a31f79`): `90_11` 200, `90_12` 86, `90_13` 98, `90_14` 65,
 `90_15` 0, `90_16` 96, `90_17` 145, `90_18` 197, `90_19` 17, `90_20` 47. U1's card pairs and the
 chapter listing remain. `90_13` stays a fleet; the gate checks each trait apart, so it opens after

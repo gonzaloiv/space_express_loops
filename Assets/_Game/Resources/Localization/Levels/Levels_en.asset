@@ -42,10 +42,6 @@ MonoBehaviour:
     m_Localized: Shrink a world to widen the door. Stars are the entropy left.
     m_Metadata:
       m_Items: []
-  - m_Id: 72150890864889863
-    m_Localized: Strait & Narrow are moving a school bus.
-    m_Metadata:
-      m_Items: []
   - m_Id: 72150890864889864
     m_Localized: Madame Fink's Discount Gravity
     m_Metadata:
@@ -84,10 +80,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 72150890864889874
     m_Localized: The field is free. The Wrap is not. Use existing gravity before someone privatizes it.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889875
-    m_Localized: Nobody & Co. prepaid this funeral in 2038.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889876
@@ -328,10 +320,6 @@ MonoBehaviour:
     m_Localized: It means fuel is eight hundred credits a litre, and the sun is free.
     m_Metadata:
       m_Items: []
-  - m_Id: 72150890864889896
-    m_Localized: The school closed last year. The bus is all that is left.
-    m_Metadata:
-      m_Items: []
   - m_Id: 72150890864889897
     m_Localized: The bus is through.
     m_Metadata:
@@ -350,10 +338,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 72150890864889903
     m_Localized: Nobody pays for that these days. Make it count.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889904
-    m_Localized: The family stopped answering. The contract did not.
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889905
@@ -392,22 +376,6 @@ MonoBehaviour:
     m_Localized: One of them got lost.
     m_Metadata:
       m_Items: []
-  - m_Id: 72150890864889915
-    m_Localized: Slightly Used Stars is back.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889916
-    m_Localized: They want both cores today. They also want a discount.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889917
-    m_Localized: Two halves of a gift. One address.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889918
-    m_Localized: They are our last two customers. Let us keep it that way.
-    m_Metadata:
-      m_Items: []
   - m_Id: 72150890864889919
     m_Localized: The orchestra is in two ships. The animal is in the third.
     m_Metadata:
@@ -433,23 +401,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889924
-    m_Localized: '> FUEL IS CAPPED. EVERY DELIVERY IS A COST.'
+    m_Localized: '> FUEL IS CAPPED. EVERY DELIVERY COSTS.'
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889925
-    m_Localized: '> ONE FIRM FOUND ANOTHER WAY TO SPEND. THE FIELD IS STARTING TO SHOW IT.'
+    m_Localized: '> ONE FIRM BENDS SPACE INSTEAD.'
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889926
-    m_Localized: '> THE WRAP WORKS. NOBODY ASKS HOW.'
+    m_Localized: '> THE WRAP WORKS.'
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889927
-    m_Localized: '> ONE SAFE LIMIT NOW CARRIES MORE SHIPS.'
+    m_Localized: '> MORE SHIPS. SAME LIMIT.'
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889928
-    m_Localized: '> THE BROCHURES CALL IT GREEN. THE FIELD DOES NOT.'
+    m_Localized: '> THEY CALL IT GREEN. THE FIELD DOES NOT.'
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164260
@@ -462,14 +430,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 7610346164262
     m_Localized: One dinner is late. The other is getting cold.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7610346164263
-    m_Localized: Two dinners. One kitchen.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7610346164264
-    m_Localized: The client wants both hot. Through different doors.
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164265
@@ -633,11 +593,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524230
-    m_Localized: '> SOME BODIES NO LONGER MOVE. SOME PUSH BACK.'
+    m_Localized: '> SOME PLANETS NO LONGER MOVE.'
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524231
-    m_Localized: '> NOBODY HAS SAID WHY. NOBODY HAS ASKED.'
+    m_Localized: '> NOBODY HAS SAID WHY.'
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524232
@@ -650,14 +610,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6176721209524234
     m_Localized: An anchored body does not answer the Wrap. The audit is not your concern.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524235
-    m_Localized: The Museum of Small Disasters wants a cracked marble. Carefully.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524236
-    m_Localized: One planet on the way does not move anymore. It used to.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524237
@@ -678,14 +630,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6176721209524242
     m_Localized: Only one body here is fused. The others are decoys; the limit is not.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524243
-    m_Localized: Two brothers. One inheritance. Neither wants it.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524244
-    m_Localized: We deliver to the door. Not to a brother.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524245
@@ -710,14 +654,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6176721209524250
     m_Localized: A repulsor pushes, not pulls. All pushes are billed.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524251
-    m_Localized: The Quiet Hours Union ordered a night shift. Delivered by morning, ideally.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524252
-    m_Localized: Something out there pushes ships away now. Not my department.
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524253
@@ -913,11 +849,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6237766825410580
-    m_Localized: '> NEW BOARD: OPEN CONTRACTS.'
+    m_Localized: '> NEW BOARD. OPEN CONTRACTS.'
     m_Metadata:
       m_Items: []
   - m_Id: 6237766825410581
-    m_Localized: '> NEW JOBS. NO BRIEFING. SAME SAFE LIMIT.'
+    m_Localized: '> NO BRIEFING. SAME LIMIT.'
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164230
@@ -970,6 +906,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 6237766825410587
     m_Localized: The firm survives another day. Nobody make a speech.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16705978275385344
+    m_Localized: The family stopped answering. The contract did not.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16705978321522688
+    m_Localized: The client wants both hot. Through different doors.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16705978321522689
+    m_Localized: They want both cores today. They also want a discount.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16705978321522690
+    m_Localized: They are our last two customers. Let us keep it that way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16705978321522691
+    m_Localized: One planet on the way does not move anymore. It used to.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16705978321522692
+    m_Localized: We deliver to the door. Not to a brother.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16705978321522693
+    m_Localized: Something out there pushes ships away now. Not my department.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16709298327048192
+    m_Localized: The school closed last year. The bus is all that is left.
     m_Metadata:
       m_Items: []
   references:

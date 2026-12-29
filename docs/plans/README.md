@@ -6,9 +6,6 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 
 ## Now
 
-- **2 Dec:** [freelance update](in-progress/freelance-update.md) — U0 in and all ten baked at their
-  seeds (`90_11`–`90_20`); `90_13` stays a fleet and the gate checks traits apart (chapter 2 with a
-  dark 02_05, else chapter 3). The card pairs and the chapter listing remain
 - [Playtest: the pinch](in-progress/playtest-pinch.md) — holding never spends entropy; the cube follows the
   hands without a lag
 - [Playtest: prompts that wait](in-progress/playtest-prompts.md) — larger, closed by the player's action, no
@@ -20,11 +17,13 @@ and schedule in [release](../design/release.md). Post-mortems in [lessons](../le
 - [Playtest: the pinch prompt in three steps](in-progress/playtest-pinch-steps.md) — pinch, hold until the path
   is right, let go
 - [Story lines: a quicker script](in-progress/story-lines.md) — fewer and shorter lines from Jim, and a
-  shorter pause after each; the sheet pull, regenerated clips and headset pass remain
+  shorter pause after each; both passes are in; only the headset pass remains
 
 ## Next
 
 - **5 Dec:** timing pass, build, upload
+- **1.1, free:** [freelance update](backlog/freelance-update.md) — paused; `90_11`–`90_20` are baked and
+  wait on their ten card texts, then list and playtest
 
 ## Later
 

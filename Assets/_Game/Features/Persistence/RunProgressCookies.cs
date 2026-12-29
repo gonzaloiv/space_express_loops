@@ -79,16 +79,17 @@ namespace DigitalLove.Game.Persistence
             return isNew && solved > 0;
         }
 
-        // The chapter whose bulletin is due: its first job is solved and the bulletin has not played.
-        // The episode's frame arrives once the player has done its first job. Null when none is due.
+        // The chapter whose bulletin is due: its first real job is solved and the bulletin has not played.
+        // A tutorial job (one with a goal line) does not count, so its solve goes straight to the map.
+        // Null when none is due.
         public static string DueBulletinChapter(LevelSelector selector, PlayerData playerData)
         {
             List<LevelCompleteCookie> cookies = playerData.GetLevelCompleteCookies();
             string previous = null;
             for (int i = 0; i < selector.TotalLevelsCount; i++)
             {
-                LevelData level = selector.GetLevelByGlobalIndex<LevelData>(i);
-                if (level == null || string.IsNullOrEmpty(level.id))
+                PuzzleData level = selector.GetLevelByGlobalIndex<PuzzleData>(i);
+                if (level == null || string.IsNullOrEmpty(level.id) || level.HasGoalLine)
                     continue;
 
                 string chapter = LevelData.GetChapterId(level.id);

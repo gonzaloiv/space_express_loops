@@ -1,7 +1,8 @@
 # Story lines — a quicker script
 
-**Status:** now · narrative · updated 2026-12-28 — cut 16 of Jim's lines, rewrite 28, and shorten the wait after
-each one. Pause, clip renames and docs in; the sheet pull, clip regeneration and headset pass remain.
+**Status:** now · narrative · updated 2026-12-29 — second pass added (U5: eight intro cuts, nine
+bulletin rewrites): in. First pass: cut 16 of Jim's lines, rewrite 28, and shorten the wait after
+each one. Pause, sheet pull, clips and docs are in; only the headset pass remains.
 
 **Related:** [plans board](../README.md) · [lore](../../design/world/lore.md) ·
 [story arc](../../solutions/narrative/story-arc.md) · [the pinch prompt](playtest-pinch-steps.md) (its texts
@@ -166,6 +167,47 @@ freelance_complete_06
   2-1's edge-sun name; point 2-7's kept line at `init_01` (was `init_02`).
 - Exit: `docs/check.ps1` passes.
 
+### U5 — second pass: the intros and the bulletins
+
+Where this unit and the lists above disagree, this unit wins. No new audio: the kept lines keep their
+text, and the console bulletins have no clips.
+
+**Intros.** The job card shows the client and the cargo just before Jim speaks, so his first line goes when it
+only repeats them. Delete the first row, then rename the second:
+
+| Delete | Rename | To | Jim now opens with |
+|---|---|---|---|
+| `level_01_03_init_01` | `level_01_03_init_02_confused` | `level_01_03_init_01_confused` | The school closed last year. The bus is all that is left. |
+| `level_01_06_init_01` | `level_01_06_init_02_confused` | `level_01_06_init_01_confused` | The family stopped answering. The contract did not. |
+| `level_02_01_init_01` | `level_02_01_init_02_confused` | `level_02_01_init_01_confused` | The client wants both hot. Through different doors. |
+| `level_02_05_init_01_annoyed` | `level_02_05_init_02` | `level_02_05_init_01` | They want both cores today. They also want a discount. |
+| `level_02_06_init_01` | `level_02_06_init_02_confused` | `level_02_06_init_01_confused` | They are our last two customers. Let us keep it that way. |
+| `level_03_01_init_01` | `level_03_01_init_02_confused` | `level_03_01_init_01_confused` | One planet on the way does not move anymore. It used to. |
+| `level_03_02_init_01` | `level_03_02_init_02_annoyed` | `level_03_02_init_01_annoyed` | We deliver to the door. Not to a brother. |
+| `level_03_03_init_01` | `level_03_03_init_02_confused` | `level_03_03_init_01_confused` | Something out there pushes ships away now. Not my department. |
+
+**Bulletins.** Three short facts per chapter. Chapter 1's now plays after 1-2, since 1-1 only teaches the
+hands (in code: a job with a goal line does not trigger it). Chapter 3's plays after 3-1, so it must not mention the planets that
+push before 3-3 does. `chapter_01_bulletin_01` and `chapter_03_bulletin_01` stay as they are.
+
+| Key | New text |
+|---|---|
+| `chapter_01_bulletin_02` | `> FUEL IS CAPPED. EVERY DELIVERY COSTS.` |
+| `chapter_01_bulletin_03` | `> ONE FIRM BENDS SPACE INSTEAD.` |
+| `chapter_02_bulletin_01` | `> THE WRAP WORKS.` |
+| `chapter_02_bulletin_02` | `> MORE SHIPS. SAME LIMIT.` |
+| `chapter_02_bulletin_03` | `> THEY CALL IT GREEN. THE FIELD DOES NOT.` |
+| `chapter_03_bulletin_02` | `> SOME PLANETS NO LONGER MOVE.` |
+| `chapter_03_bulletin_03` | `> NOBODY HAS SAID WHY.` |
+| `freelance_board_bulletin_01` | `> NEW BOARD. OPEN CONTRACTS.` |
+| `freelance_board_bulletin_02` | `> NO BRIEFING. SAME LIMIT.` |
+
+- The user makes both edits in the `Levels` tab and pulls.
+- In the same change as the pull: delete the eight cut clips in `Assets/StreamingAssets/` and rename the eight kept
+  ones, each with its `.meta`. Take the old keys out of `TableDownloader.keys` in `Downloader - OS`.
+- Exit: the `Levels` diff holds these changes and nothing else; every spoken key has one clip and no clip lacks a key;
+  the fast suite is green.
+
 ## Manual check (headset)
 
 1. Job 1's receipt: four lines, ending on "Launch your next job from the map".
@@ -174,3 +216,5 @@ freelance_complete_06
 4. 2-1 without the line about the star: the job is still understood.
 5. Every subtitle matches what Jim says.
 6. After 3-2, the wire's museum line fits on the map and is readable.
+7. In the eight jobs of U5, Jim's first line makes sense right after reading the job card.
+8. Solving 1-1 goes from Jim straight to the map. The bulletins after 1-2, 2-1 and 3-1 show three short lines each; 3-1's does not mention planets that push.

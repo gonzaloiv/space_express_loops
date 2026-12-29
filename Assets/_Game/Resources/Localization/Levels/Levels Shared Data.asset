@@ -107,12 +107,8 @@ MonoBehaviour:
     m_Key: level_01_03_fail_annoyed
     m_Metadata:
       m_Items: []
-  - m_Id: 72150890864889863
-    m_Key: level_01_03_init_01
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889896
-    m_Key: level_01_03_init_02_confused
+  - m_Id: 16709298327048192
+    m_Key: level_01_03_init_01_confused
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889861
@@ -207,12 +203,8 @@ MonoBehaviour:
     m_Key: level_01_06_fail_confused
     m_Metadata:
       m_Items: []
-  - m_Id: 72150890864889875
-    m_Key: level_01_06_init_01
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889904
-    m_Key: level_01_06_init_02_confused
+  - m_Id: 16705978275385344
+    m_Key: level_01_06_init_01_confused
     m_Metadata:
       m_Items: []
   - m_Id: 72150890864889873
@@ -315,12 +307,8 @@ MonoBehaviour:
     m_Key: level_02_01_fail_annoyed
     m_Metadata:
       m_Items: []
-  - m_Id: 7610346164263
-    m_Key: level_02_01_init_01
-    m_Metadata:
-      m_Items: []
-  - m_Id: 7610346164264
-    m_Key: level_02_01_init_02_confused
+  - m_Id: 16705978321522688
+    m_Key: level_02_01_init_01_confused
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164265
@@ -439,12 +427,8 @@ MonoBehaviour:
     m_Key: level_02_05_fail_annoyed
     m_Metadata:
       m_Items: []
-  - m_Id: 72150890864889915
-    m_Key: level_02_05_init_01_annoyed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889916
-    m_Key: level_02_05_init_02
+  - m_Id: 16705978321522689
+    m_Key: level_02_05_init_01
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164239
@@ -471,12 +455,8 @@ MonoBehaviour:
     m_Key: level_02_06_fail_annoyed
     m_Metadata:
       m_Items: []
-  - m_Id: 72150890864889917
-    m_Key: level_02_06_init_01
-    m_Metadata:
-      m_Items: []
-  - m_Id: 72150890864889918
-    m_Key: level_02_06_init_02_confused
+  - m_Id: 16705978321522690
+    m_Key: level_02_06_init_01_confused
     m_Metadata:
       m_Items: []
   - m_Id: 7610346164245
@@ -631,12 +611,8 @@ MonoBehaviour:
     m_Key: level_03_01_fail_annoyed
     m_Metadata:
       m_Items: []
-  - m_Id: 6176721209524235
-    m_Key: level_03_01_init_01
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524236
-    m_Key: level_03_01_init_02_confused
+  - m_Id: 16705978321522691
+    m_Key: level_03_01_init_01_confused
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524233
@@ -663,12 +639,8 @@ MonoBehaviour:
     m_Key: level_03_02_fail_annoyed
     m_Metadata:
       m_Items: []
-  - m_Id: 6176721209524243
-    m_Key: level_03_02_init_01
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524244
-    m_Key: level_03_02_init_02_annoyed
+  - m_Id: 16705978321522692
+    m_Key: level_03_02_init_01_annoyed
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524241
@@ -695,12 +667,8 @@ MonoBehaviour:
     m_Key: level_03_03_fail_annoyed
     m_Metadata:
       m_Items: []
-  - m_Id: 6176721209524251
-    m_Key: level_03_03_init_01
-    m_Metadata:
-      m_Items: []
-  - m_Id: 6176721209524252
-    m_Key: level_03_03_init_02_confused
+  - m_Id: 16705978321522693
+    m_Key: level_03_03_init_01_confused
     m_Metadata:
       m_Items: []
   - m_Id: 6176721209524249
