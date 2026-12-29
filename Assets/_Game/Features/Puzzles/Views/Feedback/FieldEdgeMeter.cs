@@ -7,12 +7,13 @@ using UnityEngine.Localization.Settings;
 
 namespace DigitalLove.Game.SpaceShaping
 {
-    // The entropy budget as a post on the grid's back-left edge. Spending cuts it from the top; a
-    // pinch shows its cost below the top before it commits, below the foot once it passes zero; a star beside each band holds, flickers
-    // when the pinch would cost it, and goes dark once spent past.
+    // The entropy budget as a bar along the field's back, just above its planets, full at the right
+    // and draining to the left. A pinch shows its cost before it commits, past the left end once it
+    // goes below zero. The stars above each band, one to three from the left, hold, flicker when the
+    // pinch would cost them, and go dark once spent past.
     public class FieldEdgeMeter : MonoBehaviour
     {
-        // Top to bottom, matching the drawing's stars: 3 stars, 2 stars, 1 star (the whole budget).
+        // Right to left, matching the drawing's stars: 3 stars, 2 stars, 1 star (the whole budget).
         private static readonly float[] StarLimits =
             { PuzzleGrade.ThreeStarUse, PuzzleGrade.TwoStarUse, 1f };
 
@@ -21,10 +22,10 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField] private ColorValue accent;
         [SerializeField] private ColorValue neutral;
         [SerializeField] private ColorValue danger;
-        [Tooltip("The stars beside the post, the same colour as every star in the game.")]
+        [Tooltip("The stars above the bar, the same colour as every star in the game.")]
         [SerializeField] private ColorValue star;
         [SerializeField] private TMP_Text label;
-        [Tooltip("The job's id above the post's label, so the field says which contract it is.")]
+        [Tooltip("The job's id above the bar's label, so the field says which contract it is.")]
         [SerializeField] private TMP_Text jobLabel;
         [SerializeField] private Transform labelRoot;
         [SerializeField] private string entropyKey = "field_meter_entropy";
@@ -34,10 +35,8 @@ namespace DigitalLove.Game.SpaceShaping
         [SerializeField, Range(0f, 1f)] private float lastEditAlpha = 0.45f;
         [SerializeField, Range(0f, 1f)] private float lostStarAlpha = 0.15f;
         [SerializeField, Min(0.1f)] private float riskFlickerHz = 4f;
-        [SerializeField, Min(0f)] private float labelHeight = 0.004f;
-        [SerializeField, Min(0f)] private float labelOutset = 0.02f;
-        [Tooltip("Gap between the post and the labels' left edge (field metres).")]
-        [SerializeField, Min(0f)] private float labelGap = 0.008f;
+        [Tooltip("Gap between the bar and the labels above its right end (field metres).")]
+        [SerializeField, Min(0f)] private float labelRise = 0.01f;
 
         private readonly float[] starHeights = new float[3];
         private bool starsVisible = true;
@@ -92,16 +91,16 @@ namespace DigitalLove.Game.SpaceShaping
         private void LateUpdate()
         {
             float half = view.FieldHalf;
-            drawing.Layout(view.FieldCentre, half, starHeights);
-            // The labels start at the post's foot and read to its right, along the back edge. They are
-            // a child of the drawing, which already sits at the field's centre.
-            labelRoot.localPosition = FieldFrame.OnMeterEdge(half, -half + labelHeight, labelOutset)
-                + Vector3.right * labelGap;
+            float height = view.MeterHeight;
+            drawing.Layout(view.FieldCentre, half, height, starHeights);
+            // The labels end above the bar's right end, clear of the stars. They are a child of the
+            // drawing, which already sits at the field's centre.
+            labelRoot.localPosition = FieldFrame.OnMeterBar(half, height, half, labelRise);
             if (starsVisible)
                 TintStars();
         }
 
-        // Up the post: what remains, the pinch's cost, the last edit, then what is spent.
+        // From the left end: what remains, the pinch's cost, the last edit, then what is spent.
         private void Render(PuzzleReadout readout)
         {
             EntropyBar bar = EntropyBar.From(readout);
@@ -129,7 +128,7 @@ namespace DigitalLove.Game.SpaceShaping
         {
             float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * riskFlickerHz * Mathf.PI * 2f);
             for (int i = 0; i < StarLimits.Length; i++)
-                drawing.SetStar(i, StarColor(reading.Star(StarLimits[i]), wave));
+                drawing.SetStars(i, StarColor(reading.Star(StarLimits[i]), wave));
         }
 
         private Color StarColor(StarHold hold, float wave)

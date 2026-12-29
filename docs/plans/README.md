@@ -86,7 +86,8 @@ One line each: what is left and where it lands.
   30 s; job 1 goes pinch, keep pinching, let go, without flicker at the edge; an early release asks to pinch again; Stars
   then Spend; no overlap in the first movable job; none remain on the map; both new captions fit their frame.
 - **Entropy on the headset** (plan closed 2026-12-29, [note](CLOSED.md)): bar and room drain together and recover when
-  the hands return; the segment below the post is obvious and clear of the labels and floor; a miss past zero restarts,
+  the hands return; the bar behind the planets is in the seated view and not hidden by
+  prompts; its red line past the left end is obvious; a miss past zero restarts,
   an arrival past zero solves; job 1 shows no strain; the map and a retry start neutral; the darkest room is comfortable.
 - **Chapter 2 headset pass** (plans closed 2026-11-27 and 2026-11-30, [lessons](../lessons.md)):
   02_07 (seed 86) solves by a bend, time it; 02_09 (seed 183) reads as a bend, not a Clear; their

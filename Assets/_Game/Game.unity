@@ -1613,8 +1613,8 @@ MonoBehaviour:
   moveOffset: {x: -0.14, y: 0.14, z: 0}
   enterOffset: {x: 0.14, y: 0.14, z: 0}
   exitOffset: {x: 0, y: 0.25, z: 0}
-  spendOffset: {x: -0.16, y: 0.14, z: 0}
-  starsOffset: {x: -0.16, y: 0.02, z: 0}
+  spendOffset: {x: 0, y: 0.14, z: 0}
+  starsOffset: {x: 0, y: 0.14, z: 0}
   goalOffset: {x: 0, y: 0.16, z: 0}
 --- !u!114 &257544992
 MonoBehaviour:
@@ -1726,43 +1726,11 @@ MonoBehaviour:
   playerControllerInstaller: {fileID: 194917959}
   setupFunnelHelper: {fileID: 1210227667}
   noSave:
-    value: 1
+    value: 0
   noSavePlayerData:
     userId: 
     sessionCount: 0
-    cookies:
-    - id: level_complete_01_01
-      metadata: 
-    - id: level_complete_01_02
-      metadata: 
-    - id: level_complete_01_03
-      metadata: 
-    - id: level_complete_01_04
-      metadata: 
-    - id: level_complete_01_05
-      metadata: 
-    - id: level_complete_01_06
-      metadata: 
-    - id: level_complete_01_07
-      metadata: 
-    - id: level_complete_02_01
-      metadata: 
-    - id: level_complete_02_02
-      metadata: 
-    - id: level_complete_02_03
-      metadata: 
-    - id: level_complete_02_04
-      metadata: 
-    - id: level_complete_02_05
-      metadata: 
-    - id: level_complete_02_06
-      metadata: 
-    - id: level_complete_02_07
-      metadata: 
-    - id: level_complete_02_08
-      metadata: 
-    - id: level_complete_02_09
-      metadata: 
+    cookies: []
 --- !u!114 &284223193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10726,7 +10694,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 250, y: -50}
+  m_AnchoredPosition: {x: 250, y: -195.205}
   m_SizeDelta: {x: 400, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1718389706

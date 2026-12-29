@@ -38,7 +38,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 360, y: 60}
-  m_Pivot: {x: 0, y: 0}
+  m_Pivot: {x: 1, y: 0}
 --- !u!223 &9100000000000602
 Canvas:
   m_ObjectHideFlags: 0
@@ -163,7 +163,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 4
   m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -495,9 +495,7 @@ MonoBehaviour:
   lastEditAlpha: 0.45
   lostStarAlpha: 0.15
   riskFlickerHz: 4
-  labelHeight: 0.004
-  labelOutset: 0.05
-  labelGap: 0.008
+  labelRise: 0.01
 --- !u!114 &9100000000000650
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -521,7 +519,6 @@ MonoBehaviour:
   - {fileID: 6558329165550015831}
   - {fileID: 2245317143875047431}
   - {fileID: 8988670604335896953}
-  postOutset: 0.05
   notchLength: 0.018
   starSide: 0.033
 --- !u!1 &1622073220784055895
@@ -3246,7 +3243,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 1
+  m_HorizontalAlignment: 4
   m_VerticalAlignment: 1024
   m_textAlignment: 65535
   m_characterSpacing: 0

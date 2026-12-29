@@ -86,6 +86,11 @@ count.
   applied on every recompute) pushes any overlapping pair apart, so a zone transform can never merge
   two planets — but the constraint can *fight* the cube's intent, so the player must see the planets
   separate.
+- **The same hand travel on every cube (decided 2026-12-29).** The scale follows how far the hands move,
+  not the ratio of their gaps: about 15 cm takes any cube from 1× to 1.8×, whatever its size or where
+  the hands start (`CubeScaleSettings.Travel`). A ratio made small cubes the coarsest. Shrinking to the
+  minimum closes the hands 7.5 cm, so start them wide or pinch twice; the entropy is the same. The map's
+  cube keeps a short travel: entering a job needs no precision.
 - **The verb is continuous.** The cube is apply-anywhere; no discrete steps, no move counts.
   Discreteness lives only in authoring ([vision](../vision.md) §8).
 - **No undo in the release** ([core loop](../core-loop.md) §3): reset is the only way back.

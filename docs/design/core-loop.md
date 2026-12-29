@@ -99,18 +99,18 @@ Entropy is the Wrap's cost and the only resource the player manages: a **budget*
 
 **Fuel is not a lever.** The launch is **given** — one global speed, the same for every job — and lives
 in the fiction as the company's cost ([lore](world/lore.md)). The readout shows the result and the stars;
-the entropy bar lives **in the field**, as a **post on the grid's back-left vertical edge** (decided
-2026-11-10, replacing the base-edge arms; moved from the front edge 2026-11-11, which sat below the
-seated eye line; set out to the left of the field on 2026-12-02, since the field hid it) — not in a panel; the lab panel is a diagnostic. The post is
-the **remaining entropy**: spending cuts it from the top, a pinch shows its cost just below the top
-before it commits (danger if it would overrun), and the last committed edit sits dimmed above. Moving
-the cube and launching are visibly free. Notches at the **0.4 and 2/3** use limits carry a **star beside
-each band**: a star holds while the top stays above its notch, flickers while a pinch would cost it, and
-goes dark once spent past — so the player sees which star an edit is worth before releasing. The grade
+the entropy bar lives **in the field**, as a **bar along the field's back, just above its tallest planet** (decided
+2026-12-29; as a post at the back left it stood away from the cube and ran out of view) — not in a panel; the lab
+panel is a diagnostic. The bar is the **remaining entropy**: full at the right, spending drains it to the left, a
+pinch shows its cost at the end of what remains before it commits (danger if it would overrun), and the last committed
+edit sits dimmed after it. Moving
+the cube and launching are visibly free. Notches at the **0.4 and 2/3** use limits carry the **stars
+each band earns**, one, two and three from left to right: a group holds while the bar still reaches its notch, flickers
+while a pinch would cost it, and goes dark once spent past — so the player sees which star an edit is worth before releasing. The grade
 itself is still awarded on a solve.
 
 **Below zero (2026-12-28).** While the hands hold, nothing is spent: past the budget the bar grows a
-short danger line **below its foot**, which shrinks back as the hands return. Letting go there is the **last
+short danger line **past its left end**, which shrinks back as the hands return. Letting go there is the **last
 launch**: it solves (for one star) if the ship arrives, otherwise the job fails.
 
 **The room warns, the bar measures.** Passthrough greys and darkens from the first spend, the pinch in

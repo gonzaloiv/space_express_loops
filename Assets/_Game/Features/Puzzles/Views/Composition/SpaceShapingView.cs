@@ -108,11 +108,6 @@ namespace DigitalLove.Game.SpaceShaping
 
         public Vector3 CubePosition => spawner.Zones.ActivePosition;
 
-        // The grid's frame from the last render, in the field's local space.
-        public override Vector3 FieldCentre { get; protected set; }
-
-        public override float FieldHalf { get; protected set; }
-
         public void ApplyFromSession(SpaceShapingSession session) => spawner.Planets.Apply(session);
 
         public void StopStamp() => stamp.Stop();
@@ -158,6 +153,7 @@ namespace DigitalLove.Game.SpaceShaping
             FieldFrame.Measure(session, out Vector3 centre, out float half);
             FieldCentre = centre;
             FieldHalf = half;
+            MeterHeight = FieldFrame.MeterHeight(session, half);
             lattice.Prepare(session, wells, half * fadeNear, half * fadeFar);
             mesh.Render(lattice, session.Zones.StrongestScaleOffset(), centre, half);
             dust.Render(lattice, centre, half);

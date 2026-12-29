@@ -11,7 +11,12 @@ namespace DigitalLove.Game.SpaceShaping
         public abstract event Action<PuzzleReadout> ReadoutChanged;
         public abstract PuzzleReadout Readout { get; protected set; }
         public abstract bool IsScaling { get; }
-        public abstract float FieldHalf { get; protected set; }
-        public abstract Vector3 FieldCentre { get; protected set; }
+
+        // The grid's frame from the last render, in the field's local space.
+        public Vector3 FieldCentre { get; protected set; }
+        public float FieldHalf { get; protected set; }
+
+        // The entropy bar's height above the frame's centre.
+        public float MeterHeight { get; protected set; }
     }
 }

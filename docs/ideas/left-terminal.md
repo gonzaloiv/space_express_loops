@@ -15,7 +15,7 @@ start 36° from straight ahead (`ConsoleLayout`), so the player has to turn to f
 
 - One screen on the left with three parts: **Jim**, **the job**, **the entropy**.
 - The field moves a little to the right, so both fit in one look.
-- The entropy moves off the grid's back-left edge, which the screen would cover. That reverses "the bar
+- The entropy moves from the back of the field into the screen. That reverses "the bar
   lives in the field" ([core loop](../design/core-loop.md) §3), so decide it on purpose.
 
 ## Before it becomes a plan
