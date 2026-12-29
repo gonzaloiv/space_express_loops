@@ -103,7 +103,7 @@ namespace DigitalLove.Game.PuzzleSelection
             Vector3 field = renderedPuzzle != null && renderedPuzzle.HasCentredSun()
                 ? diorama.SunWorldPosition
                 : transform.position;
-            jobTag.transform.position = field + transform.TransformVector(Vector3.up * tagAboveSun);
+            jobTag.PlaceAt(field + transform.TransformVector(Vector3.up * tagAboveSun));
         }
 
         // Every job carries its tag (faded by distance from the cube), stars unlit until earned; only

@@ -14,6 +14,7 @@ namespace DigitalLove.Game.PuzzleSelection
         private readonly ViewPool<RunSlotView> fields;
         private readonly float viewRadius;
         private readonly Action<RunSlotView> applyFieldFade;
+        private readonly Vector3 restPosition;
         private Vector3 fadeFocus;
         private float reach = 1f;
 
@@ -31,6 +32,7 @@ namespace DigitalLove.Game.PuzzleSelection
             float viewRadius)
         {
             this.mapRoot = mapRoot;
+            restPosition = mapRoot.localPosition;
             this.selectedSlot = selectedSlot;
             this.cube = cube;
             this.fields = fields;
@@ -39,11 +41,12 @@ namespace DigitalLove.Game.PuzzleSelection
         }
 
         // Places the selected job on its node and the whole map centred in front of the player; the
-        // layout's span is centred on the map's origin, not every system.
+        // layout's span is centred on the map's origin, not every system. It rests where the scene puts
+        // it, a little further away than the job's field.
         public void SetPose(Vector3 node)
         {
             PlaceSelected(node);
-            mapRoot.localPosition = Vector3.zero;
+            mapRoot.localPosition = restPosition;
         }
 
         // Entering slides the map until the selected field sits where the job's field opens, so the
@@ -51,7 +54,7 @@ namespace DigitalLove.Game.PuzzleSelection
         public void SlideToSelected(float t)
         {
             Vector3 selected = -Vector3.Scale(mapRoot.localScale, selectedSlot.FieldMapPosition);
-            mapRoot.localPosition = Vector3.Lerp(Vector3.zero, selected, Mathf.SmoothStep(0f, 1f, t));
+            mapRoot.localPosition = Vector3.Lerp(restPosition, selected, Mathf.SmoothStep(0f, 1f, t));
         }
 
         public void PlaceSelected(Vector3 node)

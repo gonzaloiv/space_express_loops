@@ -33,7 +33,9 @@ namespace DigitalLove.Game.PuzzleSelection
 
         public int SystemCount => centres != null ? centres.Length : 0;
 
-        public static Vector3 Seat => new(0f, 0f, -0.4286f);
+        // The seat behind the map's origin, in map units: 0.5 m at the map root's 1.05 scale. The root
+        // rests 0.05 m ahead of the job's field, which opens 0.45 m away. Move the two together.
+        public static Vector3 Seat => new(0f, 0f, -0.4762f);
 
         public Vector3 At(int index) =>
             positions != null && index >= 0 && index < positions.Length

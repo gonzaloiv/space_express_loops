@@ -114,8 +114,9 @@ namespace DigitalLove.Game.PuzzleSelection.Tests
             {
                 PuzzleMapLayout layout = PuzzleMapLayout.Systems(sets[s]);
                 for (int i = 0; i < layout.Count; i++)
+                    // 0.70 m at the map root's 1.05 scale.
                     Assert.LessOrEqual(
-                        Vector3.Distance(layout.At(i), PuzzleMapLayout.Seat), 0.62f,
+                        Vector3.Distance(layout.At(i), PuzzleMapLayout.Seat), 0.668f,
                         $"set {s} job {i}");
             }
         }
