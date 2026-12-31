@@ -88,9 +88,12 @@ count.
   separate.
 - **The same hand travel on every cube (decided 2026-12-29).** The scale follows how far the hands move,
   not the ratio of their gaps: about 15 cm takes any cube from 1× to 1.8×, whatever its size or where
-  the hands start (`CubeScaleSettings.Travel`). A ratio made small cubes the coarsest. Shrinking to the
-  minimum closes the hands 7.5 cm, so start them wide or pinch twice; the entropy is the same. The map's
+  the hands start (`CubeScaleSettings.Travel`). A ratio made small cubes the coarsest. The map's
   cube keeps a short travel: entering a job needs no precision.
+- **Shrinking fits the room between the hands (decided 2026-12-31).** Hands can always open further but
+  close only until they touch, so on a small cube (90_03) the full 7.5 cm to the minimum was not there.
+  When the hands start too close, shrinking uses the gap they have (down to `HandsTogether`, 3 cm) to
+  reach the minimum, never coarser than `MinShrinkTravel`. Hands that start wide keep the full travel.
 - **The verb is continuous.** The cube is apply-anywhere; no discrete steps, no move counts.
   Discreteness lives only in authoring ([vision](../vision.md) §8).
 - **No undo in the release** ([core loop](../core-loop.md) §3): reset is the only way back.

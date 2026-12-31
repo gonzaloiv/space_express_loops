@@ -17,6 +17,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
         private float startScale;
         private float startDistance;
+        private float shrinkTravel;
         private float openSecs;
         private bool rebase;
         private bool fromGrab;
@@ -80,12 +81,23 @@ namespace DigitalLove.Game.SpaceShaping.Cube
                 rebase = false;
                 startScale = Scale;
                 startDistance = distance;
+                shrinkTravel = ShrinkTravel(min);
             }
 
-            float target = CubeGesture.ScaleTarget(
-                startScale, distance - startDistance, settings.Travel, min, max);
+            float moved = distance - startDistance;
+            float travel = moved < 0f ? shrinkTravel : settings.Travel;
+            float target = CubeGesture.ScaleTarget(startScale, moved, travel, min, max);
             float secs = FollowSecs(Mathf.Abs(target - Scale));
             Scale = Mathf.Lerp(Scale, target, 1f - Mathf.Exp(-deltaSecs / Mathf.Max(secs, 0.001f)));
+        }
+
+        // Hands can always open further, but they close only until they touch. When the gap at the pinch
+        // is too short for the full travel, shrinking uses what there is to reach the minimum.
+        private float ShrinkTravel(float min)
+        {
+            float room = startDistance - settings.HandsTogether;
+            float fitted = room / Mathf.Max(startScale - min, 0.001f);
+            return Mathf.Min(settings.Travel, Mathf.Max(fitted, settings.MinShrinkTravel));
         }
 
         // Far from the hands the cube catches up fast; close to them it stays steady.
@@ -113,8 +125,12 @@ namespace DigitalLove.Game.SpaceShaping.Cube
     [Serializable]
     public struct CubeScaleSettings
     {
-        [Tooltip("How far the hands move apart, in metres, to add 1 to the scale: higher is finer. The same for every cube size.")]
+        [Tooltip("How far the hands move apart, in metres, to add 1 to the scale: higher is finer. The same for every cube size. Shrinking uses it too when the hands have room to close.")]
         [Min(0.01f)] public float Travel;
+        [Tooltip("The gap between two pinches that touch, in metres: shrinking reaches the minimum by here.")]
+        [Min(0f)] public float HandsTogether;
+        [Tooltip("The shortest travel shrinking may use, in metres per 1 of scale: higher keeps small cubes finer.")]
+        [Min(0.01f)] public float MinShrinkTravel;
         [Tooltip("Follow time while the cube is far from the hands' scale: lower catches up faster.")]
         [Min(0.001f)] public float FarSecs;
         [Tooltip("Follow time close to the hands' scale: higher is steadier.")]

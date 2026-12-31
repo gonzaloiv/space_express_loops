@@ -10,6 +10,8 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         private const float Frame = 1f / 72f;
         private const float Release = 0.1f;
         private const float Start = 0.2f;
+        private const float Together = 0.03f;
+        private const float MinShrinkTravel = 0.075f;
 
         // Inside this gap the cube closes in slowly on purpose, to stay steady.
         private const float SteadyGap = 0.05f;
@@ -21,7 +23,10 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
         public void SetUp()
         {
             gesture = new CubeScaleGesture(new CubeScaleSettings
-                { Travel = Start, FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = Release });
+            {
+                Travel = Start, HandsTogether = Together, MinShrinkTravel = MinShrinkTravel,
+                FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = Release
+            });
             fromGrab = true;
             gesture.Begin(1f);
             Hold(Start, Frame);
@@ -185,6 +190,29 @@ namespace DigitalLove.Game.SpaceShaping.Tests.EditMode
             Hold(Start * 0.75f, 2f);
 
             Assert.AreEqual(0.75f, gesture.Scale, 0.001f);
+        }
+
+        [TestCase(0.07f)]
+        [TestCase(0.09f)]
+        public void HandsThatStartClose_ReachTheMinimumBeforeTheyTouch(float gap)
+        {
+            gesture.Begin(1f);
+            Hold(gap, Frame);
+
+            Hold(Together, 3f);
+
+            Assert.AreEqual(Min, gesture.Scale, 0.001f);
+        }
+
+        [Test]
+        public void HandsThatStartAlmostTouching_ShrinkNoCoarserThanTheFloor()
+        {
+            gesture.Begin(1f);
+            Hold(Together + 0.01f, Frame);
+
+            Hold(Together, 3f);
+
+            Assert.AreEqual(1f - 0.01f / MinShrinkTravel, gesture.Scale, 0.001f);
         }
 
         [Test]
