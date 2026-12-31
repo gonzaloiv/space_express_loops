@@ -24,9 +24,6 @@ namespace DigitalLove.Input
         // Set by the owner each frame: the markers draw only while a gesture that does something is
         // in progress, never for a stray pinch.
         public bool Shown { get; set; }
-        private bool leftMarkerVisible;
-        private bool rightMarkerVisible;
-        private bool startMarkerVisible;
 
         private void Awake()
         {
@@ -36,9 +33,9 @@ namespace DigitalLove.Input
         private void OnDisable()
         {
             handLine.enabled = false;
-            SetMarkerVisible(leftPinchMarker, false, ref leftMarkerVisible);
-            SetMarkerVisible(rightPinchMarker, false, ref rightMarkerVisible);
-            SetMarkerVisible(startMarker, false, ref startMarkerVisible);
+            leftPinchMarker.gameObject.SetActive(false);
+            rightPinchMarker.gameObject.SetActive(false);
+            startMarker.gameObject.SetActive(false);
             wasVisible = false;
         }
 
@@ -64,15 +61,13 @@ namespace DigitalLove.Input
         private void ShowMarkers(
             TwoHandGestureState state, bool single, bool left, bool right)
         {
-            ShowMarker(leftPinchMarker, state.Left.Point, left, leftMarkerColor.value, ref leftMarkerVisible);
-            ShowMarker(rightPinchMarker, state.Right.Point, right, rightMarkerColor.value, ref rightMarkerVisible);
+            ShowMarker(leftPinchMarker, state.Left.Point, left, leftMarkerColor.value);
+            ShowMarker(rightPinchMarker, state.Right.Point, right, rightMarkerColor.value);
 
             Color startColor = state.IsLeftPinching
                 ? leftMarkerColor.value
                 : rightMarkerColor.value;
-            ShowMarker(
-                startMarker, state.DragStartPoint, single,
-                startColor, ref startMarkerVisible);
+            ShowMarker(startMarker, state.DragStartPoint, single, startColor);
         }
 
         private void LogVisibility(
@@ -112,10 +107,9 @@ namespace DigitalLove.Input
             handLine.SetPosition(1, state.Right.Point);
         }
 
-        private void ShowMarker(
-            LineRenderer marker, Vector3 point, bool visible, Color color, ref bool markerVisible)
+        private void ShowMarker(LineRenderer marker, Vector3 point, bool visible, Color color)
         {
-            SetMarkerVisible(marker, visible, ref markerVisible);
+            marker.gameObject.SetActive(visible);
             if (!visible)
                 return;
 
@@ -125,16 +119,6 @@ namespace DigitalLove.Input
 
             marker.startColor = color;
             marker.endColor = color;
-        }
-
-        private static void SetMarkerVisible(
-            LineRenderer marker, bool visible, ref bool markerVisible)
-        {
-            if (markerVisible == visible)
-                return;
-
-            marker.gameObject.SetActive(visible);
-            markerVisible = visible;
         }
     }
 }
