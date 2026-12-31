@@ -37,6 +37,8 @@ namespace DigitalLove.Game.Flow
         [SerializeField, Min(0f)] private float tickCooldownSecs = 0.06f;
 
         [Header("Debug")]
+        [Tooltip("Debug builds: every story and freelance job on the map can be entered.")]
+        [SerializeField] private DebugBool allSelectable;
         [SerializeField] private DebugBool selectRandom;
         [SerializeField] private PuzzleData puzzleToSet;
 
@@ -74,7 +76,7 @@ namespace DigitalLove.Game.Flow
             }
 
             RunProgress progress = RunProgressCookies.Build(levelSelector, playerData);
-            if (progress.IsFresh && !autoEntryUsed)
+            if (progress.IsFresh && !autoEntryUsed && !allSelectable.Value)
             {
                 autoEntryUsed = true;
                 EnterJob(levelSelector.GetLevelByGlobalIndex<PuzzleData>(0));
@@ -143,7 +145,7 @@ namespace DigitalLove.Game.Flow
             view.EnterRequested += OnEnterRequested;
 
             MapRun mapRun = MapRunCookies.BuildMap(
-                levelSelector, memoryDataClient.Get<PlayerData>());
+                levelSelector, memoryDataClient.Get<PlayerData>(), allSelectable.Value);
             map = RunMap.Build(mapRun);
             map.SelectPuzzle(memoryDataClient.Get<MapReturn>().Puzzle);
             memoryDataClient.Remove<MapReturn>();

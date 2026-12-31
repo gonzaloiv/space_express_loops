@@ -29,6 +29,21 @@ namespace DigitalLove.Game.Persistence.Tests
         }
 
         [Test]
+        public void BuildMap_OpenAll_OpensEveryJobAndKeepsTheSave()
+        {
+            PlayerData playerData = new();
+
+            MapRun run = MapRunCookies.BuildMap(Selector(), playerData, openAll: true);
+
+            JobEntry[] entries = RunJobs.FromLevels(run.Levels, run.Progress);
+            Assert.AreEqual(4, entries.Length);
+            for (int i = 0; i < entries.Length; i++)
+                Assert.AreEqual(JobState.Current, entries[i].State);
+            Assert.AreEqual(0, run.FocusIndex);
+            Assert.AreEqual(0, playerData.cookies.Count);
+        }
+
+        [Test]
         public void BuildMap_AfterChapterOne_AddsTheBoardAndKeepsTheStoryPulse()
         {
             LevelSelector selector = Selector();

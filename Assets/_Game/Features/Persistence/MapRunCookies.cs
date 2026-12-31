@@ -12,15 +12,17 @@ namespace DigitalLove.Game.Persistence
 
         // The map is the story plus the board once a contract is open (BoardGate). The story keeps
         // the pulse until the ending; after it the pulse moves to the board and every later map
-        // reserves the unmapped slot the ending revealed, so nothing jumps.
-        public static MapRun BuildMap(LevelSelector selector, PlayerData playerData)
+        // reserves the unmapped slot the ending revealed, so nothing jumps. openAll (debug) opens
+        // every story and board job without touching the save.
+        public static MapRun BuildMap(
+            LevelSelector selector, PlayerData playerData, bool openAll = false)
         {
             PuzzleData[] story = RunMap.ReadLevels(selector);
             RunProgress storyProgress = RunProgressCookies.Build(selector, playerData);
             bool ended = RunProgressCookies.HasSeenEnding(playerData, storyProgress.Count);
             int future = ended ? UnmappedShare(story) : 0;
             bool[] boardOpened = BoardGate.Opened(selector, playerData);
-            if (!BoardGate.AnyOpen(boardOpened))
+            if (!openAll && !BoardGate.AnyOpen(boardOpened))
                 return new MapRun(story, storyProgress, -1, future);
 
             List<PuzzleData> board = selector.GetPostStoryLevels<PuzzleData>();
@@ -32,6 +34,8 @@ namespace DigitalLove.Game.Persistence
             LateDeliveryCookies.Read(playerData, levels, late);
             bool[] opened = CombineOpened(storyProgress, boardOpened);
             int focus = ended ? BoardFocus(story.Length, solved, opened) : StoryFocus(storyProgress);
+            if (openAll)
+                System.Array.Fill(opened, true);
             RunProgress progress = RunProgress.FromOpened(
                 levels.Length, focus, solved, new RunTallies(stars, late), opened);
             return new MapRun(levels, progress, focus, future);
