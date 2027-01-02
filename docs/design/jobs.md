@@ -2,7 +2,7 @@
 
 **Status:** design · content · jobs.
 **Date:** 2026-10-27.
-**Revised:** 2026-11-30.
+**Revised:** 2027-01-02.
 
 **Related:** [progression](systems/progression.md) · [lore](world/lore.md) ·
 [the cube](systems/cube.md) · [glossary](glossary.md)
@@ -11,7 +11,7 @@
 
 The **concrete run**: the jobs the player actually plays, one row each — their brief, field and entropy
 scale (the shape [progression](systems/progression.md) sets), plus their **lore skin**. Progression is
-the general system; this is the specific development of it. Chapter 2 places the sun at the edge;
+the general system; this is the specific development of it. Chapter 2 places the sun at the edge; 2-5 and 3-2 have none ([dark systems](../solutions/bake/dark-systems.md));
 chapter 3's six rows are at the table's end, and its manual entries are below. This table is the source
 for every job's field and budget; [chapters](chapters.md) keeps the lessons.
 
@@ -30,14 +30,14 @@ for every job's field and budget; [chapters](chapters.md) keeps the lessons.
 | 2-2 | one zone between | Any | fixed · 1 zone · 2 ships, separate | Ring | 9 + sun · multi | low | one zone placed between two runs rescues both |
 | 2-3 | two ships | Any | yes · 1 zone · 2 ships, separate | Ring | 10 + sun · multi | low (budget 0.30) | one field, two runs; each ship has its own fix |
 | 2-4 | Clear with a fleet | Clear | yes · 1 zone · 2 ships, separate | Ring | 10 + sun · multi | medium | one blocker shared by both runs; shrinking it once frees the fleet |
-| 2-5 | fan-out | Any | yes · 1 zone · 2 ships, one origin | Spiral | 12 + sun · multi | medium (budget 1.20) | an edit near the shared origin bends both paths |
+| 2-5 | fan-out | Any | yes · 1 zone · 2 ships, one origin | Spiral | 13, no sun (sold) · multi | medium | an edit near the shared origin bends both paths |
 | 2-6 | converge | Any | yes · 1 zone · 2 ships, one destination | Spiral | 12 + sun · multi | medium (budget 1.50) | the planet by the shared destination fixes both approaches |
 | 2-7 | three ships | Curve | yes · 1 zone · 3 ships, separate | Cluster | 14 + sun · multi | medium (budget 1.50) | one Wrap carries three ships; the field carries more than one ship |
 | 2-8 | Clear among decoys | Clear | yes · 1 zone · 2 ships, separate | Cluster | 12 + sun · multi | medium | the shared blocker hides among planets that only look involved |
 | 2-9 | fleet capstone | Curve | yes · 1 zone · 3 ships, one origin | Cluster | 12 + sun · multi · deep | high (budget 1.20) | placement, shared paths and the field across every ship |
 | — (dropped) | two shared blockers | Clear | yes · 1 zone · 2 ships, separate | Spiral | 12 + sun · multi | medium | two shared blockers, two edits on one budget |
 | 3-1 | the fused body | Curve | yes · 1 zone · 1 ship | Ring | 8 + sun · single · medium · 1 anchor | low | the fused planet cannot shrink; growing a neighbour bends the line around it |
-| 3-2 | the decoy | Curve | yes · 1 zone · 1 ship | Ring | 10 + sun · single · medium · 1 anchor among decoys | low–medium | only one body is fused; the other planets still bill the budget |
+| 3-2 | the decoy | Curve | yes · 1 zone · 1 ship | Ring | 11, no sun (sold) · single · medium · 1 anchor among decoys | low–medium | only one body is fused; the other planets still bill the budget |
 | 3-3 | the repulsor, shrunk | Clear | yes · 1 zone · 1 ship | Cluster | 12 + sun · single · medium · 1 repulsor | medium | shrinking it opens the gap the run needs |
 | 3-4 | the repulsor, grown | Curve | yes · 1 zone · 1 ship | Cluster | 12 + sun · single · medium · 1 repulsor | medium | growing it shoves the ship off its line |
 | 3-5 | both bodies | Clear | yes · 1 zone · 1 ship | Cluster | 12 + sun · multi · deep · 1 anchor + 1 repulsor | medium | one body will not move; the other must be paid for |
@@ -50,8 +50,7 @@ stay for a freelance job.
 Chapter 3's rows are the starting brief for its scans (2026-11-27); the sun is chosen per job at bake,
 not fixed for the chapter. 3-5 and 3-6 ship at **one zone** (decided 2026-11-30): a repulsor job with
 more than one zone and a two-zone fleet do not bake yet, so 3-5 asks `Clear` (the anchor sits on the
-line; the repulsor is the body to pay for) and 3-6 asks `Any`. If repulsors do not ship (1 Dec gate), 3-3 and 3-4 become anchored jobs and
-3-5/3-6 use more anchors per job ([chapters](chapters.md)).
+line; the repulsor is the body to pay for) and 3-6 asks `Any`.
 
 **Chapter 1 is seven jobs (2026-11-05); the run is twenty-one (2026-11-27): 1 scale, 2 centre,
 3 clear, 4 move, 5 multi-zone, 6 the field carries you, 7 capstone `Curve`, then chapter 2's eight
@@ -263,7 +262,7 @@ contract, not the dialogue.
 | # | Client | Cargo | Manual entry |
 |---|---|---|---|
 | 1 | Blödmeyer & Sons (no sons) | a pallet of refurbished 2019 copper valves | "Welcome, new employee. One push at launch, then the field steers it. Wrap from any room." |
-| 2 | The Lighthouse Keepers' Union | one bulb | "The star bends space like any planet. Stellar mass is included in your licence." |
+| 2 | The Lighthouse Keepers' Union | one bulb | "The star is not a planet. It bends all the same. Stellar mass is included in your licence." |
 | 3 | Strait & Narrow Ltd. | a decommissioned school bus (unoccupied) | "Shrink a world to widen the door. Stars are the entropy left." |
 | 4 | Madame Fink's Discount Gravity | a piano | "Where you work is a decision. Our Space Corp does not reimburse home office expenses." |
 | 5 | The Third Best Bakery | a wedding cake, still warm | "Multi-zone enabled. Stay under the safe limit and nothing tears. No liability if it does." |
@@ -362,5 +361,4 @@ escalates once per act and never explains itself:
 - **Routes as a mechanic?** If a late job (7–8) has more than one route, multiple routes stops being an
   authoring guard and becomes a principal mechanic. Decide whether the run teaches it.
 - **Job 6's bake.** What number would show the well-using route is the cheapest — the cheapest spend
-  against the runner-up route, or the winning zone's delta? Answer it with the store's freelance quality
-  filter, not now.
+  against the runner-up route, or the winning zone's delta? Not needed until a job like it is baked again.

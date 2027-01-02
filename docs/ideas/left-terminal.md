@@ -20,7 +20,6 @@ start 36° from straight ahead (`ConsoleLayout`), so the player has to turn to f
 
 ## Before it becomes a plan
 
-- Wait for the first store upload.
 - Mock it in the headset with fixed transforms and no code. The last panel layout was built first and
   rolled back the same day.
 - Check that the player still sees the entropy change **while looking at the cube**. If not, a cue has

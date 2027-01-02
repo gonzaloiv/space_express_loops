@@ -65,7 +65,7 @@ lookups in `PuzzleJobContracts`, `PuzzleSeedScanner.Construct`, the Construct ca
 
 ## Related
 
-- [Lessons — the answer-first generator](../../lessons.md)
+- [Lessons](../../lessons.md) §Jobs and bakes
 - [Run a long editor bake on a Task over a plain snapshot](../../../Assets/_Modules/Docs~/solutions/architecture-patterns/editor-bakes-on-a-plain-snapshot.md)
 - [Seed scan timings](seed-scan-timings.md) — where a scan's time goes and the measured fleet cost
 - Code: `PuzzleSeedScanner.cs`, `PuzzleSeedBatch.cs`

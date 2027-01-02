@@ -1,8 +1,11 @@
 # Closed plans
 
-One comment per closed plan, newest first. Post-mortems are in [lessons](../lessons.md); headset checks nobody has
+One comment per closed plan, newest first. The rules we learned are in [lessons](../lessons.md); headset checks nobody has
 done yet are in the board's [open tails](README.md#open-tails).
 
+- **2027-01-02 - Boot on one line** - Dropped, not built. The boot still has one text object per line with English text
+  in the scene; the broken cursor that prompted the plan was fixed on 2026-11-20. Translating the boot would need it
+  again.
 - **2026-12-29 - Story lines: a quicker script** - Built: fewer and shorter lines from Jim, a 0.5 s pause, three short
   facts per bulletin, and chapter 1's bulletin after 1-2 instead of 1-1. Not confirmed on the headset. Keep these:
   - Jim's intro never repeats the client or cargo the job card just showed, and a receipt ends on the joke.

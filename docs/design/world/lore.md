@@ -2,7 +2,7 @@
 
 **Status:** design · world · lore.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-30.
+**Revised:** 2027-01-02.
 
 **Related:** [vision](../vision.md) · [core loop](../core-loop.md) ·
 [progression](../systems/progression.md) · [glossary](../glossary.md)
@@ -174,9 +174,8 @@ chapter 1's frame arrives after job 2: job 1 only teaches the hands, and its sol
 the map.
 
 **The chapter opener carries the episode; the job intro carries the lesson.** Jim opens a chapter
-once, before its first job and with no field in the room: the world beat (what the firm is doing now,
-and why). Then the job starts as usual with its own intro line, which stays the teaching line. A replay
-never repeats the opener. Chapter 1 has none: job 1's receipt is Jim's introduction.
+once, over its first job's field: the world beat (what the firm is doing now, and why). The job's own
+intro line follows, the first time it is heard. A replay never repeats the opener. Chapter 1 has none: job 1's receipt is Jim's introduction.
 
 The game is never finished in the fiction: the last episode closes with Jim out of contracts and the
 tech team promising more. Freelance plays as the epilogue, not a fourth chapter; seeds for later work
@@ -250,7 +249,7 @@ an object, not a line. Where each one lives:
 
 | Idea | What the player sees | State |
 |---|---|---|
-| It is a company console | The console boots at app start: *OUR SPACE CORP · DISPATCH CONSOLE · REMOTE SEAT 2* | live (the boot card; the one-line refactor is parked) |
+| It is a company console | The console boots at app start: *OUR SPACE CORP · DISPATCH CONSOLE · REMOTE SEAT 2* | live (the boot card) |
 | You are on your own, at your hours | The job card header carries the console's clock, your real local time | live |
 | The manual is written to you, and keeps being rewritten | The manual line reads *MANUAL v1.0.3 (INITIAL DEPLOYMENT)*: a release per chapter, a patch per delivery, with corporate fine print | live |
 | Jim is remote too | His call panel: his kitchen behind him (night window, mug), a faint call timestamp | planned (art) |

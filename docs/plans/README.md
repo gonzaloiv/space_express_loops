@@ -1,8 +1,8 @@
 # Plans — the board
 
 What is being built: **Now → Next → Later**. Each plan's `**Status:**` line matches its row here.
-Store release: €4, 6 Dec, 21 story jobs + 10 freelance at launch (10 more in the first update); scope
-and schedule in [release](../design/release.md). Post-mortems in [lessons](../lessons.md).
+1.0 is out: 21 story jobs and 10 freelance contracts. What each update adds is in
+[release](../design/release.md); closed plans are in [CLOSED](CLOSED.md).
 
 ## Now
 
@@ -10,22 +10,19 @@ Nothing in progress; the headset checks are in [open tails](#open-tails).
 
 ## Next
 
-- **5 Dec:** timing pass, build, upload
-- **1.1, free:** [freelance update](backlog/freelance-update.md) — paused; `90_11`–`90_20` are baked and
-  wait on their ten card texts, then list and playtest
+- **1.1, free:** [freelance update](backlog/freelance-update.md) — this week (from 2027-01-02): the ten
+  card texts, then list and playtest
+- **1.2, free:** [collapsed body, the mechanic](backlog/collapsed-body-mechanic.md) — a tiny body with a
+  huge pull, tested in the headset first
 
 ## Later
 
-- **1.2, free:** chapter 4, the collapsed body, closes Part One — an idea until 1.1 ships
-  ([later chapters](../ideas/later-chapters.md), [release](../design/release.md) §Store framing)
+- **1.2, free:** [collapsed body, the jobs](backlog/collapsed-body-jobs.md) — into 3-2, 3-5 and two
+  freelance contracts, if the mechanic gets its go
+- **1.3, free:** [rounds, the test](backlog/rounds-test.md) — one ship, several legs; decides whether it
+  is chapter 4, which closes Part One ([later chapters](../ideas/later-chapters.md))
 
 - Ideas (not plans): [docs/ideas](../ideas/README.md).
-
-## Archive
-
-Plans parked for after the release, kept so they are not lost (`archive/`).
-
-- [Boot on one line](archive/boot-one-line.md) — the console boot on one text, not one object per line.
 
 ## Open tails
 
@@ -57,12 +54,9 @@ One line each: what is left and where it lands.
   its ring does not clip chapter 3's; pinching during the beat does nothing; afterwards the board
   takes the slot with no leftover or jump; `END OF PART ONE` lands after the system; the ending stays
   under ~40 s; decide whether "unmapped becomes the board" needs a bulletin line.
-
 - **Field wells** (on in `Puzzle.prefab`): describe them in [the cube](../design/systems/cube.md)
   §Feedback; decide whether `LatticeWells` keeps its toggle; `LatticeMeshBuilder.SamplesPerLine` back
   from 48 to 32.
-- **Endpoint markers** (origin and destination now carry a spinning diamond, 2026-12-02): delete the
-  unused `OpenRing.asset` (nothing references it); `FilledRing.asset` still serves the interchange.
 - **Entitlement on a store build** (plan closed 2026-11-30, [note](../../Assets/_Modules/Docs~/solutions/best-practices/meta-entitlement-gate.md)):
   owning account boots as before; airplane mode still starts; a sideloaded build on a non-owning
   account closes within 10 s; one entitlement line in logcat. Push `_Modules` before the parent.
@@ -125,5 +119,5 @@ One line each: what is left and where it lands.
 - Names: plans that serve one goal share a prefix, `<group>-<part>.md` ([AGENTS](../../AGENTS.md#plans-are-a-morning)).
 - Folders: `now` → `in-progress/`; `next`/`later` → `backlog/`; `archived` → `archive/` (parked for
   later, not closed). **Only the user closes a plan.**
-  When they say to close it, follow [AGENTS](../../AGENTS.md) (post-mortem in lessons, then delete).
+  When they say to close it, add a comment to [CLOSED](CLOSED.md), then delete it.
   Run `docs/check.ps1` after moving files.

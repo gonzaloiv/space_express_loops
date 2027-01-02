@@ -2,7 +2,7 @@
 
 **Status:** design · glossary — the one place terms are defined.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-30.
+**Revised:** 2027-01-02.
 
 **Related:** [vision](vision.md) · [the cube](systems/cube.md) · [core loop](core-loop.md)
 
@@ -46,7 +46,7 @@ the UI. Do not introduce a third word for the same idea.
 | **multi-ship** | A job with more than one run; it is solved only when **every ship arrives**. The runs relate as fan-out, converge, or separate. |
 | **the seed** | The authoring recipe for a job — its field, brief conditions and dials; the **level** is the baked result. |
 | **the map (level selector)** | The field of numbered **nodes**, one per job; solving lights them. The cube picks a node. **Direct pick only**; a fail restarts the job, a solve returns to the map. |
-| **the sun** | The source at the field centre. Scalable by its centre by default; a puzzle can lock it to fixed mass. Job 1 has a sun the cube does not cover; the centre job makes it the lesson. Never a run endpoint. |
+| **the sun** | The system's star: at the field centre in chapter 1, at the edge with fleets. Scalable by its centre by default; a puzzle can lock it to fixed mass. Job 1 has a sun the cube does not cover; the centre job makes it the lesson. Never a run endpoint. |
 | **dark system** | A job whose star was sold: no sun, one planet more. A variant, not a lesson (`HasSun = false`, `SunRule = Any`); 02_05 and 03_02 in the story ([dark systems](../solutions/bake/dark-systems.md)). |
 | **the unmapped system** | The dim, unplayable fourth system the ending reveals on the map arc; map data (`FutureSystem`), not a job. The freelance board takes its slot after the ending. |
 | **the company** | The lore wrapper (identity, contracts); flavour only, no economy. |

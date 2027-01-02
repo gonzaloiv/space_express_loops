@@ -2,7 +2,7 @@
 
 **Status:** design · system · progression.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-30.
+**Revised:** 2027-01-02.
 
 **Related:** [vision](../vision.md) · [core loop](../core-loop.md) · [the cube](cube.md) ·
 [lore](../world/lore.md) · [jobs](../jobs.md)
@@ -11,8 +11,7 @@
 
 How the game advances across jobs — and what gates it. The **full run** is the
 store release's **21 story jobs** (chapter 1's seven, chapter 2's eight, chapter 3's six;
-[release](../release.md)) plus freelance contracts (10 at launch, 10 in the first update), so progression is **in scope**. The competition
-slice was chapter 1's seven jobs.
+[release](../release.md)) plus freelance contracts (10 at launch, 10 in the first update), so progression is **in scope**.
 
 ## Inputs
 
@@ -57,9 +56,7 @@ player's instrument, used to pick a node ([the cube](cube.md) §The map uses the
 ### The learning path — the cube grows
 
 One new lesson at a time; the seven-job order, each lesson and the retired several-zones rung are in
-[jobs](../jobs.md) §The run and [chapters](../chapters.md) §Chapter 1. **To improve (2026-11-17,
-headset):** job 4 is too hard for the move lesson — the solve asks for too fine a touch, so it reads as
-precision, not "choose where". Widen its margin or simplify its field when the run is next tuned.
+[jobs](../jobs.md) §The run and [chapters](../chapters.md) §Chapter 1.
 
 ### The puzzle map
 
@@ -104,12 +101,12 @@ mid-flight (the seed is authoring-only).
 
 ## Open questions
 
-- **Star-gating?** No, in the demo — never block a run on a score. Stars feed a rating, or unlock
+- **Star-gating?** No — never block a run on a score. Stars feed a rating, or unlock
   *cosmetics / bonus* later.
 - **The rungs.** Re-analyze the learning-path order and count
   (scale → centre → clear → move → multi-zone → assist → capstone) after the run shape settles; the current
   order is the working shape, not final.
 - **Entropy legibility.** The budget is derived from the bake's best solution; the player never sees
   that reference. Can they track spent vs remaining well enough from the readout?
-- **Run length.** The target is ~3 minutes a job (21 story jobs); measure minutes per job on the
-  headset in the timing pass before upload.
+- **Run length.** The target is ~3 minutes a job (21 story jobs). Check it against real players' level
+  events once the next build is out.

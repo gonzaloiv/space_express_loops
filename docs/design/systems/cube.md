@@ -2,7 +2,7 @@
 
 **Status:** design · system · cube.
 **Date:** 2026-10-23.
-**Revised:** 2026-11-30.
+**Revised:** 2027-01-02.
 
 **Related:** [vision](../vision.md) §3 · [core loop](../core-loop.md) · [jobs](../jobs.md) §The run — the brief ·
 [glossary](../glossary.md)
@@ -32,7 +32,7 @@ gesture chooses the role. With several cubes, one can shrink an obstacle while a
 clear and a curve in one solution.
 
 **Honest framing.** The physics is Newtonian gravity — `SpacetimeField` is inverse-square, a source is
-position + radius + strength. A **sun** is a source too: it sits at the field centre, is scalable by
+position + radius + strength. A **sun** is a source too: it sits at the field centre or its edge, is scalable by
 its centre by default, and is never a run endpoint. Relativity is the **language and the fiction**, not
 a simulation:
 do not simulate Einstein's field equations. The test for any new effect is whether it changes what the
@@ -76,7 +76,7 @@ count.
 - **Planets stay the field's sources.** The *verb* changes, not the physics (`SpacetimeField`,
   `TrajectoryIntegrator` stand). Scaling the content changes the field for free through the existing
   `mass ∝ radius³` rule.
-- **The sun is scalable by default.** It sits at the field centre and is never an endpoint. A cube
+- **The sun is scalable by default.** It sits at the field centre or its edge and is never an endpoint. A cube
   containing its centre scales it; a level can lock it (`fixedMass`), pinning min and max scale to the
   baked radius. Job 1 has a sun the cube does not cover; the centre (job 2) makes it the lesson with the cube
   over its centre; after that it is a normal source.
@@ -161,11 +161,12 @@ solve ([core loop](../core-loop.md) §3), and the job-1 tutorial is exempt.
   With the start margin the cube stopped halfway through a stretch.
 - **Follow and release** are three knobs on `Cube.prefab` (`CubeGrabListener`, Scaling). `FarSecs`
   (0.05) is how fast the cube catches up when far from the hands' scale; `NearSecs` (0.2) steadies it
-  close to them (a gap under 0.05). A lower value lets the hand's tremble and the opening fingers through. `ReleaseSecs` (0.15) is how long the pinch must stay open before the edit commits.
+  close to them (a gap under 0.05). A lower value lets the hand's tremble and the opening fingers through. `ReleaseSecs` (0.3, was 0.15) is how long the pinch must stay open before a scale commits or a one-hand move ends.
   The scale holds during that delay.
 - **A lost hand is not a release (2026-12-28).** The SDK drops a hand that loses tracking and takes it
   back only on a new pinch on the cube, so a scale under way reads the hands themselves
   (`CubeHeldHands`): it waits while a hand is not tracked and carries on if it comes back pinched.
+  The one-hand move follows the same rules since 2027-01-02 (`CubeMoveGesture`).
 - Entropy bar — the in-field bar's drain, band marks, last-edit segment and the line below zero; do not reuse the lattice tint.
 - Inner volume fill — follow the hand scale; use the throb only as an accent.
 - Sun radius and mass — scalable by its centre by default; a puzzle can lock it if the bake finds

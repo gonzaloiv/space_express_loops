@@ -1,17 +1,16 @@
-# Chapters — the store release
+# Chapters
 
 **Status:** design · content · chapters.
 **Date:** 2026-11-07.
-**Revised:** 2026-11-30.
+**Revised:** 2027-01-02.
 
 **Related:** [jobs](jobs.md) · [progression](systems/progression.md) · [the cube](systems/cube.md) ·
 [vision](vision.md) §6 · [plans board](../plans/README.md)
 
 ## Goal
 
-The shape of the game after the competition slice: a **€4 store release** with chapters 1–3 and the
-freelance contracts ([release](release.md)); rotate comes in a later update. Something in the store
-sooner; real players decide what comes next. Chapters beyond 3 are ideas ([later chapters](../ideas/later-chapters.md)).
+The shape of the game's chapters. **1.0 is out** with chapters 1–3 and the freelance contracts
+([release](release.md)). Chapters beyond 3 are ideas ([later chapters](../ideas/later-chapters.md)).
 
 ## Rules
 
@@ -52,12 +51,10 @@ capstone 2-9 closes the chapter.
 | 2-7 | **Three ships** | One Wrap carries three ships; the field carries more than one ship. |
 | 2-9 | **Fleet capstone** | Placement, shared paths and the field across every ship. |
 
-**Every system keeps a star** (decided 2026-11-26): chapter 1 keeps the sun at the system's centre;
-chapter 2 puts it at the edge, level with the planets, never the answer (`SunPlacement`, `NoSunAnswer`;
-an off-corridor sun floated above the field before 2026-11-26). 02_07 moved from a centred sun to the
-edge on 2026-11-27 because no valid three-ship puzzles came out centred. The map
-anchors each job on its system's centre, not its star, and a starless system would read as a gap; dark
-systems on purpose are an idea ([later chapters](../ideas/later-chapters.md) §Other options).
+**Where the star sits** (2026-11-26): chapter 1 keeps the sun at the system's centre; chapter 2 puts it at
+the edge, level with the planets, never the answer (`SunPlacement`, `NoSunAnswer`). Two story jobs have
+no star at all, because the firm sold it: 2-5 and 3-2 ([dark systems](../solutions/bake/dark-systems.md)).
+The map anchors each job on its system's centre, not its star.
 
 The ids follow play order (renumbered 2026-11-26; the original four are now 2-3 and 2-5 to 2-7; the Clear fleet moved up to 2-4 on 2026-12-01, so the two-ship jobs climb by what they share — a blocker, an origin, a destination — before the three-ship jobs)
 ([lessons](../lessons.md), 2026-11-27). Multi-ship bakes need ≥ 9 planets, use
@@ -83,9 +80,7 @@ mechanics, [jobs](jobs.md) §Chapter 3 for the jobs).
 | **Repulsor** | a body that pushes instead of pulls; the lattice bulges up | the same verbs, read backwards: shrink it to open a gap, grow it to shove a ship aside | medium |
 
 The ramp: an anchor on the line → among decoys → a repulsor to shrink → a repulsor to grow → both →
-a capstone (with a fleet). If repulsors are not ready, chapter 3 ships with anchored jobs (more
-anchors per job for variety) and repulsors come in an update. A second sun is not a fallback: one sun
-is assumed across the validator and the field.
+a capstone (with a fleet). A second sun is not an option: one sun is assumed across the validator and the field.
 
 **Episode 3 — the damage** (named 2026-11-25; manual release *DAMAGE CONTROL*). The clients stay
 absurd; the damage stays in the bodies.
@@ -101,8 +96,10 @@ absurd; the damage stays in the bodies.
 
 Clients and cargo are in [jobs](jobs.md) §Chapter 3.
 
-The sector audit is the frame: Jim calls it routine; the player sees what it is. If repulsors do not
-ship, 3-3 and 3-4 become anchored jobs and 3-5/3-6 use more anchors.
+The sector audit is the frame: Jim calls it routine; the player sees what it is.
+
+**Planned for 1.2:** a collapsed body (tiny, with a huge pull) takes the anchor's place in 3-2 and 3-5
+([plan](../plans/backlog/collapsed-body-jobs.md)).
 
 **The sun is picked per job at bake.** A single-ship job may keep it centred (chapter 1's rule) or put
 it at the edge (chapter 2's); the contract pins `SunPlacement`, `SunOnChord` and `SunRule` from the seed,
@@ -127,10 +124,10 @@ The rotation details are to be folded in from the earlier rotation idea when thi
 
 ## Freelance contracts (store release)
 
-**The store release ships 10 hand-curated contracts and the first update another 10**
+**1.0 ships 10 hand-curated contracts and the first update adds another 10**
 ([release](release.md), [freelance board](../solutions/flow/freelance-board.md)): one extra system on the
 map, each contract opening once the story has taught what it uses, ordered easy → hard, 1–3 stars, one client and cargo line each, no Jim intro. It is a
-post-story track outside the run's count and ending, so coverage and the wire stay the story's. Playing
+track beside the story, outside the run's count and ending, so coverage and the wire stay the story's. Playing
 them replaces an automatic quality filter. No tiers, no daily contract.
 
 **After the release (not scheduled):** a larger pool (~150 prebaked jobs) in tiers that follow the
@@ -140,8 +137,8 @@ absurd clients and cargo; no economy ([vision](vision.md) §5).
 
 ## Tuning
 
-- **Price and pool size** follow measured minutes per job on the headset. Target: ~3 min a job, so the 21 story jobs run
-  about an hour and the 10 launch contracts close to 15 minutes.
+- **Length:** the target is ~3 min a story job, about an hour for the 21, and about 15 minutes for ten
+  contracts.
 - **The demo** is the Meta store's own demo option; no separate build.
 
 ## Open questions

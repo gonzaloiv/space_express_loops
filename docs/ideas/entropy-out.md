@@ -1,6 +1,6 @@
 # When the Wrap runs out
 
-**Status:** idea · presentation · updated 2026-11-26 — the moment entropy hits zero should be an
+**Status:** idea · presentation · updated 2027-01-02 — the moment entropy hits zero should be an
 event, not just a refusal.
 
 **Related:** [ideas](README.md) · [core loop](../design/core-loop.md) · [glossary](../design/glossary.md)
@@ -8,7 +8,7 @@ event, not just a refusal.
 
 ## Today
 
-The field strains as entropy drains and looks about to blow near empty. At zero, new edits are refused
+Since 2026-12-29 the room greys and darkens with the spend, and takes a danger tint below zero. At zero, new edits are refused
 (`ZoneRefusal.OutOfEntropy`, a cue in `PuzzleEditionState.OnRefused`) and an unsolved job fails. The
 build-up is there; the moment itself has no payoff: the warning promises something that does not happen.
 

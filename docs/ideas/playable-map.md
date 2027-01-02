@@ -1,6 +1,6 @@
 # Playable map — idea
 
-**Status:** idea · presentation · flow · updated 2026-12-01 — the map becomes the place you play: the
+**Status:** idea · presentation · flow · updated 2027-01-02 — the map becomes the place you play: the
 selected node turns into the play field in place, and puzzles near solved ones open up, so moving the
 cube around the map is exploring.
 
@@ -32,8 +32,8 @@ broken bodies before the move.
 - The story jobs stay an ordered spine through the galaxy. Optional side puzzles sit near spine nodes
   and open once a neighbour is solved; each uses only lessons the spine has already taught.
 - **The side puzzles may already exist.** The freelance contracts
-  ([freelance jobs](../solutions/flow/freelance-board.md)) open after the story today; placing them
-  beside the spine nodes that teach their lesson is the cheapest version. The map already shows a
+  ([freelance board](../solutions/flow/freelance-board.md)) already open during the story, each once its
+  lesson is taught, but sit on their own board; placing them beside the spine nodes that teach their lesson is the cheapest version. The map already shows a
   per-chapter tally (`map_chapter_tally`).
 - **Moving becomes needed.** Finding side puzzles means moving the cube, so the map would teach the
   grab (a Move prompt, perhaps from the second map onwards). Today it does not, because the next job
@@ -63,5 +63,5 @@ skip a lesson.
 
 ## Why not now
 
-The store release (6 Dec) ships the separate play field and the ordered run. This is a project for an
+1.0 ships the separate play field and the ordered run. This is a project for an
 update, split into plans (play in place, then exploring), after real players have played the spine.

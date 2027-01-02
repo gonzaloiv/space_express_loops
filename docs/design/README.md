@@ -13,8 +13,8 @@ a fiction surface is **live** or **planned** for the player; that is presentatio
 | [The cube](systems/cube.md) | The one instrument, end to end. |
 | [Progression](systems/progression.md) | How the game advances: the cube map, stars, the learning path. |
 | [Jobs](jobs.md) | The concrete run: brief fields, archetypes, one row per job, and lore skin. |
-| [Chapters](chapters.md) | The store release: chapters 1–3 and the freelance contracts. |
-| [Release](release.md) | The first paid store version (2026-12-06): scope, content, schedule. |
+| [Chapters](chapters.md) | Chapters 1–3, what each one teaches, and the freelance contracts. |
+| [Release](release.md) | The store version: what each update adds, the store text, scope decisions. |
 | [Lore](world/lore.md) | The fiction frame. |
 | [Glossary](glossary.md) | The fixed terms. |
 
