@@ -24,7 +24,8 @@
         "GUID:6a1a6221a56838a4c8106c00f59b771c",
         "GUID:f02f0a5f08e71e247b7f99ba97077bb2",
         "DigitalLove.Game.Spatial",
-        "GUID:5d732626385930c408cbc04a01ecd070"
+        "GUID:5d732626385930c408cbc04a01ecd070",
+        "GUID:074ac4d0b9d6f1849b7bd177fcc7c4bd"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

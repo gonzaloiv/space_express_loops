@@ -3224,6 +3224,7 @@ MonoBehaviour:
   refusalCue: {fileID: 11400000, guid: a1000000000000000000000000000004, type: 2}
   exitCue: {fileID: 11400000, guid: a2000000000000000000000000000002, type: 2}
   refusalCueCooldownSecs: 0.7
+  progressionEvents: {fileID: 1210227670}
 --- !u!1 &587785173
 GameObject:
   m_ObjectHideFlags: 0
@@ -7046,6 +7047,7 @@ MonoBehaviour:
   ttsPresenter: {fileID: 1654487134}
   systemPlayer: {fileID: 496521417}
   enterCue: {fileID: 11400000, guid: a2000000000000000000000000000001, type: 2}
+  progressionEvents: {fileID: 1210227670}
 --- !u!1 &1347765874
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,5 +1,6 @@
 using DigitalLove.DataAccess;
 using DigitalLove.Audio;
+using DigitalLove.Casual.Analytics;
 using DigitalLove.FlowControl;
 using DigitalLove.Game.PuzzleSelection;
 using DigitalLove.Game.SpaceShaping;
@@ -14,6 +15,9 @@ namespace DigitalLove.Game.Flow
 {
     public class PuzzleEditionState : MonoState
     {
+        private const string OverBudgetLoss = "over_budget";
+        private const string QuitLoss = "quit";
+
         [SerializeField] private MonoState gameStartState;
         [SerializeField] private MonoState completeState;
         [SerializeField] private HomeMenuInvokerBase menuInvoker;
@@ -28,6 +32,7 @@ namespace DigitalLove.Game.Flow
         [SerializeField] private SynthPatch refusalCue;
         [SerializeField] private SynthPatch exitCue;
         [SerializeField] private float refusalCueCooldownSecs = 0.7f;
+        [SerializeField] private ProgressionEventsHelper progressionEvents;
 
         [Inject] private MemoryDataClient memoryDataClient;
 
@@ -133,13 +138,19 @@ namespace DigitalLove.Game.Flow
         {
             if (!puzzle.noFail && prompts.SpendShown)
                 promptSource.ReportSpend();
-            memoryDataClient.Put(new PuzzleRunResult(solved, puzzleController.Grade));
+            int grade = puzzleController.Grade;
+            if (solved)
+                progressionEvents.SendLevelCompleteEvent(puzzle.id, score: grade);
+            else
+                progressionEvents.SendLevelFailedEvent(OverBudgetLoss, puzzle.id);
+            memoryDataClient.Put(new PuzzleRunResult(solved, grade));
             parent.SetCurrentState(completeState.RouteId);
         }
 
         private void ExitToSelection()
         {
             promptSource.ReportExit();
+            progressionEvents.SendLevelFailedEvent(QuitLoss, puzzle.id);
             memoryDataClient.Put(new MapReturn(puzzle));
             ttsPresenter.Stop();
             puzzleController.Exit();

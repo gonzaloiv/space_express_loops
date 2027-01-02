@@ -2,6 +2,7 @@ using DigitalLove.FlowControl;
 using UnityEngine;
 using Reflex.Attributes;
 using DigitalLove.Audio;
+using DigitalLove.Casual.Analytics;
 using DigitalLove.Casual.Levels;
 using DigitalLove.Game.Persistence;
 using DigitalLove.Game.SpaceShaping;
@@ -21,6 +22,7 @@ namespace DigitalLove.Game.Flow
         [SerializeField] private TtsPresenter ttsPresenter;
         [SerializeField] private SynthCuePlayer systemPlayer;
         [SerializeField] private SynthPatch enterCue;
+        [SerializeField] private ProgressionEventsHelper progressionEvents;
 
         [Inject] private MemoryDataClient memoryDataClient;
 
@@ -112,8 +114,10 @@ namespace DigitalLove.Game.Flow
                 return;
 
             systemPlayer.Play(enterCue);
-            puzzleController.Enter(memoryDataClient.Get<PuzzleData>());
+            PuzzleData puzzle = memoryDataClient.Get<PuzzleData>();
+            puzzleController.Enter(puzzle);
             puzzleController.Glitch();
+            progressionEvents.SendLevelStartedEvent(puzzle.id);
             parent.SetCurrentState(nextState.RouteId);
         }
     }
