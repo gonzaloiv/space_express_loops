@@ -4,7 +4,7 @@ using DigitalLove.Game.Spatial;
 
 namespace DigitalLove.Game.SpaceShaping.Cube
 {
-    // One grab's gesture: one hand moves the frame, two hands scale the universe (CubeScaleGesture) or
+    // One grab's gesture: one hand moves the frame (CubeMoveGesture), two hands scale the universe (CubeScaleGesture) or
     // resize the frame depending on where they pinched. The listener owns the input plumbing.
     internal sealed class CubeGestureSession
     {
@@ -13,19 +13,16 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         private readonly CubeFeedback feedback;
         private readonly CubeGestureSettings settings;
         private readonly CubeScaleGesture scale;
+        private readonly CubeMoveGesture move;
         private readonly CubeHeldHands held;
 
         private bool classified;
         private bool frameGrab;
-        private bool moveGrab;
         private bool hadTwoHands;
-        private bool moveStarted;
         private bool moveLocked;
         private int lastCount;
         private float startHandDistance;
         private Vector3 startSize;
-        private Vector3 grabOffset;
-        private Vector3 grabOrigin;
 
         public CubeGestureSession(
             CubeView zone, Grabbable grabbable, CubeFeedback feedback, CubeGestureSettings settings,
@@ -37,6 +34,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             this.settings = settings;
             this.held = held;
             scale = new CubeScaleGesture(scaleSettings);
+            move = new CubeMoveGesture(settings.MoveDeadZone, scaleSettings.ReleaseSecs);
         }
 
         public bool Moved { get; private set; }
@@ -48,10 +46,12 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         // One hand holds the cube from inside its frame. The grab volume's margin is for two-hand
         // scaling only; a single pinch outside the frame neither moves nor refuses, and neither does
         // the hand left pinching after a two-hand scale.
-        public bool MoveGrab => moveGrab;
+        public bool MoveGrab => move.Active;
 
-        // A two-hand scale is under way, its short release delay included.
-        public bool IsScaling => scale.Active;
+        // A scale or a move is under way, its short release delay and a lost hand included.
+        public bool IsHeld => scale.Active || HoldsMove;
+
+        private bool HoldsMove => move.Active && zone.CanMove;
 
         // Two hands drive the cube: resizing its frame, or scaling until they let go.
         public bool TwoHandGrab => frameGrab || scale.Active;
@@ -63,7 +63,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             if (scale.Active)
                 return 2;
 
-            return moveLocked ? 1 : count;
+            return moveLocked || HoldsMove && count == 0 ? 1 : count;
         }
 
         public void Tick(int count, float deltaSecs)
@@ -82,9 +82,8 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             Scaled = false;
             zone.SetScaling(false);
             scale.End();
-            moveGrab = false;
+            move.End();
             hadTwoHands = false;
-            moveStarted = false;
             moveLocked = false;
             classified = false;
             lastCount = 0;
@@ -96,8 +95,6 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             Moved = false;
             Scaled = false;
             frameGrab = !CubeGesture.HandInsideScale(zone, grabbable);
-            grabOffset = zone.Centre - HandLocal();
-            grabOrigin = HandLocal();
         }
 
         private void TrackCount(int count)
@@ -117,12 +114,13 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             if (scale.Active)
                 return;
 
-            if (moveStarted)
+            if (move.Started)
             {
                 moveLocked = true;
                 return;
             }
 
+            move.End();
             startHandDistance = CubeGesture.HandDistance(grabbable);
             startSize = zone.Size;
             bool inside = CubeGesture.PinchCentreInsideScale(zone, grabbable);
@@ -134,24 +132,28 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
         private void OneHandLeft()
         {
-            if (moveLocked)
+            // A scale keeps reading the two hands it started with.
+            if (scale.Active)
+                return;
+
+            held.Capture();
+            if (HoldsMove)
             {
-                // The hand left holding may be the one that joined: carry on from where the cube is.
-                grabOffset = zone.Centre - HandLocal();
+                // The hand may be the one that joined, or the same one grabbing again.
+                move.Rebase();
                 return;
             }
 
-            moveGrab = !hadTwoHands && CubeGesture.HandInsideFrame(zone, grabbable);
-            moveStarted = false;
-            grabOrigin = HandLocal();
+            if (!hadTwoHands && CubeGesture.HandInsideFrame(zone, grabbable))
+                move.Begin(CubeGesture.HandLocal(zone, grabbable));
         }
 
         private void Apply(int count, float deltaSecs)
         {
             if (scale.Active)
                 ScaleUniverse(count, deltaSecs);
-            else if (count == 1 || moveLocked)
-                Move();
+            else if (count <= 1 || moveLocked)
+                Move(count, deltaSecs);
             else if (frameGrab)
                 ResizeFrame();
 
@@ -166,23 +168,25 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             zone.SetScale(scale.Scale);
         }
 
-        private void Move()
+        private void Move(int count, float deltaSecs)
         {
-            if (!moveGrab)
+            if (!move.Active)
                 return;
 
+            CubeMoveHand hand = held.ReadOne(count, zone, grabbable);
             if (!zone.CanMove)
             {
-                if ((HandLocal() - grabOrigin).sqrMagnitude
-                    > settings.MoveRefuseDistance * settings.MoveRefuseDistance)
+                if (move.HasTravelled(hand.Position, settings.MoveRefuseDistance))
                     feedback.Refuse(ZoneRefusal.Locked);
                 return;
             }
 
-            if (!TryStartMove())
-                return;
+            if (move.Tick(hand, zone.Centre, deltaSecs, out Vector3 target))
+                MoveFrame(zone.ConstrainMove(target));
+        }
 
-            Vector3 centre = zone.ConstrainMove(HandLocal() + grabOffset);
+        private void MoveFrame(Vector3 centre)
+        {
             ZonePlacement placement = zone.CanPlace(centre, zone.Size);
             if (placement.Blocked)
             {
@@ -194,22 +198,6 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             feedback.ClearMoveRefusal();
             zone.SetFrame(centre, zone.Size);
             Moved = true;
-        }
-
-        // A move starts once the hand has travelled past the dead zone, so a pinch that wobbles in place
-        // does not nudge the cube; the offset is taken then, so the cube does not jump.
-        private bool TryStartMove()
-        {
-            if (moveStarted)
-                return true;
-
-            float deadZone = settings.MoveDeadZone;
-            if ((HandLocal() - grabOrigin).sqrMagnitude < deadZone * deadZone)
-                return false;
-
-            moveStarted = true;
-            grabOffset = zone.Centre - HandLocal();
-            return true;
         }
 
         private void ResizeFrame()
@@ -235,8 +223,6 @@ namespace DigitalLove.Game.SpaceShaping.Cube
 
             zone.SetFrame(zone.Centre, size);
         }
-
-        private Vector3 HandLocal() => CubeGesture.HandLocal(zone, grabbable);
     }
 
     internal struct CubeGestureSettings

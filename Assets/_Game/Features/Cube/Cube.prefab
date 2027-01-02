@@ -182,7 +182,7 @@ MonoBehaviour:
     MinShrinkTravel: 0.075
     FarSecs: 0.05
     NearSecs: 0.2
-    ReleaseSecs: 0.15
+    ReleaseSecs: 0.3
   moveRefuseDistance: 0.02
   resizeRefuseRatio: 0.03
   refuseSecs: 0.18

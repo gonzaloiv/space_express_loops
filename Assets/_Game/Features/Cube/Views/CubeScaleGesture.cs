@@ -135,7 +135,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         [Min(0.001f)] public float FarSecs;
         [Tooltip("Follow time close to the hands' scale: higher is steadier.")]
         [Min(0.001f)] public float NearSecs;
-        [Tooltip("How long the pinch must stay open before the edit commits.")]
+        [Tooltip("How long the pinch must stay open before a scale commits or a move ends. A shorter gap in the hand tracking does not break the gesture.")]
         [Min(0f)] public float ReleaseSecs;
     }
 }

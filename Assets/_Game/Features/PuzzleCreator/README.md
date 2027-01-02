@@ -1,84 +1,45 @@
 # Puzzle Creator
 
-How to bake a level with **DigitalLove/Space Shaping/Puzzle Creator**.
+Bakes the game's jobs. There are two ways in:
+
+- **Shipped jobs** come from a contract (`Puzzle*Contracts.cs`) and are scanned and baked **off the
+  editor** with `docs/tools/bake.ps1`. The steps are in the root `AGENTS.md`, "Bakes run off the editor".
+- **Experiments** use the window below. It never touches the shipped jobs.
 
 ## The window
 
+**DigitalLove/Space Shaping/Puzzle Creator**
+
 | Field / button | What it is |
 |---|---|
-| **Seed asset** | The working brief. Every button reads or writes this asset. |
-| **Settings** | `SpaceShapingSettings` — the sim constants (scales, entropy, spacing). |
-| **Shape** / **Planets** | Outputs of *Export shape* / *Export planets*, exposed so you can also hand-assign an authored pair. |
-| **Export shape** | Builds the planet layout from the seed (`seed`, `planetCount`, `fieldShape`). |
-| **Export planets** | Generates the planet positions from the shape. |
-| **Generate (rebuild)** | Exports shape + planets, then bakes a level for the seed's brief. |
-| **Find working seed** | Scans seeds until one bakes. Multi-ship bakes probe fewer seeds per press. |
-| **Save level** | Writes `Resources/{seed}_Shape_Planets_Puzzle.asset` — this **overwrites** any level already saved for that seed. |
+| **Seed asset** | The working brief. Every button reads or writes it; edit the asset to change the brief. |
+| **Settings** | `SpaceShapingSettings`: the sim constants (scales, entropy, spacing). |
+| **Shape** / **Planets** | Outputs of the two exports; you can also assign an authored pair. |
+| **Export shape** / **Export planets** | The layout from the seed, then the planet positions from the shape. |
+| **Generate (rebuild)** | Both exports, then a bake of the seed's brief. |
+| **Find working seed** | Scans from the current seed until one bakes. Fleets search in the background, fewer seeds per press, and can be cancelled. |
+| **Save level** | Saves the level under the seed's name, **over** any level already saved for that seed. |
 
-## The seed
+## The brief
+
+Every field has a tooltip on the `PuzzleSeed` asset. The ones that decide whether a bake passes:
 
 | Field | Meaning |
 |---|---|
-| `seed` | Field-generation key. It only decides the planet layout — nothing in the bake or the runtime reads it. |
-| `planetCount` | Planets in the field. **The single most important knob** for multi-ship levels (`ships > 1`). |
-| `fieldShape` | `Auto` derives Ring / Spiral / Cluster from the seed. |
-| `translatable` | The cube may be moved. A fixed level places several cubes instead. |
-| `zones` | Zones the solution scales (1–3). **Ignored by multi-ship levels** — they always ship one movable frame. |
-| `ships` | Ships the level must land. `1` is a single-ship puzzle; `2+` bakes a multi-ship level. |
-| `resizable` | The frame may be resized at runtime (1x–2x). |
+| `seed` | Only decides the planet layout. |
+| `planetCount` | The most important knob for fleets: use 9 or more. |
+| `translatable` | The cube can be moved. Off means fixed cubes, for one ship or a fleet. |
+| `zones` | Zones the solution scales (1–3). Fleets and repulsor jobs bake at **one** zone. |
+| `mechanism` | The role the answer must have: `Any`, `Curve`, `Clear`, or `Mixed` (one ship, two zones or more). |
+| `ships` / `relation` | Two or more ships make a fleet: `FanOut`, `Converge` or `Separate`. Set the relation; `Separate` is the default. |
+| `anchors` / `pushes` | Broken bodies: planets fused on the ship's line, and repulsors beside it ([broken bodies](../../../../docs/solutions/bake/broken-bodies.md)). |
+| `hasSun`, `sunPlacement`, `sunRule` | No sun needs `sunRule = Any`. Fleets need `OffCorridor`: a centred sun is always part of their answer. |
 
-## Ships
+## When a bake is rejected
 
-| `ships` | Bake | Ships relate by |
-|---|---|---|
-| `1` | `PuzzleFieldBake` | One ship: `origin` → `destination`. |
-| `2+` | `PuzzleMultiShipBake` | Each ship gets its own pair of planets. |
+A rejection is a normal result, not a crash; the status says why.
 
-A multi-ship brief needs `ships >= 2`; anything else takes the single-ship bake.
-
-## Setup
-
-### Single-ship
-
-```
-planetCount   9
-translatable  true (or false for a fixed multi-cube level)
-zones         1–3
-ships         1
-```
-
-`Generate` → `Save`. Use **Find working seed** if the bake rejects the seed — a single-ship level
-needs a failing start, and a movable one-zone level needs at least two routes.
-
-### Multi-ship
-
-```
-planetCount   12
-translatable  true
-zones         1
-ships         2
-```
-
-`Generate` → `Save`.
-
-**`planetCount` is what makes or breaks a multi bake.** The bake only counts rescues the *field
-alone* produces (the runtime number is inflated by time dilation: a zone's scale raises the global
-step budget, so it "rescues" runs it never touches). Measured on seed 1:
-
-| `planetCount` | best rescues, runtime budget | best rescues, field alone |
-|---|---|---|
-| 6 | 7 | **1** — no multi bake possible |
-| 9 | 23 | 5 |
-| 12 | 39 | 6 |
-
-Below ~9 planets there is nothing for a second ship to ride, and `Generate` returns `NoSolution`.
-
-## Gotchas
-
-- **`zones` is silently ignored by multi-ship levels.** A multi level is always one movable frame.
-- **`Find working seed` is slower on multi-ship levels.** It still scans, but only 12 seeds per press
-  instead of 64.
-- **`Save level` overwrites** `Resources/{seed}_Shape_Planets_Puzzle.asset`. Bake a second level by
-  giving it its own seed asset, or copy the saved asset aside first.
-- **A rejected bake is not a crash.** `NoSolution` means no zone held the required runs across a
-  scale plateau; raise `planetCount`, or try another `seed`.
+- **`NoSolution`:** no zone solved it across a wide enough scale. Try another seed, or more planets.
+- **`PushesNeedOneZone`:** a repulsor brief asked for more than one zone.
+- **A single-ship job** needs a start that fails, and a movable one-zone job needs two routes.
+- **Body briefs pass few seeds**, repulsors fewest of all. Scan more seeds before changing the brief.

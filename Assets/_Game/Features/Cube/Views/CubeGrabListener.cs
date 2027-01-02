@@ -47,7 +47,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         [SerializeField] private CubeScaleSettings scaling = new()
         {
             Travel = 0.1875f, HandsTogether = 0.03f, MinShrinkTravel = 0.075f,
-            FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = 0.15f
+            FarSecs = 0.05f, NearSecs = 0.2f, ReleaseSecs = 0.3f
         };
         [SerializeField] private float moveRefuseDistance = 0.02f;
         [Tooltip("How far a one-hand pinch travels before the cube starts to follow it.")]
@@ -85,7 +85,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
         public Color Danger => feedback.Danger;
 
         // A hand is grabbing the cube (a move or a scale in progress, its release delay included).
-        public bool IsHeld => !locked && (grabbable.SelectingPointsCount > 0 || gesture.IsScaling);
+        public bool IsHeld => !locked && (grabbable.SelectingPointsCount > 0 || gesture.IsHeld);
 
         private bool moving;
 
@@ -159,12 +159,15 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             }
 
             int count = grabbable.SelectingPointsCount;
-            if (count == 0 && !gesture.IsScaling)
+            if (count == 0 && !gesture.IsHeld)
             {
                 EndGesture();
                 return;
             }
 
+            // The SDK dropped the cube mid-gesture: keep the grab volume where a new pinch can find it.
+            if (count == 0)
+                SnapGrabVolumeHome();
             gesture.Tick(count, Time.deltaTime);
             int hands = gesture.ActiveHands(count);
             bool stray = hands == 1 ? !gesture.MoveGrab : !gesture.TwoHandGrab;

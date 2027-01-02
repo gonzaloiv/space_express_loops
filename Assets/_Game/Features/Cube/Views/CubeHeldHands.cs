@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace DigitalLove.Game.SpaceShaping.Cube
 {
-    // The two hands of a scale. The SDK drops a hand that loses tracking, and takes it back only on a new
-    // pinch made on the cube, so from then on the scale reads the hands themselves: a pinch that never
+    // The hands of a scale or a move. The SDK drops a hand that loses tracking, and takes it back only on a new
+    // pinch made on the cube, so from then on the gesture reads the hands themselves: a pinch that never
     // opened carries on.
     internal sealed class CubeHeldHands
     {
@@ -19,7 +19,7 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             this.interactable = interactable;
         }
 
-        // Call while both hands hold the cube.
+        // Call while the hands hold the cube.
         public void Capture()
         {
             first = null;
@@ -50,6 +50,17 @@ namespace DigitalLove.Game.SpaceShaping.Cube
             Vector3 other = second.HandGrabApi.GetPinchCenter();
             return new CubeScaleHands(
                 hold, false, zone.ScaleReaches((one + other) * 0.5f), Vector3.Distance(one, other));
+        }
+
+        public CubeMoveHand ReadOne(int count, CubeView zone, Grabbable grabbable)
+        {
+            if (count >= 1)
+                return new CubeMoveHand(PinchHold.Pinching, true, CubeGesture.HandLocal(zone, grabbable));
+
+            PinchHold hold = HoldOf(first);
+            return hold == PinchHold.Pinching
+                ? new CubeMoveHand(hold, false, zone.ToLocal(first.HandGrabApi.GetPinchCenter()))
+                : new CubeMoveHand(hold, false, default);
         }
 
         private PinchHold HoldOf(HandGrabInteractor hand)
